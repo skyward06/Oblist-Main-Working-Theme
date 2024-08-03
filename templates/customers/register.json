@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-customers-register",
+      "blocks": {
+        "fields": {
+          "type": "fields",
+          "settings": {
+            "show_email_consent": false,
+            "return_to": ""
+          }
+        }
+      },
+      "block_order": [
+        "fields"
+      ],
+      "custom_css": [
+        ".bg-secondary {background: #f6f6f2;}"
+      ],
+      "settings": {
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_gradient": "",
+        "button_background": "#08080d",
+        "button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

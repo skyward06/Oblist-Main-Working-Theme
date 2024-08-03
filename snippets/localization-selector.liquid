@@ -1,0 +1,59 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+LOCALIZATION SELECTOR COMPONENT
+----------------------------------------------------------------------------------------------------------------------
+
+This component renders a selector for a localization component (either country or locale).
+
+********************************************
+Supported variables
+********************************************
+
+* type: can be either "country" or "locale" (required)
+* show_country_name: for type "country" if set to true the country/currency name are shown
+* show_country_flag: for type "country" if set to true the country flags are shown
+* popover_horizontal_position: an optional vertical position
+{%- endcomment -%}
+
+{%- capture localization_form_id -%}localization-form-{{ type }}-{{ popover_vertical_position }}-{{ section.id }}{%- endcapture -%}
+{%- capture localization_popover_id -%}popover-localization-form-{{ type }}-{{ popover_vertical_position }}-{{ section.id }}{%- endcapture -%}
+{%- capture popover_vertical_position -%}{% if section.id == 'header' %}end{% else %}start{% endif %}{%- endcapture -%}
+{%- assign popover_horizontal_position = popover_horizontal_position | default: 'end' -%}
+
+  {%- comment -%}
+  ----------------------------------------------------------------------------------------------
+  COUNTRY SELECTOR
+  ----------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+  
+{%- form 'localization', id: 'localization_form_id' -%}
+  <div class="popup_content_widget">
+    {%- if show_country_flag -%}
+      <link rel="stylesheet" href="{{ 'country-flags.css' | asset_url }}" media="print" onload="this.media='all'; this.onload = null">
+    {%- endif -%}
+
+    <div class="relative w-full">
+      <select class="w-full" name="country_code" id="country_code" class="popup_content_select">
+        {%-  for country in localization.available_countries -%}
+          <option value={{ country.iso_code }} {% if country.iso_code == localization.country.iso_code %} selected {% endif %}>
+            <span class="country-flags country-flags--{{ country.iso_code }}"></span>
+            <span>{{- country.name }} ({{ country.currency.iso_code }} {% if country.currency.symbol %}{{ country.currency.symbol }}{%- endif -%})</span>
+          </option>
+        {%- endfor -%}
+      </select>
+    </div>
+  </div>
+
+  <div class="popup_content_widget">
+    <div class="relative w-full">
+      <select class="w-full" name="locale_code" id="locale_code" class="popup_content_select">
+        {%- for language in localization.available_languages -%}
+            <option value={{ language.iso_code }} {% if language.iso_code == localization.language.iso_code %} selected {% endif %}>
+            {{- language.endonym_name | capitalize -}}
+          </option>
+        {%- endfor -%}
+      </select>
+    </div>
+  </div>
+  <button type="submit" class="popup_content_widget popup_content_submit_button">submit</button>
+{%- endform -%}

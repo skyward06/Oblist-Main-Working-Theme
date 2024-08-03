@@ -1,0 +1,53 @@
+<div class="section text_column_container" style="padding-top:40px!important; padding-bottom:60px!important;">
+  <span class="text_column_heading h2">{{ section.settings.heading }}</span>
+  <div class="text_column_flex">
+    {% for block in section.blocks %}
+
+<div class="text_column_block">
+  <h3 class="text_block_heading">{{ block.settings.heading }}</h3>
+      <div class="text_block_content">{{ block.settings.details }}</div>
+</div>
+    
+      {% endfor %}
+  </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "Text Column",
+  "tag": "section",
+  "class": "text_column",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+     {
+       "name": "Text",
+       "type": "text",
+       "settings": [
+         {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+         {
+      "type": "richtext",
+      "id": "details",
+      "label": "Content"
+    }
+       ]
+     }
+  ],
+  "presets": [
+    {
+      "name": "Text Column"
+    }
+  ]
+}
+{% endschema %}

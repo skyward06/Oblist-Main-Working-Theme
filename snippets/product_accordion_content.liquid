@@ -1,0 +1,62 @@
+{% case content %}
+  {% when 'author_info' %}
+    <div class="product_accordion_content text_wrap">
+      <div class="product_info text_wrap_force">
+        {{ product.metafields.custom.product_artist_details }}
+      </div>
+    </div>
+
+  {% when 'shipping_info' %}
+    <div class="product_accordion_content text_wrap">
+      <div class="product_info text_wrap_force">
+        {% if product.metafields.mtoproduct.mtop == 'Yes' %}
+          <p>
+            This product is made to order. You'll receive it into {{ product.metafields.mindeliverytime.mindeltime }}-
+            {{- product.metafields.maxdeliverytime.maxdeltime }}
+            weeks.
+          </p>
+          <br>
+          <strong>Guaranteed delivery</strong>
+          <p>It ships safely, or your money back</p>
+
+        {%- else -%}
+          <strong>Get it fast</strong>
+          <p>This product is in stock and ready to be shipped by the seller in maximum 72h.</p>
+        {% endif %}
+        <br>
+        <strong> {{ 'product.general.shippingfrom' | t }} {{ product.metafields.custom.shipping_country | metafield_text }}</strong>
+        <br>
+        <p>If you are located in a different economic zone, you may be subject to customs duties.</p>
+      </div>
+    </div>
+
+  {% when 'return_info' %}
+    <div class="product_accordion_content text_wrap">
+      <div class="product_info text_wrap_force">
+        {%- if product.metafields.arforproduct.arfp == 'No' -%}
+          This product is final sale. Once the order has been placed, the artist will make this unique piece for you.
+          Non-refundable. No returns.
+        {%- endif %}
+        {%- if product.metafields.arforproduct.arfp == 'Yes' or product.metafields.arforproduct.arfp == blank -%}
+          <strong>Return or Exchange accepted within 14 days after delivery.</strong>
+          <br>
+          <br>
+          <p>
+            Buyers are responsible for return postage costs. If the item is not returned in its original condition, the
+            buyer is responsible for any loss in value.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+  {% when 'specification' %}
+    <div class="product_accordion_content text_wrap">
+      <div class="product_info text_wrap_force">
+        {% assign product_details = product.metafields.custom.product_details | split: '|' %}
+
+        {% for info in product_details %}
+          <p>{{ info }}</p>
+        {% endfor %}
+      </div>
+    </div>
+{% endcase %}

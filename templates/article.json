@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "custom_css": [
+        ".h0 {padding-top: 60px;}"
+      ],
+      "settings": {
+        "allow_transparent_header": false,
+        "layout": "content_first",
+        "show_author": false,
+        "show_date": false,
+        "show_comments_count": false,
+        "show_share_buttons": true,
+        "banner_background": "#f5f3eb",
+        "banner_text_color": "",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "content_width": "750px"
+      }
+    },
+    "blog_posts_xkHr4P": {
+      "type": "blog-posts",
+      "blocks": {
+        "blog_dETPBq": {
+          "type": "blog",
+          "settings": {
+            "blog": "news",
+            "posts_count": 6,
+            "stack_items": false
+          }
+        }
+      },
+      "block_order": [
+        "blog_dETPBq"
+      ],
+      "settings": {
+        "full_width": false,
+        "show_excerpt": false,
+        "show_date": false,
+        "show_author": false,
+        "show_comments_count": false,
+        "show_category": false,
+        "subheading": "",
+        "title": "Recommended Articles",
+        "content": "",
+        "link_url": "shopify:\/\/blogs\/news",
+        "link_text": "View all articles",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "blog_posts_xkHr4P"
+  ]
+}

@@ -1,0 +1,1210 @@
+{
+  "store": {
+    "id": 67152904457,
+    "plan": "plus",
+    "theme": "Copy of oblist-algolia-collections/main",
+    "primaryLocale": "en",
+    "adminMode": false,
+    "headless": false,
+    "storefrontRootDomain": "",
+    "checkoutRootDomain": "",
+    "storefrontAccessToken": ""
+  },
+  "tsPublished": 1722661249,
+  "declaration": {
+    "showPurpose": false,
+    "showProvider": false,
+    "declIntroText": "We use cookies to optimize website functionality, analyze the performance, and provide personalized experience to you. Some cookies are essential to make the website operate and function correctly. Those cookies cannot be disabled. In this window you can manage your preference of cookies.",
+    "showDateGenerated": true
+  },
+  "language": {
+    "languageMode": "Multilingual",
+    "fallbackLanguage": "en",
+    "languageDetection": "country",
+    "languagesSupported": [
+      "fr"
+    ]
+  },
+  "texts": {
+    "managed": {
+      "headerText": {
+        "en": "We respect your privacy",
+        "fr": "Nous respectons votre vie privée"
+      },
+      "consentText": {
+        "en": "We use cookies to enhance your user experience, tailor and measure ads and improve the quality of our website.",
+        "fr": "Ce site utilise des cookies pour vous garantir la meilleure expérience."
+      },
+      "dismissButtonText": {
+        "en": "Ok",
+        "fr": "Ok"
+      },
+      "linkText": {
+        "en": "Policy Privacy",
+        "fr": "Politique de confidentialité"
+      },
+      "imprintText": {
+        "en": "Imprint",
+        "fr": "Imprimer"
+      },
+      "preferencesButtonText": {
+        "en": "Preferences",
+        "fr": "Préférences"
+      },
+      "allowButtonText": {
+        "en": "Accept All",
+        "fr": "Tout accepter"
+      },
+      "denyButtonText": {
+        "en": "Decline",
+        "fr": "Déclin"
+      },
+      "leaveSiteButtonText": {
+        "en": "Leave this site",
+        "fr": "Quitter ce site"
+      },
+      "cookiePolicyText": {
+        "en": "Cookie policy",
+        "fr": "Politique de cookies"
+      },
+      "preferencesPopupTitleText": {
+        "en": "Manage consent preferences",
+        "fr": "Gérer les préférences de consentement"
+      },
+      "preferencesPopupIntroText": {
+        "en": "We use cookies to optimize website functionality, analyze the performance, and provide personalized experience to you. Some cookies are essential to make the website operate and function correctly. Those cookies cannot be disabled. In this window you can manage your preference of cookies.",
+        "fr": "Nous utilisons des cookies pour optimiser les fonctionnalités du site Web, analyser les performances et vous offrir une expérience personnalisée. Certains cookies sont indispensables au bon fonctionnement et au bon fonctionnement du site. Ces cookies ne peuvent pas être désactivés. Dans cette fenêtre, vous pouvez gérer votre préférence de cookies."
+      },
+      "preferencesPopupCloseButtonText": {
+        "en": "Close",
+        "fr": "Fermer"
+      },
+      "preferencesPopupAcceptAllButtonText": {
+        "en": "Accept all",
+        "fr": "Tout accepter"
+      },
+      "preferencesPopupRejectAllButtonText": {
+        "en": "Reject all",
+        "fr": "Tout rejeter"
+      },
+      "preferencesPopupSaveButtonText": {
+        "en": "Save preferences",
+        "fr": "Enregistrer les préférences"
+      },
+      "accessSectionTitleText": {
+        "en": "Data portability",
+        "fr": "Portabilité des données"
+      },
+      "accessSectionParagraphText": {
+        "en": "You have the right to request access to your data at any time.",
+        "fr": "Vous avez le droit de pouvoir accéder à vos données à tout moment."
+      },
+      "rectificationSectionTitleText": {
+        "en": "Data Rectification",
+        "fr": "Rectification des données"
+      },
+      "rectificationSectionParagraphText": {
+        "en": "You have the right to request your data to be updated whenever you think it is appropriate.",
+        "fr": "Vous avez le droit de demander la mise à jour de vos données chaque fois que vous le jugez approprié."
+      },
+      "erasureSectionTitleText": {
+        "en": "Right to be forgotten",
+        "fr": "Droit à l'oubli"
+      },
+      "erasureSectionParagraphText": {
+        "en": "You have the right to ask all your data to be erased. After that, you will no longer be able to access your account.",
+        "fr": "Vous avez le droit de demander que toutes vos données soient effacées. Après cela, vous ne pourrez plus accéder à votre compte."
+      },
+      "declIntroText": {
+        "en": "We use cookies to optimize website functionality, analyze the performance, and provide personalized experience to you. Some cookies are essential to make the website operate and function correctly. Those cookies cannot be disabled. In this window you can manage your preference of cookies.",
+        "fr": "Nous utilisons des cookies pour optimiser les fonctionnalités du site Web, analyser les performances et vous offrir une expérience personnalisée. Certains cookies sont indispensables au bon fonctionnement et au bon fonctionnement du site Web. Ces cookies ne peuvent pas être désactivés. Dans cette fenêtre, vous pouvez gérer vos préférences en matière de cookies."
+      }
+    },
+    "categories": {
+      "strictlyNecessaryCookiesTitleText": {
+        "en": "Strictly necessary cookies",
+        "fr": "Cookies strictement nécessaires"
+      },
+      "functionalityCookiesTitleText": {
+        "en": "Functional cookies",
+        "fr": "Cookies fonctionnels"
+      },
+      "performanceCookiesTitleText": {
+        "en": "Performance cookies",
+        "fr": "Cookies de performances"
+      },
+      "targetingCookiesTitleText": {
+        "en": "Targeting cookies",
+        "fr": "Ciblage des cookies"
+      },
+      "unclassifiedCookiesTitleText": {
+        "en": "Unclassified cookies",
+        "fr": "Cookies non classés"
+      },
+      "strictlyNecessaryCookiesDescriptionText": {
+        "en": "These cookies are essential in order to enable you to move around the website and use its features, such as accessing secure areas of the website. The website cannot function properly without these cookies.",
+        "fr": "Ces cookies sont essentiels pour vous permettre de vous déplacer sur le site Web et d'utiliser ses fonctionnalités, telles que l'accès aux zones sécurisées du site Web. Le site Web ne peut pas fonctionner correctement sans ces cookies."
+      },
+      "functionalityCookiesDescriptionText": {
+        "en": "These cookies enable the site to provide enhanced functionality and personalisation. They may be set by us or by third party providers whose services we have added to our pages. If you do not allow these cookies then some or all of these services may not function properly.",
+        "fr": "Ces cookies permettent au site de fournir des fonctionnalités et une personnalisation améliorées. Ils peuvent être définis par nous ou par des fournisseurs tiers dont nous avons ajouté les services à nos pages. Si vous n'autorisez pas ces cookies, certains ou tous ces services peuvent ne pas fonctionner correctement."
+      },
+      "performanceCookiesDescriptionText": {
+        "en": "These cookies enable us to monitor and improve the performance of our website. For example, they allow us to count visits, identify traffic sources and see which parts of the site are most popular.",
+        "fr": "Ces cookies nous permettent de surveiller et d'améliorer les performances de notre site Web. Par exemple, ils nous permettent de compter les visites, d'identifier les sources de trafic et de voir quelles parties du site sont les plus populaires."
+      },
+      "targetingCookiesDescriptionText": {
+        "en": "These cookies may be set through our site by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant adverts on other sites.    They do not store directly personal information, but are based on uniquely identifying your browser and internet device. If you do not allow these cookies, you will experience less targeted advertising.",
+        "fr": "Ces cookies peuvent être installés via notre site par nos partenaires publicitaires. Ils peuvent être utilisés par ces sociétés pour établir un profil de vos intérêts et vous montrer des publicités pertinentes sur d'autres sites. Ils ne stockent pas directement d'informations personnelles, mais sont basés sur l'identification unique de votre navigateur et de votre appareil Internet. Si vous n'autorisez pas ces cookies, vous bénéficierez d'une publicité moins ciblée."
+      },
+      "unclassifiedCookiesDescriptionText": {
+        "en": "Unclassified cookies are cookies that we are in the process of classifying, together with the providers of individual cookies.",
+        "fr": "Les cookies non classés sont des cookies que nous sommes en train de classer avec les fournisseurs de cookies individuels."
+      }
+    },
+    "auto": {
+      "declName": {
+        "en": "Name",
+        "fr": "Nom"
+      },
+      "declPath": {
+        "en": "Path",
+        "fr": "Chemin"
+      },
+      "declType": {
+        "en": "Type",
+        "fr": "Type"
+      },
+      "declDomain": {
+        "en": "Domain",
+        "fr": "Domaine"
+      },
+      "declPurpose": {
+        "en": "Purpose",
+        "fr": "But"
+      },
+      "declProvider": {
+        "en": "Provider",
+        "fr": "Fournisseur"
+      },
+      "declRetention": {
+        "en": "Retention",
+        "fr": "Rétention"
+      },
+      "declFirstParty": {
+        "en": "First-party",
+        "fr": "Première partie"
+      },
+      "declThirdParty": {
+        "en": "Third-party",
+        "fr": "Tierce partie"
+      },
+      "declSeconds": {
+        "en": "seconds",
+        "fr": "secondes"
+      },
+      "declMinutes": {
+        "en": "minutes",
+        "fr": "minutes"
+      },
+      "declHours": {
+        "en": "hours",
+        "fr": "heures"
+      },
+      "declDays": {
+        "en": "days",
+        "fr": "jours"
+      },
+      "declMonths": {
+        "en": "months",
+        "fr": "mois"
+      },
+      "declYears": {
+        "en": "years",
+        "fr": "années"
+      },
+      "declSession": {
+        "en": "Session",
+        "fr": "Session"
+      },
+      "cookiesDetailsText": {
+        "en": "Cookies details",
+        "fr": "Détails des cookies"
+      },
+      "preferencesPopupAlwaysAllowedText": {
+        "en": "Always allowed",
+        "fr": "Toujours permis"
+      },
+      "submitButton": {
+        "en": "Submit",
+        "fr": "Soumettre"
+      },
+      "submittingButton": {
+        "en": "Submitting...",
+        "fr": "Soumission..."
+      },
+      "cancelButton": {
+        "en": "Cancel",
+        "fr": "Annuler"
+      },
+      "guestsSupportInfoText": {
+        "en": "Please login with your customer account to further proceed.",
+        "fr": "Veuillez vous connecter avec votre compte client pour continuer."
+      },
+      "guestsSupportEmailPlaceholder": {
+        "en": "E-mail address",
+        "fr": "Adresse e-mail"
+      },
+      "guestsSupportEmailValidationError": {
+        "en": "Email is not valid",
+        "fr": "L'email n'est pas valide"
+      },
+      "guestsSupportEmailSuccessTitle": {
+        "en": "Thank you for your request",
+        "fr": "Merci pour votre requête"
+      },
+      "guestsSupportEmailFailureTitle": {
+        "en": "A problem occurred",
+        "fr": "Un problème est survenu"
+      },
+      "guestsSupportEmailSuccessMessage": {
+        "en": "If you are registered as a customer of this store, you will soon receive an email with instructions on how to proceed.",
+        "fr": "Si vous êtes inscrit en tant que client de ce magasin, vous recevrez bientôt un e-mail avec des instructions sur la marche à suivre."
+      },
+      "guestsSupportEmailFailureMessage": {
+        "en": "Your request was not submitted. Please try again and if problem persists, contact store owner for assistance.",
+        "fr": "Votre demande n'a pas été soumise. Veuillez réessayer et si le problème persiste, contactez le propriétaire du magasin pour obtenir de l'aide."
+      },
+      "confirmationSuccessTitle": {
+        "en": "Your request is verified",
+        "fr": "Votre demande est vérifiée"
+      },
+      "confirmationFailureTitle": {
+        "en": "A problem occurred",
+        "fr": "Un problème est survenu"
+      },
+      "confirmationSuccessMessage": {
+        "en": "We will soon get back to you as to your request.",
+        "fr": "Nous reviendrons rapidement vers vous quant à votre demande."
+      },
+      "confirmationFailureMessage": {
+        "en": "Your request was not verified. Please try again and if problem persists, contact store owner for assistance",
+        "fr": "Votre demande n'a pas été vérifiée. Veuillez réessayer et si le problème persiste, contactez le propriétaire du magasin pour obtenir de l'aide"
+      },
+      "consentSectionTitleText": {
+        "en": "Your cookie consent",
+        "fr": "Votre consentement aux cookies"
+      },
+      "consentSectionNoConsentText": {
+        "en": "You have not consented to the cookies policy of this website.",
+        "fr": "Vous n'avez pas consenti à la politique de cookies de ce site Web."
+      },
+      "consentSectionConsentedText": {
+        "en": "You consented to the cookies policy of this website on",
+        "fr": "Vous avez consenti à la politique de cookies de ce site Web sur"
+      },
+      "consentStatus": {
+        "en": "Consent preference",
+        "fr": "Préférence de consentement"
+      },
+      "consentDate": {
+        "en": "Consent date",
+        "fr": "Date de consentement"
+      },
+      "consentId": {
+        "en": "Consent ID",
+        "fr": "ID de consentement"
+      },
+      "consentSectionChangeConsentActionText": {
+        "en": "Change consent preference",
+        "fr": "Modifier la préférence de consentement"
+      },
+      "accessSectionGDPRRequestsActionText": {
+        "en": "Data subject requests",
+        "fr": "Demandes des personnes concernées"
+      },
+      "accessSectionAccountInfoActionText": {
+        "en": "Personal data",
+        "fr": "Données personnelles"
+      },
+      "accessSectionOrdersRecordsActionText": {
+        "en": "Orders",
+        "fr": "Ordres"
+      },
+      "accessSectionDownloadReportActionText": {
+        "en": "Request export",
+        "fr": "Tout télécharger"
+      },
+      "rectificationCommentPlaceholder": {
+        "en": "Describe what you want to be updated",
+        "fr": "Décrivez ce que vous souhaitez mettre à jour"
+      },
+      "rectificationCommentValidationError": {
+        "en": "Comment is required",
+        "fr": "Un commentaire est requis"
+      },
+      "rectificationSectionEditAccountActionText": {
+        "en": "Request an update",
+        "fr": "Demander une mise à jour"
+      },
+      "erasureSectionRequestDeletionActionText": {
+        "en": "Request personal data deletion",
+        "fr": "Demander la suppression des données personnelles"
+      }
+    }
+  },
+  "library": {
+    "previewMode": false,
+    "fadeInTimeout": 0,
+    "defaultBlocked": 0,
+    "showLink": true,
+    "showImprintLink": false,
+    "enabled": true,
+    "cookie": {
+      "name": "_pandectes_gdpr",
+      "expiryDays": 365,
+      "secure": true,
+      "domain": ""
+    },
+    "dismissOnScroll": false,
+    "dismissOnWindowClick": false,
+    "dismissOnTimeout": false,
+    "palette": {
+      "popup": {
+        "background": "#222222",
+        "backgroundForCalculations": {
+          "a": 1,
+          "b": 34,
+          "g": 34,
+          "r": 34
+        },
+        "text": "#FFFFFF"
+      },
+      "button": {
+        "background": "#FFFFFF",
+        "backgroundForCalculations": {
+          "a": 1,
+          "b": 255,
+          "g": 255,
+          "r": 255
+        },
+        "text": "#000000",
+        "textForCalculation": {
+          "a": 1,
+          "b": 0,
+          "g": 0,
+          "r": 0
+        },
+        "border": "transparent"
+      }
+    },
+    "content": {
+      "href": "https://the-oblist.myshopify.com/policies/privacy-policy",
+      "imprintHref": "/",
+      "close": "&#10005;",
+      "target": "_blank",
+      "logo": ""
+    },
+    "window": "<div role=\"dialog\" aria-live=\"polite\" aria-label=\"cookieconsent\" aria-describedby=\"cookieconsent:desc\" id=\"pandectes-banner\" class=\"cc-window-wrapper cc-bottom-left-wrapper\"><div class=\"pd-cookie-banner-window cc-window {{classes}}\"><!--googleoff: all-->{{children}}<!--googleon: all--></div></div>",
+    "compliance": {
+      "info": "<div class=\"cc-compliance cc-highlight\">{{dismiss}}</div>"
+    },
+    "type": "info",
+    "layouts": {
+      "basic": "{{header}}{{messagelink}}{{compliance}}{{close}}"
+    },
+    "position": "bottom-left",
+    "theme": "block",
+    "revokable": false,
+    "animateRevokable": false,
+    "revokableReset": false,
+    "revokableLogoUrl": "",
+    "revokablePlacement": "bottom-left",
+    "revokableMarginHorizontal": 15,
+    "revokableMarginVertical": 15,
+    "static": false,
+    "autoAttach": true,
+    "hasTransition": true,
+    "blacklistPage": [
+      ""
+    ]
+  },
+  "geolocation": {
+    "brOnly": false,
+    "caOnly": false,
+    "euOnly": true,
+    "jpOnly": false,
+    "thOnly": false,
+    "canadaOnly": false,
+    "globalVisibility": false
+  },
+  "dsr": {
+    "guestsSupport": false,
+    "accessSectionDownloadReportAuto": false
+  },
+  "banner": {
+    "resetTs": 1685690734,
+    "extraCss": "        .cc-banner-logo {max-width: 24em!important;}    @media(min-width: 768px) {.cc-window.cc-floating{max-width: 24em!important;width: 24em!important;}}    .cc-message, .pd-cookie-banner-window .cc-header, .cc-logo {text-align: left}    .cc-window-wrapper{z-index: 2147483647;}    .cc-window{z-index: 2147483647;font-size: 14px!important;font-family: inherit;}    .pd-cookie-banner-window .cc-header{font-size: 14px!important;font-family: inherit;}    .pd-cp-ui{font-family: inherit; background-color: #222222;color:#FFFFFF;}    button.pd-cp-btn, a.pd-cp-btn{background-color:#FFFFFF;color:#000000!important;}    input + .pd-cp-preferences-slider{background-color: rgba(255, 255, 255, 0.3)}    .pd-cp-scrolling-section::-webkit-scrollbar{background-color: rgba(255, 255, 255, 0.3)}    input:checked + .pd-cp-preferences-slider{background-color: rgba(255, 255, 255, 1)}    .pd-cp-scrolling-section::-webkit-scrollbar-thumb {background-color: rgba(255, 255, 255, 1)}    .pd-cp-ui-close{color:#FFFFFF;}    .pd-cp-preferences-slider:before{background-color: #222222}    .pd-cp-title:before {border-color: #FFFFFF!important}    .pd-cp-preferences-slider{background-color:#FFFFFF}    .pd-cp-toggle{color:#FFFFFF!important}    @media(max-width:699px) {.pd-cp-ui-close-top svg {fill: #FFFFFF}}    .pd-cp-toggle:hover,.pd-cp-toggle:visited,.pd-cp-toggle:active{color:#FFFFFF!important}    .pd-cookie-banner-window {}  ",
+    "customJavascript": null,
+    "showPoweredBy": false,
+    "revokableTrigger": false,
+    "hybridStrict": false,
+    "cookiesBlockedByDefault": "0",
+    "isActive": true,
+    "implicitSavePreferences": false,
+    "cookieIcon": false,
+    "blockBots": false,
+    "showCookiesDetails": false,
+    "hasTransition": true,
+    "blockingPage": false,
+    "showOnlyLandingPage": false,
+    "leaveSiteUrl": "https://www.google.com",
+    "linkRespectStoreLang": true
+  },
+  "cookies": {
+    "0": [
+      {
+        "name": "secure_customer_sig",
+        "type": "http",
+        "domain": "oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Used in connection with customer login.",
+          "fr": "Utilisé en relation avec la connexion client."
+        }
+      },
+      {
+        "name": "localization",
+        "type": "http",
+        "domain": "oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Shopify store localization",
+          "fr": "Localisation de boutique Shopify"
+        }
+      },
+      {
+        "name": "_tracking_consent",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Tracking preferences.",
+          "fr": "Préférences de suivi."
+        }
+      },
+      {
+        "name": "_cmp_a",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "2 day(s)",
+        "expires": 2,
+        "unit": "declDays",
+        "purpose": {
+          "en": "Used for managing customer privacy settings.",
+          "fr": "Utilisé pour gérer les paramètres de confidentialité des clients."
+        }
+      },
+      {
+        "name": "_ga",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Google",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Cookie is set by Google Analytics with unknown functionality",
+          "fr": "Le cookie est défini par Google Analytics avec une fonctionnalité inconnue"
+        }
+      },
+      {
+        "name": "_orig_referrer",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "14 day(s)",
+        "expires": 14,
+        "unit": "declDays",
+        "purpose": {
+          "en": "Tracks landing pages.",
+          "fr": "Suit les pages de destination."
+        }
+      },
+      {
+        "name": "_pin_unauth",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Pinterest",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Used to group actions for users who cannot be identified by Pinterest.",
+          "fr": "Utilisé pour regrouper les actions des utilisateurs qui ne peuvent pas être identifiés par Pinterest."
+        }
+      },
+      {
+        "name": "c",
+        "type": "http",
+        "domain": ".bidswitch.net",
+        "path": "/",
+        "provider": "shopify",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Used in connection with checkout.",
+          "fr": "Utilisé en relation avec le paiement."
+        }
+      },
+      {
+        "name": "IDE",
+        "type": "http",
+        "domain": ".doubleclick.net",
+        "path": "/",
+        "provider": "Google",
+        "firstParty": false,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "To measure the visitors’ actions after they click through from an advert. Expires after 1 year.",
+          "fr": "Pour mesurer les actions des visiteurs après avoir cliqué sur une publicité. Expire après 1 an."
+        }
+      },
+      {
+        "name": "__kla_id",
+        "type": "http",
+        "domain": "oblist.com",
+        "path": "/",
+        "provider": "Klaviyo",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Tracks when someone clicks through a Klaviyo email to your website",
+          "fr": "Suit quand quelqu'un clique sur un e-mail Klaviyo vers votre site Web."
+        }
+      },
+      {
+        "name": "_ga_7VC7ZXSS0L",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Google",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Cookie is set by Google Analytics with unknown functionality"
+        }
+      },
+      {
+        "name": "keep_alive",
+        "type": "http",
+        "domain": "oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "31 minute(s)",
+        "expires": 31,
+        "unit": "declMinutes",
+        "purpose": {
+          "en": "Used in connection with buyer localization.",
+          "fr": "Utilisé en relation avec la localisation de l'acheteur."
+        }
+      }
+    ],
+    "1": [],
+    "2": [
+      {
+        "name": "_y",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Shopify analytics.",
+          "fr": "Analyses Shopify."
+        }
+      },
+      {
+        "name": "_landing_page",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "14 day(s)",
+        "expires": 14,
+        "unit": "declDays",
+        "purpose": {
+          "en": "Tracks landing pages.",
+          "fr": "Suit les pages de destination."
+        }
+      },
+      {
+        "name": "_shopify_sa_p",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "30 minute(s)",
+        "expires": 30,
+        "unit": "declMinutes",
+        "purpose": {
+          "en": "Shopify analytics relating to marketing & referrals.",
+          "fr": "Analyses Shopify relatives au marketing et aux références."
+        }
+      },
+      {
+        "name": "_shopify_y",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Shopify analytics.",
+          "fr": "Analyses Shopify."
+        }
+      },
+      {
+        "name": "_shopify_s",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "31 minute(s)",
+        "expires": 31,
+        "unit": "declMinutes",
+        "purpose": {
+          "en": "Shopify analytics.",
+          "fr": "Analyses Shopify."
+        }
+      },
+      {
+        "name": "_shopify_sa_t",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "30 minute(s)",
+        "expires": 30,
+        "unit": "declMinutes",
+        "purpose": {
+          "en": "Shopify analytics relating to marketing & referrals.",
+          "fr": "Analyses Shopify relatives au marketing et aux références."
+        }
+      },
+      {
+        "name": "_s",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Shopify",
+        "firstParty": true,
+        "retention": "31 minute(s)",
+        "expires": 31,
+        "unit": "declMinutes",
+        "purpose": {
+          "en": "Shopify analytics.",
+          "fr": "Analyses Shopify."
+        }
+      }
+    ],
+    "4": [
+      {
+        "name": "swym-o_s",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Swym",
+        "firstParty": true,
+        "retention": "30 minute(s)",
+        "expires": 30,
+        "unit": "declMinutes",
+        "purpose": {
+          "en": "Used by swym application.",
+          "fr": "Utilisé par votre application."
+        }
+      },
+      {
+        "name": "swym-swymRegid",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Amazon",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Used by swym application.",
+          "fr": "Utilisé par votre application."
+        }
+      },
+      {
+        "name": "swym-cu_ct",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Swym",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Used by swym application.",
+          "fr": "Utilisé par votre application."
+        }
+      },
+      {
+        "name": "swym-instrumentMap",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Swym",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Used by swym application.",
+          "fr": "Utilisé par votre application."
+        }
+      },
+      {
+        "name": "swym-session-id",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Swym",
+        "firstParty": true,
+        "retention": "30 minute(s)",
+        "expires": 30,
+        "unit": "declMinutes",
+        "purpose": {
+          "en": "Used by the SWYM Wishlist Plus Shopify plugin.",
+          "fr": "Utilisé par le plug-in SWYM Wishlist Plus Shopify."
+        }
+      },
+      {
+        "name": "swym-pid",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Swym",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "Used by swym application.",
+          "fr": "Utilisé par votre application."
+        }
+      }
+    ],
+    "8": [
+      {
+        "name": "CMPS",
+        "type": "http",
+        "domain": ".casalemedia.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "90 day(s)",
+        "expires": 90,
+        "unit": "declDays",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "tluid",
+        "type": "http",
+        "domain": ".3lift.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "90 day(s)",
+        "expires": 90,
+        "unit": "declDays",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "CMPRO",
+        "type": "http",
+        "domain": ".casalemedia.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "90 day(s)",
+        "expires": 90,
+        "unit": "declDays",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "t_gid",
+        "type": "http",
+        "domain": ".taboola.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "CMID",
+        "type": "http",
+        "domain": ".casalemedia.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "rlas3",
+        "type": "http",
+        "domain": ".rlcdn.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "tuuid",
+        "type": "http",
+        "domain": ".bidswitch.net",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "did",
+        "type": "http",
+        "domain": ".pippio.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "khaos",
+        "type": "http",
+        "domain": ".rubiconproject.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "didts",
+        "type": "http",
+        "domain": ".pippio.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "lidc",
+        "type": "http",
+        "domain": ".linkedin.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "24 hour(s)",
+        "expires": 24,
+        "unit": "declHours",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "nnls",
+        "type": "http",
+        "domain": ".pippio.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "60 day(s)",
+        "expires": 60,
+        "unit": "declDays",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "pxrc",
+        "type": "http",
+        "domain": ".pippio.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "60 day(s)",
+        "expires": 60,
+        "unit": "declDays",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "bcookie",
+        "type": "http",
+        "domain": ".linkedin.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "li_sugr",
+        "type": "http",
+        "domain": ".linkedin.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "90 day(s)",
+        "expires": 90,
+        "unit": "declDays",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "tuuid_lu",
+        "type": "http",
+        "domain": ".bidswitch.net",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "__ar_v4",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "audit",
+        "type": "http",
+        "domain": ".rubiconproject.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "pxrc",
+        "type": "http",
+        "domain": ".rlcdn.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "60 day(s)",
+        "expires": 60,
+        "unit": "declDays",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "TDID",
+        "type": "http",
+        "domain": ".adsrvr.org",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "TDCPM",
+        "type": "http",
+        "domain": ".adsrvr.org",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": ""
+        }
+      },
+      {
+        "name": "swym-email",
+        "type": "http",
+        "domain": ".oblist.com",
+        "path": "/",
+        "provider": "Unknown",
+        "firstParty": true,
+        "retention": "1 year(s)",
+        "expires": 1,
+        "unit": "declYears",
+        "purpose": {
+          "en": "",
+          "fr": "Utilisé par votre application."
+        }
+      }
+    ]
+  },
+  "blocker": {
+    "isActive": false,
+    "googleConsentMode": {
+      "id": "",
+      "analyticsId": "",
+      "adwordsId": "",
+      "isActive": false,
+      "adStorageCategory": 4,
+      "analyticsStorageCategory": 2,
+      "personalizationStorageCategory": 1,
+      "functionalityStorageCategory": 1,
+      "customEvent": true,
+      "securityStorageCategory": 0,
+      "redactData": true,
+      "urlPassthrough": false
+    },
+    "facebookPixel": {
+      "id": "",
+      "isActive": false,
+      "ldu": false
+    },
+    "rakuten": {
+      "isActive": false,
+      "cmp": false,
+      "ccpa": false
+    },
+    "gpcIsActive": false,
+    "defaultBlocked": 0,
+    "patterns": {
+      "whiteList": [],
+      "blackList": {
+        "1": [],
+        "2": [],
+        "4": [],
+        "8": []
+      },
+      "iframesWhiteList": [],
+      "iframesBlackList": {
+        "1": [],
+        "2": [],
+        "4": [],
+        "8": []
+      },
+      "beaconsWhiteList": [],
+      "beaconsBlackList": {
+        "1": [],
+        "2": [],
+        "4": [],
+        "8": []
+      }
+    }
+  }
+}

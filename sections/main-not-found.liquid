@@ -1,0 +1,34 @@
+
+  <div class="prose text-center" style="margin-top: 5%; margin-bottom: 5%;">
+    <h1 class="h1">Oups...</h1>
+<span style="margin-inline-start: 20px; margin-inline-end: 20px;font-size: 18px;margin-bottom: 20px;">The product you are looking for may no longer exist or may not be available in your area. <br> Try to search :</span>
+<div>
+  <form class="main-search-form" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="hidden" name="type" value="product">
+    <input type="hidden" name="options[prefix]" value="last">
+    <input type="hidden" name="options[unavailable_products]" value="last">
+
+    <div class="v-stack gap-6 sm:gap-12">
+      <div class="search-input">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.general.search_placeholder' | t }}" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="{{ 'search.general.title' | t | escape }}">
+        <button type="submit">{%- render 'icon' with 'search' -%}</button>
+      </div>
+
+      {%- unless search.results_count > 0 -%}
+        <div class="justify-self-center">
+          {%- assign button_content = 'search.general.title' | t -%}
+          {%- render 'button', type: 'submit', content: button_content, size: 'xl' -%}
+        </div>
+      {%- endunless -%}
+    </div>
+  </form>
+</div>
+  </div>
+
+{% schema %}
+{
+  "name": "404",
+  "class": "shopify-section--404",
+  "tag": "section"
+}
+{% endschema %}

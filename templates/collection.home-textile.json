@@ -1,0 +1,153 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "bd1fad3b-a594-4b9d-b1e7-4af7ab5383de": {
+          "type": "collection",
+          "settings": {
+            "collection": "decorative-cushions",
+            "image": "shopify:\/\/shop_images\/Cushions.jpg",
+            "subheading": "",
+            "title": "Cushions",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "161f6ffe-7ef4-46cd-86b7-ef802c733f28": {
+          "type": "collection",
+          "settings": {
+            "collection": "bedding",
+            "image": "shopify:\/\/shop_images\/BEDDING.jpg",
+            "subheading": "",
+            "title": "Bedding",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "9bf691b4-e39c-4e45-992d-18bf2a58c49f": {
+          "type": "collection",
+          "settings": {
+            "collection": "bathroom-textiles",
+            "image": "shopify:\/\/shop_images\/Bathroom_Textile.jpg",
+            "subheading": "",
+            "title": "Bathroom Textile",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "7ec6257f-7606-4579-8131-c2617fb1287e": {
+          "type": "collection",
+          "settings": {
+            "collection": "rugs",
+            "image": "shopify:\/\/shop_images\/Rugs.jpg",
+            "subheading": "",
+            "title": "Rugs",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "bd1fad3b-a594-4b9d-b1e7-4af7ab5383de",
+        "161f6ffe-7ef4-46cd-86b7-ef802c733f28",
+        "9bf691b4-e39c-4e45-992d-18bf2a58c49f",
+        "7ec6257f-7606-4579-8131-c2617fb1287e"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "3e90e495-6890-4a46-9b32-586dac13ccd2": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_V7gwDy": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "tableware",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "3e90e495-6890-4a46-9b32-586dac13ccd2",
+    "custom_algolia_collection_V7gwDy",
+    "main"
+  ]
+}

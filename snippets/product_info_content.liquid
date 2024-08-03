@@ -1,0 +1,214 @@
+{% case content %}
+  
+  {% when 'price_details' %}
+
+    <div class="product_info_content">
+      <div class="product_info">
+        <p class="h5 mobile_h2">Price Detail</p>
+        {% if product.metafields.custom.shipping_country %}
+          <p>Item origin: <em class="text_bold">{{ product.metafields.custom.shipping_country | metafield_text }}</em></p>
+        {% endif %}
+    
+        <p style="margin-block: 30px;">This item is offered by a professional. Its price has been suggested by its seller.</p>
+    
+        <div class="d_flex" style="flex-direction: column">
+          <div class="d_flex justify_between">
+            Price
+            <span class="current_price text_bold">18000€</span>
+          </div>
+          <div class="d_flex justify_between">
+            <span>The Oblist</span>
+            <span>No commissions, no fees for buyers</span>
+          </div>
+          <div class="d_flex justify_between">
+            <span class="text_bold">Total</span>
+            <span class="current_price text_bold">18000€</span>
+          </div>
+        </div>
+        
+        <div style="margin-block: 30px;">
+          <p class="text_m text_semibold">Shipping will be added at checkout</p>
+          <span class="">Please note that if you place an order from a different economic zone, you may be responsible for paying import taxes. Import taxes are not included in the checkout process.</span>
+        </div>
+    
+        <hr />
+    
+        <div class="d_flex" style="gap:20px;margin-top: 30px;padding-inline:20px;">
+          <span style="transform: scale(1.7) translateY(40%) translateX(-10%);height: max-content;">
+            {% render 'icon', icon: 'popup_shield' width:32, height:32 %}
+          </span>
+          <div>
+            <p class="text_lg text_semibold">The Oblist's Purchase Protection:</p>
+            <p class="">Shop with confidence on The Oblist: in the rare instance your piece doesn't reach you, arrives damaged, or diverges from its description, we commit to a full reimbursement.</p>
+            <a href="https://oblist.com/pages/buyer-protection" class="inline_button underline" target=”_blank”>Learn more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  {% when 'location_details' %}
+  
+    <div class="product_info_content">
+      <div class="product_info">
+        <p class="h5 mobile_h2" style="margin-bottom:30px;">Item location</p>
+        <p class="">This item is located in {% if product.metafields.custom.shipping_country %}{{ product.metafields.custom.shipping_country | metafield_text }}{% else %}France{% endif %} and will be shipped by the seller directly to you.</p>
+
+        {% if product.metafields.mtoproduct.mtop == "Yes" %}
+          <p style="margin-top: 30px;">Once your order is confirmed, we will notify the seller that you requested this item. It will take {{product.metafields.mindeliverytime.mindeltime}}-{{product.metafields.maxdeliverytime.maxdeltime}} weeks to be produced and usually 48h to be shipped.</p>
+        {% endif %}
+      </div>
+    </div>
+
+  {% when 'condition_details' %}
+  
+    <div class="product_info_content">
+      <div class="product_info">
+        <p class="h5 mobile_h2" style="margin-bottom:30px;">Item Condition</p>
+        
+        <p style="margin-bottom:20px;"><em class="text_bold">Excellent -</em> Brand-new, unused item, not previously owned. Shows absolutely no signs of wear.</p>
+        <p style="margin-bottom:20px;"><em class="text_bold">Great -</em> Like new or has never been used. Absolutely no scratches or wear. Has no structural issues and is in perfect condition.</p>
+        <p style="margin-bottom:20px;"><em class="text_bold">Good -</em> Lightly used, with very light scratches, or minor cosmetic wear, but has no structural issues. Most antique and vintage items fit this condition.</p>
+        <p style="margin-bottom:20px;"><em class="text_bold">Fair -</em> Shows light scratches and wear from previous use but remains in fair condition. May have some structural issues, including minor instability.</p>
+        <p><em class="text_bold">Revive -</em> Visible signs of previous use that may include scratches, gouges, cracks and fissures and worn corners. May have significant losses, fading or structural instability.</p>
+      </div>
+    </div>
+
+  {% when 'author_info' %}
+
+    <div class="product_info_content">
+      <div class="product_info">
+    
+        <p class="text_lg text_semibold" style="margin-bottom: 30px;">About the Artist</p>
+    
+        {{ product.metafields.custom.product_artist_details }}
+        
+      </div>
+    </div>
+
+  {% when 'shipping_info' %}
+
+    <div class="product_info_content">
+      <div class="product_info">
+  
+        <div class="shipping-info-product">
+          <div class="column-shipping1">
+            <div class="title-shipping-info">
+              {{ 'product.general.Return_and_exchange' | t }}
+            </div>
+            {%- if product.metafields.arforproduct.arfp == 'No' -%}
+              <span class="product-made-to-order">
+                {%- render 'accept-status' with 'no-return' -%}
+              </span>
+            {%- else -%}    
+              <div class="Accept_Return">
+                {%- render 'Accept_Return' -%}
+              </div> 
+            {% endif %}
+          </div>
+        
+          {%- if product.metafields.arforproduct.arfp == 'No' -%}
+            <div class="column-shipping2"></div>
+          {% elsif product.metafields.arforproduct.arfp == 'Yes' or product.metafields.mtoproduct.mtop != '' or product.metafields.mtoproduct.mtop == 'No' %}
+            <div class="column-shipping2">
+              {%- render 'Return_Window' -%}   
+            </div>
+          {% endif %}
+        </div>
+  
+        <div class="language-selector-nav about_link_header">
+          <div class="text-with-icon gap-2.5 group" aria-controls="popover-localization-form-country--footer" aria-expanded="false">
+            <span class="ship-to">{{ 'header.general.Shipping_to' | t }}:</span>
+            <p class="bold text-sm about_link_header">{{- localization.country.name | capitalize -}}</p>
+          </div>  
+          <p>Shipping from:
+            <bold>
+              {{ product.metafields.custom.shipping_country | handle }}
+            </bold>
+          </p>
+          <br>
+          <span>If you are located in a different economic zone, you may be subject to customs duties.</span>
+        </div>
+  
+        <hr style="margin-block: 30px;"/>
+        
+        <div class="chat-with-us "  style="justify-content: flex-start!important;">
+          <img width="50" height="50" class="chat-icon-product" src="https://img.icons8.com/ios/50/security-checked--v1.png" alt="buyers-protected">
+          <div class="chat-text-product">
+            <p class="chat-with-us-title-p-product"><strong>{{ 'product.general.Buyer_protect_title' | t }}</strong><br>{{ 'product.general.Buyer_protect_text' | t }} — <a href="/pages/buyer-protection" target="_blank" rel="noreferrer noopener" class=" link link-faded-reverse">{{ 'product.general.see_buyers_terms' | t }}</a></p> 
+          </div>
+        </div>
+  
+      </div>
+    </div>
+
+  {% when 'return_info' %}
+
+    <div class="product_info_content">
+      <div class="product_info">
+  
+        <div class="shipping-info-product">
+          <div class="column-shipping1">
+            <div class="title-shipping-info">
+              {{ 'product.general.Return_and_exchange' | t }}
+            </div>
+            {%- if product.metafields.arforproduct.arfp == 'No' -%}
+              <span class="product-made-to-order">
+                {%- render 'accept-status' with 'no-return' -%}
+              </span>
+            {%- else -%}    
+              <div class="Accept_Return">
+                {%- render 'Accept_Return' -%}
+              </div> 
+            {% endif %}
+          </div>
+        
+          {%- if product.metafields.arforproduct.arfp == 'No' -%}
+            <div class="column-shipping2"></div>
+          {% elsif product.metafields.arforproduct.arfp == 'Yes' or product.metafields.mtoproduct.mtop != '' or product.metafields.mtoproduct.mtop == 'No' %}
+            <div class="column-shipping2">
+              {%- render 'Return_Window' -%}   
+            </div>
+          {% endif %}
+        </div>
+  
+        <div class="language-selector-nav about_link_header">
+          <div class="text-with-icon gap-2.5 group" aria-controls="popover-localization-form-country--footer" aria-expanded="false">
+            <span class="ship-to">{{ 'header.general.Shipping_to' | t }}:</span>
+            <p class="bold text-sm about_link_header">{{- localization.country.name | capitalize -}}</p>
+          </div>  
+          <p>{{ 'product.general.shippingfrom' | t }}:
+            <bold>
+              {{ product.metafields.custom.shipping_country | handle }}
+            </bold>
+          </p>
+          <br>
+          <span>If you are located in a different economic zone, you may be subject to customs duties.</span>
+        </div>
+  
+        <hr style="margin-block: 30px;"/>
+        
+        <div class="chat-with-us "  style="justify-content: flex-start!important;">
+          <img width="50" height="50" class="chat-icon-product" src="https://img.icons8.com/ios/50/security-checked--v1.png" alt="buyers-protected">
+          <div class="chat-text-product">
+            <p class="chat-with-us-title-p-product"><strong>{{ 'product.general.Buyer_protect_title' | t }}</strong><br>{{ 'product.general.Buyer_protect_text' | t }} — <a href="/pages/buyer-protection" target="_blank" rel="noreferrer noopener" class=" link link-faded-reverse">{{ 'product.general.see_buyers_terms' | t }}</a></p> 
+          </div>
+        </div>
+  
+      </div>
+    </div>
+
+  {% when 'specification' %}
+
+    <div class="product_info_content">
+      <div class="product_info">
+  
+        {% assign product_details = product.metafields.custom.product_details | split: "|" %}
+  
+        {% for info in product_details %}
+          <p>{{ info }}</p>
+        {% endfor %}
+        
+      </div>
+    </div>
+  
+{% endcase %}

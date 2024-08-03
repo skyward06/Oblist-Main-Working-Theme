@@ -1,0 +1,204 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "45f6f957-bc59-4005-bb5e-13060388c3b0": {
+      "type": "rich-text",
+      "blocks": {
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-subheading-1": {
+          "type": "subheading",
+          "settings": {
+            "text": "Crafting Your Signature Space:"
+          }
+        },
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-heading-1": {
+          "type": "heading",
+          "settings": {
+            "text": "Curated pieces for discerning Interior designers & Architects",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-richtext-1": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Designed for industry professionals with a keen eye for art and design, this exclusive service caters to the sophisticated needs of interior designers and architects. Experience a bespoke interior design journey, where each step is a discovery of exceptional pieces, handpicked to enhance and distinguish your professional projects and client spaces.<\/p>"
+          }
+        },
+        "908f2fa0-e10b-4d85-b765-a07d4ba324e5": {
+          "type": "button",
+          "settings": {
+            "style": "fill",
+            "size": "xl",
+            "text": "Get early access",
+            "url": "#early-access",
+            "background": "#08080d",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-subheading-1",
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-heading-1",
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-richtext-1",
+        "908f2fa0-e10b-4d85-b765-a07d4ba324e5"
+      ],
+      "custom_css": [
+        ".bold {font-weight: 100; font-style: italic; font-family: Time New Roman; letter-spacing: -1px; font-size: 22px;}",
+        ".h1 {margin-block-start: 0px; font-size: 60px; font-family: New Time Roman, serif; letter-spacing: -3px;}",
+        ".bg-custom {margin-block-end: 0px; padding-block: 90px;}",
+        "@media screen and (max-width: 769px) {.bg-custom {margin-block-end: 0px; padding-block: 50px; } .h1 {margin-block-start: 0px; font-size: 45px; font-family: New Time Roman, serif; letter-spacing: -3px; -webkit-hyphens: none; } .bold {font-size: 18px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "content_width": "medium",
+        "text_position": "center",
+        "background": "#fcf8ee",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "78376631-0d23-489c-9788-333995fa180d": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "template--18363344191753__78376631-0d23-489c-9788-333995fa180d-subheading-1": {
+          "type": "subheading",
+          "disabled": true,
+          "settings": {
+            "text": "Introducing a new"
+          }
+        },
+        "template--18363344191753__78376631-0d23-489c-9788-333995fa180d-heading-1": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "text": "Elevating Interior Experience.",
+            "heading_tag": "h1"
+          }
+        },
+        "template--18363344191753__78376631-0d23-489c-9788-333995fa180d-richtext-1": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<p>An exclusive service tailored for discerning art, design, and interior enthusiasts. Immerse yourself in a singular interior design experience. Allow us to guide you on a journey of discovery, where exceptional pieces await to grace your singular living spaces.<\/p>"
+          }
+        },
+        "0de884fe-fd50-41ce-b2f2-d969ac19b26c": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "style": "fill",
+            "size": "lg",
+            "text": "Request access",
+            "url": "{{ page.url }}",
+            "background": "#08080d",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "template--18363344191753__78376631-0d23-489c-9788-333995fa180d-subheading-1",
+        "template--18363344191753__78376631-0d23-489c-9788-333995fa180d-heading-1",
+        "template--18363344191753__78376631-0d23-489c-9788-333995fa180d-richtext-1",
+        "0de884fe-fd50-41ce-b2f2-d969ac19b26c"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 769px) {.text-custom {padding: 0px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "lg",
+        "image": "shopify:\/\/shop_images\/Group_5.png",
+        "mobile_image": "shopify:\/\/shop_images\/Artboard_a49fe055-e5ee-4fa5-9cdb-b249333c9665.png",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "0f85267f-c8ec-4c01-8d5f-77eaf54729aa": {
+      "type": "multi-column-new",
+      "blocks": {
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "2",
+            "title": "Your New Interior Design Journey.",
+            "heading_tag": "h1",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-2": {
+          "type": "item",
+          "settings": {
+            "column_size": "2",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<h2>Connect with our Curated Network of Artists<\/h2><p>For industry professionals seeking exceptional artistry, our platform bridges the gap between extraordinary artists and distinguished designers and architects. Our mission is to redefine interior design boundaries, offering you exclusive access to a handpicked array of visionary artists. Each artist's unique flair is harnessed to create bespoke artworks, elevating your professional projects with unparalleled, personalized elegance.<\/p><p><\/p><h2>Crafting Bespoke Art for Personalized Interiors<\/h2><p>Dive into a collaborative artistic journey tailored for the interior design professional. Our expert team will guide you, understanding your professional ethos, client preferences, and the unique character of each project. This collaborative process transforms your vision into a source of inspiration for our artists, leading to the creation of exceptional, one-of-a-kind pieces that redefine the limits of traditional design.<\/p><p><\/p><h2>From Vision to Reality<\/h2><p>This is an exclusive realm where artists are empowered to express their creative prowess, crafting artworks that resonate with your professional aesthetic. These commissioned pieces, born from a fusion of artistry and your unique design perspective, embody the essence of your projects, becoming integral to the environments you create.<\/p><h2><\/h2><h2>Attention to Detail & Personalization<\/h2><p>Recognizing that exclusivity and precision are vital in the world of design and architecture, our service extends beyond mere curation. We offer a comprehensive concierge experience, from concept to completion, ensuring every detail aligns with the highest standards of quality and innovation. In partnership with our network of artists, we create a nexus of luxury and artistic ingenuity, designed to provide you, the professional, with an extraordinary journey in design and art curation.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-1",
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-2"
+      ],
+      "custom_css": [
+        ".snap-start {scroll-snap-align: start; display: flex; align-items: center;}",
+        ".h1 {font-size: 70px;}",
+        ".gap-4 {gap: var(--spacing-4); margin-block-start: 80px; margin-block-end: 80px;}",
+        ".section-boxed {margin-block-end: 0;}",
+        "@media screen and (max-width: 769px) {.gap-4 {gap: var(--spacing-4); margin-block-start: 46px; margin-block-end: -17px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "#fcf8ee",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "07d548e4-fc47-4799-b152-086dabf17adc": {
+      "type": "fomo-newsletter",
+      "custom_css": [
+        ".fomo-newsletter {background-color: rgb(252 248 238); margin-inline-start: max( var(--container-gutter), 50% - var(--container-max-width) \/ 2 ); margin-inline-end: max( var(--container-gutter), 50% - var(--container-max-width) \/ 2 ); margin-bottom: 50px; padding: 3% 6%;}",
+        ".newsletter-container {padding: 0% !important; padding-top: 0 !important; padding-bottom: 0 !important;}",
+        "@media screen and (max-width: 769px) {.fomo-newsletter {margin: 0px !important; margin-bottom: 50px; }}"
+      ],
+      "settings": {
+        "title": "Join our Trade Program",
+        "description": "Exclusive collections, tailored support, and special trade benefits await.",
+        "padding_top": "0",
+        "padding_bottom": "10",
+        "mobile_padding_bottom": "10"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "45f6f957-bc59-4005-bb5e-13060388c3b0",
+    "78376631-0d23-489c-9788-333995fa180d",
+    "0f85267f-c8ec-4c01-8d5f-77eaf54729aa",
+    "07d548e4-fc47-4799-b152-086dabf17adc"
+  ]
+}

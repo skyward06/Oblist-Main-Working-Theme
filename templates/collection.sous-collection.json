@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "bf644847-ad20-4daf-8f7b-d7b8d9142228": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "liquid": "{{ collection_reference\t | Title }}",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "5e25e860-7ffc-4262-a47a-d00240c742b2": {
+      "type": "rich-text",
+      "blocks": {
+        "template--17351553745161__5e25e860-7ffc-4262-a47a-d00240c742b2-16747420857d642368-1": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ collection.title }}",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "template--17351553745161__5e25e860-7ffc-4262-a47a-d00240c742b2-16747420857d642368-2": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--17351553745161__5e25e860-7ffc-4262-a47a-d00240c742b2-16747420857d642368-1",
+        "template--17351553745161__5e25e860-7ffc-4262-a47a-d00240c742b2-16747420857d642368-2"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "8fb39bbe-2913-49f9-b257-ce4f33503ff2": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": true,
+        "filter_option": "textile-filter",
+        "products_per_row_desktop": 4,
+        "filter_layout": "drawer",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": false
+      }
+    }
+  },
+  "order": [
+    "bf644847-ad20-4daf-8f7b-d7b8d9142228",
+    "5e25e860-7ffc-4262-a47a-d00240c742b2",
+    "banner",
+    "8fb39bbe-2913-49f9-b257-ce4f33503ff2",
+    "main"
+  ]
+}

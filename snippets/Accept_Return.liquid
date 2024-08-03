@@ -1,0 +1,63 @@
+<variant-inventory {% if form_id %}form="{{ form_id }}"{% endif %}>
+  {%- for variant in product.variants -%}
+    {%- if variant == product.selected_or_first_available_variant -%}
+      {%- assign variant_selected = true -%}
+    {%- else -%}
+      {%- assign variant_selected = false -%}
+    {%- endif -%}
+
+   {%- if variant.available -%}
+    
+	 {%- if variant.inventory_quantity <= 0 and variant.requires_shipping -%}
+       
+		{%- if variant.inventory_policy == 'continue' and product.metafields.mtoproduct.mtop == 'Yes' and product.metafields.arforproduct.arfp == 'No'-%}
+	{% unless product.metafields.arforproduct.arfp != '' %}		
+  <span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'accept-status' with 'made-to-order' -%}</span>
+      {% endunless %}  
+   
+      {%- endif -%}	
+
+    {%- if variant.inventory_policy == 'continue' and product.metafields.arforproduct.arfp == 'Yes'-%}
+   			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'accept-status' with 'in-stock' -%}</span>
+
+  {%- endif -%}	
+       {% unless product.metafields.arforproduct.arfp != '' %}		
+ {%- if variant.inventory_policy == 'continue' and product.metafields.mtoproduct.mtop == 'No' -%}
+   			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'accept-status' with 'in-stock' -%}</span>
+   {%- endif -%}
+		{%- if variant.inventory_policy == 'deny' and product.metafields.mtoproduct.mtop == 'Yes' -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'accept-status' with 'made-to-order' -%}</span>
+ 			
+		{%- elsif variant.inventory_policy == 'deny' and product.metafields.mtoproduct.mtop == blank -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'accept-status' with 'out-of-stock' -%}</span>
+
+       
+  
+		{%- elsif variant.inventory_policy == 'deny' and product.metafields.mtoproduct.mtop == 'No' -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'accept-status' with 'out-of-stock' -%}</span>
+
+       
+        {%- endif -%}
+         {% endunless %}  
+       
+{%- endif -%}
+{%- endif -%}
+    
+         {%- if variant.available -%}
+
+                 {%- if variant.inventory_quantity <= 4 and variant.inventory_quantity >= 1 -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'accept-status' with 'last-pieces' -%}</span>
+          {%- else -%}
+                   {%- if variant.inventory_quantity > 4 -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'accept-status' with 'in-stock' -%}</span>
+        {%- endif -%}
+                     {%- endif -%}
+
+           {%- endif -%}    
+ 
+  {%- endfor -%}
+      
+</variant-inventory>
+
+
+

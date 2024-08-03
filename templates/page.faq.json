@@ -1,0 +1,148 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "45a3f932-2db7-4449-8531-505fc4cc8507": {
+      "type": "multi-column",
+      "blocks": {
+        "30b4a24e-ed66-48d4-bbe1-0b7333706a26": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "FAQs",
+            "heading_tag": "h1",
+            "content": "<p>We aim to provide a seamless buying experience for you and understand<br\/>questions may come up along the way.<br\/>Please refer to our FAQ for details about purchasing, shipping, order status,<br\/>returns and more.<br\/><\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "599deab3-5908-4aef-98ea-91fe331e405a": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Didn't find your answer?",
+            "heading_tag": "h4",
+            "content": "<p>Visit our Help Center to get in contact with us.<\/p>",
+            "link_url": "shopify:\/\/pages\/help",
+            "link_text": "Go to Help Center",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "30b4a24e-ed66-48d4-bbe1-0b7333706a26",
+        "599deab3-5908-4aef-98ea-91fe331e405a"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": false,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0": {
+      "type": "accordion-content",
+      "blocks": {
+        "006cb799-4463-4010-b26b-8f9a13b7d9e8": {
+          "type": "item",
+          "settings": {
+            "title": "How do I place an order on your website?",
+            "content": "<p><strong>Here’s how:<\/strong><\/p><ul><li>Choose a category or brand from the top navigation menu or search to explore a specific style or brand<\/li><li>Select your desired item and click <strong>Add To Cart<\/strong>. Once you've added all items, it's time to checkout<\/li><li>Sign in to your account or, if you've not yet created one, continue via guest checkout<\/li><\/ul><p>Enter your address, payment method and delivery details to place your order. We'll confirm the order and it will be carefully prepared and sent to you, with updates every step of the way.<\/p><p><strong>Can I place an order over the phone?<br\/><\/strong>Sure. Our Customer Service advisors are happy to assist you with this.<\/p><p><strong>Can I cancel my order or make changes to it?<br\/><\/strong>Yes, you may be able to cancel some items before we prepare your order. Go to <strong>Orders & Returns<\/strong>, or if you placed an order as a guest and want to make changes, <a href=\"\/account\/register\" target=\"_blank\" title=\"\/account\/register\">create an account<\/a><\/p><p>You can't add items to an existing order, but you can place a new order for any additional pieces. For more information, <a href=\"\/pages\/shipping-delivery\" title=\"Shipping Delivery\">read our Orders & Deliveries page<\/a><\/p>"
+          }
+        },
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-0": {
+          "type": "item",
+          "settings": {
+            "title": "Do I need an account to place an order?",
+            "content": "<p>No, all you need is an email address to place and track orders. To checkout faster, access your wishlist and order updates, we recommend setting up a The Oblist Store account.<\/p>"
+          }
+        },
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-1": {
+          "type": "item",
+          "settings": {
+            "title": "I've forgotten my password, what should I do?",
+            "content": "<p>Follow the <strong>forgot your password <\/strong>link on our Sign In page and enter your email address. You’ll then receive an email to reset your password.<\/p>"
+          }
+        },
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-2": {
+          "type": "item",
+          "settings": {
+            "title": "How do I receive The Oblist email updates?",
+            "content": "<p>Stay informed of new arrivals, trends and exclusive promotions by entering your email address at the bottom of our homepage. You can manage your email preferences in your account.<\/p>"
+          }
+        },
+        "668baf35-93e2-4e28-b5bc-2413205072e4": {
+          "type": "item",
+          "settings": {
+            "title": "Are my personal details safe?",
+            "content": "<p>Absolutely. We keep your personal information confidential. For further details, view The Oblist Store Privacy Policy <a href=\"https:\/\/the-oblist.myshopify.com\/pages\/policy\" target=\"_blank\" title=\"\/pages\/policy\">here<\/a><strong><br\/><br\/><\/strong>The security of the Oblist Store servers is closely monitored to prevent any unauthorized disclosure or use of credit card numbers and to preserve the confidentiality of your personal details.<\/p><p>The Oblist Store uses the SSL (Secure Socket Layer) standard, which is the highest level of security available today for secure web applications. SSL is based on public key\/private key technologies provided by Verisign, Inc. and based on a 40-bit encryption algorithm developed by RSA Data Security, Inc.<\/p>"
+          }
+        },
+        "81ee4073-708d-4fe9-8620-3e61060b1307": {
+          "type": "item",
+          "settings": {
+            "title": "Which payment methods do you accept?",
+            "content": "<p>For your convenience, The Oblist Store accepts various payment methods. When your payment is received, an order confirmation email will be sent to you. The Oblist only accepts one payment method per order. You can pay for your purchases in different ways:<\/p><p>Visa<br\/>MasterCard<br\/>Maestro<br\/>American Express<br\/>PayPal<br\/>Apple Pay<br\/>Klarna\/Alma (only available in some countries)<\/p>"
+          }
+        },
+        "f87d09c1-d73b-494a-b079-3a132514302c": {
+          "type": "item",
+          "settings": {
+            "title": "What is the Oblist's Return Policy?",
+            "content": "<p>We accept returns within 14 days, starting from the day your order was delivered.*<\/p><p><strong>* Returned items must comply with our returns policy:<\/strong><\/p><p>Items must be returned undamaged and unused, with all tags attached and the original packaging included.<\/p><p>Made-to-order items cannot be returned as they have been created to your specification, unless the item arrives damaged or faulty when delivered to you.<\/p><p>We are not able to accept returns of large vintage furnitures including for exemple : table, chair, sofa, armchair... If you have any questions, <a href=\"https:\/\/the-oblist.myshopify.com\/pages\/contact\" target=\"_blank\" title=\"Contact\">contact us<\/a>.<\/p><p>We are not able to accept returns of certain items (for example, home fragrances, aerosols, spray receptacles, essential oil) containing materials or ingredients that are flammable or pose a risk during the return shipping process. If you have any questions, <a href=\"https:\/\/the-oblist.myshopify.com\/pages\/contact\" target=\"_blank\" title=\"Contact\">contact us<\/a>.<\/p><p>Please be careful when trying on your purchases and return them in the same condition you received them. Any returns that do not meet our policy will not be accepted.<\/p><p>To create a better shopping experience for our customers, we offer a flexible returns policy. We monitor the number of returns and reserve the right to close your Oblist account account or restrict future orders if your return behaviour is in breach of our Returns Policy.<\/p>"
+          }
+        },
+        "b8ddee2c-6950-4f1b-80e0-504bee8a347c": {
+          "type": "item",
+          "settings": {
+            "title": "What's your Refund Policy?",
+            "content": "<p>Once your return has been received by our brand or partner, it can take up to <strong>6 calendar days to process<\/strong>. When your return has been accepted, your refund will be processed to your original payment method, excluding any delivery costs. <strong>Refunds can take up to 14 days to show in your account, depending on your payment provider.<\/strong><\/p><p>To track the return of your package, use the Waybill Number from the Waybill Doc included in your order. Or check the status of your return by going to Orders & Returns in your account.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "006cb799-4463-4010-b26b-8f9a13b7d9e8",
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-0",
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-1",
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-2",
+        "668baf35-93e2-4e28-b5bc-2413205072e4",
+        "81ee4073-708d-4fe9-8620-3e61060b1307",
+        "f87d09c1-d73b-494a-b079-3a132514302c",
+        "b8ddee2c-6950-4f1b-80e0-504bee8a347c"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "45a3f932-2db7-4449-8531-505fc4cc8507",
+    "9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0"
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "65ad1875-b8bf-410e-8b0b-113921741b82": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage-furniture",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_63_ed00db5b-3114-45a7-bb91-cd6aaf30071f.jpg",
+            "subheading": "",
+            "title": "Vintage Furniture",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "61925988-bd5b-44e6-bf86-4ee3b8a86af2": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage-vases",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_59.jpg",
+            "subheading": "",
+            "title": "Vintage Vases",
+            "url": "https:\/\/oblist.com\/collections\/vintage-vases",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "78ffbc5c-75fd-421e-86ba-488bc14ebc0f": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage-tableware",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_56.jpg",
+            "subheading": "",
+            "title": "Vintage Tableware",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "b987edff-8d76-4fa2-8a15-40edd31fe7ba": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage-candle-holder",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_57.jpg",
+            "subheading": "",
+            "title": "Vintage Candles Holders",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "65ad1875-b8bf-410e-8b0b-113921741b82",
+        "61925988-bd5b-44e6-bf86-4ee3b8a86af2",
+        "78ffbc5c-75fd-421e-86ba-488bc14ebc0f",
+        "b987edff-8d76-4fa2-8a15-40edd31fe7ba"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "4c1e9ad6-3634-423e-8b34-9504fa4d92b3": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "shopall",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    },
+    "custom_algolia_collection_xPebfP": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "4c1e9ad6-3634-423e-8b34-9504fa4d92b3",
+    "main",
+    "custom_algolia_collection_xPebfP"
+  ]
+}

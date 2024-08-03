@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "2fd0ff1b-08ac-422d-87b5-7adb2f9acf30": {
+      "type": "custom-whishlist",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "2fd0ff1b-08ac-422d-87b5-7adb2f9acf30"
+  ]
+}

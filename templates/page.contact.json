@@ -1,0 +1,91 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "8730be24-c287-4744-90a3-f9a984c214aa": {
+      "type": "multi-column",
+      "blocks": {
+        "7b47d781-80c5-4cf4-8210-761e517f1c3c": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "column_size": "4",
+            "title": "INTERACT",
+            "heading_tag": "h3",
+            "content": "<p>Our client advisors are at your service <a href=\"https:\/\/direct.lc.chat\/15446418\/\" title=\"https:\/\/direct.lc.chat\/15446418\/\">by chat<\/a>.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--17167910666505__8730be24-c287-4744-90a3-f9a984c214aa-167403720561b79caa-0": {
+          "type": "item",
+          "settings": {
+            "column_size": "4",
+            "title": "CALL US",
+            "heading_tag": "h3",
+            "content": "<p><strong>Phone service hours<br\/><br\/><\/strong>Monday to Friday: 10am – 5pm<br\/>Service in French, English & German<br\/><br\/><strong>+33 1 89 71 83 63<\/strong><\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--17167910666505__8730be24-c287-4744-90a3-f9a984c214aa-167403720561b79caa-2": {
+          "type": "item",
+          "settings": {
+            "column_size": "4",
+            "title": "EMAIL US",
+            "heading_tag": "h3",
+            "content": "<p>Our advisors will be delighted to answer your questions.<\/p>",
+            "link_url": "mailto:customer@oblist.com",
+            "link_text": "Send an Email",
+            "link_style": "button"
+          }
+        },
+        "template--17167910666505__8730be24-c287-4744-90a3-f9a984c214aa-167403720561b79caa-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "4",
+            "title": "FAQs",
+            "heading_tag": "h3",
+            "content": "<p>Find the answer you need in our <a href=\"\/pages\/faqs\" title=\"FAQs\">FAQs<\/a><\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "button"
+          }
+        }
+      },
+      "block_order": [
+        "7b47d781-80c5-4cf4-8210-761e517f1c3c",
+        "template--17167910666505__8730be24-c287-4744-90a3-f9a984c214aa-167403720561b79caa-0",
+        "template--17167910666505__8730be24-c287-4744-90a3-f9a984c214aa-167403720561b79caa-2",
+        "template--17167910666505__8730be24-c287-4744-90a3-f9a984c214aa-167403720561b79caa-1"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px; border: 1px solid #e2e2e2; padding: 20px 20px 20px 20px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "Contact us",
+        "content": "<p>Choose your preferred method of contact to connect with our customer service team or find out more informations with our <a href=\"\/pages\/faqs\" title=\"FAQs\">FAQ<\/a>.<\/p><p>We aim to respond within 24 hours, but during busy periods like holidays, sales and special campaigns, we may take a little longer getting back to you.<\/p><p>Feel free to engage in a chat with us by simply clicking on the bottom-right corner of this page.<\/p>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "8730be24-c287-4744-90a3-f9a984c214aa"
+  ]
+}

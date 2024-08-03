@@ -1,0 +1,185 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "ef1c0729-f884-4a87-8591-eddf7a51fd6c": {
+          "type": "collection",
+          "settings": {
+            "collection": "plates",
+            "image": "shopify:\/\/shop_images\/postre-alhambra-blue.jpg",
+            "subheading": "",
+            "title": "Plates",
+            "url": "shopify:\/\/collections\/plates",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "cc714784-1cc7-4fd0-b7e4-fcc6223ac69f": {
+          "type": "collection",
+          "settings": {
+            "collection": "bowls",
+            "image": "shopify:\/\/shop_images\/Bowls_The_Oblist.jpg",
+            "subheading": "",
+            "title": "Bowls",
+            "url": "shopify:\/\/collections\/bowls",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "17ce6851-9945-4443-a90d-76492edeed16": {
+          "type": "collection",
+          "settings": {
+            "collection": "cutlery",
+            "image": "shopify:\/\/shop_images\/cutlery.jpg",
+            "subheading": "",
+            "title": "Cutlery",
+            "url": "shopify:\/\/collections\/cutlery",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "5bb593a5-aa73-4694-b26f-252750b7be47": {
+          "type": "collection",
+          "settings": {
+            "collection": "coffee-tea",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_3_3e96e8e2-59e1-4206-ad3d-f9c0f7f8166d.jpg",
+            "subheading": "",
+            "title": "Coffee & Tea",
+            "url": "shopify:\/\/collections\/coffee-tea",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "aede1bdc-e478-4925-9b51-6fefd1fddfd5": {
+          "type": "collection",
+          "settings": {
+            "collection": "tablecloths-napkin-rings",
+            "image": "shopify:\/\/shop_images\/Table_Cloths.jpg",
+            "subheading": "",
+            "title": "Table Linen",
+            "url": "shopify:\/\/collections\/tablecloths-napkin-rings",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "924c4bea-9b31-4043-9c16-0815a03b3a26": {
+          "type": "collection",
+          "settings": {
+            "collection": "serveware",
+            "image": "shopify:\/\/shop_images\/Serveware.jpg",
+            "subheading": "",
+            "title": "Serveware",
+            "url": "shopify:\/\/collections\/serveware",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "ef1c0729-f884-4a87-8591-eddf7a51fd6c",
+        "cc714784-1cc7-4fd0-b7e4-fcc6223ac69f",
+        "17ce6851-9945-4443-a90d-76492edeed16",
+        "5bb593a5-aa73-4694-b26f-252750b7be47",
+        "aede1bdc-e478-4925-9b51-6fefd1fddfd5",
+        "924c4bea-9b31-4043-9c16-0815a03b3a26"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "c94ec7af-7a15-44df-a016-70e580976d5d": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_Xjcqd3": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "Glassware-filter",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "c94ec7af-7a15-44df-a016-70e580976d5d",
+    "custom_algolia_collection_Xjcqd3",
+    "main"
+  ]
+}

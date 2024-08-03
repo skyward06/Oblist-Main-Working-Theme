@@ -1,0 +1,111 @@
+<div style="display:block !important;" class="section image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
+  <div class="image_column_block {% if section.settings.slide == true %} image_column_slide {% else %} image_column_flex {% endif %}">
+          <div class='carousel1'>
+                    <input checked='checked' class='carousel__activator1' id='carousel-slide-activator-4' name='carousel1' type='radio'>
+                    <input class='carousel__activator1' id='carousel-slide-activator-5' name='carousel1' type='radio'>
+                    <input class='carousel__activator1' id='carousel-slide-activator-6' name='carousel1' type='radio'>
+                    <div class='carousel__controls1'>
+                      <label class='carousel__control1 carousel__control--forward' for='carousel-slide-activator-5'>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+                      
+                      </label>
+                    </div>
+                    <div class='carousel__controls1'>
+                      <label class='carousel__control1 carousel__control--backward' for='carousel-slide-activator-4'>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+                      
+                      </label>
+                      <label class='carousel__control1 carousel__control--forward' for='carousel-slide-activator-6'>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+                    
+                      </label>
+                    </div>
+                    <div class='carousel__controls1'>
+                      <label class='carousel__control1 carousel__control--backward' for='carousel-slide-activator-5'>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+                    
+                      </label>
+                    </div>
+                    <div class='carousel__screen1'>
+                      <div class='carousel__track1'>
+    
+    {% assign count = 0 %}     
+    {% for block in section.blocks %}  {% assign count = count | plus: 1 %}
+      {% if count>10 %}
+        <style>.carousel__activator1:nth-of-type(3):checked
+~ .carousel__screen1
+.carousel__track1 {
+  -webkit-transform: translateX(-200%);
+          transform: translateX(-200%);
+}</style>
+        {% endif %}
+ <div class='carousel__item1 carousel__item--mobile-in-2 carousel__item--tablet-in-4 carousel__item--desktop-in-5'>
+
+<div class="image_column_sub_block">
+  <a class="image_column_link" href="{{ block.settings.link }}">
+    <div class="image_block_">
+          {%- capture sizes -%}
+          {%- if stacked -%}
+            (max-width: 699px) calc(100vw / {{ section.settings.products_per_row_mobile }} - 40px), (max-width: 999px) calc(100vw / {{ 3 | at_most: section.settings.products_per_row_desktop }} - 64px), calc(min(100vw - 96px, {{ settings.page_width }}px) / {{ section.settings.products_per_row_desktop }} - (24px / {{ section.settings.products_per_row_desktop }} * {{ section.settings.products_per_row_desktop | minus: 1 }}))
+          {%- else -%}
+            (max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, {{ settings.page_width }}px) / {{ section.settings.products_per_row_desktop }} - (24px / {{ section.settings.products_per_row_desktop }} * {{ section.settings.products_per_row_desktop | minus: 1 }}))
+          {%- endif -%}
+        {%- endcapture -%}
+      {{- block.settings.image | image_url: width: 200 | image_tag: loading: 'lazy', sizes: sizes, widths: '400', class: image_class -}}
+
+    </div>
+      <p class="image_column_heading"><span>{{ block.settings.heading }}</span> <i class="fa-solid fa-chevron-right"></i> </p>
+  </a>
+</div>
+ </div>
+      {% endfor %}
+       </div>
+                    </div>
+                  </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image Column",
+  "tag": "section",
+  "class": "image_column",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "slide",
+      "label": "Slider",
+      "default": false
+    }
+  ],
+  "blocks": [
+     {
+       "name": "Image",
+       "type": "image",
+       "settings": [
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "Image"
+         },
+         {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+         {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+       ]
+     }
+  ],
+  "presets": [
+    {
+      "name": "Image Column"
+    }
+  ]
+}
+{% endschema %}

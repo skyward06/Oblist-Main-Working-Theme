@@ -1,0 +1,135 @@
+    <script src="https://cdn.tailwindcss.com"></script>
+<style>
+        @media (max-width: 640px) {
+            .grid-cols-1 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+        }
+  .rounded {
+    border-radius: 7px;
+    border: 1px solid #D9D9D9;
+}
+  .container {
+            max-width: 1300px;
+            margin: 0 auto; /* Ensures margin is auto on both sides */
+            padding: 0 1rem; /* Padding on both sides */
+            width: 100%; /* Ensures the container takes the full width when necessary */
+        }
+  .p-4 {
+    height: 100px;
+}
+  .hover-bg:hover {
+            background-color: #F8F8F8; /* Changes background color on hover */
+cursor: pointer;
+box-shadow: rgb(62 62 62 / 6%) 0px 7px 29px 0px;
+
+        }
+
+.fas {
+margin: 25px;
+    margin-left: 10px;
+  
+}
+  .custom_name {
+    font-size: 30px;
+    font-family: Chronicle Display !important;
+    margin-top: 0px;
+    margin-bottom: 30px;
+}
+
+.text-sm {
+   
+    font-weight: 300;
+}
+
+
+    </style>
+<div class="container">
+ <div class="bg-white p-8">
+<h1 class="custom_name">{{ 'customer.account.welcome_title' | t }} {{ customer.first_name }}</h1>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+         <a href="https://oblist.com/pages/orders">   
+          <div class="p-4 border rounded flex items-center hover-bg">
+                <i class="text-lg mr-4">{%- render 'icon' with 'colis' -%}</i>
+                <div>
+                    <h2 class="text-lg font-medium">Your Orders</h2>
+                    <p class="text-sm">Track, Return & Buy again</p>
+                </div>
+            </div>
+         </a>
+            <a href="https://oblist.com/pages/wishlist-1">
+                <div class="p-4 border rounded flex items-center hover-bg">
+                <i class="text-lg mr-4">{%- render 'icon' with 'stars-wishlist' -%}</i>
+                <div>
+                    <h2 class="text-lg font-medium">Wishlists</h2>
+                    <p class="text-sm">Create a new wishlists or update your existing one</p>
+                </div>
+            </div>
+            </a>
+          <a href="https://oblist.com/account/addresses">
+            <div class="p-4 border rounded flex items-center hover-bg">
+                <i class="text-lg mr-4">{%- render 'icon' with 'home-square' -%}</i>
+                <div>
+                    <h2 class="text-lg font-medium">Addresses</h2>
+                    <p class="text-sm">Change addresses and delivery preferences for orders and gifts</p>
+                </div>
+            </div></a>
+           <a href="https://oblist.com/pages/personal-information">
+            <div class="p-4 border rounded flex items-center hover-bg">
+               <i class="text-lg mr-4">{%- render 'icon' with 'security' -%}</i>
+                <div>
+                    <h2 class="text-lg font-medium">Security</h2>
+                    <p class="text-sm">Change email address, name and mobile number</p>
+                </div>
+            </div>
+</a>
+          <a href="https://oblist.com/pages/help">
+            <div class="p-4 border rounded flex items-center hover-bg">
+                <i class="text-lg mr-4">{%- render 'icon' with 'help-center' -%}</i>
+                <div>
+                    <h2 class="text-lg font-medium">Help Center</h2>
+                    <p class="text-sm">Contact our Customer Service by chat or email</p>
+                </div>
+            </div>
+          </a>
+<a href="{{ routes.account_logout_url }}">
+            <div class="p-4 border rounded flex items-center hover-bg">
+                <i class="fas fa-sign-out-alt text-lg mr-4"></i>
+                <div>
+                    <h2 class="text-lg font-medium">Log out</h2>
+                    <p class="text-sm">Log out to your session</p>
+                </div>
+            </div>
+</a>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer account",
+  "class": "shopify-section--main-customers-account",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "liquid",
+      "name": "Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "Liquid"
+        }
+      ]
+    },
+    {
+      "type": "orders",
+      "name": "Order list",
+      "limit": 1
+    }
+  ]
+}
+{% endschema %}

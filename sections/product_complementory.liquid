@@ -1,0 +1,283 @@
+<style>
+  @media only screen and (max-width: 767px) {
+    .section_{{ section.id }} .section {
+      padding-top: 20px!important;
+    }
+  }
+</style>
+
+<div class="section_{{ section.id }}">
+  <div class="section section--tight section--full">
+
+    
+    <div class="d_flex justify_between flex_column_mobile" style="gap: 20px;">
+      <div class="info_container" style="max-width: min(100%, 700px);font-size:1rem;">
+        <h2 class="h2" style="margin-bottom:30px;">Product Information</h2>
+
+        <h3 class="h4 mobile_h3">Overview</h3>
+    
+     
+<div class="boxproduct" style="margin-bottom: 30px;">
+       <div class="contentproduct">
+    <div class="des" data-toggle-element="product_description">
+    {{ product.description }}
+    </div>
+    <div class="button-collection">
+                <div for="readmore"
+                    data-toggle-trigger="product_description"
+                    data-more="Read More"
+                    data-less="Read Less"
+                    class="text_bold" style="cursor: pointer;"
+                >Read more</div>
+            </div>
+  </div>
+</div>      
+        <h3 class="h4 mobile_h3">General Information</h3>
+        <div class="general_information_container">
+    
+        {% comment %}  <div class="d_flex" style="align-items: center; gap:10px;">
+            Product Categories:
+            {% for collection in product.collections %}
+              <!-- <span class="badge badge--primary">{{ collection.title }}</span> -->
+            {% endfor %}
+          </div> {% endcomment %}
+    
+          <div class="d_flex" style="align-items: center; gap:10px;">
+            Product type:<span>{{ product.type }}</span>
+          </div>
+    
+          {% if product.metafields.vintageconditionreport.vintagecr != blank %}
+            <div class="d_flex" style="align-items: center; gap:10px;">
+              <span class="text_bold">Condition: </span>
+              <span>{{ product.metafields.vintageconditionreport.vintagecr }}</span>
+              <span class="inline_button text_sm text_nowrap" data-popup-toggle="product_info">more info</span>
+
+              {% render 'product_info_content', content: 'condition_details' %}
+            </div>
+          {% endif %}
+          
+          {% if product.metafields.Material.material != blank %}
+            <div class="d_flex" style="align-items: center; gap:10px;">
+              <span class="text_bold">Material: </span>
+              <span>{{ product.metafields.Material.material }}</span>
+            </div>
+          {% endif %}
+          
+          {% if product.metafields.color.color != blank %}
+            <div class="d_flex" style="align-items: center; gap:10px;">
+              <span class="text_bold">Color: </span>
+              <span>{{ product.metafields.color.color }}</span>
+            </div>
+          {% endif %}
+          
+          {% if product.metafields.custom.shipping_country != blank %}
+            <div class="d_flex" style="align-items: center; gap:10px;">
+              <span class="text_bold">Location: </span>
+              <span>{{ product.metafields.custom.shipping_country | metafield_text }}</span>
+            </div>
+          {% endif %}
+
+         <div class="d_flex" style="align-items: center; gap:10px;">
+          <span> Sold by&nbsp;{%- render 'vendor' with product.vendor -%}</span>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="accordion_container d_flex">
+
+        {% if product.metafields.custom.product_details %}
+          <div>
+            <div class="product_info_block" data-accordion-toggle="product_accordion">
+              <div class="d_flex align_center justify_between">
+                <h4 class="titleaccordeon">Specification</h4>
+                <span class="plus_icon shown">
+                  {% render 'icon', icon: 'plus' width: 16 height: 16 %}
+                </span>
+                <span class="minus_icon">
+                  {% render 'icon', icon: 'minus' width: 16 height: 16 %}
+                </span>
+              </div>
+              
+              {% render 'product_accordion_content', content: 'specification' %}
+            </div>
+          </div>
+        {% endif %}
+        
+        <div>
+          <div class="product_info_block" data-accordion-toggle="product_accordion">
+            <div class="d_flex align_center justify_between">
+              <h4 class="titleaccordeon">Shipping</h4>
+              <span class="plus_icon shown">
+                {% render 'icon', icon: 'plus' width: 16 height: 16 %}
+              </span>
+              <span class="minus_icon">
+                {% render 'icon', icon: 'minus' width: 16 height: 16 %}
+              </span>
+            </div>
+  
+            {% render 'product_accordion_content', content: 'shipping_info' %}
+          </div>
+        </div>
+        
+        <div>
+          <div class="product_info_block" data-accordion-toggle="product_accordion">
+            <div class="d_flex align_center justify_between">
+              <h4 class="titleaccordeon">Return</h4>
+              <span class="plus_icon shown">
+                {% render 'icon', icon: 'plus' width: 16 height: 16 %}
+              </span>
+              <span class="minus_icon">
+                {% render 'icon', icon: 'minus' width: 16 height: 16 %}
+              </span>
+            </div>
+  
+            {% render 'product_accordion_content', content: 'return_info' %}
+          </div>
+        </div>
+
+        {% if product.metafields.custom.product_artist_details %}
+          <div>
+            {% if product.metafields.custom.product_artist_details %}
+              <div class="product_info_block" data-accordion-toggle="product_accordion">
+                <div class="d_flex align_center justify_between">
+                  <h4 class="titleaccordeon">About the Artist</h4>
+                  <span class="plus_icon shown">
+                    {% render 'icon', icon: 'plus' width: 16 height: 16 %}
+                  </span>
+                  <span class="minus_icon">
+                    {% render 'icon', icon: 'minus' width: 16 height: 16 %}
+                  </span>
+                </div>
+    
+                {% render 'product_accordion_content', content: 'author_info' %}
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <p class="text_sm" style="color:#bbb;">A professional seller offers this item. The seller has suggested its price.</p>
+        
+      </div>
+    </div>
+
+    
+    <div id='support_chat' class="chat-with-us" style="padding-bottom:5px!important; padding-top:8px!important;justify-content: left!important;">                  
+      <ul class="chat-with-us-info to_list-product">
+        <li class="chat-with-us-info-item" style="min-height: fit-content;">
+          <div id='support_chat' class="chat-text-product" style="display: flex; align-items: center;flex-direction:row; font-size:14px;">
+            <a id='support_chat' style="text-decoration: underline;color:blue;cursor:pointer;" >
+              Questions about this piece?
+              Ask one of our curators
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="custom_popuop_container" data-popup-open="false">
+  <div class="popup_background"><span></span></div>
+  <div class="popup_inner_container">
+    <div class="popup_close">
+      <svg class="svg-icon" viewBox="0 0 20 20">
+          <path fill="none" d="M15.898,4.045c-0.271-0.272-0.713-0.272-0.986,0l-4.71,4.711L5.493,4.045c-0.272-0.272-0.714-0.272-0.986,0s-0.272,0.714,0,0.986l4.709,4.711l-4.71,4.711c-0.272,0.271-0.272,0.713,0,0.986c0.136,0.136,0.314,0.203,0.492,0.203c0.179,0,0.357-0.067,0.493-0.203l4.711-4.711l4.71,4.711c0.137,0.136,0.314,0.203,0.494,0.203c0.178,0,0.355-0.067,0.492-0.203c0.273-0.273,0.273-0.715,0-0.986l-4.711-4.711l4.711-4.711C16.172,4.759,16.172,4.317,15.898,4.045z"></path>
+      </svg>
+    </div>
+    <div class="popup_content_container">
+      Asda la Tisda
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    setTimeout(()=>{
+      let popupContainer = document.querySelector(".custom_popuop_container");
+      let popupBackground = popupContainer.querySelector(".popup_background");
+      let popupClose = popupContainer.querySelector(".popup_close");
+      let popupContentContainer = popupContainer.querySelector(".popup_content_container");
+  
+      [popupClose, popupBackground].forEach(closer=>{
+        closer?.addEventListener("click", (e)=>{
+          if (popupContainer.dataset.popupOpen == "true") {
+            popupContainer.dataset.popupOpen = "false";
+            document.body.classList.remove("no_scroll");
+          }
+        })
+      })
+
+      document.querySelectorAll("[data-toggle-trigger]").forEach(item =>{
+        item?.addEventListener("click", ()=>{
+          let query = "[data-toggle-element='" + item.dataset.toggleTrigger + "']";
+          let target = document.querySelector(query);
+
+          if (target) {
+            if (target.classList.contains("shown")) {
+              target.classList.remove("shown");
+              item.innerHTML = item.dataset.more;
+            } else {
+              target.classList.add("shown");
+              item.innerHTML = item.dataset.less;
+            }
+          }
+        })
+      })
+
+      document.querySelectorAll("[data-accordion-toggle='product_accordion']").forEach(element => {
+        element?.addEventListener("click", (e)=>{
+          if (element.parentElement.querySelector(".product_accordion_content").classList.contains("shown")) {
+            element.parentElement.querySelector(".product_accordion_content").classList.remove("shown");
+            element.parentElement.querySelector(".plus_icon").classList.add("shown");
+            element.parentElement.querySelector(".minus_icon").classList.remove("shown");
+          } else {
+            element.parentElement.querySelector(".product_accordion_content").classList.add("shown");
+            element.parentElement.querySelector(".plus_icon").classList.remove("shown");
+            element.parentElement.querySelector(".minus_icon").classList.add("shown");
+            
+          }
+
+          element.parentElement.querySelector(".product_accordion_content")?.addEventListener("click", (e)=>{
+            e.stopPropagation();
+            e.preventDefault();
+          })
+        })
+      })
+  
+      document.querySelectorAll("[data-popup-toggle='product_info']").forEach(element=>{
+        element?.addEventListener("click", (e)=>{
+          
+          document.querySelectorAll(".current_price").forEach(item=> {
+            item.innerHTML = document.querySelector("price-list").innerHTML;
+            item.querySelectorAll(".text-lg").forEach(item=>{
+              item.classList.remove("text-lg")
+            })
+          })
+          
+          popupContainer.dataset.popupOpen = "true";
+          document.body.classList.add("no_scroll");
+
+          if (e.target.closest("[data-popup-toggle]").parentElement.querySelector(".product_info_content")) {
+            popupContentContainer.innerHTML = "";
+            popupContentContainer.appendChild(e.target.closest("[data-popup-toggle]").parentElement.querySelector(".product_info").cloneNode(true));
+          } else {
+            popupContentContainer.innerHTML = "Nothing to show"
+          }
+        })
+      })
+    },0)
+  })()
+</script>
+
+{% schema %}
+  {
+    "name": "Product Complimentory",
+    "settings": [],
+    "presets": [
+      {
+        "name": "Product Complimentory"
+      }
+    ]
+  }
+{% endschema %}

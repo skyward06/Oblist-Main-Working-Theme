@@ -1,0 +1,156 @@
+<style>
+    .newsletter-container{
+        padding: 0% 5%;
+        padding-top: {{ section.settings.padding_top }}%;
+        padding-bottom: {{ section.settings.padding_bottom }}%;
+        font-family: Proxima Nova, Helvetica, sans-serif;
+    }
+    .fomo-newsletter{
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        padding: 3% 17%;
+        background-color: rgb(246 246 242);
+    }
+    .newletter-texts{
+        display: flex;
+        flex-direction: column;
+        width: 120%;
+    }
+    .newletter-texts h4{
+        font-size: 3rem;
+        font-family: 'Chronicle Display', Times, serif;
+        margin: 1rem 0;
+        font-weight: 200;
+        line-height: normal;
+    }
+    .newletter-texts p{
+        margin: 0;
+    }
+    .kl-private-reset-css-Xuajs1 .s1{
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        font-weight: 300!important;
+        font-size: 10px;
+        color: #000000a0;
+    }
+    .kl-private-reset-css-Xuajs1 .s1 a{
+        text-decoration: none;
+        color: inherit!important;
+    }
+    #email_85474153{
+        border: 2px solid rgb(124, 124, 125)!important;
+    }
+    .go3696076842{
+        font-weight: 400!important;
+    }
+  
+    .product_progress_bar {
+      padding-bottom: 50px!important;
+    }
+  
+    @media screen and (min-width:1200px){
+      .newsletter-container{
+        padding: 0% 3.5%;
+        padding-top: {{ section.settings.padding_top }}%;
+        padding-bottom: {{ section.settings.padding_bottom }}%;
+      }
+    }
+    @media screen and (max-width:1000px){
+        .newsletter-container{
+          padding-bottom: {{ section.settings.mobile_padding_bottom }}%;
+        }
+        .fomo-newsletter{
+            flex-direction: column;
+            gap: 10px;
+            padding: 3% 5%;
+        }			
+        .newletter-texts{
+            width: 100%;
+            padding: 2%;
+        }
+        .newletter-texts h4{
+            font-size: 3rem;
+            font-weight: 300;
+        }
+        .newletter-texts p{
+            width: 94%;
+        }
+    }
+
+    @media screen and (max-width:500px){
+        .newletter-texts{
+            padding: 4%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="newsletter-container">
+  <div id="early-access"></div>
+    <div class="fomo-newsletter">
+        <div class="newletter-texts">
+            <h4>{{ section.settings.title }}</h4>
+            <p>{{ section.settings.description }}</p>
+        </div>
+        <div class="newsletter-form">
+
+{%  if page.title == 'Trade Program' %}
+        <div class="klaviyo-form-T5gzyK"></div>
+          {% else %}
+   <div class="klaviyo-form-Riwih3"></div>
+    {% endif %}
+          
+           
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+  
+{
+  "name": "Fomo Newsletter",
+  "class": "shopify-section--newsletter",
+  "tag": "section",
+  "settings": [    
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Get 10% off your first order"
+    },        
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Subscribe to our newsletter and dive into a journey of exquisite taste and unparalleled craftsmanship, all just an email away."
+    },    
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Marge supérieure (%)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Marge inférieure (%)",
+      "default": "5"
+    },
+    {
+      "type": "text",
+      "id": "mobile_padding_bottom",
+      "label": "Marge inférieure en mobile (%)",
+      "default": "20"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fomo Newsletter"
+    }
+  ]
+}
+{% endschema %}
+
+
+<script async type="text/javascript" data-src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=RybJwn"></script>

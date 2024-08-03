@@ -1,0 +1,171 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "f06b9b8c-015a-44e5-aced-20b347ac3c1e": {
+          "type": "collection",
+          "settings": {
+            "collection": "candles-and-holders",
+            "image": "shopify:\/\/shop_images\/Candle_Holders_81c96e8a-a58c-4f99-83a6-1bfb9c094917.jpg",
+            "subheading": "",
+            "title": "Candles & Holders",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "29be66cc-d267-4776-b860-71f926f46c0c": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Incenses.jpg",
+            "subheading": "",
+            "title": "Incense",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "c7be36f6-7573-455d-b4c8-2cde9444b502": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "room-spray",
+            "image": "shopify:\/\/shop_images\/Home_Fragrance.jpg",
+            "subheading": "",
+            "title": "Room Spray",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "7d5cf83e-7135-4ec0-92b0-ba591b85193f": {
+          "type": "collection",
+          "settings": {
+            "collection": "diffusers-incense",
+            "image": "shopify:\/\/shop_images\/Incense_Holder.jpg",
+            "subheading": "",
+            "title": "Incense Holder",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "17106476-d739-404f-a0b2-a03951c479db": {
+          "type": "collection",
+          "settings": {
+            "collection": "smoking-accessories",
+            "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
+            "subheading": "",
+            "title": "Smoking Accessories",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "f06b9b8c-015a-44e5-aced-20b347ac3c1e",
+        "29be66cc-d267-4776-b860-71f926f46c0c",
+        "c7be36f6-7573-455d-b4c8-2cde9444b502",
+        "7d5cf83e-7135-4ec0-92b0-ba591b85193f",
+        "17106476-d739-404f-a0b2-a03951c479db"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "d22c1af6-fb85-47e1-9584-4e40fa5090d6": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_Yj84tW": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "objects",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "d22c1af6-fb85-47e1-9584-4e40fa5090d6",
+    "custom_algolia_collection_Yj84tW",
+    "main"
+  ]
+}

@@ -1,0 +1,4 @@
+{% if product.metafields.arforproduct.arfp == 'Yes' -%}
+         <div class="title-shipping-info">{{ 'product.general.Return_and_exchange_window' | t }}</div>
+			<span>{%- render 'accept-status' with '14-days' -%}</span>
+          {% endif %}

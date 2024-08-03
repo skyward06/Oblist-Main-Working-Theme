@@ -1,0 +1,281 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "61925988-bd5b-44e6-bf86-4ee3b8a86af2": {
+          "type": "collection",
+          "settings": {
+            "collection": "vases",
+            "image": "shopify:\/\/shop_images\/Vases.jpg",
+            "subheading": "",
+            "title": "Vases",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "78ffbc5c-75fd-421e-86ba-488bc14ebc0f": {
+          "type": "collection",
+          "settings": {
+            "collection": "decorative-dishes",
+            "image": "shopify:\/\/shop_images\/Decorative_Dishes.jpg",
+            "subheading": "",
+            "title": "Decorative Dishes",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "cbf9ee6e-06d3-4f28-9c23-49945a8bc547": {
+          "type": "collection",
+          "settings": {
+            "collection": "end-tables",
+            "image": "shopify:\/\/shop_images\/Coffee_Tables.jpg",
+            "subheading": "",
+            "title": "Coffee Tables",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "2fa47d8e-a118-4728-92d6-730158208548": {
+          "type": "collection",
+          "settings": {
+            "collection": "games",
+            "image": "shopify:\/\/shop_images\/Games.jpg",
+            "subheading": "",
+            "title": "Games",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "b987edff-8d76-4fa2-8a15-40edd31fe7ba": {
+          "type": "collection",
+          "settings": {
+            "collection": "candle-holders",
+            "image": "shopify:\/\/shop_images\/Candle_Holders.jpg",
+            "subheading": "",
+            "title": "Candles Holders",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "35aa3c37-2fa0-4371-a295-7206b5ffcd10": {
+          "type": "collection",
+          "settings": {
+            "collection": "collectibles",
+            "image": "shopify:\/\/shop_images\/Collectibles.jpg",
+            "subheading": "",
+            "title": "Collectibles",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "9e2b97db-7c29-41ad-82e0-dabed96977fb": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage",
+            "image": "shopify:\/\/shop_images\/Vintage.jpg",
+            "subheading": "",
+            "title": "Vintage",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "f06b9b8c-015a-44e5-aced-20b347ac3c1e": {
+          "type": "collection",
+          "settings": {
+            "collection": "candles-and-holders",
+            "image": "shopify:\/\/shop_images\/Scented_Candles.jpg",
+            "subheading": "",
+            "title": "Scented Candles",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "d6c3fda1-49cb-4134-b190-28f1df8b4a98": {
+          "type": "collection",
+          "settings": {
+            "collection": "home-fragrances",
+            "image": "shopify:\/\/shop_images\/Home_Fragrance.jpg",
+            "subheading": "",
+            "title": "Home Fragrance",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "7ec6257f-7606-4579-8131-c2617fb1287e": {
+          "type": "collection",
+          "settings": {
+            "collection": "rugs",
+            "image": "shopify:\/\/shop_images\/Rugs.jpg",
+            "subheading": "",
+            "title": "Rugs",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "a9c9e89d-6589-43c1-b8c7-11f966d42af4": {
+          "type": "collection",
+          "settings": {
+            "collection": "home-textile",
+            "image": "shopify:\/\/shop_images\/Home_Textile.jpg",
+            "subheading": "",
+            "title": "Home Textile",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "65ad1875-b8bf-410e-8b0b-113921741b82": {
+          "type": "collection",
+          "settings": {
+            "collection": "smoking-accessories",
+            "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
+            "subheading": "",
+            "title": "Smoking Accessories",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "61925988-bd5b-44e6-bf86-4ee3b8a86af2",
+        "78ffbc5c-75fd-421e-86ba-488bc14ebc0f",
+        "cbf9ee6e-06d3-4f28-9c23-49945a8bc547",
+        "2fa47d8e-a118-4728-92d6-730158208548",
+        "b987edff-8d76-4fa2-8a15-40edd31fe7ba",
+        "35aa3c37-2fa0-4371-a295-7206b5ffcd10",
+        "9e2b97db-7c29-41ad-82e0-dabed96977fb",
+        "f06b9b8c-015a-44e5-aced-20b347ac3c1e",
+        "d6c3fda1-49cb-4134-b190-28f1df8b4a98",
+        "7ec6257f-7606-4579-8131-c2617fb1287e",
+        "a9c9e89d-6589-43c1-b8c7-11f966d42af4",
+        "65ad1875-b8bf-410e-8b0b-113921741b82"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "Discover Timeless Home Decor",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "4c1e9ad6-3634-423e-8b34-9504fa4d92b3": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_M9RAPf": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "shopall",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "4c1e9ad6-3634-423e-8b34-9504fa4d92b3",
+    "custom_algolia_collection_M9RAPf",
+    "main"
+  ]
+}

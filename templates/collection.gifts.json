@@ -1,0 +1,204 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "616d669d-591c-4321-af15-c4549d9f0444": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_63_142057ee-2b63-4a32-ae1a-7361056f3f4c.jpg",
+            "subheading": "",
+            "title": "Gift Card",
+            "url": "shopify:\/\/products\/the-oblist-gift-card",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "6ff552e2-29bc-4f37-b7d0-2bc00e3776f6": {
+          "type": "collection",
+          "settings": {
+            "collection": "gift-under-50",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_60.jpg",
+            "subheading": "",
+            "title": "Gifts under 50",
+            "url": "shopify:\/\/collections\/gift-under-50",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "67e9e53e-b3ba-45b5-a6d3-74390c0e3fc1": {
+          "type": "collection",
+          "settings": {
+            "collection": "gifts-under-100",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_62.jpg",
+            "subheading": "",
+            "title": "Gifts under 100",
+            "url": "shopify:\/\/collections\/gifts-under-100",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "560b9b17-6d69-4b22-9dff-375607f1cad7": {
+          "type": "collection",
+          "settings": {
+            "collection": "gift-under-300",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_61.jpg",
+            "subheading": "",
+            "title": "Gifts under 300",
+            "url": "shopify:\/\/collections\/gift-under-300",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "f8919af6-dea7-4137-b9d9-35f261c08b1c": {
+          "type": "collection",
+          "settings": {
+            "collection": "gifts-under-500",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_63.jpg",
+            "subheading": "",
+            "title": "Gifts under 500",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "653c2a0f-df14-460c-9817-1e27aa67eab0": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Travel_Leisure.jpg",
+            "subheading": "",
+            "title": "Travel & Leisure",
+            "url": "https:\/\/oblist.com\/collections\/library?filter.p.product_type=Travel+and+Leisure+Books",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "7a25f518-ff46-4b11-802b-1c354521e90d": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Fashion.jpg",
+            "subheading": "",
+            "title": "Fashion",
+            "url": "https:\/\/oblist.com\/collections\/library?filter.p.product_type=Fashion+Books",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "616d669d-591c-4321-af15-c4549d9f0444",
+        "6ff552e2-29bc-4f37-b7d0-2bc00e3776f6",
+        "67e9e53e-b3ba-45b5-a6d3-74390c0e3fc1",
+        "560b9b17-6d69-4b22-9dff-375607f1cad7",
+        "f8919af6-dea7-4137-b9d9-35f261c08b1c",
+        "653c2a0f-df14-460c-9817-1e27aa67eab0",
+        "7a25f518-ff46-4b11-802b-1c354521e90d"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "6687e60e-b2fc-4b6f-a3fb-722c509dd101": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_bGt6BN": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "home-decor-filter",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "6687e60e-b2fc-4b6f-a3fb-722c509dd101",
+    "custom_algolia_collection_bGt6BN",
+    "main"
+  ]
+}

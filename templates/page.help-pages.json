@@ -1,0 +1,154 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "33fa31ce-3d4f-472a-91dc-1ec44e279f62": {
+      "type": "multi-column",
+      "blocks": {
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-0": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "How can we help?",
+            "heading_tag": "h1",
+            "content": "<p>We aim to provide a seamless buying experience for you and<br\/>understand questions may come up along the way.<br\/><\/p><p>Please refer to our FAQ for details about purchasing, shipping, order<br\/>status, returns and more.<br\/><\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Access to account",
+            "heading_tag": "h2",
+            "content": "<p>Check order status, track or change your order, return items and more.<\/p>",
+            "link_url": "\/account\/login",
+            "link_text": "Go to your order",
+            "link_style": "button"
+          }
+        }
+      },
+      "block_order": [
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-0",
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-1"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h1 {font-size: 2.2rem !important;}",
+        ".h2 {font-size: 1.8rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "2297f884-1574-4c6c-919d-30bd7880daeb": {
+      "type": "multi-column",
+      "blocks": {
+        "template--17192210530569__2297f884-1574-4c6c-919d-30bd7880daeb-167403495688545c5c-0": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Contact us",
+            "heading_tag": "h3",
+            "content": "<p>Customer Service<br\/>Email our Customer Service team<br\/>General Contacts<\/p>",
+            "link_url": "shopify:\/\/pages\/contact-us",
+            "link_text": "Learn more",
+            "link_style": "link"
+          }
+        },
+        "template--17192210530569__2297f884-1574-4c6c-919d-30bd7880daeb-167403495688545c5c-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Orders & Delivery",
+            "heading_tag": "h3",
+            "content": "<p>Shipping & Delivery<br\/>Carrier Delivery Options<br\/>Order Issues<br\/>What's Next?<\/p>",
+            "link_url": "shopify:\/\/pages\/shipping-delivery",
+            "link_text": "Learn more",
+            "link_style": "link"
+          }
+        },
+        "e0a16edc-65a7-4f54-a98a-cd57bd8c5f4c": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Payment & Pricing",
+            "heading_tag": "h3",
+            "content": "<p>Secure Payments<br\/>The Oblist pricing<br\/>Currencies Available<br\/>Payment Methods<\/p>",
+            "link_url": "shopify:\/\/pages\/payment-and-pricing",
+            "link_text": "Learn more",
+            "link_style": "link"
+          }
+        },
+        "template--17192210530569__2297f884-1574-4c6c-919d-30bd7880daeb-167403495688545c5c-2": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Returns & Refunds",
+            "heading_tag": "h3",
+            "content": "<p>Returns Policy<br\/>How to Return<br\/>Refunds<br\/>Final Sale & Made-to-Order<\/p>",
+            "link_url": "shopify:\/\/pages\/returns-and-refunds",
+            "link_text": "Learn more",
+            "link_style": "link"
+          }
+        },
+        "7575463b-bc3f-4b59-a6c8-9dee2d5a71dc": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Policies",
+            "heading_tag": "h3",
+            "content": "<p><a href=\"\/pages\/privacy\" title=\"Privacy Policy\">Privacy Policy<\/a><br\/><a href=\"\/pages\/terms-conditions\" title=\"Terms & conditions\">Site Terms of Use<\/a><br\/><a href=\"\/pages\/legal\" title=\"Legal\">Legal Information<\/a><\/p>",
+            "link_url": "shopify:\/\/pages\/privacy",
+            "link_text": "Learn more",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "template--17192210530569__2297f884-1574-4c6c-919d-30bd7880daeb-167403495688545c5c-0",
+        "template--17192210530569__2297f884-1574-4c6c-919d-30bd7880daeb-167403495688545c5c-1",
+        "e0a16edc-65a7-4f54-a98a-cd57bd8c5f4c",
+        "template--17192210530569__2297f884-1574-4c6c-919d-30bd7880daeb-167403495688545c5c-2",
+        "7575463b-bc3f-4b59-a6c8-9dee2d5a71dc"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: -50px;}",
+        ".h3 {font-size: 1.5rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "33fa31ce-3d4f-472a-91dc-1ec44e279f62",
+    "2297f884-1574-4c6c-919d-30bd7880daeb"
+  ]
+}

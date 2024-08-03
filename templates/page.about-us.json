@@ -1,0 +1,152 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "8607abbf-6f6d-417c-859b-41c5f3f2a9a3": {
+      "type": "image-with-text",
+      "blocks": {
+        "4b025dae-a2be-40cb-99fd-16882e24febb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Leia_Sfez_-_The_Oblist.jpg"
+          }
+        },
+        "2807fadc-2ac0-4009-a22d-648b01b0a142": {
+          "type": "text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Group_4_ac9e462f-a85d-4475-a10e-9f4e0dde6f5a.svg",
+            "heading": "",
+            "sub_heading": "",
+            "content": "<p>The Oblist’s vision is to create a space that celebrates exceptional artistry and encourages discovery for individuals to find singular objects that reflect their own distinct taste. The curation of these objects has been a result of years of research into a diverse range of pieces. The Oblist focuses on objects that stand out from the ordinary, drawing on different eras, cultures and techniques, selecting singular, timeless contemporary and vintage objects.<br\/><br\/>Co-Founded by Leia Sfez, Paris-based creative and entrepreneur, in collaboration with her marketing-expert husband, they are driven by a profound admiration for the talents and by the objects that have been curated from all over the world. With the intention to encourage acquiring objects that will last a lifetime, embracing such pieces not only expresses individuality but also contributes to a more conscious and sustainable approach to consumption. A majority of pieces being sold as made-to-order, emphasizing The Oblist’s commitment to waste-reducing production values.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "4b025dae-a2be-40cb-99fd-16882e24febb",
+        "2807fadc-2ac0-4009-a22d-648b01b0a142"
+      ],
+      "custom_css": [
+        "a {text-decoration-line: underline !important;}"
+      ],
+      "settings": {
+        "reverse_block": false
+      }
+    },
+    "9fc71ce3-f2eb-4bbb-8fd9-61450863bb88": {
+      "type": "image-with-text",
+      "blocks": {
+        "e6976504-efad-40b3-88b4-a6889048c797": {
+          "type": "text",
+          "settings": {
+            "heading": "Bringing Artists to Light",
+            "sub_heading": "",
+            "content": "<p>By supporting emerging artists and designers in the design industry, The Oblist contributes to the promotion of innovation and creativity. By showcasing their work, The Oblist provides artists with a platform to express their unique creations and helps them thrive. Artists also benefit from greater visibility and better access to a wider audience, allowing their work to touch more souls.<br\/>By celebrating their art, The Oblist helps to create a community of artists supporting and inspiring each other, enabling the design industry to flourish and adapt to an ever-changing world.<\/p>"
+          }
+        },
+        "255df995-bf59-4aa4-a5e1-74f20de31f78": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mc_q_oVrCAEw.webp"
+          }
+        }
+      },
+      "block_order": [
+        "e6976504-efad-40b3-88b4-a6889048c797",
+        "255df995-bf59-4aa4-a5e1-74f20de31f78"
+      ],
+      "custom_css": [],
+      "settings": {
+        "reverse_block": true
+      }
+    },
+    "1b6b7f9b-505b-4acb-abb0-db9bd7228204": {
+      "type": "image-with-text",
+      "blocks": {
+        "f207ea53-7d28-4400-81ce-3afa177368cd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/000942840002_cb43c6a4-6256-48a2-b13b-7d7a82d336b4.webp"
+          }
+        },
+        "d7db598d-6913-4b06-9362-2dc2f2d7f2b1": {
+          "type": "text",
+          "settings": {
+            "heading": "Curating Timeless Pieces",
+            "sub_heading": "",
+            "content": "<p>The Oblist's curation process is founded on extensive research of contemporary and vintage pieces from an array of sources. Our highly selective approach ensures that each item is carefully chosen for its unique characteristics, exceptional design, and timeless appeal. We constantly scour the globe for pieces that have the power to transform any space into a work of art, be it an exquisite artwork, a piece of furniture or a decorative object.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "f207ea53-7d28-4400-81ce-3afa177368cd",
+        "d7db598d-6913-4b06-9362-2dc2f2d7f2b1"
+      ],
+      "settings": {
+        "reverse_block": false
+      }
+    },
+    "046f9f36-cedf-4555-8cf2-e554b36b6ad1": {
+      "type": "image-with-text",
+      "blocks": {
+        "7a7a8dc1-b202-4b51-9768-b12d6d5c35b9": {
+          "type": "text",
+          "settings": {
+            "heading": "Fostering Discovery and Connection",
+            "sub_heading": "",
+            "content": "<p>The Oblist provides an exclusive platform for people to discover the objects they love. The Oblist creates a sustainable connection between the public, established designers, and emerging talents within the design industry. By providing a space that allows for exploration and discovery of unique pieces, we encourage individuals to embrace their individuality and express themselves through art. By connecting inspired designers with art lovers, The Oblist aims to build and strengthen meaningful relationships in the design space.<\/p>"
+          }
+        },
+        "9ed4555c-76ac-4c0a-b8b1-a234209c1e91": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/5Q1A9280_2048x_Copy_2.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "7a7a8dc1-b202-4b51-9768-b12d6d5c35b9",
+        "9ed4555c-76ac-4c0a-b8b1-a234209c1e91"
+      ],
+      "settings": {
+        "reverse_block": false
+      }
+    },
+    "6d00c56b-620f-4820-b62f-9d0794da0ed4": {
+      "type": "image-with-text",
+      "blocks": {
+        "7201578d-66b1-4878-a206-48ac087afe6c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/The_Oblist_About_Page.jpg"
+          }
+        },
+        "91819a73-25e6-42d4-a78a-39680d3f2761": {
+          "type": "text",
+          "settings": {
+            "heading": "Creating a Conscious and Sustainable Lifestyle",
+            "sub_heading": "",
+            "content": "<p>The Oblist strives to create an ethical and responsible environment that supports conscious consumption of quality objects. By promoting unique, timeless pieces, we aim to encourage people to purchase items that will last for decades. By offering an expansive but curated selection of amazing design objects, The Oblist encourages people to invest in items that are made with love and care. Furthermore, The Oblist also supports sustainability efforts such as upcycling and reuse of resources to create these one-of-a-kind pieces.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "7201578d-66b1-4878-a206-48ac087afe6c",
+        "91819a73-25e6-42d4-a78a-39680d3f2761"
+      ],
+      "settings": {
+        "reverse_block": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "8607abbf-6f6d-417c-859b-41c5f3f2a9a3",
+    "9fc71ce3-f2eb-4bbb-8fd9-61450863bb88",
+    "1b6b7f9b-505b-4acb-abb0-db9bd7228204",
+    "046f9f36-cedf-4555-8cf2-e554b36b6ad1",
+    "6d00c56b-620f-4820-b62f-9d0794da0ed4"
+  ]
+}

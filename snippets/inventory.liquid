@@ -1,0 +1,75 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+PRODUCT INVENTORY COMPONENT
+----------------------------------------------------------------------------------------------------------------------
+
+This component is used to display the inventory of a given product
+
+********************************************
+Supported variables
+********************************************
+
+* product: the product from which the inventory is extracted (required)
+* low_threshold: the inventory quantity threshold below which the inventory is shown as "red"
+* form_id: if specified, define the form ID linked to this input
+{%- endcomment -%}
+
+
+
+  
+  
+<variant-inventory {% if form_id %}form="{{ form_id }}"{% endif %}>
+  {%- for variant in product.variants -%}
+    {%- if variant == product.selected_or_first_available_variant -%}
+      {%- assign variant_selected = true -%}
+    {%- else -%}
+      {%- assign variant_selected = false -%}
+    {%- endif -%}
+
+  
+ 
+   {%- if variant.available -%}
+   
+	 {%- if variant.inventory_quantity <= 0 and variant.requires_shipping -%}
+       
+		{%- if variant.inventory_policy == 'continue' and variant.inventory_quantity <= 0 -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'inventory-status' with 'made-to-order' -%}</span>
+        {%- endif -%}	
+ 
+      {%- if variant.inventory_quantity <= 0 and variant.requires_shipping -%}
+       
+		{%- if variant.inventory_policy == 'deny' and product.metafields.mtoproduct.mtop == 'Yes' -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'inventory-status' with 'made-to-order' -%}</span>
+ 			
+		{%- elsif variant.inventory_policy == 'deny' and product.metafields.mtoproduct.mtop == blank -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'inventory-status' with 'out-of-stock' -%}</span>
+		
+		{%- elsif variant.inventory_policy == 'deny' and product.metafields.mtoproduct.mtop == 'No' -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'inventory-status' with 'out-of-stock' -%}</span>
+
+        {%- endif -%}
+        {%- endif -%}	
+       
+  
+{%- endif -%}
+{%- endif -%}
+    
+   
+         {%- if variant.available -%}
+
+                 {%- if variant.inventory_quantity <= 4 and variant.inventory_quantity >= 1 -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'inventory-status' with 'last-pieces' -%}</span>
+          {%- else -%}
+                   {%- if variant.inventory_quantity > 4 -%}
+			<span {% unless variant_selected %}hidden{% endunless %} data-variant-id="{{ variant.id }}" class="product-made-to-order">{%- render 'inventory-status' with 'in-stock' -%}</span>
+        {%- endif -%}
+                     {%- endif -%}
+
+           {%- endif -%}    
+ 
+ 
+  {%- endfor -%}
+      
+</variant-inventory>
+
+

@@ -1,0 +1,208 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "badges": {
+          "type": "badges",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "e16f8dc3-3496-468e-ac19-ae10153a680a": {
+          "type": "inventory",
+          "settings": {
+            "low_inventory_threshold": 0
+          }
+        },
+        "short-description": {
+          "type": "short-description",
+          "disabled": true,
+          "settings": {}
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "stack_blocks": true,
+            "selector_mode": "block",
+            "color_mode": "dropdown",
+            "size_chart_page": ""
+          }
+        },
+        "metafield_BMcfRr": {
+          "type": "metafield",
+          "settings": {
+            "metafield_identifier": "asd"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "atc_button_background": "#08080d",
+            "atc_button_text_color": "#ffffff",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "cba3e7f6-d086-4ffa-b12b-7e30a708c85d": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"d_flex text_sm\">\n<?xml version=\"1.0\" ?><svg class=\"feather feather-shield\" fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\" width=\"16\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"\/><\/svg>\n\n<span style=\"margin-left:0px;\">Buy With Confidence With Our<\/span>\n\n<a href=\"https:\/\/oblist.com\/pages\/buyer-protection\" target=\"_blank\" class=\"inline_hover_button\">Buyer Protection Program<\/a>\n<\/div>"
+          }
+        },
+        "b00ca3e4-3ab1-4dc4-a3ce-133d0233b6f3": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "collapse_content": false
+          }
+        },
+        "f68d4a7d-adc1-4371-ae4c-e09b88fb7b9e": {
+          "type": "collapsible_text",
+          "disabled": true,
+          "settings": {
+            "title": "Details",
+            "content": ""
+          }
+        },
+        "verified_professional_G9Ed4n": {
+          "type": "verified_professional",
+          "settings": {
+            "verified_heading": "",
+            "verified_content": "",
+            "verified_icon": ""
+          }
+        },
+        "short_product_info_3pwC4a": {
+          "type": "short_product_info",
+          "settings": {
+            "show_made_for_you": true,
+            "show_location_country": true,
+            "show_delivered_to_home": true,
+            "show_secured_payments": true
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "badges",
+        "price",
+        "e16f8dc3-3496-468e-ac19-ae10153a680a",
+        "short-description",
+        "quantity_selector",
+        "variant_picker",
+        "metafield_BMcfRr",
+        "buy_buttons",
+        "cba3e7f6-d086-4ffa-b12b-7e30a708c85d",
+        "b00ca3e4-3ab1-4dc4-a3ce-133d0233b6f3",
+        "f68d4a7d-adc1-4371-ae4c-e09b88fb7b9e",
+        "verified_professional_G9Ed4n",
+        "short_product_info_3pwC4a"
+      ],
+      "custom_css": [
+        ".bg-custom {background: rgb(var(--background)); display: flex; justify-content: center;}",
+        ".button--xl {box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;}",
+        ".product-info__description span {font-family: Proxima Nova Light, sans-serif !important; font-weight: 100 !important;}",
+        ".button--xl:hover {background-color: #65696c; box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "show_fixed_add_to_cart": true,
+        "desktop_media_width": 55,
+        "desktop_media_layout": "carousel_thumbnails_left",
+        "mobile_media_size": "expanded",
+        "mobile_carousel_control": "floating_dots",
+        "enable_video_autoplay": false,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 2.5,
+        "background": "#f7f7f7",
+        "background_gradient": "",
+        "text_color": "",
+        "input_background": "rgba(0,0,0,0)",
+        "input_text_color": ""
+      }
+    },
+    "product_complementory_PG9XfR": {
+      "type": "product_complementory",
+      "settings": {}
+    },
+    "product_recommendations_vendors_fn6paw": {
+      "type": "product-recommendations-vendors",
+      "custom_css": [
+        ".product-card__badge-list {display: none;}",
+        ".h2 {font-size: 1.8rem;}",
+        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}"
+      ],
+      "settings": {
+        "recommendations_count": 10,
+        "full_width": true,
+        "stack_products": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 3,
+        "title": "From the same collection",
+        "subheading": "",
+        "content": "",
+        "heading_color": "",
+        "text_color": "",
+        "background": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "custom_css": [
+        ".h2 {font-size: 1.8rem;}",
+        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}"
+      ],
+      "settings": {
+        "recommendations_count": 10,
+        "products": [],
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 5,
+        "subheading": "",
+        "title": "You may also like",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "cb66fba8-36d2-4629-9ae4-333fe9614220": {
+      "type": "reassurance-product-bottom",
+      "settings": {
+        "full_width": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product_complementory_PG9XfR",
+    "product_recommendations_vendors_fn6paw",
+    "product-recommendations",
+    "cb66fba8-36d2-4629-9ae4-333fe9614220"
+  ]
+}

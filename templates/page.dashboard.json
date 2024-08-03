@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "9ed7405a-00e3-4fd6-8e6b-30985cf3bf63": {
+      "type": "custom-dashboard",
+      "settings": {}
+    },
+    "c3e381d9-0de3-4ee4-9b31-95cf1120cfed": {
+      "type": "custom-orders",
+      "blocks": {
+        "13ae9b12-1e5b-4e57-b1ef-db6859c50ed0": {
+          "type": "orders",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "13ae9b12-1e5b-4e57-b1ef-db6859c50ed0"
+      ],
+      "settings": {}
+    },
+    "244f1643-0122-4800-8513-8c1955290233": {
+      "type": "custom-recently",
+      "settings": {
+        "full_width": true,
+        "products_count": 4,
+        "stack_products": true,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 4,
+        "subheading": "",
+        "title": "Recently Viewed",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "9ed7405a-00e3-4fd6-8e6b-30985cf3bf63",
+    "c3e381d9-0de3-4ee4-9b31-95cf1120cfed",
+    "244f1643-0122-4800-8513-8c1955290233"
+  ]
+}

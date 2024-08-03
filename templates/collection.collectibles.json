@@ -1,0 +1,238 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "653c2a0f-df14-460c-9817-1e27aa67eab0": {
+          "type": "collection",
+          "settings": {
+            "collection": "paintings",
+            "image": "shopify:\/\/shop_images\/Painting.jpg",
+            "subheading": "",
+            "title": "Paintings",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "fa3a537a-cd5c-420e-8bf5-7334cafcccae": {
+          "type": "collection",
+          "settings": {
+            "collection": "sculpture",
+            "image": "shopify:\/\/shop_images\/Sculpture.jpg",
+            "subheading": "",
+            "title": "Sculptures",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "f095319c-579a-4e90-82a0-42c6fd6c739e": {
+          "type": "collection",
+          "settings": {
+            "collection": "drawings",
+            "image": "shopify:\/\/shop_images\/Drawing.jpg",
+            "subheading": "",
+            "title": "Drawings",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "9c28b9d2-831f-487d-9650-0e3cc2a1dcb7": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_54.jpg",
+            "subheading": "",
+            "title": "Vases",
+            "url": "\/collections\/collectibles?filter.p.product_type=Collectible+Vases",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "ab795c69-4e38-421d-838a-4a501b75f5f0": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "ceramics",
+            "image": "shopify:\/\/shop_images\/Ceramics.jpg",
+            "subheading": "",
+            "title": "Ceramics",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "e0dcd111-9610-4b51-9f7c-1639fb203422": {
+          "type": "collection",
+          "settings": {
+            "collection": "photography",
+            "image": "shopify:\/\/shop_images\/Photography_bf3ecccd-fb31-4ea2-a500-e0d75104cf08.jpg",
+            "subheading": "",
+            "title": "Photography",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "0a2eb16b-caaf-48d1-8a80-3777963118a9": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "print",
+            "image": "shopify:\/\/shop_images\/Print.jpg",
+            "subheading": "",
+            "title": "Print",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "ab5c6806-16fc-492a-a937-d597257e22fb": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Lighting.jpg",
+            "subheading": "",
+            "title": "Lighting",
+            "url": "\/collections\/collectible-lighting",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "8c87a2f8-0a2c-46b7-be96-1fb50d258a21": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "collectible-mirrors",
+            "image": "shopify:\/\/shop_images\/Mirrors.jpg",
+            "subheading": "",
+            "title": "Mirrors",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "653c2a0f-df14-460c-9817-1e27aa67eab0",
+        "fa3a537a-cd5c-420e-8bf5-7334cafcccae",
+        "f095319c-579a-4e90-82a0-42c6fd6c739e",
+        "9c28b9d2-831f-487d-9650-0e3cc2a1dcb7",
+        "ab795c69-4e38-421d-838a-4a501b75f5f0",
+        "e0dcd111-9610-4b51-9f7c-1639fb203422",
+        "0a2eb16b-caaf-48d1-8a80-3777963118a9",
+        "ab5c6806-16fc-492a-a937-d597257e22fb",
+        "8c87a2f8-0a2c-46b7-be96-1fb50d258a21"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "83857b83-7d4d-40ec-b98c-f15d51c61713": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_W7JxJQ": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "collectibles",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "83857b83-7d4d-40ec-b98c-f15d51c61713",
+    "custom_algolia_collection_W7JxJQ",
+    "main"
+  ]
+}

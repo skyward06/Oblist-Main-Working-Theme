@@ -1,0 +1,107 @@
+<search-drawer {% if request.design_mode %}handle-section-events{% endif %} class="search-drawer {% if section.settings.full_width %}search-drawer--full{% endif %} drawer drawer--lg" id="delivery-drawer">
+  <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}">
+      {%- render 'icon' with 'close' -%}
+    </button>
+
+  <div class="middle-state-drawer">
+      <div class="empty-state__icon-wrapper">
+        <p class="h1 uppercase-first-letter" style="margin-bottom:20px;">Delivery Informations</p>
+         <div class="prose">
+           <p><h6>We currently ship to E.U, U.K, USA and Switzerland.</h6>Depending on your delivery address, some products may not be available. Please make sure to select your delivery country (at the bottom of our website) before placing your order.<h6>Delivery information<br></h6>Dispatch and delivery times may vary depending on the product/vendor you choose. We provide you an estimate delivery time on product page<br><br>The delivery options for your destination are displayed at checkout. We require a signature for all orders, so delivery to PO Boxes, Army Post Office (APO) and Fleet Post Office (FPO) addresses is currently unavailable.</p><p><h6>Product available</h6>Our vendors will typically aim to dispatch your order within 72 hours.</p></div>
+
+
+        
+      </div>
+
+     
+         </div>
+    
+</search-drawer>
+
+
+{% schema %}
+{
+  "name": "Secure drawer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_article_category",
+      "label": "Show blog post category",
+      "info": "Add tag organize blog posts [Learn more](https://help.shopify.com/en/manual/online-store/blogs/writing-blogs#add-tags-to-a-blog-post).",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Search for"
+    },
+    {
+      "type": "checkbox",
+      "id": "search_products",
+      "label": "Products",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "search_blog_posts",
+      "label": "Blog posts",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "search_pages",
+      "label": "Pages",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "search_collections",
+      "label": "Collections",
+      "info": "Collection results are supported on a limited number of languages. [Learn more](https://shopify.dev/api/ajax/reference/predictive-search#supported-languages)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "search_unavailable_products",
+      "label": "Sold out products should...",
+      "options": [
+        {
+          "value": "show",
+          "label": "Always show"
+        },
+        {
+          "value": "hide",
+          "label": "Be hidden"
+        },
+        {
+          "value": "last",
+          "label": "Show last"
+        }
+      ],
+      "default": "last"
+    },
+    {
+      "type": "header",
+      "content": "Featured links",
+      "info": "Promote collections, products or important pages when search terms is empty."
+    },
+    {
+      "type": "link_list",
+      "id": "search_menu",
+      "label": "Menu",
+      "info": "This menu won't show dropdown items."
+    },
+    {
+      "type": "checkbox",
+      "id": "search_menu_show_title",
+      "label": "Show menu title",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

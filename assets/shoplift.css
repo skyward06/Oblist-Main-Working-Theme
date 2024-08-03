@@ -1,0 +1,81 @@
+.sl-brandstyle-5f9d8a90-d942-458f-bcec-95172d329e37 .sl-font-style--title {
+font-family: chronicle display;
+font-style: normal;
+}
+.sl-brandstyle-5f9d8a90-d942-458f-bcec-95172d329e37 .sl-font-style--body {
+font-family: "proxima-nova";
+font-weight: 300;
+font-style: normal;
+}
+.sl-brandstyle-5f9d8a90-d942-458f-bcec-95172d329e37 .sl-font-style--button {
+font-family: "proxima-nova";
+font-weight: 300;
+font-style: normal;
+}
+.sl-brandstyle-5f9d8a90-d942-458f-bcec-95172d329e37 .sl-font-style--label {
+font-family: chronicle display;
+font-style: normal;
+text-transform: uppercase;
+}
+.sl-pattern-5f5a059a-93fe-42d3-baff-63abe012ac18 {
+background-color: #ffffff;
+border-style: none;
+--sl-gv-bg-color: #ffffff;
+--sl-gv-btn-txt-color: #000000;
+--sl-gv-btn-bg-color: #f6f6f2;
+}
+.sl-pattern-5f5a059a-93fe-42d3-baff-63abe012ac18 .sl-font-style--title { color: #08080d; }
+.sl-pattern-5f5a059a-93fe-42d3-baff-63abe012ac18 .sl-font-style--body { color: #08080d; }
+.sl-pattern-5f5a059a-93fe-42d3-baff-63abe012ac18 .sl-font-style--button { color: #000000; }
+.sl-pattern-5f5a059a-93fe-42d3-baff-63abe012ac18 .sl-font-style--label { color: #08080d; }
+.sl-pattern-5f5a059a-93fe-42d3-baff-63abe012ac18 .sl-button--brand-style {
+color: #000000;
+background-color: #f6f6f2;
+}
+.sl-pattern-0c1f07c8-c6ce-4962-922d-ba9d67132bba {
+background-color: #ffffff;
+border-style: none;
+--sl-gv-bg-color: #ffffff;
+--sl-gv-btn-txt-color: #08080d;
+--sl-gv-btn-bg-color: #ffffff;
+}
+.sl-pattern-0c1f07c8-c6ce-4962-922d-ba9d67132bba .sl-font-style--title { color: #08080d; }
+.sl-pattern-0c1f07c8-c6ce-4962-922d-ba9d67132bba .sl-font-style--body { color: #08080d; }
+.sl-pattern-0c1f07c8-c6ce-4962-922d-ba9d67132bba .sl-font-style--button { color: #08080d; }
+.sl-pattern-0c1f07c8-c6ce-4962-922d-ba9d67132bba .sl-font-style--label { color: #08080d; }
+.sl-pattern-0c1f07c8-c6ce-4962-922d-ba9d67132bba .sl-button--brand-style {
+color: #08080d;
+background-color: #ffffff;
+}
+.sl-pattern-fdf63c38-57c6-4c7b-95dc-40666eacc881 {
+background-color: #ffffff;
+border-style: none;
+--sl-gv-bg-color: #ffffff;
+--sl-gv-btn-txt-color: #08080d;
+--sl-gv-btn-bg-color: #ffffff;
+}
+.sl-pattern-fdf63c38-57c6-4c7b-95dc-40666eacc881 .sl-font-style--title { color: #08080d; }
+.sl-pattern-fdf63c38-57c6-4c7b-95dc-40666eacc881 .sl-font-style--body { color: #08080d; }
+.sl-pattern-fdf63c38-57c6-4c7b-95dc-40666eacc881 .sl-font-style--button { color: #08080d; }
+.sl-pattern-fdf63c38-57c6-4c7b-95dc-40666eacc881 .sl-font-style--label { color: #08080d; }
+.sl-pattern-fdf63c38-57c6-4c7b-95dc-40666eacc881 .sl-button--brand-style {
+color: #08080d;
+background-color: #ffffff;
+}
+.sl-pattern-512a6a3e-9d3b-4949-8ea1-2724a14895d8 {
+background-color: #ffffff;
+border-style: none;
+--sl-gv-bg-color: #ffffff;
+--sl-gv-btn-txt-color: #f6f6f2;
+--sl-gv-btn-bg-color: #08080d;
+--sl-gv-btn-radius: 40px;
+}
+.sl-pattern-512a6a3e-9d3b-4949-8ea1-2724a14895d8 .sl-font-style--title { color: #ffffff; }
+.sl-pattern-512a6a3e-9d3b-4949-8ea1-2724a14895d8 .sl-font-style--body { color: #ffffff; }
+.sl-pattern-512a6a3e-9d3b-4949-8ea1-2724a14895d8 .sl-font-style--button { color: #f6f6f2; }
+.sl-pattern-512a6a3e-9d3b-4949-8ea1-2724a14895d8 .sl-font-style--label { color: #ffffff; }
+.sl-pattern-512a6a3e-9d3b-4949-8ea1-2724a14895d8 .sl-button--brand-style {
+color: #f6f6f2;
+background-color: #08080d;
+}
+.sl-pattern-512a6a3e-9d3b-4949-8ea1-2724a14895d8 .sl-button--border-radius { border-radius: 40px; }

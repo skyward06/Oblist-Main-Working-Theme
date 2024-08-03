@@ -1,0 +1,130 @@
+<script>
+  (function (algolia) {
+    'use strict';
+
+    if( algolia )
+    {
+      algolia.instantSearchProductTemplate = function instantSearchProductTemplate(hit, html, components) {
+        const vendor = hit.vendor;
+        const vendorURI = vendor ? vendor.replace(/\s+/g, '-').toLowerCase() : '';
+        const options = hit.options;
+        const materialOption = hit.options?.material;
+        const soldOut = hit.meta?.custom?.soldout == true || hit.meta?.custom?.soldout == "true";
+        const sizes =
+          hit.options?.size ||
+          hit.options?.taille ||
+          hit.options?.dimensions ||
+          hit.options?.hasOwnProperty('dimensions_(cm)');
+        const colorOption = hit.options?.color || hit.options?.colour || hit.options?.couleur;
+        const bestSellerOption = hit.meta?.custom?.best_seller_product;
+
+        const sizeAndColorOption = sizes && colorOption;
+
+        
+        function moreOptions() {
+          if (sizeAndColorOption) {
+            return html`<span class="label_sty title_search_drawer" style="">
+              <span class="title_search_drawer_hover hover:show">
+                <font style="vertical-align: inherit;">
+                  <font style="vertical-align: inherit;">More Colours & Sizes</font></font
+                >
+              </span>
+            </span>`;
+          } else if (colorOption) {
+            return html`<span class="label_sty title_search_drawer" style="">
+              <span class="title_search_drawer_hover hover:show">
+                <font style="vertical-align: inherit;"> <font style="vertical-align: inherit;">More Colours</font></font>
+              </span>
+            </span>`;
+          } else if (sizes) {
+            return html`<span class="label_sty title_search_drawer" style="">
+              <span class="title_search_drawer_hover hover:show">
+                <font style="vertical-align: inherit;"> <font style="vertical-align: inherit;">More Sizes</font></font>
+              </span>
+            </span>`;
+          }
+        }
+
+        return html`
+          <product-card
+            handle="${hit.handle}"
+            class="product-card product-card--blends product-card--show-secondary-media bg-custom text-custom"
+            style="
+            --background: 255 255 255;
+            --text-color: 8 8 13;
+            opacity: 1;
+            transform: translateY(0px);
+          "
+          >
+            <!-- Product Badge-->
+            <div class="product-card__badge-list " data-attr="">
+            
+              ${soldOut ? html`<sold-out-badge class="badge badge--sold-out">Sold out</sold-out-badge>` : ''}
+              ${bestSellerOption ? html`<sold-out-badge class="badge badge--sold-out">Best-Seller</sold-out-badge>` : ''}
+            </div>
+            <!-- Swym Wishlist Plus EPI Button-->
+            <button
+              data-with-epi="true"
+              class="collection_wishlist swym-button swym-add-to-wishlist-view-product ${hit.id} swym-icon swym-heart swym-loaded"
+              data-swaction="addToWishlist"
+              data-product-id="${hit.id}"
+              data-variant-id="${hit.objectID}"
+              data-product-url="https://oblist.com/products/${hit.handle}?queryID=''"
+              aria-label="Add to {{ wishlisttitle }}."
+            >
+              <svg width="20px" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 28">
+                <path
+                  class="path-1"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="m14.723 4.699-1.277-1.423C10.726.245 6.275.205 3.5 3.187l-.478.514C.248 6.683.205 11.557 2.924 14.589l11.61 12.94 11.814-12.7c2.774-2.982 2.817-7.857.098-10.888L25.96 3.4C23.24.368 18.787.328 16.014 3.31L14.723 4.7Zm-.169 20.653 10.809-11.62c2.219-2.387 2.254-6.286.078-8.712l-.485-.54c-2.176-2.425-5.738-2.457-7.957-.072l-2.296 2.468-2.261-2.52C10.266 1.931 6.704 1.9 4.485 4.285l-.478.513c-2.219 2.386-2.254 6.286-.078 8.711l10.625 11.843Z"
+                  fill="#000"
+                ></path>
+                <path
+                  class="path-2"
+                  d="m14.382 5.065.334.372.34-.366 1.292-1.388c2.585-2.78 6.736-2.743 9.272.083l.485.541c2.535 2.826 2.494 7.37-.091 10.15L14.54 26.792 3.265 14.223C.73 11.397.77 6.853 3.356 4.073l.478-.513C6.419.78 10.57.817 13.106 3.643l1.276 1.422Z"
+                  fill="none"
+                  stroke="#000"
+                ></path>
+              </svg>
+              <span class="swym-tooltip swym-inject swym-tooltip-clickable"></span>
+            </button>
+            <!-- Swym Wishlist Plus EPI Button-->
+            <div class="product-card__figure ">
+              <a ${algolia.helpers.isMobile()} href="${algolia.helpers.instantsearchLink(hit)}">
+                <img
+                  src="${algolia.helpers.grandeImage(hit)}"
+                  alt="${hit.title}"
+                  width="1283"
+                  height="1723"
+                  loading="lazy"
+                  sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 4 - (24px / 4 * 3))"
+                  class="product-card__image product-card__image--primary object-fill-safe aspect-tall" /><img
+                  src="${algolia.helpers.grandeImage(hit)}"
+                  alt="${hit.title}"
+                  width="1749"
+                  height="2349"
+                  loading="lazy"
+                  class="product-card__image product-card__image--secondary object-fill"
+                  fetchpriority="low"
+                  sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 4 - (24px / 4 * 3))"
+              /></a>
+              ${moreOptions()}
+            </div>
+            <div class="product-card__info">
+              <div class="v-stack gap-0.5 w-full">
+                <span class="product-card__title">
+                  <a ${algolia.helpers.isMobile()} href="${algolia.helpers.instantsearchLink(hit)}" class="">${hit.title} </a></span
+                ><price-list class="price-list"
+                  ><sale-price class="text-subdued">
+                    <span class="sr-only">Sale price</span>${algolia.helpers.displayPrice(hit, true)}</sale-price
+                  ></price-list
+                >
+              </div>
+            </div>
+          </product-card>
+        `;
+      };
+  }
+  })(window.algoliasearch);
+</script>

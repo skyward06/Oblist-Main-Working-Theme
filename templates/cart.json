@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "blocks": {
+        "1c1d0bb8-18e4-4fb6-8f49-55b04cbccaee": {
+          "type": "text",
+          "settings": {
+            "content": "<h4>Order Summary<\/h4>"
+          }
+        },
+        "totals": {
+          "type": "totals",
+          "settings": {
+            "show_order_weight": false,
+            "show_shipping_text": false
+          }
+        },
+        "checkout_button": {
+          "type": "checkout_button",
+          "settings": {}
+        },
+        "fb75bd93-c840-45fc-9b9f-9cb52e677c2b": {
+          "type": "accelerated_buttons",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "1c1d0bb8-18e4-4fb6-8f49-55b04cbccaee",
+        "totals",
+        "checkout_button",
+        "fb75bd93-c840-45fc-9b9f-9cb52e677c2b"
+      ],
+      "custom_css": [
+        ".h2 {font-size: 1.6rem; margin-bottom: 15px;}",
+        ".empty-state-cart {margin-block-start: var(--spacing-10); margin-block-end: var(--spacing-10);}",
+        ".prose,h4,.h4 {color: #08080d !important; font-size: 16px; margin-bottom: 10px;}",
+        ".button--xl {margin-top: -30px !important; padding: 10px; font-weight: 500; line-height: 1.6; box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;}",
+        ".button--xl:hover {background-color: #65696c; box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;}"
+      ],
+      "settings": {
+        "show_shipping_estimator": false,
+        "show_payment_icons": false
+      }
+    },
+    "c92fcb9b-151b-470a-95ff-736e6f2a1fc9": {
+      "type": "recently-viewed-products",
+      "disabled": true,
+      "custom_css": [
+        ".product-card__badge-list {display: none;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "products_count": 24,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 5,
+        "subheading": "",
+        "title": "Recently viewed products",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "c92fcb9b-151b-470a-95ff-736e6f2a1fc9"
+  ]
+}

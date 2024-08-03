@@ -1,0 +1,274 @@
+{
+  "sections": {
+    "bf644847-ad20-4daf-8f7b-d7b8d9142228": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "liquid": "{{ collection_reference\t | Title }}",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: Chronicle Display, serif; -webkit-font-smoothing: antialiased;}",
+        ".prose {font-size: 0.8rem; line-height: 1.2rem; font-family: proxima nova light, sans-serif; text-align: justify;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-start-center text-center",
+        "desktop_text_position": "sm:place-self-start-center sm:text-center",
+        "featured_product": "for-rachel-cream-tray-project-213a",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "b99817b7-2923-401b-b3b0-29d2c4f22d34": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: -35px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "<h1 class=\"h1\">{{ page.title }}<\/h1>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "9ebb5157-64b0-49ac-8c06-53c763e7a1b1": {
+      "type": "rich-text",
+      "blocks": {
+        "template--18000947020041__9ebb5157-64b0-49ac-8c06-53c763e7a1b1-1687245682937ffa14-1": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ collection.title }}",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "brand_logo_FG7qLg": {
+          "type": "brand-logo",
+          "disabled": true,
+          "settings": {
+            "vendor_slug": "{{ collection.metafields.collection.handle.value }}"
+          }
+        },
+        "liquid_L7MaBK": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"follow-container\">\n    {% if customer %}\n        <button id=\"follow-button\" class=\"follow-btn\">\n            {% if customer.tags contains collection.handle %}\n                Following<span class=\"dots\"><\/span>\n            {% else %}\n                Follow<span class=\"dots\"><\/span>\n            {% endif %}\n        <\/button>\n    {% else %}\n        <button id=\"login-follow-button\" class=\"follow-btn\">\n            Follow<span class=\"dots\"><\/span>\n        <\/button>\n    {% endif %}\n    <div id=\"follower-count\" style=\"font-weight: bold;\">👤Followers: <span id=\"follower-number\">0<\/span><\/div>\n<\/div>"
+          }
+        },
+        "liquid_bWErtH": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"follow-container\">\n    {% if customer %}\n        <button id=\"follow-button\" class=\"follow-btn\">\n            {% if customer.tags contains collection.handle %}\n                Following<span class=\"dots\"><\/span>\n            {% else %}\n                Follow<span class=\"dots\"><\/span>\n            {% endif %}\n        <\/button>\n    {% else %}\n        <button id=\"login-follow-button\" class=\"follow-btn\">\n            Follow<span class=\"dots\"><\/span>\n        <\/button>\n    {% endif %}\n    <div id=\"follower-count\" style=\"font-weight: bold;\"><img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0671\/5290\/4457\/files\/Capture.png?v=1722461506\" style=\"width:20px; float:left;\"> Followers: <span id=\"follower-number\">0<\/span><\/div>\n<\/div>"
+          }
+        }
+      },
+      "block_order": [
+        "template--18000947020041__9ebb5157-64b0-49ac-8c06-53c763e7a1b1-1687245682937ffa14-1",
+        "brand_logo_FG7qLg",
+        "liquid_L7MaBK",
+        "liquid_bWErtH"
+      ],
+      "custom_css": [
+        ".rich-text {margin-top: 0;}",
+        "H1 {margin-left: 0;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "custom_liquid_hq8h3P": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        ".follow-btn {padding: 5px 40px; border: 1px solid black; font-weight: bold; border-radius: 100px;}",
+        ".follow-btn:hover {background-color: black; color: white;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": false,
+        "liquid": "<div class=\"follow-container\">\n    {% if customer %}\n        <button id=\"follow-button\" class=\"follow-btn\">\n            {% if customer.tags contains collection.handle %}\n                Following<span class=\"dots\"><\/span>\n            {% else %}\n                Follow<span class=\"dots\"><\/span>\n            {% endif %}\n        <\/button>\n    {% else %}\n        <button id=\"login-follow-button\" class=\"follow-btn\">\n            Follow<span class=\"dots\"><\/span>\n        <\/button>\n    {% endif %}\n    <div id=\"follower-count\" style=\"font-weight: bold;\">👤Followe: <span id=\"follower-number\">0<\/span><\/div>\n<\/div>\n\n<style>\n   .follow-btn {\n    position: relative;\n    overflow: hidden;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.follow-btn.loading {\n    pointer-events: none;\n}\n\n.follow-btn .loading-spinner {\n    display: none;\n    border: 2px solid transparent;\n    border-top-color: #000000;\n    border-radius: 50%;\n    width: 16px;\n    height: 16px;\n    animation: spin 0.6s linear infinite;\n    position: absolute;\n}\n\n.follow-btn.loading .loading-spinner {\n    display: inline-block;\n}\n\n.follow-container {\n        display: flex;\n        align-items: center;\n    }\n    .follow-btn {\n        margin-right: 10px;\n    }\n    #follower-count {\n        margin-left: 10px;\n    }\n\n@keyframes spin {\n    to {\n        transform: rotate(360deg);\n    }\n}\n\n#follower-count {\n    margin-top: 10px;\n    font-size: 16px;\n}\n\n@keyframes dots {\n    0%, 20% {\n        content: '';\n    }\n    40% {\n        content: '.';\n    }\n    60% {\n        content: '..';\n    }\n    80%, 100% {\n        content: '...';\n    }\n}\n\n.loading .dots::after {\n    content: '';\n    animation: none;\n}\n<\/style>\n\n\n<script>\n   document.querySelectorAll('.follow-btn').forEach(button => {\n    button.addEventListener('click', function (e) {\n        if (!this.classList.contains('loading')) {\n            this.classList.add('loading');\n            let spinner = document.createElement('div');\n            spinner.classList.add('loading-spinner');\n            this.appendChild(spinner);\n\n          \n            setTimeout(() => {\n                this.classList.remove('loading');\n                spinner.remove();\n           \n            }, 2000); \n        }\n    });\n});\n\ndocument.addEventListener('DOMContentLoaded', function () {\n    var followButton = document.getElementById('follow-button');\n    var loginFollowButton = document.getElementById('login-follow-button');\n    var followerNumber = document.getElementById('follower-number');\n\n    if (loginFollowButton) {\n        loginFollowButton.addEventListener('click', function() {\n            window.location.href = '\/account\/login';\n        });\n    }\n\n  \n    function updateButtonText(isFollowing) {\n        followButton.textContent = isFollowing ? 'Unfollow' : 'Follow';\n    }\n\n\n    function handleApiError(error) {\n        console.error('API Error:', error);\n        followButton.textContent = 'Error';\n    }\n\n\n    function fetchInitialStatus() {\n        fetch('https:\/\/follow-collections.vercel.app\/vendors\/get-status?vendor={{collection.title}}&customer_email={{customer.email}}\"')\n            .then((response) => {\n                if (!response.ok) {\n                    throw new Error('Network response was not ok');\n                }\n                return response.json();\n            })\n            .then((data) => {\n                updateButtonText(data.followed);\n                updateFollowerCount(data.followers);\n            })\n            .catch((error) => {\n                handleApiError(error);\n            });\n    }\n\n  \n    function updateFollowerCount(count) {\n        followerNumber.textContent = count;\n    }\n\n\n    fetchInitialStatus();\n\n   \n    followButton.addEventListener('click', function () {\n        var isFollowing = followButton.textContent === 'Unfollow';\n        var apiUrl = isFollowing\n            ? 'https:\/\/follow-collections.vercel.app\/vendors\/unfollow'\n            : 'https:\/\/follow-collections.vercel.app\/vendors\/follow';\n\n        fetch(apiUrl, {\n            method: isFollowing ? 'DELETE' : 'POST',\n            headers: {\n                'Content-Type': 'application\/json',\n            },\n            body: JSON.stringify({\n                customer_email: '{{ customer.email }}',\n                vendor: '{{ collection.title }}',\n            }),\n        })\n        .then((response) => {\n            if (!response.ok) {\n                throw new Error('Network response was not ok');\n            }\n            return response.json();\n        })\n        .then((data) => {\n            updateButtonText(!isFollowing);\n            updateFollowerCount(data.follower_count);\n        })\n        .catch((error) => {\n            handleApiError(error);\n            alert('Operation failed. Please try again.');\n        });\n    });\n});\n<\/script>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "custom_liquid_WgteHT": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        ".follow-container {display: flex; flex-direction: column;}",
+        ".follow-btn {margin-top: -140px; margin-left: 200px;}",
+        "#follower-count {margin-right: 220px;}",
+        "@media only screen and (min-width: 767px) {.follow-container {display: none; }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "<div class=\"follow-container\">\n    {% if customer %}\n        <button id=\"follow-button\" class=\"follow-btn\">\n            {% if customer.tags contains collection.handle %}\n                Following<span class=\"dots\"><\/span>\n            {% else %}\n                Follow<span class=\"dots\"><\/span>\n            {% endif %}\n        <\/button>\n    {% else %}\n        <button id=\"login-follow-button\" class=\"follow-btn\">\n            Follow<span class=\"dots\"><\/span>\n        <\/button>\n    {% endif %}\n    <div id=\"follower-count\" style=\"font-weight: bold;\"><img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0671\/5290\/4457\/files\/Capture.png?v=1722461506\" style=\"width:20px; float:left;\">&nbsp;&nbsp;Followers: <span id=\"follower-number\">0<\/span><\/div>\n<\/div>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "6742eeb9-1b2f-4000-b068-f712dabdc880": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".collectiondescriptionvendor {margin-top: -67px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "<div class=\"collectiondescriptionvendor\">{{collection.description}}\n<\/div>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "9345f0ba-2ff4-4efe-ab9e-bd0ddd1eb153": {
+      "type": "filter-hide-show",
+      "disabled": true,
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [
+        ".collection {margin-block-start: -20px;}",
+        ".product_progress_bar {margin-block-end: -60px;}"
+      ],
+      "settings": {
+        "products_per_page": 1000,
+        "products_per_row_mobile": "2",
+        "filter_heading": true,
+        "filter_option": "textile-filter",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    },
+    "custom_algolia_collection_rpnbfh": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "15442d64-de09-4561-a97d-ed447b37dd4d": {
+      "type": "recently-viewed-products",
+      "custom_css": [
+        ".product-card__badge-list {display: none;}",
+        ".h2 {font-size: 1.8rem;}",
+        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "products_count": 24,
+        "stack_products": false,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 5,
+        "subheading": "",
+        "title": "Recently viewed",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "9c2b3d09-e044-4b28-b85e-284bde0a8ea8": {
+      "type": "rich-text",
+      "blocks": {
+        "template--18008322441481__9c2b3d09-e044-4b28-b85e-284bde0a8ea8-subheading-1": {
+          "type": "subheading",
+          "disabled": true,
+          "settings": {
+            "text": ""
+          }
+        },
+        "template--18008322441481__9c2b3d09-e044-4b28-b85e-284bde0a8ea8-heading-1": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "text": "More about {{ collection.title }}",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "template--18008322441481__9c2b3d09-e044-4b28-b85e-284bde0a8ea8-richtext-1": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.vendorinformation.value.text | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--18008322441481__9c2b3d09-e044-4b28-b85e-284bde0a8ea8-subheading-1",
+        "template--18008322441481__9c2b3d09-e044-4b28-b85e-284bde0a8ea8-heading-1",
+        "template--18008322441481__9c2b3d09-e044-4b28-b85e-284bde0a8ea8-richtext-1"
+      ],
+      "settings": {
+        "full_width": false,
+        "content_width": "large",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    }
+  },
+  "order": [
+    "bf644847-ad20-4daf-8f7b-d7b8d9142228",
+    "banner",
+    "b99817b7-2923-401b-b3b0-29d2c4f22d34",
+    "9ebb5157-64b0-49ac-8c06-53c763e7a1b1",
+    "custom_liquid_hq8h3P",
+    "custom_liquid_WgteHT",
+    "6742eeb9-1b2f-4000-b068-f712dabdc880",
+    "9345f0ba-2ff4-4efe-ab9e-bd0ddd1eb153",
+    "main",
+    "custom_algolia_collection_rpnbfh",
+    "15442d64-de09-4561-a97d-ed447b37dd4d",
+    "9c2b3d09-e044-4b28-b85e-284bde0a8ea8"
+  ]
+}

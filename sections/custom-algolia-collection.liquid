@@ -1,0 +1,24 @@
+<div class="algolia-helper-classes" style="display: none;">
+  <div class="collection_id">{{ collection.id }}</div>
+  <div class="sidebar-menu-container"></div>
+  <div class="collection_handle">{{ collection.metafields.collection.handle }}</div>
+</div>
+<div class="shopify-section--main-collection">
+  <div class="container"></div>
+  <div class="algolia-pagination-container"></div>
+</div>
+<script src="{{ 'custom_algolia_init.js' | asset_url }}" defer></script>
+{% comment %} <script src="{{ 'custom_algolia_instant_search.js' | asset_url }}" defer></script> {% endcomment %}
+{% comment %} <script defer src="{{ 'custom_algolia_instant_search_new.js' | asset_url }}"></script> {% endcomment %}
+
+{% schema %}
+{
+  "name": "Algolia Collection",
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Algolia Collection"
+    }
+  ]
+}
+{% endschema %}

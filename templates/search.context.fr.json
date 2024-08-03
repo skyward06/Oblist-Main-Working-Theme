@@ -1,0 +1,20 @@
+{
+  "parent": "search.json",
+  "context": {
+    "market": "fr"
+  },
+  "sections": {
+    "8f627b8f-b86d-42ec-99d3-ac3552ddf945": {
+      "custom_css": [
+        ".h2 {font-size: 1.8rem;}",
+        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_products": false,
+        "show_progress_bar": false
+      },
+      "blocks": {}
+    }
+  }
+}

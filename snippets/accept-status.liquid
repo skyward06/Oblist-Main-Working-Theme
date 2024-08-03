@@ -1,0 +1,28 @@
+{%- case accept-status -%}
+  {%- comment -%} UI {%- endcomment -%}
+
+   {%- when 'made-to-order' -%}
+  <div class="product-accept-status tooltip">{{- 'product.general.deny_return' | t -}}
+   <span class="title-shipping-info tooltiptext">{{- 'product.general.info_made_to_order_product' | t -}}</span></div>
+  <div class="title-shipping-info" style="margin-top:12px;">{{- 'product.general.contact_us_reassurance' | t -}}</div>
+
+  {%- when 'out-of-stock' -%}
+  <span class="product-accept-status">{{- 'product.general.deny_return' | t -}}</span>
+ 
+  {%- when 'last-pieces' -%}
+   <div class="product-accept-status tooltip"> {{- 'product.general.accept_return' | t -}}
+ <span class="title-shipping-info tooltiptext">{{- 'product.general.responsability_buyers' | t -}}</span></div>
+
+  {%- when 'in-stock' -%}
+   <div class="product-accept-status tooltip"> {{- 'product.general.accept_return' | t -}}
+ <span class="title-shipping-info tooltiptext">{{- 'product.general.responsability_buyers' | t -}}</span></div>
+
+  {%- when '14-days' -%}
+  <span class="product-accept-status">{{- 'product.general.Number_days_return' | t -}}</span>
+
+  {%- when 'no-return' -%}
+  <div class="product-accept-status tooltip">{{- 'product.general.deny_return' | t -}}
+   <span class="title-shipping-info tooltiptext">{{- 'product.general.info_made_to_order_product' | t -}}</span></div>
+  <div class="title-shipping-info" style="margin-top:12px;">{{- 'product.general.contact_us_reassurance' | t -}}</div>
+  
+  {%- endcase -%}

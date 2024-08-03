@@ -1,0 +1,180 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+COLLECTION TOP BAR
+----------------------------------------------------------------------------------------------------------------------
+
+Show the top bar faceting visible on collection and search pages. It either shows facets or active filters based on
+the selected settings.
+
+********************************************
+Supported variables
+********************************************
+
+* results: either collection or search drop to extract the filters from
+* show_filters: if set to true, it shows the filters in their horizontal layout
+* show_active_filters: if set to true, show the active filters
+* show_sort_by: if set to true, show the sort by
+{%- endcomment -%}
+
+{%- assign selected_sort_by_value = results.sort_by | default: results.default_sort_by -%}
+{%- assign selected_sort_by = results.sort_options | where: 'value', selected_sort_by_value | first -%}
+
+<div class="collection__top-bar">
+  {%- if show_active_filters -%}
+    {%- if section.settings.filter_layout == 'drawer' -%}
+      <button class="text-with-icon group justify-self-start" aria-controls="facets-drawer" aria-expanded="false">
+        {%- render 'icon' with 'filter', class: 'icon-subdued' -%}
+        <span class="reversed-link">{{- 'collection.faceting.filters' | t -}}</span>
+      </button>
+    {%- elsif section.settings.filter_layout == 'sidebar' -%}
+      <div class="text-with-icon">
+        {%- render 'icon' with 'filter', class: 'icon-subdued' -%} {{- 'collection.faceting.filters' | t -}}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {% comment %}
+  <div class="hide_filter">
+    <svg width="15px" height="13px" viewBox="0 0 15 13" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="PAGES-WEBSITE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Large-Copy-10" transform="translate(-153.000000, -389.000000)" fill="#323232" fill-rule="nonzero">
+            <g id="Path" transform="translate(153.000000, 389.000000)">
+                <path d="M0.844883709,0.815914522 C1.97139532,-0.271971507 3.79783899,-0.271971507 4.92435061,0.815914522 C6.05086221,1.90380055 6.05086221,3.66761952 4.92435061,4.75550555 C3.79783899,5.84339158 1.97139532,5.84339158 0.844883709,4.75550555 C-0.281627903,3.66761952 -0.281627903,1.90380055 0.844883709,0.815914522 Z M4.00913292,1.51502592 C3.32913498,0.952582182 2.30449727,0.982184484 1.66077719,1.60383283 C0.984871112,2.25656359 0.984871112,3.31485648 1.66077719,3.96758724 C2.33668328,4.62031801 3.43255104,4.62031801 4.10845712,3.96758724 C4.7521772,3.3459389 4.78283053,2.35643375 4.20041713,1.69975143 L4.10845712,1.60383283 L4.00913292,1.51502592 Z" id="Shape"></path>
+                <path d="M13.6538617,2.22856766 L13.6538617,3.34285241 L5.19231242,3.34285241 C4.87368619,3.34285241 4.6153886,3.09341128 4.6153886,2.78571003 C4.6153886,2.50365057 4.83243033,2.27054577 5.11402728,2.23365371 L5.19231242,2.22856766 L13.6538617,2.22856766 Z"></path>
+                <path d="M10.0756494,8.24449446 C11.202161,7.1566084 13.0286046,7.1566084 14.1551163,8.24449446 C15.2816279,9.33238047 15.2816279,11.0961994 14.1551163,12.1840855 C13.0286046,13.2719715 11.202161,13.2719715 10.0756494,12.1840855 C8.94913774,11.0961994 8.94913774,9.33238047 10.0756494,8.24449446 Z M13.2398986,8.94360585 C12.5599007,8.38116208 11.535263,8.41076439 10.8915428,9.03241271 C10.2156368,9.68514348 10.2156368,10.7434364 10.8915428,11.3961672 C11.5674489,12.0488979 12.6633167,12.0488979 13.3392228,11.3961672 C13.9829429,10.7745188 14.0135962,9.78501363 13.4311828,9.12833131 L13.3392228,9.03241271 L13.2398986,8.94360585 Z" id="Shape"></path>
+                <path d="M9.80770291,9.65713274 C10.1263292,9.65713274 10.3846267,9.90657385 10.3846267,10.2142751 C10.3846267,10.4963345 10.1675851,10.7294393 9.88598809,10.7663314 L9.80770291,10.7714175 L1.34615365,10.7714175 L1.34615365,9.65713274 L9.80770291,9.65713274 Z"></path>
+            </g>
+        </g>
+    </g>
+</svg>
+     <span class="filter_text">{{ 'collection.general.hide_filter' | t }}</span>
+  </div>
+{% endcomment %}
+  
+  {%- if show_active_filters or show_sort_by -%}
+    <div class="facets-summary">
+      {%- if show_active_filters -%}
+        {%- if section.settings.filter_layout != 'horizontal' -%}
+          {%- render 'active-facets', results: results -%}
+        {%- else -%}
+          {%- comment -%}The horizontal filtering show in a completely different way and have many exception, so the code end up pretty complex{%- endcomment -%}
+
+          {%- capture id_prefix -%}facets-{{ 'now' | date: '%N' }}{%- endcapture -%}
+          {%- assign availability_filter = results.filters | where: 'param_name', 'filter.v.availability' | first -%}
+
+          <form is="facet-form" update-on-change section-id="{{ section.id }}" method="GET" action="{{ request.path }}" class="contents">
+            {%- if request.page_type == 'search' -%}
+              <input type="hidden" name="q" value="{{ results.terms | escape }}">
+              <input type="hidden" name="type" value="product">
+              <input type="hidden" name="options[prefix]" value="last">
+              <input type="hidden" name="options[unavailable_products]" value="last">
+            {%- endif -%}
+
+            {%- if availability_filter -%}
+              <div class="availability-facet">
+                <label for="{{ id_prefix }}-{{ availability_filter.param_name }}" class="bold">{{- 'collection.faceting.availability_label' | t -}}</label>
+                <input id="{{ id_prefix }}-{{ availability_filter.param_name }}" type="checkbox" class="switch" name="{{ availability_filter.param_name }}" value="1" {% if availability_filter.active_values.size > 0 %}checked{% endif %}>
+              </div>
+            {%- endif -%}
+
+            <div class="facets-horizontal">
+              {%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+              {%- for filter in results.filters -%}
+                {%- if filter.param_name == 'filter.v.availability' -%}
+                  {%- continue -%}
+                {%- endif -%}
+
+                {%- assign downcase_label = filter.label | downcase -%}
+
+                {%- if section.settings.show_empty_filter_values == false -%}
+                  {%- assign empty_filter_values = filter.values | where: 'count', 0 | where: 'active', false -%}
+
+                  {%- if empty_filter_values.size == filter.values.size -%}
+                    {%- continue -%}
+                  {%- endif -%}
+                {%- endif -%}
+
+                <button type="button" class="text-with-icon group" aria-controls="filter-dialog-{{ filter.param_name }}" aria-expanded="false">
+                  <span class="bold">{{ filter.label }}</span>
+                  <span class="circle-chevron group-expanded:rotate">{%- render 'icon' with 'chevron-bottom-small', direction_aware: true -%}</span>
+                </button>
+
+                <facet-dialog id="filter-dialog-{{ filter.param_name }}" class="facet-dialog shadow">
+                  {%- case filter.type -%}
+                    {%- when 'list' or 'boolean' -%}
+                      {%- if section.settings.show_color_swatch and color_label_list contains downcase_label -%}
+                        <div class="color-list h-stack wrap justify-center gap-4">
+                          {%- for filter_value in filter.values -%}
+                            {%- assign disabled = false -%}
+
+                            {%- if filter_value.count == 0 and filter_value.active == false -%}
+                              {% if section.settings.show_empty_filter_values == false %}
+                                {%- continue -%}
+                              {%- else -%}
+                                {%- assign disabled = true -%}
+                              {%- endif -%}
+                            {%- endif -%}
+
+                            {% render 'swatch' with 'color', allow_multiple: true, selected: filter_value.active, value: filter_value.label, name: filter_value.param_name, disabled: disabled, show_tooltip: true %}
+                          {%- endfor -%}
+                        </div>
+                      {%- else -%}
+                        <div class="h-stack gap-2 justify-center wrap">
+                          {%- for filter_value in filter.values -%}
+                            {%- assign disabled = false -%}
+
+                            {%- if filter_value.count == 0 and filter_value.active == false -%}
+                              {% if section.settings.show_empty_filter_values == false %}
+                                {%- continue -%}
+                              {%- else -%}
+                                {%- assign disabled = true -%}
+                              {%- endif -%}
+                            {%- endif -%}
+
+                            {%- capture checkbox_id -%}checkbox-{{ 'now' | date: '%N' }}{%- endcapture -%}
+                            <input id="{{ checkbox_id }}" class="sr-only" type="checkbox" name="{{ filter_value.param_name }}" value="{{ filter_value.value }}" {% if filter_value.active %}checked{% endif %} {% if disabled %}disabled{% endif %}>
+                            <label for="{{ checkbox_id }}" class="facet-dialog-option">{{ filter_value.label }} {% if section.settings.show_filter_values_count %}({{ filter_value.count }}){% endif %}</label>
+                          {%- endfor -%}
+                        </div>
+                      {%- endif -%}
+
+                    {%- when 'price_range' -%}
+                      {%- render 'price-range', filter: filter, layout: 'inline' -%}
+                  {%- endcase -%}
+                </facet-dialog>
+              {%- endfor -%}
+            </div>
+          </form>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if show_sort_by -%}
+        {%- capture sort_by_popover_id -%}popover-{{ 'now' | date: '%N' }}{%- endcapture -%}
+
+        <facet-sort-by class="sort-by-facet">
+          <span class="bold">{{ 'collection.faceting.sort_by' | t }}:</span>
+
+          <button type="button" class="text-with-icon group" aria-controls="{{ sort_by_popover_id }}" aria-expanded="false">
+            <span id="{{ sort_by_popover_id }}-value" class="reversed-link">{{- selected_sort_by.name -}}</span>
+            <span class="circle-chevron group-hover:colors group-expanded:rotate">{%- render 'icon' with 'chevron-bottom-small', direction_aware: true -%}</span>
+          </button>
+
+          <x-popover id="{{ sort_by_popover_id }}" class="popover" close-on-listbox-select anchor-horizontal="end" anchor-vertical="end">
+            <x-listbox class="popover-listbox" aria-owns="{{ sort_by_popover_id }}-value">
+              {%- for sort_option in results.sort_options -%}
+                <button type="button" class="popover-listbox__option group" role="option" value="{{ sort_option.value }}" {% if sort_option.value == selected_sort_by_value %}aria-selected="true"{% endif %}>
+                  <span class="reversed-link">{{ sort_option.name }}</span>
+                </button>
+              {%- endfor -%}
+            </x-listbox>
+          </x-popover>
+        </facet-sort-by>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if show_active_filters and section.settings.filter_layout == 'horizontal' -%}
+    {%- render 'active-facets', results: results -%}
+  {%- endif -%}
+</div>

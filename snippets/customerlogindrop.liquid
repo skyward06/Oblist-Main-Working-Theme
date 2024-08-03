@@ -1,0 +1,690 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+ {{ 'stomerlogin.css' | asset_url | stylesheet_tag}}
+<style>
+
+</style>
+<div class="loader"><span><svg viewBox="0 0 32 32"><path d="M16 32c-4.274 0-8.292-1.664-11.314-4.686s-4.686-7.040-4.686-11.314c0-3.026 0.849-5.973 2.456-8.522 1.563-2.478 3.771-4.48 6.386-5.791l1.344 2.682c-2.126 1.065-3.922 2.693-5.192 4.708-1.305 2.069-1.994 4.462-1.994 6.922 0 7.168 5.832 13 13 13s13-5.832 13-13c0-2.459-0.69-4.853-1.994-6.922-1.271-2.015-3.066-3.643-5.192-4.708l1.344-2.682c2.615 1.31 4.824 3.313 6.386 5.791 1.607 2.549 2.456 5.495 2.456 8.522 0 4.274-1.664 8.292-4.686 11.314s-7.040 4.686-11.314 4.686z"></path></svg></span></div>
+
+<!-- forget recover popup -->
+<div class="vcAuthModal recovery_email hidden">
+    <div class="vcAuthModal__overlay"></div>
+    <div aria-modal="true" class="vcAuthModal__wrapper" tabindex="-1" role="dialog">
+        <div class="vcAuthModal__modal vcAuthModal__modal--compact">
+            <div class="authentication"><button onclick="login_popup()" type="button" class="authentication__backBtn" data-cy="back_button"><svg class="vc-icon" id="ios-arrow-left-16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="10.1,2.1 4.3,8 10.1,13.9 10.9,13.1 5.7,8 10.9,2.9 10.1,2.1 	"></polygon></g></svg><span>Back Login</span></button>
+                <button
+                    type="button" onclick="drop_close()" class="authentication__closeBtn" data-cy="close_button"><span class="visuallyhidden">Close</span><span class="authentication__closeBtn__icon"><svg class="vc-icon" id="cross-x-thick" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="19.9,3.4 11.3,12 19.9,20.6 20.6,19.9 12.7,12 20.6,4.1 19.9,3.4 	"></polygon><polygon fill="currentColor" points="3.4,4.1 11.3,12 3.4,19.9 4.1,20.6 12.7,12 4.1,3.4 3.4,4.1 	"></polygon></g></svg></span></button>
+                    <div
+                        class="registerScreen">
+                        <span class="authentication__title">Recovery</span>
+                        <form id="recovery_form">
+                          <input type="hidden" name="form_type" value="recover_customer_password">
+                          <input type="hidden" name="utf8" value="✓">
+                            <div class="formUnit authForm__unit "><label for="recoveryEmail" class="formUnit__label">Email</label>
+                                <div class="formUnit__field"><input onkeyup="recovery_function()" id="recoveryEmail_sign_in" data-testid="user_recovery_email" placeholder="Email" type="email" class="formUnit__field__input" name="customer[email]">
+                                    <div class="formUnit__field__icons"></div>
+                                </div>
+                            </div>
+                            <div class="registerScreen__termsContainer">                   
+                            </div><button disabled style="background:black;" type="submit" id="recovery_submit_btn" data-testid="recovery_submit_btn" class="vc-btn vc-btn--primary vc-btn--large vc-btn--full authForm__btn">Recovery</button>
+                    </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<!-- forget recover  popup-->
+<!-- sign in popup  -->
+<div class="vcAuthModal sign_in_model hidden">
+    <div class="vcAuthModal__overlay"></div>
+    <div aria-modal="true" class="vcAuthModal__wrapper" tabindex="-1" role="dialog">
+        <div class="vcAuthModal__modal vcAuthModal__modal--compact">
+            <div class="authentication"><button onclick="registeremail_drop()" type="button" class="authentication__backBtn" data-cy="back_button"><svg class="vc-icon" id="ios-arrow-left-16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="10.1,2.1 4.3,8 10.1,13.9 10.9,13.1 5.7,8 10.9,2.9 10.1,2.1 	"></polygon></g></svg><span>Back</span></button>
+                <button
+                    type="button" onclick="drop_close()" class="authentication__closeBtn" data-cy="close_button"><span class="visuallyhidden">Close</span><span class="authentication__closeBtn__icon"><svg class="vc-icon" id="cross-x-thick" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="19.9,3.4 11.3,12 19.9,20.6 20.6,19.9 12.7,12 20.6,4.1 19.9,3.4 	"></polygon><polygon fill="currentColor" points="3.4,4.1 11.3,12 3.4,19.9 4.1,20.6 12.7,12 4.1,3.4 3.4,4.1 	"></polygon></g></svg></span></button>
+                    <div
+                        class="registerScreen">
+                        <span class="authentication__title">Sign In</span>
+                        <form id="sign_in_form">
+                           <input type="hidden" name="form_type" value="customer_login" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="checkout_url" value="/account">
+                            <div class="formUnit authForm__unit "><label for="registerEmail" class="formUnit__label">Email</label>
+                                <div class="formUnit__field"><input id="registerEmail_sign_in" data-testid="user_register_email" placeholder="Email" type="email" class="formUnit__field__input" name="customer[email]">
+                                    <div class="formUnit__field__icons"></div>
+                                </div>
+                            </div>
+                            <div class="formUnit authForm__unit "><label for="registerPassword" class="formUnit__label">Password</label>
+                                <div class="formUnit__field"><input id="registerPassword_sign_in" data-testid="user_password" placeholder="Password" type="password" class="formUnit__field__input" name="customer[password]">
+                                    <div class="formUnit__field__icons"></div>
+                                </div>
+                            </div>
+                          <a onclick="recovery_email()">Forgot your password?</a>
+                            <div class="registerScreen__termsContainer">                   
+                            </div>
+                          <button disabled style="background:black;" type="submit" id="register_submit_btn" data-testid="register_submit_btn" class="vc-btn vc-btn--primary vc-btn--large vc-btn--full authForm__btn">Sign In</button>
+                    </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<!-- sign in popup  -->
+<!-- sign google in form  -->
+<div class="vcAuthModal goggle_sign_in_model hidden">
+    <div class="vcAuthModal__overlay"></div>
+    <div aria-modal="true" class="vcAuthModal__wrapper" tabindex="-1" role="dialog">
+        <div class="vcAuthModal__modal vcAuthModal__modal--compact">
+            <div class="authentication"><button onclick="registeremail_drop()" type="button" class="authentication__backBtn" data-cy="back_button"><svg class="vc-icon" id="ios-arrow-left-16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="10.1,2.1 4.3,8 10.1,13.9 10.9,13.1 5.7,8 10.9,2.9 10.1,2.1 	"></polygon></g></svg><span>Back</span></button>
+                <button
+                    type="button" onclick="drop_close()" class="authentication__closeBtn" data-cy="close_button"><span class="visuallyhidden">Close</span><span class="authentication__closeBtn__icon"><svg class="vc-icon" id="cross-x-thick" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="19.9,3.4 11.3,12 19.9,20.6 20.6,19.9 12.7,12 20.6,4.1 19.9,3.4 	"></polygon><polygon fill="currentColor" points="3.4,4.1 11.3,12 3.4,19.9 4.1,20.6 12.7,12 4.1,3.4 3.4,4.1 	"></polygon></g></svg></span></button>
+                    <div
+                        class="registerScreen">
+                        <span class="authentication__title">Click the Continue Button </span>
+                       <form id="google_sign_in_form">
+                           <input type="hidden" name="form_type" value="customer_login" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="checkout_url" value="/account">
+                           <input style="display:none;" id="google_register_add_email"  type="email" name="customer[email]">
+                           <input style="display:none;" id="google_register_add_password" type="password" name="customer[password]">       
+      
+                        <button id="register_submit_btn_google" type="submit" class="socialBlock__btn" data-testid="loginRegisterScreen__socialButton_google">
+                                <div class="socialBlock__btn__box vc-btn vc-btn--secondary vc-btn--large vc-btn--full">
+                                  <span class="vc-btn__social-connect__icon">
+                                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.5002 10.73C20.5002 10.0502 20.444 9.36682 20.324 8.69809H10.7017V12.5488H16.2119C15.9833 13.7907 15.2486 14.8893 14.1727 15.5874V18.086H17.4602C19.3906 16.3444 20.5002 13.7723 20.5002 10.73Z" fill="#4285F4"></path><path d="M10.7013 20.5C13.4526 20.5 15.7729 19.6145 17.4635 18.086L14.1761 15.5874C13.2615 16.1974 12.0807 16.5428 10.705 16.5428C8.04359 16.5428 5.787 14.7828 4.97733 12.4165H1.58496V14.9922C3.31676 18.3689 6.84407 20.5 10.7013 20.5Z" fill="#34A853"></path><path d="M4.97381 12.4165C4.54648 11.1746 4.54648 9.82978 4.97381 8.58786V6.01216H1.58518C0.138272 8.83771 0.138272 12.1666 1.58518 14.9922L4.97381 12.4165Z" fill="#FBBC04"></path><path d="M10.7013 4.45792C12.1557 4.43587 13.5613 4.97232 14.6147 5.95704L17.5272 3.10209C15.683 1.40456 13.2352 0.471279 10.7013 0.500674C6.84407 0.500674 3.31676 2.63178 1.58496 6.01215L4.97358 8.58785C5.77951 6.21792 8.03984 4.45792 10.7013 4.45792Z" fill="#EA4335"></path></svg>
+                                  </span>
+                                  <span class="vc-btn__social-connect__text">
+                                      Continue Google
+                                    </span>
+                                </div>
+                        </button>
+                        </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<!-- sign in google form -->
+<div class="vcAuthModal secondstep hidden" style="display:none;">
+    <div class="vcAuthModal__overlay"></div>
+    <div aria-modal="true" class="vcAuthModal__wrapper" tabindex="-1" role="dialog">
+        <div class="vcAuthModal__modal vcAuthModal__modal--compact">
+            <div class="authentication">
+              <button onclick="registeremail_drop()" type="button" class="authentication__backBtn" data-cy="back_button"><svg class="vc-icon" id="ios-arrow-left-16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="10.1,2.1 4.3,8 10.1,13.9 10.9,13.1 5.7,8 10.9,2.9 10.1,2.1 	"></polygon></g></svg><span>Back</span></button>
+                <button
+                    type="button" onclick="drop_close()" class="authentication__closeBtn" data-cy="close_button"><span class="visuallyhidden">Close</span><span class="authentication__closeBtn__icon"><svg class="vc-icon" id="cross-x-thick" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="19.9,3.4 11.3,12 19.9,20.6 20.6,19.9 12.7,12 20.6,4.1 19.9,3.4 	"></polygon><polygon fill="currentColor" points="3.4,4.1 11.3,12 3.4,19.9 4.1,20.6 12.7,12 4.1,3.4 3.4,4.1 	"></polygon></g></svg></span></button>
+                    <div
+                        class="registerScreen">
+                        <span class="authentication__title">Sign up</span>
+                        <form id="registerScreen__form">
+                            <input type="hidden" name="form_type" value="create_customer" />
+                            <input type="hidden" name="utf8" value="✓" /><input type="hidden" name="return_to" value="/account" />
+                            <div class="formUnit authForm__unit "><label for="registerEmail" class="formUnit__label">Email</label>
+                                <div class="formUnit__field"><input id="registerEmail" data-testid="user_register_email" type="email" placeholder="Email" class="formUnit__field__input" name="customer[email]" disabled="">
+                                    <div class="formUnit__field__icons"></div>
+                                </div>
+                            </div>
+                            <div class="formUnit authForm__unit "><label for="registerPassword" class="formUnit__label">Password</label>
+                                <div class="formUnit__field"><input id="registerPassword" data-testid="user_password" type="password" placeholder="Password" class="formUnit__field__input" name="customer[password]">
+                                    <div class="formUnit__field__icons"></div>
+                                </div>
+                            </div>
+                            <div class="formUnit authForm__unit authForm__unit--m24 "><label for="registerFirstname" class="formUnit__label">Firstname</label>
+                                <div class="formUnit__field"><input placeholder="First Name" id="registerFirstname" data-testid="registerFirstname" type="text" class="formUnit__field__input" name="customer[first_name]">
+                                    <div class="formUnit__field__icons"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <fieldset class="checkboxField newsletterOptin newWording"><input type="checkbox" id="userOptin" name="newsletter" class="checkboxField__checkbox" aria-checked="true" autocomplete="off"><label for="userOptin" class="checkboxField__label "><span class="checkboxField__label__box"><svg class="vc-icon" id="tick-small-default" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5.5,12.2l4.7,4.1l7.9-9"></path></svg></span><span>Yes, I want to be notified about exclusive offers and personalized recommendations by email. I can opt-out at any time.</span></label></fieldset>
+                            </div>
+                            <div class="registerScreen__termsContainer">
+                                <div class="registerScreen__terms">By signing up, I accept The Oblist's <a href="https://oblist.com/pages/terms-conditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>&nbsp;and <a href="https://oblist.com/pages/privacy/"
+                                        target="_blank" rel="noopener noreferrer">Privacy Policy.</a>&nbsp; </div>
+                                <div class="accordion   registerScreen__terms registerScreen__terms--accordion">
+                                    <div class="accordion__title"><span></span> <button id="button-welcomeTerms" type="button" class="accordion__title__btn" aria-expanded="false" aria-controls="content-welcomeTerms"><span>We protect your data</span><i class="accordion__title__btn__icon"><svg class="vc-icon" id="ios-arrow-left-16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="10.1,2.1 4.3,8 10.1,13.9 10.9,13.1 5.7,8 10.9,2.9 10.1,2.1 	"></polygon></g></svg></i></button></div>
+                                    <p
+                                        id="content-welcomeTerms" class="accordion__content" aria-labelledby="button-welcomeTerms">The personal data collected on this form will allow The Oblist, 10 Rue de penthièvre, France ("we") to create your The Oblist account. We will use your data for the following purposes:
+                                        Managing your account, Providing the services you request, Applying our terms and conditions, Managing your requests, Conducting analyses and statistics, Complying with our legal obligations. If you consent and
+                                        depending on your activity on the platform, we will send you commercial communications (offers and new products, information about products that may be of interest to you, etc.). In accordance with the regulations,
+                                        we have defined retention periods for your data. You have the right to access, object to, rectify, and delete your data, as well as the right to define posthumous directives. You also have the right to portability
+                                        of your data and the right to limit the processing in certain cases.</p>
+                                </div>
+                            </div>
+                          <button disabled style="background:black;" type="submit" id="register_submit_btn" data-testid="register_submit_btn" class="vc-btn vc-btn--primary vc-btn--large vc-btn--full authForm__btn">Sign up</button>
+                    </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<!-- first form start  -->
+<div class="vcAuthModal firststep hidden">
+    <div class="vcAuthModal__overlay"></div>
+    <div aria-modal="true" class="vcAuthModal__wrapper" tabindex="-1" role="dialog">
+        <div class="vcAuthModal__modal vcAuthModal__modal--compact">
+            <div class="authentication"><button onclick="drop_close()" type="button" class="authentication__closeBtn" data-cy="close_button"><span class="visuallyhidden">Close</span><span class="authentication__closeBtn__icon"><svg class="vc-icon" id="cross-x-thick" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="19.9,3.4 11.3,12 19.9,20.6 20.6,19.9 12.7,12 20.6,4.1 19.9,3.4 	"></polygon><polygon fill="currentColor" points="3.4,4.1 11.3,12 3.4,19.9 4.1,20.6 12.7,12 4.1,3.4 3.4,4.1 	"></polygon></g></svg></span></button>
+                <div
+                    class="welcome">
+                    <span class="authentication__title authentication__title--subtitled">Welcome to The Oblist</span>
+                    <p class="authentication__subtitle">Sign up or log in to continue</p>
+                  <did class="error_drop_app"></did>
+                    <section class="welcome__banner">
+                        <div class="accordion   ">
+                            <div class="accordion__title">
+                              <ul>
+                                <li>
+                                 <div class="terms_main"> <b>15% off</b>&nbsp;your first order over 300€. 
+                                  <div class="terms">Terms 
+                                    <svg class="vc-icon" id="ios-arrow-left-16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="10.1,2.1 4.3,8 10.1,13.9 10.9,13.1 5.7,8 10.9,2.9 10.1,2.1 	"></polygon></g></svg>
+                                  </div>
+                                 </div>
+                                  <div class="terms_content">Non-refundable. Max. discount 45€. Valid once per customer on first orders. Cannot be used in conjunction with any other voucher.</div>
+                                </li>
+                                <li>
+                                <b> No commissions, no fees</b> for buyers
+                                </li>
+                                <li>
+                                <b>Create unlimited wishlists</b>  
+                                </li>
+                                <li>
+                                  <b>Exclusive curation</b> access
+                                </li>
+                              </ul>
+                              
+                              <!-- <button id="button-welcomeOffer" type="button" class="accordion__title__btn" aria-expanded="false" aria-controls="content-welcomeOffer"><span>Terms</span><i class="accordion__title__btn__icon"><svg class="vc-icon" id="ios-arrow-left-16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="10.1,2.1 4.3,8 10.1,13.9 10.9,13.1 5.7,8 10.9,2.9 10.1,2.1 	"></polygon></g></svg></i></button> -->
+                            </div>
+                            <p
+                                id="content-welcomeOffer" class="accordion__content" aria-labelledby="button-welcomeOffer">Non-refundable. Max. discount $50. Valid once per customer on first orders on app only. Cannot be used in conjunction with any other voucher.</p>
+                        </div>
+                    </section>
+                    <section class="welcome__content">
+                        <div class="welcome__content__socials">
+                            <div class="SocialBlock ">
+                              <a href="https://login.oblist.com/auth/google"> <button type="button" class="socialBlock__btn" data-testid="loginRegisterScreen__socialButton_google">
+                                <div class="socialBlock__btn__box vc-btn vc-btn--secondary vc-btn--large vc-btn--full">
+                                  <span class="vc-btn__social-connect__icon">
+                                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.5002 10.73C20.5002 10.0502 20.444 9.36682 20.324 8.69809H10.7017V12.5488H16.2119C15.9833 13.7907 15.2486 14.8893 14.1727 15.5874V18.086H17.4602C19.3906 16.3444 20.5002 13.7723 20.5002 10.73Z" fill="#4285F4"></path><path d="M10.7013 20.5C13.4526 20.5 15.7729 19.6145 17.4635 18.086L14.1761 15.5874C13.2615 16.1974 12.0807 16.5428 10.705 16.5428C8.04359 16.5428 5.787 14.7828 4.97733 12.4165H1.58496V14.9922C3.31676 18.3689 6.84407 20.5 10.7013 20.5Z" fill="#34A853"></path><path d="M4.97381 12.4165C4.54648 11.1746 4.54648 9.82978 4.97381 8.58786V6.01216H1.58518C0.138272 8.83771 0.138272 12.1666 1.58518 14.9922L4.97381 12.4165Z" fill="#FBBC04"></path><path d="M10.7013 4.45792C12.1557 4.43587 13.5613 4.97232 14.6147 5.95704L17.5272 3.10209C15.683 1.40456 13.2352 0.471279 10.7013 0.500674C6.84407 0.500674 3.31676 2.63178 1.58496 6.01215L4.97358 8.58785C5.77951 6.21792 8.03984 4.45792 10.7013 4.45792Z" fill="#EA4335"></path></svg>
+                                  </span>
+                                  <span class="vc-btn__social-connect__text">
+                                      Continue with Google
+                                    </span>
+                                </div>
+                              </button>
+                              </a>
+                             <!-- <a href="https://login.oblist.com/auth/facebook">  <button
+                                    type="button" class="socialBlock__btn" data-testid="loginRegisterScreen__socialButton_facebook">
+                                    <div class="socialBlock__btn__box vc-btn vc-btn--secondary vc-btn--large vc-btn--full"><span class="vc-btn__social-connect__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M-1 -0.5V20.5H8.68293V13.1607H6.3159V10.1646H8.68293V7.64839C8.68293 5.81843 10.1025 4.33497 11.8537 4.33497H14.3282V7.02915H12.5575C12.0011 7.02915 11.55 7.50055 11.55 8.08202V10.1646H14.2837L13.9059 13.1607H11.55V20.5H21V-0.5H-1Z" fill="#1A77F2"></path></svg></span>
+                                        <span
+                                            class="vc-btn__social-connect__text"> Continue with Facebook</span>
+                                    </div>
+                                    </button>
+                                </a>  -->
+                            </div>
+                              
+                        </div>
+                               
+                        <div class="authentication__separation"><span>or</span></div>
+                        <!-- <form class="welcome__content__form false"> -->
+                            <div class="formUnit authForm__unit authForm__unit--m24 "><label for="welcomeEmail" class="formUnit__label">Email</label>
+                                <div class="formUnit__field"><input onkeyup="welcome_email()" id="welcomeEmail" data-testid="welcome_email" type="email" class="formUnit__field__input" name="email" placeholder="Email">
+                                    <div class="formUnit__field__icons"></div>
+                                </div>
+                            </div><button style="background:black;" onclick="modelcustomer()" type="submit" data-testid="welcome_continue_btn" id="welcome_continue_btn" class="vc-btn vc-btn--primary vc-btn--large vc-btn--full authForm__btn" disabled="">Continue</button>
+                    <!-- </form> -->
+                    </section>
+                    <section>
+                        <div class="accordion   welcome__terms">
+                            <div class="accordion__title"><span></span> <button id="button-welcomeTerms" type="button" class="accordion__title__btn privacy_text" aria-expanded="false" aria-controls="content-welcomeTerms"><span>Overview of our Privacy Policy</span><i class="accordion__title__btn__icon"><svg class="vc-icon" id="ios-arrow-left-16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g><polygon fill="currentColor" points="10.1,2.1 4.3,8 10.1,13.9 10.9,13.1 5.7,8 10.9,2.9 10.1,2.1 	"></polygon></g></svg></i></button></div>
+                            <p
+                                id="content-welcomeTerms" class="accordion__content" aria-labelledby="button-welcomeTerms">The personal data collected on this form will allow The Oblist SAS, 10 rue de Penthièvre 75009 Paris ("we") to create your The Oblist account. We will use your data for the following purposes: Managing
+                                your account, Providing the services you request, Applying our terms and conditions, Managing your requests, Conducting analyses and statistics, Complying with our legal obligations. If you consent and depending on your
+                                activity on the platform, we will send you commercial communications (offers and new products, information about products that may be of interest to you, etc.). In accordance with the regulations, we have defined retention
+                                periods for your data. You have the right to access, object to, rectify, and delete your data, as well as the right to define posthumous directives. You also have the right to portability of your data and the right to limit
+                                the processing in certain cases.</p>
+                        </div>
+                    </section>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<script>
+    <!-- .....droplogicx nkd 25 april.......... -->
+  {% if customer %}
+  {% else %}
+  {% if template == 'product' %}
+  {% endif %}
+    let url="";
+    $(document).ready(function(){
+    $(document).on('click','#ais-custom-container product-card a',function (e) {
+    e.preventDefault();
+    url = $(this).attr('href');
+        drop_open();
+  })
+      
+    })
+  {% endif %}
+   <!-- .....droplogicx nkd 25 april.......... -->
+  function modelcustomer(){
+ 
+    var welcomeEmail = document.querySelector('#welcomeEmail').value;
+    var element = document.querySelector(".loader");
+    jQuery('.loader').addClass('__showloader');
+    var data = {email:welcomeEmail};
+    // ajax request call the server 
+     $.ajax({
+      type: 'GET',
+      url: 'https://login.oblist.com/checkcustomer',
+      data:data ,
+      success: function(response) {
+         
+         
+        // Handle successful response, e.g., show success message, redirect, etc.
+        console.log(response);
+            if(response.status == 202){
+              window.location.href='https://login.oblist.com/auth/google';
+              element.classList.remove("__showloader");
+              return console.log('google login');
+              
+            }
+              else if(response.status == 404){
+        document.querySelector('.firststep').style.display = 'none';
+         document.querySelector('.secondstep').style.display = 'block';
+                element.classList.remove("__showloader");
+                // return 'true';
+              }else{
+               sign_in_model_open();
+                
+              document.querySelector('#registerEmail_sign_in').value = welcomeEmail;
+              // document.querySelector('#registerEmail_sign_in').disabled = true;
+              }   
+      },
+      error: function(xhr, status, error) {
+        // Handle error, e.g., show error message, log error, etc.
+        console.error('Error creating account:', error);
+         element.classList.remove("__showloader");
+        // return 
+        // document.querySelector('#registerEmail').disabled = true;
+      }
+    });
+    // ajax request call the server 
+    var registerEmail = document.querySelector('#registerEmail').value = welcomeEmail;
+    console.log(welcomeEmail);
+  }
+  function registeremail_drop(){
+        document.querySelector('.firststep').style.display = 'block';
+        document.querySelector('.secondstep').style.display = 'none';
+    var welcomeEmail = document.querySelector('#welcomeEmail').value;
+    var registerEmail = document.querySelector('#registerEmail').value = welcomeEmail;
+    console.log(welcomeEmail);
+  }
+ function welcome_email(){
+   var welcomeEmail = document.querySelector('#welcomeEmail').value;
+   console.log(welcomeEmail)
+     const email_drop = welcomeEmail.trim();
+    const emailPattern_drop = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+  if (emailPattern_drop.test(email_drop)) {
+ document.getElementById("welcome_continue_btn").disabled = false;
+  } else {
+document.getElementById("welcome_continue_btn").disabled = true;
+  }
+   
+ }
+// Get the input field
+var input_welcome = document.getElementById("welcomeEmail");
+
+// Execute a function when the user presses a key on the keyboard
+input_welcome?.addEventListener("keypress", function(event) {
+  // If the user presses the "Enter" key on the keyboard
+  if (event.key === "Enter") {
+    // Cancel the default action, if needed
+    event.preventDefault();
+    if(document.getElementById("welcome_continue_btn").disabled == false){
+         document.getElementById("welcome_continue_btn").click();
+    }
+ 
+  }
+});
+  
+  function drop_model_open(){
+     document.querySelector('.firststep').style.display = 'block';
+  }
+  function sign_in_model_open(){
+      document.querySelector('.firststep').style.display = 'none';
+      document.querySelector('.secondstep').style.display = 'none';
+      document.querySelector('.recovery_email').style.display = 'none';
+      document.querySelector('.sign_in_model').style.display = 'block';
+  }
+       var currentTime = new Date().getTime();
+function drop_close(){
+      document.querySelector('.firststep').style.display = 'none';
+      document.querySelector('.secondstep').style.display = 'none';
+      document.querySelector('.sign_in_model').style.display = 'none';
+      document.querySelector('.recovery_email').style.display = 'none';
+      document.querySelector('.goggle_sign_in_model').style.display = 'none';
+      localStorage.setItem('lastPopupTime', currentTime);
+      console.log(url);
+      // if(url = "" || )
+      window.location.href=url;
+}
+   <!-- .....droplogicx nkd 25 april.......... -->
+function drop_open(){
+    var lastPopupTime = localStorage.getItem('lastPopupTime');
+    if (!lastPopupTime || (currentTime - lastPopupTime) > 24 * 60 * 60 * 1000) {
+        // Show the popup
+        // Save the current time in local storage
+        document.querySelector('.firststep').style.display = 'block';
+        document.querySelectorAll('.vcAuthModal').forEach(function(element) {
+          element.classList.remove('hidden');
+        });
+    }else{
+      window.location.href=url;
+    }
+}
+   <!-- .....droplogicx nkd 25 april.......... -->
+function recovery_email(){
+      document.querySelector('.firststep').style.display = 'none';
+      document.querySelector('.secondstep').style.display = 'none';
+      document.querySelector('.sign_in_model').style.display = 'none';
+      document.querySelector('.recovery_email').style.display = 'block';
+  }
+function login_popup(){
+      document.querySelector('.firststep').style.display = 'none';
+      document.querySelector('.secondstep').style.display = 'none';
+      document.querySelector('.sign_in_model').style.display = 'block';
+      document.querySelector('.recovery_email').style.display = 'none';
+  }
+  // if(ShopifyAnalytics.meta.page.customerId == null){
+    
+  // }else{
+  //    drop_close();
+  // }
+ 
+  $(document).ready(function() {
+    // recovery start form submit//
+  $('#recovery_form').submit(function(e) {
+    document.querySelector('#registerEmail').disabled = false;
+    e.preventDefault(); // Prevent the form from submitting normally
+    var welcomeEmail = document.querySelector('#recoveryEmail_sign_in').value;
+    recovery_send(welcomeEmail);
+    
+  });
+    // recovery code end///
+  $('#registerScreen__form').submit(function(e) {
+    document.querySelector('#registerEmail').disabled = false;
+    e.preventDefault(); // Prevent the form from submitting normally
+     var element = document.querySelector(".loader");
+    // Get form data
+    jQuery('.loader').addClass('__showloader');
+    var formData = $(this).serialize();
+
+    // Send AJAX POST request
+    $.ajax({
+      type: 'POST',
+      url: '/account',
+      data: formData,
+      success: function(response) {
+        // Handle successful response, e.g., show success message, redirect, etc.
+        console.log(response);
+        element.classList.remove("__showloader");
+        console.log('Account created successfully');
+            // var returnUrl = getParameterByName('return_url', response.url);
+             // console.log(returnUrl); // Output: /account
+              // if(returnUrl == null){
+                window.location.href = '/account'; 
+              // }
+      },
+      error: function(xhr, status, error) {
+        // Handle error, e.g., show error message, log error, etc.
+        element.classList.remove("__showloader");
+        console.error('Error creating account:', error);
+        document.querySelector('#registerEmail').disabled = true;
+      }
+    });
+  });
+  $('#sign_in_form').submit(function(e) {
+    document.querySelector('#registerEmail').disabled = false;
+    e.preventDefault(); // Prevent the form from submitting normally
+    var formData = $(this).serialize();
+    var element = document.querySelector(".loader");
+     jQuery('.loader').addClass('__showloader');
+    // Send AJAX POST request
+    $.ajax({
+      type: 'POST',
+      url: '/account/login',
+      data: formData,
+      
+      success: function(response) {
+        // Handle successful response, e.g., show success message, redirect, etc.
+        console.log(response);
+        console.log('Account created successfully');
+        element.classList.remove("__showloader");
+        console.log(response);
+                window.location.href = '/account'; 
+      },
+      error: function(xhr, status, error) {
+        // Handle error, e.g., show error message, log error, etc.
+        console.error('Error creating account:', error);
+        element.classList.remove("__showloader");
+        document.querySelector('#registerEmail').disabled = true;
+      }
+    });
+  });
+  $('#google_sign_in_form').submit(function(e) {
+    // document.querySelector('#registerEmail').disabled = false;
+    e.preventDefault(); // Prevent the form from submitting normally
+    var formData = $(this).serialize();
+    var element = document.querySelector(".loader");
+     jQuery('.loader').addClass('__showloader');
+    // Send AJAX POST request
+    $.ajax({
+      type: 'POST',
+      url: '/account/login',
+      data: formData,
+      
+      success: function(response) {
+        // Handle successful response, e.g., show success message, redirect, etc.
+        console.log(response);
+        console.log('Account created successfully');
+        element.classList.remove("__showloader");
+        console.log(response);
+                window.location.href = '/account'; 
+      },
+      error: function(xhr, status, error) {
+        // Handle error, e.g., show error message, log error, etc.
+        console.error('Error creating account:', error);
+        element.classList.remove("__showloader");
+        document.querySelector('#registerEmail').disabled = true;
+      }
+    });
+  });
+});
+
+function google_login_success(){
+var url_drop = new URL(window.location.href);
+  // console.log(url_drop);
+if (url_drop.searchParams.has('vp') && url_drop.searchParams.has('success_login')) {
+    var vpValue = url_drop.searchParams.get('vp');
+    var success_loginValue = url_drop.searchParams.get('success_login');
+    // console.log(vpValue,success_loginValue);
+
+      var element = document.querySelector(".loader");
+     jQuery('.loader').addClass('__showloader');
+  // ajax request login
+    $('#google_register_add_email')[0].value = success_loginValue;
+    $('#google_register_add_password')[0].value = vpValue;
+    // $('#goggle_sign_in_model')[0].style.display ='block';
+   document.querySelector('.goggle_sign_in_model').style.display = 'block';
+    element.classList.remove("__showloader");
+   
+    var currentURL = "https://oblist.com/?success_login=faisalaltafrajpoot@gmail.com&vp=1YEELrobsBu7QiPs0eDY";
+
+// Create a new URL object
+var url_drop = new URL(window.location.href);
+
+// Remove the 'success_login' and 'vp' parameters
+url_drop.searchParams.delete('success_login');
+url_drop.searchParams.delete('vp');
+
+// Get the updated URL without 'success_login' and 'vp'
+var updatedURL = url_drop.toString();
+
+// Replace the current URL in the browser's history without reloading
+window.history.replaceState({}, document.title, updatedURL);
+    // $('#google_sign_in_form').submit();
+       // return 'false';
+  // var formData = {
+  //           'form_type': 'customer_login',
+  //           'utf8': '✓',
+  //           'checkout_url': '/account',
+  //           'customer[email]': success_loginValue,
+  //           'customer[password]': vpValue
+  //       };
+   // $.ajax({
+   //    type: 'POST',
+   //    url: '/account/login',
+   //    data: formData,
+   //    success: function(response) {
+   //      console.log(response);
+   //      console.log('Account created successfully');
+   //       element.classList.remove("__showloader");
+   //      console.log(response)
+   //        // window.location.href = '/account'; 
+        
+   //    },
+   //    error: function(xhr, status, error) {
+   //      // Handle error, e.g., show error message, log error, etc.
+   //      console.error('Error creating account:', error);
+   //       element.classList.remove("__showloader");
+   //      document.querySelector('#registerEmail').disabled = true;
+   //    }
+   //  });
+  // ajax request login 
+  
+}
+}
+  google_login_success()
+  // error function start
+  function google_login_error(){
+url = new URL(window.location.href);
+if (url.searchParams.has('error_google')) {
+var error_googleinValue = url.searchParams.get('error_google');
+alert(error_googleinValue); 
+}else if(url.searchParams.has('return_url')){
+  alert('Something Is Wrong, Email Or Passowrd'); 
+}
+  }
+  google_login_error()
+  // error function end
+
+  <!-- .....droplogicx nkd.......... -->
+  $(document).ready(function(){
+    <!-- reg form validation....... -->
+    let ref_submit = true;
+      let reg_form = $('#registerScreen__form .formUnit__field__input');
+      function reg_validate(){
+        reg_form.each(function () {
+          if($(this).val() == null || $(this).val() == ""){
+            ref_submit = false;
+            return false;
+          }else{
+             ref_submit = true;
+          }
+        });
+        if(ref_submit == true){
+           $('#registerScreen__form #register_submit_btn').removeAttr("disabled");
+        }else{
+          $('#registerScreen__form #register_submit_btn').attr("disabled","disabled");
+        }
+      }
+    
+    reg_form.on('keyup', function (params) {
+      setTimeout(function(){
+        reg_validate();
+      }, 1000);
+    })
+          <!-- reg form validation....... -->
+    <!-- login form validation....... -->
+    let login_submit = true;
+      let login_form = $('#sign_in_form .formUnit__field__input');
+      function login_validate(){
+        login_form.each(function () {
+          if($(this).val() == null || $(this).val() == ""){
+            console.log($(this).val());
+            login_submit = false;
+            return false;
+          }else{
+             login_submit = true;
+          }
+        });
+        if(login_submit == true){
+         $('#sign_in_form #register_submit_btn').removeAttr("disabled");
+        }else{
+          $('#sign_in_form #register_submit_btn').attr("disabled","disabled");
+        }
+      }
+    
+    login_form.on('keyup', function (params) {
+      setTimeout(function(){
+        login_validate();
+      }, 1000);
+    })
+    <!-- login form validation....... -->
+  })
+  <!-- .....droplogicx nkd.......... -->
+ // google submit form 
+      
+ // google submit form      
+</script>
+
+{% if customer.id %}
+  <script>
+    // drop_close();
+  </script>
+  {% endif %}
+  <script>
+     function recovery_function(){
+   var welcomeEmail = document.querySelector('#recoveryEmail_sign_in').value;
+   console.log(welcomeEmail)
+     const email_drop = welcomeEmail.trim();
+    const emailPattern_drop = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+  if (emailPattern_drop.test(email_drop)) {
+ document.getElementById("recovery_submit_btn").disabled = false;
+  } else {
+document.getElementById("recovery_submit_btn").disabled = true;
+  }
+   
+ }
+
+     function recovery_send(email){
+    // action="/account/recover"
+    var email = email;
+    var element = document.querySelector(".loader");
+     jQuery('.loader').addClass('__showloader');
+    // Perform Ajax request
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/account/recover', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+      document.querySelector('.firststep').style.display = 'none';
+      document.querySelector('.secondstep').style.display = 'none';
+      document.querySelector('.recovery_email').style.display = 'none';
+      document.querySelector('.sign_in_model').style.display = 'block';
+      element.classList.remove("__showloader");
+      } else {}
+    };
+    xhr.send('email=' + encodeURIComponent(email)+'&form_type=recover_customer_password');
+  }
+    function google_click(){
+      jQuery('.loader').addClass('__showloader');
+      
+    }
+      <!-- .....droplogicx nkd 25 april.......... -->
+  $('.terms').click(function () {
+      $(this).toggleClass("active");
+      $('.terms_content').toggle();
+  });
+  $('#button-welcomeTerms.accordion__title__btn.privacy_text').click(function(){
+    $(this).toggleClass('active');
+    $(this).closest('.accordion').find('#content-welcomeTerms').toggle();
+  })
+  <!-- .....droplogicx nkd 25 april.......... -->
+  </script>

@@ -1,0 +1,323 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+MEGA MENU PANEL
+----------------------------------------------------------------------------------------------------------------------
+
+This component is used to show the different links in different panel for the menu drawer
+
+********************************************
+Supported variables
+********************************************
+
+* main_menu: the menu to show for the primary menu
+* secondary_menu: the secondary menu (shown on mobile)
+* mega_menu_block: use when mega menu is set to drawer
+* is_mega_menu: set to true if mega menu is set to drawer
+* layout
+{%- endcomment -%}
+
+<div class="panel-list__wrapper side_nav_panel here">
+  <div class="panel">
+    <div class="panel__wrapper" {% if mega_menu_block.settings.promo_content_layout == 'grid' or mega_menu_block.settings.promo_content_layout == 'collage' %}style="--panel-wrapper-justify-content: flex-start"{% endif %}>
+      <div class="panel__scroller v-stack gap-8">  
+        {%- if is_mega_menu -%}
+          <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}" {%- if section.settings.opening_from == 'bottom' -%}class="sm-max:hidden"{%- endif -%}>
+            {%- render 'icon' with 'close', width: 24, height: 24 -%}
+          </button>
+        {%- endif -%}
+
+        <ul class="v-stack gap-3">
+          {%- for link in main_menu.links -%}
+            {%- unless is_mega_menu -%}
+              {% liquid
+                assign link_title_downcase = link.title | downcase
+                assign mega_menu_block = ''
+                assign is_image_shown = false
+
+                for block in section.blocks
+                  assign menu_item_downcase = block.settings.menu_item | strip | downcase
+
+                  if menu_item_downcase == link_title_downcase
+                    assign mega_menu_block = block
+
+                  if block.settings.drawer_link_image == 'show'
+                    assign is_image_shown = true
+                    break
+                  endif
+
+                    break
+                  endif
+                endfor %}
+
+            {%- else -%}
+              {%- assign is_image_shown = false -%}
+
+              {%- if mega_menu_block.settings.drawer_link_image == 'show' -%}
+                {%- assign is_image_shown = true -%}
+              {%- endif -%}
+
+            {%- endunless -%}
+
+            <li class="h3 sm:h4" style="letter-spacing:0.8px; font-family: Proxima Nova Regular, sans-serif; font-size: 0.88rem!important; line-height: 1.8rem; font-weight: 400;">
+              {%- if link.links.size > 0 or mega_menu_block != '' and is_mega_menu == false -%}
+                <button style="letter-spacing:0.8px;-webkit-font-smoothing: antialiased;"class="text-with-icon testarrow w-full group justify-between" aria-expanded="false" data-panel="1-{% increment level_1 %}">
+                  <span>{{ link.title }}</span>
+                  <span class="circle-chevron group-hover:colors group-expanded:colors">{%- render 'icon' with 'chevron-right-small', direction_aware: true -%}</span>
+                </button>
+              {%- else -%}
+                <a href="{{ link.url }}" class="group block w-full">
+                  <span><span class="reversed-link">{{ link.title }}</span></span>
+                </a>
+              {%- endif -%}
+            </li>
+
+            {%- if link.links.size > 0 or mega_menu_block != '' and is_mega_menu == false -%}
+              {%- capture link_level_2 -%}
+                {{- link_level_2 -}}
+
+                <div class="panel__wrapper header_sub_menu" {% if mega_menu_block.settings.promo_content_layout == 'grid' or mega_menu_block.settings.promo_content_layout == 'collage' %}style="--panel-wrapper-justify-content: flex-start"{% endif %} hidden>
+                  <ul class="v-stack {% if is_mega_menu and is_image_shown == 'show' %}gap-3{% else %}gap-4{% endif %}">
+                    <li class="header_back_button {% if layout != 'drawer' %}lg:hidden{% endif %}">
+                      <button class="text-with-icon h6 text-subdued" style="letter-spacing:0.8px; -webkit-font-smoothing: antialiased; font-family: 'Proxima Nova Light', sans-serif; font-size: 0.88rem!important; font-weight: 400; line-height: 32px;" data-panel="0">
+                        {%- render 'icon' with 'chevron-left', direction_aware: true -%} BACK {% comment %} {{ link.title }} {% endcomment %}
+                      </button>
+                    </li>
+
+                    {%- if link.links.size > 0 -%}
+                      {%- for sub_link in link.links -%}
+                        <li class="h3 {% if is_mega_menu %}sm:h5{% else %}header_sub_nav_title sm:h4{% endif %}">
+                          {%- if sub_link.links.size > 0 -%}
+                            {% comment %}
+                            <button class="text-with-icon w-full justify-between" aria-expanded="false" data-panel="2-{% increment level_2 %}">
+                              <span>{{ sub_link.title }}</span>
+                              <span class="circle-chevron group-hover:colors group-expanded:colors">{%- render 'icon' with 'chevron-right-small', direction_aware: true -%}</span>
+                            </button>
+                            {% endcomment %}
+                            <a href="{{ sub_link.url }}" class="group {% if is_image_shown %}h-stack gap-4{% else %}block w-full{% endif %}">
+                              <span>{{ sub_link.title }}</span>
+                            </a>
+                            
+                                {%- for sub_sub_link in sub_link.links -%}
+                                  <li class="{% if mobile_opening == 'left' %}h3{% else %}h5{% endif %} header_sub_nav sm:h5">
+                                    <a class="group {% if is_image_shown %}h-stack gap-4{% else %}block w-full{% endif %}"
+                                       href="{{ sub_sub_link.url }}">
+                                      {%- if is_image_shown and sub_sub_link.object != blank -%}
+                                        {%- assign sub_sub_link_image = '' -%}
+
+                                        {%- case sub_sub_link.type -%}
+                                          {%- when 'collection_link' -%}
+                                            {%- assign sub_sub_link_image = sub_sub_link.object.products.first.featured_media -%}
+
+                                          {%- when 'product_link' -%}
+                                            {%- assign sub_sub_link_image = sub_sub_link.object.featured_media -%}
+
+                                          {%- when 'blog_link' -%}
+                                            {%- assign sub_sub_link_image = sub_sub_link.object.articles.first.image -%}
+
+                                          {%- when 'article_link' -%}
+                                            {%- assign sub_sub_link_image = sub_sub_link.object.image -%}
+                                        {%- endcase -%}
+
+                                        {%- if sub_sub_link_image != '' -%}
+                                          {{- sub_sub_link_image | image_url: width: 104 | image_tag: loading: 'lazy', sizes: '52px', widths: '52,104', class: 'panel-link__image rounded' -}}
+                                        {%- endif -%}
+                                      {%- endif -%}
+
+                                      <span><span class="reversed-link">{{ sub_sub_link.title }}</span></span>
+                                    </a>
+                                  </li>
+                                {%- endfor -%}
+                            
+                          {%- else -%}
+                            <a class="group {% if is_image_shown and is_mega_menu %}h-stack gap-4{% else %}block w-full{% endif %}" href="{{ sub_link.url }}">
+                              {%- if is_image_shown and sub_link.object != blank and is_mega_menu -%}
+                                {%- assign sub_link_image = '' -%}
+
+                                {%- case sub_link.type -%}
+                                  {%- when 'collection_link' -%}
+                                    {%- assign sub_link_image = sub_link.object.products.first.featured_media -%}
+
+                                  {%- when 'product_link' -%}
+                                    {%- assign sub_link_image = sub_link.object.featured_media -%}
+
+                                  {%- when 'blog_link' -%}
+                                    {%- assign sub_link_image = sub_link.object.articles.first.image -%}
+
+                                  {%- when 'article_link' -%}
+                                    {%- assign sub_link_image = sub_link.object.image -%}
+                                {%- endcase -%}
+
+                                {%- if sub_link_image != '' -%}
+                                  {{- sub_link_image | image_url: width: 120 | image_tag: loading: 'lazy', sizes: '60px', widths: '120', class: 'panel-link__image rounded' -}}
+                                {%- endif -%}
+                              {%- endif -%}
+
+                              <span><span class="reversed-link">{{ sub_link.title }}</span></span>
+                            </a>
+                          {%- endif -%}
+                        </li>
+
+                        {%- if sub_link.links.size > 0 -%}
+                          {%- capture link_level_3 -%}
+                            {{- link_level_3 -}}
+
+                            <div class="panel__wrapper" hidden>
+                              <ul class="v-stack {% if is_image_shown %}gap-3{% else %}gap-4{% endif %}">
+                                <li class="text-with-icon {% if layout != 'drawer' %}lg:hidden{% endif %}">
+                                  <button class="text-with-icon h6 text-subdued" data-panel="1">
+                                    {%- render 'icon' with 'chevron-left', direction_aware: true -%} {{ sub_link.title }}
+                                  </button>
+                                </li>
+
+                                {%- for sub_sub_link in sub_link.links -%}
+                                  <li class="{% if mobile_opening == 'left' %}h3{% else %}h5{% endif %} sm:h5">
+                                    <a class="group {% if is_image_shown %}h-stack gap-4{% else %}block w-full{% endif %}"
+                                       href="{{ sub_sub_link.url }}">
+                                      {%- if is_image_shown and sub_sub_link.object != blank -%}
+                                        {%- assign sub_sub_link_image = '' -%}
+
+                                        {%- case sub_sub_link.type -%}
+                                          {%- when 'collection_link' -%}
+                                            {%- assign sub_sub_link_image = sub_sub_link.object.products.first.featured_media -%}
+
+                                          {%- when 'product_link' -%}
+                                            {%- assign sub_sub_link_image = sub_sub_link.object.featured_media -%}
+
+                                          {%- when 'blog_link' -%}
+                                            {%- assign sub_sub_link_image = sub_sub_link.object.articles.first.image -%}
+
+                                          {%- when 'article_link' -%}
+                                            {%- assign sub_sub_link_image = sub_sub_link.object.image -%}
+                                        {%- endcase -%}
+
+                                        {%- if sub_sub_link_image != '' -%}
+                                          {{- sub_sub_link_image | image_url: width: 104 | image_tag: loading: 'lazy', sizes: '52px', widths: '52,104', class: 'panel-link__image rounded' -}}
+                                        {%- endif -%}
+                                      {%- endif -%}
+
+                                      <span><span class="reversed-link">{{ sub_sub_link.title }}</span></span>
+                                    </a>
+                                  </li>
+                                {%- endfor -%}
+                              </ul>
+                            </div>
+                    
+                          {%- endcapture -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                  </ul>
+
+                  {%- unless is_mega_menu -%}
+                    {%- if mega_menu_block != '' -%}
+                      {%- render 'navigation-promo-block', navigation_layout: layout, mega_menu_block: mega_menu_block, is_navigation_drawer: true, link_col: link.links.size -%}
+                    {%- endif -%}
+                  {%- endunless -%}
+                </div>
+              {%- endcapture -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- if secondary_menu != blank -%}
+          <ul class="v-stack gap-3">
+            {%- for link in secondary_menu.links -%}
+              <li>
+                <a href="{{ link.url }}" class="h6 group"><span><span class="reversed-link">{{ link.title }}</span></span></a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+  
+</div>
+{% if shop.customer_accounts_enabled and customer %}
+<div class="navigation_header_logged_in_side_bar">
+  <div class="navigation_header_logged_in_side_bar_flex">
+    <span class="customer_name">{{ 'customer.account.welcome_title' | t }}, {{ customer.first_name }}</span>
+    <a href="/pages/dashboard">Dashboard</a>
+    <a href="/account">{{ 'customer.account.orders' | t }}</a>
+    <a href="/pages/information">{{ 'customer.account.personal_information' | t }}</a>
+    <a href="/account/addresses">{{ 'customer.account.delivery' | t }}</a>
+    <a href="/pages/whislists">{{ 'customer.account.whislist' | t }}</a>
+    <a href="/account/logout">{{ 'customer.account.logout' | t }}</a>
+  </div>
+</div>      
+{% else %}
+
+<div class="navigation_header_side_bar">
+  <div class="navigation_side_bar_flex">
+    <div class="navigation_side_block">
+      <img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="lazyload" data-src="{{ section.settings.mobile_image | image_url : master }}">
+    </div>
+    <div class="navigation_side_block navigation_side_text_block">
+      <div class="navigation_side_text_sub_block">
+      <span class="h3">{{ section.settings.mobile_heading }}</span>
+      <a href="/account/register" class="nav_button_register">{{ 'customer.register.title' | t }}</a>
+      <a href="{{ routes.account_url }}" class="nav_button_log_in">{{ 'customer.register.login' | t }}</a>
+    </div>
+    </div>
+  </div>
+</div>
+      
+  {% endif %}
+      
+      {%- if is_mega_menu -%}
+        {%- render 'navigation-promo-block', navigation_layout: layout, mega_menu_block: mega_menu_block, is_navigation_drawer: true, link_col: link.links.size -%}
+      {%- else -%}
+        {%- comment -%}
+        ----------------------------------------------------------------------------------------------------------------
+        SOCIAL MEDIA + LOCALIZATION
+        ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+
+        {%- if section.settings.show_social_media -%}
+          {%- capture social_media -%}{%- render 'social-media' -%}{%- endcapture -%}
+        {%- endif -%}
+
+        {%- if show_country_selector and localization.available_countries.size > 1 -%}
+          {%- assign country_selector = true -%}
+        {%- endif -%}
+
+        {%- if show_locale_selector and localization.available_languages.size > 1 -%}
+          {%- assign locale_selector = true -%}
+        {%- endif -%}
+
+        {%- if social_media != blank or country_selector or locale_selector or shop.customer_accounts_enabled -%}
+          <div class="panel-footer v-stack gap-5">
+            {{- social_media -}}
+          
+            {%- if country_selector or locale_selector or shop.customer_accounts_enabled -%}
+              <div class="panel-footer__localization-wrapper h-stack gap-6 border-t md:hidden">
+                {%- if country_selector -%}
+                  {%- render 'localization-selector', type: 'country', show_country_name: show_country_name, show_country_flag: show_country_flag -%}
+                {%- endif -%}
+
+                {%- if locale_selector -%}
+                  {%- render 'localization-selector', type: 'locale' -%}
+                {%- endif -%}
+
+                {%- if shop.customer_accounts_enabled -%}
+                  <a href="{{ routes.account_url }}" class="panel-footer__account-link bold text-sm">{{- 'header.general.account' | t -}}</a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if link_level_2 != blank -%}
+    <div class="panel gap-8">
+      {{ link_level_2 }}
+    </div>
+  {%- endif -%}
+
+  {%- if link_level_3 != blank %}
+    <div class="panel">
+      {{ link_level_3 }}
+    </div>
+  {%- endif -%}
+

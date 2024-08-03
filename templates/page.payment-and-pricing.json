@@ -1,0 +1,389 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "33fa31ce-3d4f-472a-91dc-1ec44e279f62": {
+      "type": "multi-column",
+      "blocks": {
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-0": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "Payment & Pricing",
+            "heading_tag": "h1",
+            "content": "<p>Read about the variety of payment options you can choose from when you purchase from oblist.com, and learn how the tax on your order is calculated. Also, get more information about special pricing, offers, promotions, and other great deals with limited time availability.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Topics",
+            "heading_tag": "h2",
+            "content": "<p>Choose a topic:<br\/><a href=\"#secure_payments\" title=\"#secure_payments\">Secure Payments<br\/><\/a><a href=\"#oblist_pricing\" title=\"#oblist_pricing\">The Oblist pricing<br\/><\/a><a href=\"#currencies\" title=\"#currencies\">Currencies Available<br\/><\/a><a href=\"#VAT_Invoices\" title=\"#VAT_Invoices\">VAT & Invoices<br\/><\/a><a href=\"#payment_methods\" title=\"#payment_methods\">Payment Methods<\/a><\/p>",
+            "link_url": "\/account",
+            "link_text": "",
+            "link_style": "button"
+          }
+        }
+      },
+      "block_order": [
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-0",
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-1"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "a2e9de77-ad3d-422b-a033-34f0339a5574": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"secure_payments\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "034a40ae-b8e8-4090-b7a3-8e91c5f4bec0": {
+      "type": "multi-column",
+      "blocks": {
+        "template--17193570271497__034a40ae-b8e8-4090-b7a3-8e91c5f4bec0-1674038826810fc1ac-0": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Secure Payments",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--17193570271497__034a40ae-b8e8-4090-b7a3-8e91c5f4bec0-1674038826810fc1ac-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Are my personal details safe?<br\/><\/strong>Absolutely. We keep your personal information confidential. For further details, view The Oblist Store Privacy Policy <a href=\"\/pages\/privacy\" target=\"_blank\" title=\"Privacy Policy\">here<\/a><strong><br\/><br\/><\/strong>The security of the Oblist Store servers is closely monitored to prevent any unauthorized disclosure or use of credit card numbers and to preserve the confidentiality of your personal details.<\/p><p>The Oblist Store uses the SSL (Secure Socket Layer) standard, which is the highest level of security available today for secure web applications. SSL is based on public key\/private key technologies provided by Verisign, Inc. and based on a 40-bit encryption algorithm developed by RSA Data Security, Inc.<\/p><p><strong>How to disconnect?<br\/><\/strong>There is no need to log out of your account. As a security measure, you are asked to log in for each purchase and each modification of your account and your session will be automatically closed after 30 minutes of inactivity.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "template--17193570271497__034a40ae-b8e8-4090-b7a3-8e91c5f4bec0-1674038826810fc1ac-0",
+        "template--17193570271497__034a40ae-b8e8-4090-b7a3-8e91c5f4bec0-1674038826810fc1ac-1"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "0c508f6e-caf5-4d7e-8f20-a382dae91538": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"oblist_pricing\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "35457861-b00c-4e58-8809-5ea0a8d333be": {
+      "type": "multi-column",
+      "blocks": {
+        "4964953f-5a39-48aa-a6f3-8c4fcfc3cc98": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "The Oblist pricing",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "f0077e7e-19b7-4114-b7db-0a9a284eebbd": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p>It's down to our unique business model. At The Oblist, you're shopping items from finest designer, curators and brands, expertly curated for you by our team.<\/p><p>Prices are determined by each Oblist brand and partner boutique, so the price of the same item may vary depending on where it's coming from and your location. That's also why placing an item in your shopping bag or wishlist won't reserve it at a particular price.<\/p><p>Although we don’t have any control over price variation, we'll always offer you the best price available to your destination when you place your order.<\/p><p>To view the most accurate prices, select your delivery destination on our website.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "4964953f-5a39-48aa-a6f3-8c4fcfc3cc98",
+        "f0077e7e-19b7-4114-b7db-0a9a284eebbd"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "8379ba35-a560-40ea-89a8-5a9b341e405b": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"currencies\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "206ede44-01ef-4217-8828-cb6468f353b1": {
+      "type": "multi-column",
+      "blocks": {
+        "597ddd9b-ceb4-4613-a6ca-ae50c29df757": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Currencies Available",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "703cb199-9e13-4bb4-810b-f2d4606607c2": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p>We currently accept only one currency accross Europe : EURO €. <\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "597ddd9b-ceb4-4613-a6ca-ae50c29df757",
+        "703cb199-9e13-4bb4-810b-f2d4606607c2"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "44e3eadf-975d-4bba-ae8f-5be4d3e0bfcd": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"VAT_Invoices\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "6ed48797-f0ea-4d99-97ed-506f94580ce7": {
+      "type": "multi-column",
+      "blocks": {
+        "2f7bc73e-3eb6-4858-822a-95cea4711900": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "VAT & Invoices",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "4524a09a-6e53-4aa4-8b87-461767c59c89": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Where do I enter my VAT number?<br\/><\/strong>If you are making this purchase for a company, you will be able to enter your VAT number at the end of the order, when selecting your payment method and verifying your order. Check that the number entered is correct, as it will be printed on your invoice.<\/p><p><strong>What is the VAT rate that will be applied?<\/strong><\/p><p>Your purchases on the Oblist Store will be taxed according to the VAT rate applicable in your country. No intra-community purchases can be made on the Oblist Store.<\/p><p><strong>My invoice is not attached to the order?<br\/><\/strong>You will receive an official The Oblist invoice via email within 2-3 business days of your order being shipped.<\/p><p>If not, or if you need an extra copy for your records, you can print your invoice from your Oblist Account.<\/p><p>If you need help viewing or printing your invoice, please <a href=\"\/pages\/contact\" target=\"_blank\" title=\"Contact\">contact us<\/a>.<\/p><p><strong>Why have I received several invoices?<br\/><\/strong>A separate invoice is issued for each item in an order shipped in multiple shipments.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "2f7bc73e-3eb6-4858-822a-95cea4711900",
+        "4524a09a-6e53-4aa4-8b87-461767c59c89"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "d9239424-a05f-4a8e-86f2-c0bedc46644f": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"payment_methods\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "1d8a976a-fbd3-4be6-961b-f557a7d31517": {
+      "type": "multi-column",
+      "blocks": {
+        "fdd2b4b1-41e6-4a1f-958c-2075fc2b02df": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Payment Methods",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "dd178b0b-2f9c-4323-9d50-0e052e7e25a8": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Which payment methods do you accept?<br\/><\/strong>For your convenience, The Oblist Store accepts various payment methods. When your payment is received, an order confirmation email will be sent to you. The Oblist only accepts one payment method per order. You can pay for your purchases in different ways:<\/p><p>Visa<br\/>MasterCard<br\/>Maestro<br\/>American Express<br\/>PayPal<br\/>Apple Pay<br\/>Klarna\/Alma (only available in some countries)<\/p><p><strong>When your card be charged?<br\/><\/strong>If you pay by debit card, credit card, PayPal, The Oblist (or its affiliates as applicable) will take payment when you place your order.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "fdd2b4b1-41e6-4a1f-958c-2075fc2b02df",
+        "dd178b0b-2f9c-4323-9d50-0e052e7e25a8"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "33fa31ce-3d4f-472a-91dc-1ec44e279f62",
+    "a2e9de77-ad3d-422b-a033-34f0339a5574",
+    "034a40ae-b8e8-4090-b7a3-8e91c5f4bec0",
+    "0c508f6e-caf5-4d7e-8f20-a382dae91538",
+    "35457861-b00c-4e58-8809-5ea0a8d333be",
+    "8379ba35-a560-40ea-89a8-5a9b341e405b",
+    "206ede44-01ef-4217-8828-cb6468f353b1",
+    "44e3eadf-975d-4bba-ae8f-5be4d3e0bfcd",
+    "6ed48797-f0ea-4d99-97ed-506f94580ce7",
+    "d9239424-a05f-4a8e-86f2-c0bedc46644f",
+    "1d8a976a-fbd3-4be6-961b-f557a7d31517"
+  ]
+}

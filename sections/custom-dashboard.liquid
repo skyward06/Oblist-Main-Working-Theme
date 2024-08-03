@@ -1,0 +1,80 @@
+
+<div class="container custom_account">
+  
+  <div class="custom_dashboard">
+   <nav class="account-nav">
+  <div class="relative container">
+    <ul class="mbl_flex_dash" role="list">
+      {%- if request.page_type == 'customers/account' or request.page_type == 'customers/order' -%}
+        {%- assign dashboard_tab_active = true -%}
+      {%- elsif request.page_type == 'customers/addresses' -%}
+        {%- assign addresses_tab_active = true -%}
+      {%- endif -%}
+
+      <li class="account-nav__item custom_item" {% if dashboard_tab_active %}aria-current="page"{% endif %}>
+         <a style="text-decoration:underline;" href="/pages/dashboard" class=" {% unless dashbord_tab_active %}link-faded{% endunless %}">
+              <i aria-hidden="true" focusable="false" role="presentation"></i>
+              Dashboard
+          </a>
+      </li>
+      
+      <li class="account-nav__item custom_item" {% if orders_tab_active %}aria-current="page"{% endif %}>
+        <a href="{{ routes.account_url }}" class=" {% unless orders_tab_active %}link-faded{% endunless %}">
+         {% comment  %} {{- 'customer.account.orders' | t -}} {% endcomment %} {{ 'customer.account.orders' | t }}
+        </a>
+      </li>
+
+     <li class="account-nav__item custom_item" {% if info_tab_active %}aria-current="page"{% endif %}>
+        <a href="/pages/information" class=" {% unless info_tab_active %}link-faded{% endunless %}">
+         {% comment  %} {{- 'customer.account.info' | t -}} {% endcomment %} {{ 'customer.account.personal_information' | t }}
+        </a>
+      </li>
+
+      
+      <li class="account-nav__item custom_item" {% if addresses_tab_active %}aria-current="page"{% endif %}>
+        <a href="{{ routes.account_addresses_url }}" class=" {% unless addresses_tab_active %}link-faded{% endunless %}">
+           {% comment  %} {{- 'customer.account.info' | t -}} {% endcomment %} {{ 'customer.account.delivery' | t }}
+        </a>
+      </li>
+
+
+        <li class="account-nav__item custom_item" {% if whislist_tab_active %}aria-current="page"{% endif %}>
+  <a href="/pages/whislists" class=" {% unless addresses_tab_active %}link-faded{% endunless %}">
+           {{ 'customer.account.whislist' | t }}
+        </a>
+      </li>
+
+      
+      <li class="account-nav__item custom_item account-nav__item--logout custom_logout">
+        <a href="{{ routes.account_logout_url }}" class="link-faded" data-no-instant>
+          {{- 'customer.account.logout' | t -}}
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+  </div>
+   <div class="custom_dashboard_content">
+    <h1 class="custom_name">{{ 'customer.account.welcome_title' | t }}, {{ customer.first_name }}</h1>
+   </div>
+</div>
+{% schema %}
+  {
+    "name": "Customer Name",
+    "settings": [
+    
+    ],
+    "blocks": [
+     
+    ],
+      "presets": [
+    {
+      "name": "Customer Name"
+    }
+  ]
+  }
+{% endschema %}
+
+<style>
+ 
+</style>

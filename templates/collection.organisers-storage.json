@@ -1,0 +1,153 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "65ad1875-b8bf-410e-8b0b-113921741b82": {
+          "type": "collection",
+          "settings": {
+            "collection": "boxes",
+            "image": "shopify:\/\/shop_images\/Boxes.jpg",
+            "subheading": "",
+            "title": "Boxes",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "7a4abc21-2ee3-446f-839c-27ade22c613c": {
+          "type": "collection",
+          "settings": {
+            "collection": "baskets",
+            "image": "shopify:\/\/shop_images\/Baskets.jpg",
+            "subheading": "",
+            "title": "Baskets",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "a327a1c9-ce6a-49a7-83ab-ed1665124baa": {
+          "type": "collection",
+          "settings": {
+            "collection": "desk-accessories",
+            "image": "shopify:\/\/shop_images\/Desk_Accessories.jpg",
+            "subheading": "",
+            "title": "Desk Accessories",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "d83168e4-6eed-4a16-8027-79f0de1ad51f": {
+          "type": "collection",
+          "settings": {
+            "collection": "bathroom-accessories",
+            "image": "shopify:\/\/shop_images\/Bathroom_Accessories.jpg",
+            "subheading": "",
+            "title": "Bathroom Accessories",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "65ad1875-b8bf-410e-8b0b-113921741b82",
+        "7a4abc21-2ee3-446f-839c-27ade22c613c",
+        "a327a1c9-ce6a-49a7-83ab-ed1665124baa",
+        "d83168e4-6eed-4a16-8027-79f0de1ad51f"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "ba74578d-1ca9-4daa-ae40-9b40d447964f": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_YeV3jG": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "tableware",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "ba74578d-1ca9-4daa-ae40-9b40d447964f",
+    "custom_algolia_collection_YeV3jG",
+    "main"
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "sections": {
+    "7af30ad5-b9d7-44ab-a791-f4a1dcc80815": {
+      "type": "media-grid-oblist",
+      "blocks": {
+        "template--17918201954569__7af30ad5-b9d7-44ab-a791-f4a1dcc80815-1682101339dcede58d-2": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/IMG_4321.webp",
+            "title": "The Finest Selection for Singular Interiors",
+            "subtitle": "Discover our curation of the latest pieces from emerging artists, brands and vintage curators from all over the world.",
+            "heading_tag": "h1",
+            "link_url": "\/collections\/shop-all",
+            "link_text": "SHOP NOW",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 4,
+            "desktop_row_span": 2,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "rgba(0,0,0,0)",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "rgba(0,0,0,0)",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#08080d",
+            "overlay_opacity": 36
+          }
+        }
+      },
+      "block_order": [
+        "template--17918201954569__7af30ad5-b9d7-44ab-a791-f4a1dcc80815-1682101339dcede58d-2"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".h1 {padding-top: 0px; font-size: 35px;}",
+        ".place-self-center {place-self: center; padding-top: 0px;}",
+        ".prose {margin-top: 12px;}",
+        ".button--lg {font-family: Proxima Nova, sans-serif; font-weight: 500 !important; font-size: 0.79rem !important; padding-right: 30px; padding-left: 30px; background-color: #08080d; border: 2px solid #08080d;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "reduce_width": false,
+        "desktop_row_height": 150,
+        "mobile_row_height": 160,
+        "background": "#08080d",
+        "background_gradient": ""
+      }
+    },
+    "565ed77d-7e5a-4ade-b109-2dbb43cd1228": {
+      "type": "media-grid-oblist",
+      "blocks": {
+        "c983aa74-2c3f-44f9-b68a-03d09a6402dd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/IMG_4326_IMG_4326_Copy_Mask_7bc59580-318b-4a22-acd7-d33d927993d6.webp",
+            "title": "",
+            "subtitle": "Promote your products",
+            "heading_tag": "h1",
+            "link_url": "\/collections\/shop-all",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 2,
+            "desktop_row_span": 2,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "#000000",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "440f07ed-bf4c-4d20-b99d-3ca31500f6f3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/IMG_4321.webp",
+            "title": "The Finest Selection for Singular Interiors",
+            "subtitle": "Discover our curation of the latest pieces from emerging artists, brands and vintage curators from all over the world.",
+            "heading_tag": "h1",
+            "link_url": "\/collections\/shop-all",
+            "link_text": "SHOP NOW",
+            "mobile_text_position": "place-self-end-center text-center",
+            "desktop_column_span": 2,
+            "desktop_row_span": 2,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#f7f7f7",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "c983aa74-2c3f-44f9-b68a-03d09a6402dd",
+        "440f07ed-bf4c-4d20-b99d-3ca31500f6f3"
+      ],
+      "custom_css": [
+        ".button--lg {font-family: Proxima Nova Light, sans-serif; font-weight: 300 !important; font-size: 0.79rem !important; padding-right: 30px; padding-left: 30px; background: #08080d; border: 2px solid #08080d; margin-bottom: 30px !important; color: #f6f6f2;}",
+        ".h1,.prose {line-height: 1.1; max-width: 500px; margin-bottom: -10px;}",
+        ".h1 {font-size: 3rem; margin-bottom: 15px;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "reduce_width": false,
+        "desktop_row_height": 270,
+        "mobile_row_height": 230,
+        "background": "",
+        "background_gradient": ""
+      }
+    },
+    "collection_list_waGRR9": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_RQhYNd": {
+          "type": "collection",
+          "settings": {
+            "collection": "furniture",
+            "image": "shopify:\/\/shop_images\/Artboard_2ec2deb6-23fe-437c-85aa-0b675e941b91.webp",
+            "subheading": "",
+            "title": "",
+            "url": "",
+            "heading_tag": "h3",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_biQHpD": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage",
+            "subheading": "",
+            "title": "",
+            "url": "",
+            "heading_tag": "h3",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_f6qxat": {
+          "type": "collection",
+          "settings": {
+            "collection": "lighting",
+            "subheading": "",
+            "title": "",
+            "url": "",
+            "heading_tag": "h3",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_bQdCaw": {
+          "type": "collection",
+          "settings": {
+            "collection": "home-decoration",
+            "subheading": "",
+            "title": "",
+            "url": "",
+            "heading_tag": "h3",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_mrgJL6": {
+          "type": "collection",
+          "settings": {
+            "collection": "collectibles",
+            "subheading": "",
+            "title": "",
+            "url": "",
+            "heading_tag": "h3",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_c9pXwF": {
+          "type": "collection",
+          "settings": {
+            "collection": "tableware",
+            "subheading": "",
+            "title": "",
+            "url": "",
+            "heading_tag": "h3",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_RQhYNd",
+        "collection_biQHpD",
+        "collection_f6qxat",
+        "collection_bQdCaw",
+        "collection_mrgJL6",
+        "collection_c9pXwF"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".h3 {font-size: 1.2rem;}",
+        ".h2 {font-size: 24px; margin-top: -10px !important; margin-bottom: -15px !important;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_collections": false,
+        "collections_per_row": 5,
+        "show_progress_bar": true,
+        "subheading": "",
+        "title": "Shop by Category",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "fccf60f4-4cb0-4342-8ffc-717edd53efc8": {
+      "type": "collection-slider",
+      "custom_css": [
+        ".product-card__title {font-size: 16px; margin-top: 0px;}",
+        ".jtpl_bestseller_curator_mobile .jtpl_bestseller_wrapper {display: none;}",
+        ".text-xs {line-height: 20px;}",
+        "@media only screen and (max-width: 767px) {.text-xs {padding-top: 10px; padding-bottom: 3px; } .collection_slider_heading {font-size:25px!important;} .collection_slider_flex {margin-top:-30px;}"
+      ],
+      "settings": {
+        "heading": "These Objects Would Be PERFECT in Your Interior ",
+        "sub_heading": "",
+        "details": "",
+        "collection": "home-page-newest",
+        "button": "SHOP THE EDIT",
+        "button_link": "shopify:\/\/collections\/home-decoration"
+      }
+    },
+    "eb597067-f235-4f46-a1fe-62fda2735090": {
+      "type": "multi-column-new",
+      "blocks": {
+        "template--17918201954569__eb597067-f235-4f46-a1fe-62fda2735090-16813736516dea96d3-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Leia_SFEZ_Home_appartment.jpg",
+            "column_size": "2",
+            "title": "Timeless Home Decor & Furniture",
+            "heading_tag": "h2",
+            "content": "<p>Your home is a reflection of your identity and your taste. Which is why we carefully select timeless pieces that will age with elegance, accompanying you throughout your life’s journey. Adding character to your home, piece by piece. <br\/><\/p>",
+            "link_url": "shopify:\/\/collections\/shop-all",
+            "link_text": "Shop the edit",
+            "link_style": "link"
+          }
+        },
+        "template--17918201954569__eb597067-f235-4f46-a1fe-62fda2735090-16813736516dea96d3-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/IMG_2247_937f851e-a722-4658-a187-cce60aa334d5.webp",
+            "column_size": "2",
+            "title": "Zoom on Vintage Curation",
+            "heading_tag": "h2",
+            "content": "<p>Vintage objects have a rich history and have often lived through many eras before reaching you. Each piece is charged with anecdotes and emotions that add an authentic dimension to any space. As such, they bring an incomparable value to your collection.<br\/><\/p>",
+            "link_url": "shopify:\/\/collections\/vintage",
+            "link_text": "Discover the vintage curation",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "template--17918201954569__eb597067-f235-4f46-a1fe-62fda2735090-16813736516dea96d3-1",
+        "template--17918201954569__eb597067-f235-4f46-a1fe-62fda2735090-16813736516dea96d3-0"
+      ],
+      "custom_css": [
+        ".h2 {font-size: 1.7rem;}",
+        ".prose {font-size: 0.85rem; line-height: 1.2rem;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "86cd5039-61fc-4fcd-aa6b-f8f734b99885": {
+      "type": "image-column",
+      "blocks": {
+        "f3c4f386-df39-49e8-b91b-5b1c538ff32c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.52.00_Copy_3279fcd2-52d1-496b-89c9-19e1a46ec166.webp",
+            "heading": "Lighting",
+            "link": "shopify:\/\/collections\/lighting"
+          }
+        },
+        "16c2faad-b231-4907-b7eb-6bfe4ed0365b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.04.15_321cce90-bdf3-495e-b7ee-8c17c29be537.webp",
+            "heading": "Decor",
+            "link": "shopify:\/\/collections\/decorative-objects"
+          }
+        },
+        "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_16.47.17_72b20a10-f915-4ac5-9bb5-deaba6855ca2.webp",
+            "heading": "Tableware",
+            "link": "shopify:\/\/collections\/tableware"
+          }
+        },
+        "6a84fd25-b39e-4e41-81f9-506833bc6f23": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_81b3049b-0ac8-41d6-b068-5b80e0e013d9.jpg",
+            "heading": "Collectibles",
+            "link": "shopify:\/\/collections\/collectibles"
+          }
+        },
+        "5483807e-ed6b-4b0b-8877-4bf6f1256d3e": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_a6a0db40-e7e0-4849-b468-bd5fcc49ccd7.webp",
+            "heading": "Vintage",
+            "link": "shopify:\/\/collections\/vintage"
+          }
+        },
+        "4831410c-4d12-4fce-91d1-1f531a9601af": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_8f371a9b-6e94-40bf-ba0c-d56dee914cde.webp",
+            "heading": "Candles",
+            "link": "shopify:\/\/collections\/candles-and-holders"
+          }
+        }
+      },
+      "block_order": [
+        "f3c4f386-df39-49e8-b91b-5b1c538ff32c",
+        "16c2faad-b231-4907-b7eb-6bfe4ed0365b",
+        "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2",
+        "6a84fd25-b39e-4e41-81f9-506833bc6f23",
+        "5483807e-ed6b-4b0b-8877-4bf6f1256d3e",
+        "4831410c-4d12-4fce-91d1-1f531a9601af"
+      ],
+      "custom_css": [],
+      "settings": {
+        "slide": true
+      }
+    },
+    "1931e19a-436f-4cfb-bde2-61b2fb236e6b": {
+      "type": "media-with-text",
+      "blocks": {
+        "template--16997465620745__1931e19a-436f-4cfb-bde2-61b2fb236e6b-16732788561930cc5f-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_15.28.24.webp",
+            "media_width": 50,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "",
+            "title": "Home Decor that Stand the Test of Time.",
+            "heading_size": 45,
+            "heading_mobile_size": 32,
+            "content": "<p>We place utmost value on curating exceptionally talented emerging artists and brands, all in pursuit of presenting you with remarkable objects. Each individual piece is carefully selected with the intention of becoming a cherished heirloom, passed down from one generation to the next.<\/p>",
+            "link_text": "SHOP THE EDIT",
+            "link_url": "shopify:\/\/collections\/objects-that-stand-the-test-of-time",
+            "background": "#f6f6f2",
+            "background_gradient": "",
+            "text_color": "#08080d",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16997465620745__1931e19a-436f-4cfb-bde2-61b2fb236e6b-16732788561930cc5f-0"
+      ],
+      "custom_css": [
+        ".prose {font-size: 0.85rem; line-height: 1.2rem; text-align: center !important;}",
+        ".button--xl {padding: 15px 15px 15px 15px; background: #f6f6f2; color: #000; border: 1px solid #000; min-width: 200px !important; font-family: Proxima Nova Light, sans-serif; font-size: 12px; font-weight: 500; border-radius: 0px;}",
+        ".media-with-text__content {padding-top: 50px !important;}",
+        ".h2 {-webkit-font-smoothing: antialiased;}",
+        "@media only screen and (min-width: 1600px) {.media-with-text__content {padding-top: 95px !important; }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "enable_parallax": false,
+        "spacing": "none"
+      }
+    },
+    "22f987ea-385c-486e-9ad9-d7be6605c8a8": {
+      "type": "text-column",
+      "blocks": {
+        "25744c1a-5897-41ad-8f46-cccfe276d924": {
+          "type": "text",
+          "settings": {
+            "heading": "Curated Selection of Home Decor Objects",
+            "details": "<p>We believe that every pieces has its own story to tell. We take pride in offering you a sharp selection that showcases the unparalleled richness and diversity of these narratives. Timeless home objects selected to curate and bring a sense and composure to your environment.<\/p>"
+          }
+        },
+        "18a72238-61c1-4929-83c2-df4d626f9218": {
+          "type": "text",
+          "settings": {
+            "heading": "Highlight Emerging Artists, Brands & Vintage curators",
+            "details": "<p>Our quest for the most beautiful and exceptional pieces drives us to dedicate a substantial amount of time to curating works by emerging artists from around the world. We not only celebrate their talent but also offer a convenient solution for those seeking contemporary art, saving you valuable time in your search.<\/p>"
+          }
+        },
+        "b63f50cc-a12e-4cf3-ac8e-303ef19cedff": {
+          "type": "text",
+          "settings": {
+            "heading": "A New Way of Consumption",
+            "details": "<p>Acquiring timeless objects provides a subtle solution to the problems of overconsumption. We believe in promoting ethical and sustainable consumption by curating works from emerging artists and brands that offer responsible and innovative alternatives.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "25744c1a-5897-41ad-8f46-cccfe276d924",
+        "18a72238-61c1-4929-83c2-df4d626f9218",
+        "b63f50cc-a12e-4cf3-ac8e-303ef19cedff"
+      ],
+      "custom_css": [],
+      "settings": {
+        "heading": ""
+      }
+    }
+  },
+  "order": [
+    "7af30ad5-b9d7-44ab-a791-f4a1dcc80815",
+    "565ed77d-7e5a-4ade-b109-2dbb43cd1228",
+    "collection_list_waGRR9",
+    "fccf60f4-4cb0-4342-8ffc-717edd53efc8",
+    "eb597067-f235-4f46-a1fe-62fda2735090",
+    "86cd5039-61fc-4fcd-aa6b-f8f734b99885",
+    "1931e19a-436f-4cfb-bde2-61b2fb236e6b",
+    "22f987ea-385c-486e-9ad9-d7be6605c8a8"
+  ]
+}

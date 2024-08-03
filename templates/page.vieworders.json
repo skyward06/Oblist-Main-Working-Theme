@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "9ed7405a-00e3-4fd6-8e6b-30985cf3bf63": {
+      "type": "custom-dashboard",
+      "disabled": true,
+      "settings": {}
+    },
+    "vieworders_NGTJKx": {
+      "type": "vieworders",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "9ed7405a-00e3-4fd6-8e6b-30985cf3bf63",
+    "vieworders_NGTJKx"
+  ]
+}

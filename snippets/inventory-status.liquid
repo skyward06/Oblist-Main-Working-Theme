@@ -1,0 +1,16 @@
+{%- case inventory-status -%}
+  {%- comment -%} UI {%- endcomment -%}
+    {%- when 'made-to-order' -%}
+  <span class="product-inventory-status">{{- 'product.inventory.made_to_order' | t -}}</span>
+  
+  {%- when 'out-of-stock' -%}
+  <span class="product-inventory-status">{{- 'product.general.sold_out_badge' | t -}}</span>
+
+  {%- when 'last-pieces' -%}
+ {%- comment -%} <span class="product-inventory-status-in-stock-limited"><span class="dot-stock-limited"></span> {{- 'product.inventory.last_pieces' | t -}}</span>{%- endcomment -%}
+
+  {%- when 'in-stock' -%}
+  <span class="product-inventory-status-in-stock"><span class="dot-stock"></span> {{- 'product.inventory.in_stock' | t -}}&nbsp;-&nbsp;Ready to Ship</span>
+  
+  {%- endcase -%}
+ 

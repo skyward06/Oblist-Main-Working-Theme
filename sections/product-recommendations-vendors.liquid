@@ -1,0 +1,178 @@
+<style>
+
+#shopify-section-{{ section.id }} {
+.section {
+    padding-block-start: 25px !important;
+
+}
+.section-stack {
+    gap: 25px;
+}
+  }
+  
+  #shopify-section-{{ section.id }} .product-list {
+   
+    --product-list-gap: {% if section.settings.stack_products %}{% if section.settings.products_per_row_mobile == '1' %}var(--grid-gutter){% else %}var(--product-list-row-gap){% endif %} var(--spacing-2){% else %}var(--product-list-row-gap) var(--product-list-column-gap){% endif %};
+    --product-list-items-per-row: {{ section.settings.products_per_row_mobile | times: 1 }};
+    --product-list-carousel-item-width: 36vw;
+    --product-list-grid: {% if section.settings.stack_products %}auto / repeat(var(--product-list-items-per-row), minmax(0, 1fr)){% else %}auto / auto-flow var(--product-list-carousel-item-width){% endif %};
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .product-list {
+      --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+      --product-list-items-per-row: 2;
+      --product-list-carousel-item-width: 36vw;
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} .product-list {
+      --product-list-items-per-row: {{ section.settings.products_per_row_desktop }};
+      --product-list-carousel-item-width: 17vw;
+    
+}
+  }
+</style>
+
+<div {% render 'section-properties' %}>
+  <div class="section-stack">
+    {% assign current_vendor = product.vendor %}
+    {% assign has_matching_vendor = false %}
+
+    <product-recommendations product="{{ product.id }}" limit="{{ section.settings.recommendations_count }}" intent="related" class="contents">
+      {% if recommendations.performed and recommendations.products_count > 0 %}
+        {% for recommended_product in recommendations.products %}
+          {% if recommended_product.vendor == current_vendor %}
+            {% assign has_matching_vendor = true %}
+          {% endif %}
+        {% endfor %}
+
+        {% if has_matching_vendor %}
+          {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content -%}
+
+          <div class="scrollable-with-controls">
+            {% assign scroll_area_id = 'scroll-area-' | append: section.id -%}
+            <scroll-carousel selector="product-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.settings.recommendations_count > section.settings.products_per_row_desktop %}is-scrollable{% endif %}">
+              <reveal-items selector=".product-list > *">
+                <product-list class="product-list">
+                  {% for recommended_product in recommendations.products %}
+                    {% if recommended_product.vendor == current_vendor %}
+                      {%- render 'product-card', product: recommended_product, stacked: section.settings.stack_products, background: section.settings.product_card_background, text_color: section.settings.product_card_text_color, show_badges: false -%}
+                    {% endif %}
+                  {% endfor %}
+                </product-list>
+              </reveal-items>
+            </scroll-carousel>
+
+            {% if section.settings.stack_products == false and section.settings.show_progress_bar %}
+              {% assign default_progress = section.settings.products_per_row_desktop | times: 1.0 | divided_by: section.settings.recommendations_count %}
+              {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
+            {% endif %}
+          </div>
+        {% endif %}
+      {% else %}
+        
+      {% endif %}
+    </product-recommendations>
+  </div>
+</div>
+
+
+
+
+
+
+{% schema %}
+{
+  "name": "Vendor Products",
+  "class": "shopify-section--product-recommendations",
+  "settings": [
+    {
+      "type": "range",
+      "id": "recommendations_count",
+      "min": 2,
+      "max": 10,
+      "label": "Number of Recommendations",
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_products",
+      "label": "Stack Products",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "products_per_row_mobile",
+      "label": "Products per Row (Mobile)",
+      "options": [
+        {"value": "1", "label": "1"},
+        {"value": "2", "label": "2"}
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "products_per_row_desktop",
+      "min": 2,
+      "max": 5,
+      "label": "Products per Row (Desktop)",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "You May Also Like"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Section Subheading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Additional Content"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "product_card_background",
+      "label": "Product Card Background"
+    },
+    {
+      "type": "color",
+      "id": "product_card_text_color",
+      "label": "Product Card Text Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related Products",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

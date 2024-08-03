@@ -1,0 +1,19 @@
+{%- capture product_form_id -%}product-form-{{ product.id }}-{{ section.id }}{%- endcapture -%}
+
+{% if  product.metafields.mindeliverytime.mindeltime == blank %}{% else %}<div class="estimate_delivery">
+<p>
+{{ 'product.general.estimate_delivery' | t }} <span id="fromDate"></span> - <span id="toDate"></span></p>
+{{ '//cdnjs.cloudflare.com/ajax/libs/datejs/1.0/date.min.js' | script_tag }}
+<script>
+var fromDate = Date.today().addDays({{ product.metafields.mindeliverytime.mindeltime }}*7);
+if (fromDate.is().saturday() || fromDate.is().sunday()) {
+fromDate = fromDate.next().monday();
+}
+var toDate = Date.today().addDays({{ product.metafields.maxdeliverytime.maxdeltime }}*7);
+if (toDate.is().saturday() || toDate.is().sunday()) {
+toDate = toDate.next().monday();
+}
+document.getElementById('fromDate').innerHTML = fromDate.toString('MMMM dS');
+document.getElementById('toDate').innerHTML = toDate.toString('MMMM dS');
+</script></div>
+{% endif %}

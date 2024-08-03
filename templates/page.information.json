@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "c2000ef2-c4d6-475d-bab5-e1a5ebb80ef2": {
+      "type": "custom-personal_info",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "c2000ef2-c4d6-475d-bab5-e1a5ebb80ef2"
+  ]
+}

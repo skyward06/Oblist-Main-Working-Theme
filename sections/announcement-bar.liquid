@@ -1,0 +1,517 @@
+{%- if section.blocks.size > 0 -%}
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  CSS
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+  <style>
+    :root {
+      --sticky-announcement-bar-enabled: {%- if section.settings.enable_sticky -%}1{% else %}0{% endif %};
+    }
+
+    {%- if section.settings.enable_sticky -%}
+      .shopify-section--{{ section.id }} {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+    {%- endif -%}
+
+    .country-and-language{
+      width: 100%;
+      display: none;
+      justify-content: center;
+        background-color: rgb(8 8 13);
+      color: white;
+      padding: 15px 15% 15px 15%;
+    }
+  
+    .country-header-selector{
+      display: flex;
+      text-transform: none!important;
+      gap: 10px;
+    }
+    .country-header-selector h3{
+      width: 50%;
+      line-height: 120%;
+      font-size: 80%;
+      display: flex;
+      align-items: center;
+    }
+    .langage-select{
+      display: flex;
+      justify-content: space-between;
+      width: 45%;
+      gap: 10px;
+    }
+    .language-button{
+      width: 100%;
+    }
+    .country-selected{ 
+      display: flex;
+      justify-content: space-between;
+      border-radius: 4px;
+      background-color: #5a5a5a;
+      width: 100%; 
+      height: 30px;
+      align-items: center;
+      padding: 0 20px;
+      gap: 10px;
+      cursor: pointer;
+    } 
+    .country-selected .locale{
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 85%;
+    }
+    .country-selected .about_link_header{
+      font-weight: 400;
+      font-size: 90%;
+    }
+    .continue-button{
+      display: flex;
+      justify-content: center;
+      border-radius: 4px;
+      background-color: #f5f5f7;
+      color: rgb(8 8 13);
+      width: 35%; 
+      align-items: center;
+      margin: 0;
+      padding: 0 20px;
+      cursor: pointer;
+    }
+    .close-button{
+      display: flex;
+      justify-content: center;
+      border-radius: 4px;
+      width: 5%; 
+      align-items: center;
+      margin: 0;
+      cursor: pointer;  
+    }
+  
+ /* Popover */
+    
+    .header-popover{
+      z-index: 200;
+    }
+    :is(.header-popover){
+      width: 99%;
+      top: 35px!important; 
+    }
+    .popover::part(body) {
+      padding: 3% 0!important;
+    }
+    .header-popover .popover-listbox__option{
+      color:white
+    }
+    .header-popover .popover-listbox__option:hover{
+      background-color: rgba(8,8,13,0.2);  
+    }
+    .header-popover::part(content){
+      min-width: 100%;
+      background-color: #5a5a5a;
+      border-radius: 4px;
+    }
+    .dropped-down{
+      transform: scaleY(-1);
+      transition: 0.5s;
+    }
+      
+    @media screen and (max-width:999px){
+  
+      .header-popover{        
+        top: 68px!important;
+        width: 56.5%!important;
+        padding: 10px 20px 10px 20px;
+      }      
+      .header-popover::part(content) {
+        height: fit-content;
+      }
+      :is(.header-popover)::part(outside-close-button) {
+        display: none!important;
+        opacity: 0!important; 
+      }
+      .header-popover::part(overlay) {
+        min-height: 100lvh;
+        cursor: var(--cursor-close-svg-url) 28 28,auto;
+        background: none!important;
+        position: fixed;
+      }
+      .header-popover::part(title){        
+        display: none!important;
+      }
+      .country-and-language{ 
+        padding: 10px 20px 10px 20px;
+      }
+      .country-and-language .first-block-selector {
+        padding-right: 0px;
+      }
+      .country-header-selector{
+        display: flex;
+        flex-direction: column;
+        text-transform: none!important;
+        gap: 10px;
+      }
+      .country-header-selector h3{
+        width: 100%;
+        line-height: 100%;
+        font-size: 80%;
+        padding-right: 30px;
+      }
+      .langage-select{
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        height: 30px;
+        gap: 15px;
+      }
+      .language-button{
+        width: 55%;
+      }
+      .country-selected{ 
+        width: 100%;
+      } 
+      .country-selected .locale{
+        
+      }
+      .country-selected .about_link_header{
+        
+      }
+      .continue-button{
+        width: 45%;
+      }
+      .close-button{
+        position: absolute;
+        top: 15px;
+        right: 20px;
+      }
+   }
+
+    @media screen and (max-width:375px){
+      .header-popover{        
+        top: 78px!important;
+        width: 57.5%!important;
+      }            
+    }
+  
+  </style>
+
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  LIQUID
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+
+ 
+
+{% assign browserFR = false %}
+            
+<script>   
+$(document).ready(function() {     
+  var browserLanguage = navigator.language || navigator.userLanguage;
+  console.log('browserLanguage'+browserLanguage); 
+  if(browserLanguage == 'fr-FR'){
+    {% assign browserFR = true %}
+  
+  }
+});
+</script>{% comment %}
+  {%- if browserFR and localization.language.endonym_name != "français" and localization.available_countries.size > 1 -%} 
+    <div class="country-and-language">  
+      <div class="header-language-selector">
+        <div class="first-block-selector">    
+          <div class="country-header-selector">
+            <h3>Choisissez un pays ou une région spécifique pour afficher le contenu spécifique à votre localisation et acheter en ligne</h3>
+            <div class="langage-select">           
+              <div class="language-button"> 
+                    
+                    <div class="relative">
+                      <button type="button" class="text-with-icon gap-2.5 group country-selected" aria-controls="header_language_popover" aria-expanded="false">  
+                       <span class="locale">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"> 
+                            <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
+                          </svg>
+                          <span class="bold text-sm about_link_header">
+                            FRANÇAIS 
+                          </span>
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" class="dropdown-svg">
+                           <path d="M6 9L12 15L18 9" stroke="#fcfcfc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg> 
+                      </button>
+                
+                      <x-popover id="header_language_popover" initial-focus="[aria-selected='true']" anchor-horizontal="start" anchor-vertical="end" class="popover header-popover">
+                        <p class="h5" slot="title">{{ 'general.localization.language' | t }}</p>
+                
+                        {%- form 'localization', id: localization_form_id -%}
+                          <x-listbox class="popover-listbox popover-listbox--sm" role="listbox">
+                          
+                              <button type="submit" class="popover-listbox__option" name="locale_code" role="option" value="fr" {% if language.iso_code == localization.language.iso_code %}aria-selected="true"{% endif %}>
+                                Français 
+                              </button>
+                              <button type="submit" class="popover-listbox__option" name="locale_code" role="option" value="en" {% if language.iso_code == localization.language.iso_code %}aria-selected="true"{% endif %}>
+                                Anglais
+                              </button>
+                          
+                          </x-listbox>
+                        {%- endform -%}
+                      </x-popover>
+                    </div>
+                {% comment %} /* </div> */ {% endcomment %}
+              </div>
+              <div class="continue-button">
+                {%- form 'localization', id: localization_form_id -%}
+                  <button type="submit" name="locale_code" role="option" value="FR" >
+                    Continuer 
+                  </button>
+                {%- endform -%}
+              </div>
+            </div>
+            <button class="close-button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
+                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+ {% endcomment %}
+  <height-observer variable="announcement-bar">
+    <div {% render 'surface', class: 'announcement-bar', background_gradient: section.settings.background_gradient, background: section.settings.background, text_color: section.settings.text_color %}>
+      {%- if section.settings.navigation_mode == 'scrolling' -%}
+        <marquee-text scrolling-speed="{{ section.settings.scrolling_speed }}" class="announcement-bar__scrolling-list">
+          {%- capture content -%}
+            {%- for block in section.blocks -%}
+              <p class="bold {{ section.settings.text_size }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.url != blank -%}
+                  <a href="{{ block.settings.url }}">{{ block.settings.text | escape }}</a>
+                {%- else -%}
+                  {{ block.settings.text | escape }}
+                {%- endif -%}
+              </p>
+
+              <span class="shape-circle shape--sm"></span>
+            {%- endfor -%}
+          {%- endcapture -%}
+
+          {%- for i in (1..10) -%}
+            <span class="announcement-bar__item" {% unless forloop.first %}aria-hidden="true"{% endunless %}>
+              {{- content -}}
+            </span>
+          {%- endfor -%}
+        </marquee-text>
+      {%- else -%}
+        <div class="container">
+          <div class="announcement-bar__wrapper {% if section.blocks.size == 1 %}justify-center{% else %}justify-between{% endif %}">
+            {%- if section.blocks.size > 1 -%}
+              <button class="tap-area" is="prev-button" aria-controls="announcement-bar" aria-label="{{ 'general.accessibility.previous' | t }}">
+                {%- render 'icon' with 'chevron-left', direction_aware: true -%}
+              </button>
+            {%- endif -%}
+
+            <announcement-bar swipeable id="announcement-bar" class="announcement-bar__static-list">
+              {%- for block in section.blocks -%}
+                <p class="bold {{ section.settings.text_size }} {% unless forloop.first %}reveal-invisible{% endunless %}" {{ block.shopify_attributes }}>
+                  {%- if block.settings.url != blank -%}
+                    <a href="{{ block.settings.url }}">{{ block.settings.text | escape }}</a>
+                  {%- else -%}
+                    {{ block.settings.text | escape }}
+                  {%- endif -%}
+                </p>
+              {%- endfor -%}
+            </announcement-bar>
+
+            {%- if section.blocks.size > 1 -%}
+              <button class="tap-area" is="next-button" aria-controls="announcement-bar" aria-label="{{ 'general.accessibility.next' | t }}">
+                {%- render 'icon' with 'chevron-right', direction_aware: true -%}
+              </button>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </height-observer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "shopify-section--announcement-bar",
+  "tag": "aside",
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Announce something here"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable sticky bar",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "Text size",
+      "options": [
+        {
+          "value": "text-xxs",
+          "label": "X-Small"
+        },
+        {
+          "value": "text-xs",
+          "label": "Small"
+        },
+        {
+          "value": "text-base",
+          "label": "Medium"
+        },
+        {
+          "value": "text-lg",
+          "label": "Large"
+        }
+      ],
+      "default": "text-xs"
+    },
+    {
+      "type": "select",
+      "id": "navigation_mode",
+      "label": "Multiple message navigation",
+      "options": [
+        {
+          "value": "arrows",
+          "label": "Arrows"
+        },
+        {
+          "value": "scrolling",
+          "label": "Auto-scrolling"
+        }
+      ],
+      "default": "arrows"
+    },
+    {
+      "type": "range",
+      "id": "scrolling_speed",
+      "label": "Scrolling speed",
+      "min": 10,
+      "max": 30,
+      "unit": "s",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    }
+  ]
+}
+{% endschema %}
+
+
+<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> -->
+
+  
+{% javascript %}
+  
+// var jq = jQuery.noConflict();
+// jq(document).ready(function() {
+$(document).ready(function() {
+  
+  // Get the browset language
+  var browserLanguage = navigator.language || navigator.userLanguage;
+  console.log(browserLanguage);
+
+  const $messageContainer = $(".country-and-language");
+  const $continueButton = $(".continue-button"); 
+  const $closeButton = $(".close-button"); 
+
+  // Function to check if a cookie exists
+  function checkCookie(name) {
+    return document.cookie.split(';').some(cookie => {
+      const [cookieName] = cookie.split('=').map(item => item.trim());
+      return cookieName === name;
+    });
+  }
+
+  // Function to create a cookie
+  function createCookie(name, value, daysToExpire) {
+    const date = new Date();
+    date.setTime(date.getTime() + (daysToExpire * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+    document.cookie = name + "=" + value + "; " + expires;
+  }
+
+  // Code to check for the existence of a cookie and create it if it doesn't exist
+  const cookieName = "languageConfig";
+
+  if (!checkCookie(cookieName)) {     
+      $messageContainer.css("display", "flex");
+  } 
+  if($messageContainer.is(':visible')){
+      $('.announcement-bar').css("display", "none");      
+  }
+
+  $continueButton.click(function() {
+    $messageContainer.hide();
+    console.log('setToFrench');
+    createCookie(cookieName, "setToFrench", 365); // Example: Creates a cookie that expires in one year
+    // sessionStorage.setItem("messageChecked", "true");
+  })
+
+  $closeButton.click(function() {
+    $messageContainer.hide();
+    console.log('setToEnglish');
+    createCookie(cookieName, "continueToEnglish", 365); // Example: Creates a cookie that expires in one year
+    // sessionStorage.setItem("messageChecked", "true");
+  })
+  
+  // Add animation to the dropdown
+  $('.relative').click(function(){
+    if($('.country-selected').attr('aria-expanded') == 'true'){
+      $('.dropdown-svg').addClass('dropped-down') 
+    }else{
+      $('.dropdown-svg').removeClass('dropped-down') 
+      $('.dropdown-svg').css('transition', '0.5s') 
+    }
+  }) 
+
+});
+
+{% endjavascript %}
+                  

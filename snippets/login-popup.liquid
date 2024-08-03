@@ -1,0 +1,112 @@
+<div class="header_account_popup">
+  <div class="header_popup">
+  <span class="close_popup">X</span>
+<div class="header_account_content">
+  <span class="h2 login_popup_heading">Welcome to The Oblist</span>
+  <p class="login_popup_sub_heading">Login to access your account</p>
+  <div class="login_popup_form">
+    <div {{ block.shopify_attributes }}>
+                    {%- form 'customer_login', class: 'form' -%}
+
+      
+                      <input type="hidden" name="checkout_url" value="{{ block.settings.return_to | default: routes.account_url }}">
+      
+                      <div class="fieldset">
+                        {%- if form.errors -%}
+                          {%- render 'banner', status: 'error', content: form.errors.messages['form'] -%}
+                        {%- endif -%}
+
+                        {%- assign email_label = 'customer.login.email' | t -%}
+                        {%- render 'input', type: 'email', name: 'customer[email]', label: email_label, autocomplete: 'email', required: true -%}
+
+                        {%- assign password_label = 'customer.login.password' | t -%}
+                        {%- render 'input', type: 'password', name: 'customer[password]', label: password_label, autocomplete: 'current-password', required: true -%}
+
+
+                        
+                        <div class="fieldset-link justify-self-start">
+                          <a href="/account/login?return_url=%2Faccount#recover" class="link text-sm text-subdued">{{ 'customer.login.forgot_password' | t }}</a>
+                        </div>
+                      </div>
+
+                      {%- assign submit_label = 'customer.login.title' | t -%}
+                      {%- render 'button', content: submit_label, type: 'submit', size: 'xl', stretch: true, secondary: true, background: section.settings.button_background, text_color: section.settings.button_text_color -%}
+
+<div class="signup_btn_block">
+                        <p>Don't have an account? <span  class="link text-subdued signup_btn">{{ 'customer.login.sign_up' | t }}</span></p>
+                      </div>
+      
+      <p class="user_agreement">I have read and accecpted The Oblist <span>User Agreement</span> and <a href="/pages/privacy">Privacy Policy</a></p>
+                      
+                    {%- endform -%}
+                     
+                  </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="header_signup_popup">
+<div class="header_popup">
+  <span class="close_popup">X</span>
+  <div class="header_account_content">
+  <span class="h2 login_popup_heading">Welcome to The Oblist</span>
+<p class="login_popup_sub_heading">A singular curation of contemporary and vintage objects dedicated to your interiors</p>
+<div class="signup_popup_form">
+                    {%- form 'create_customer', class: 'form' -%}
+
+  
+                      <input type="hidden" name="return_to" value="{{ block.settings.return_to | default: routes.account_url }}">
+
+                      <div class="fieldset">
+                        {%- if form.errors -%}
+                          {%- assign form_errors = form.errors | default_errors -%}
+                          {%- render 'banner', status: 'error', content: form_errors -%}
+                        {%- endif -%}
+
+                      {% comment %}
+                        {%- if request.locale.iso_code == 'ja' -%}
+                          {%- assign last_name_label = 'customer.register.last_name' | t -%}
+                          {%- render 'input', name: 'customer[last_name]', label: last_name_label, autocomplete: 'family-name', required: true -%}
+
+                          {%- assign first_name_label = 'customer.register.first_name' | t -%}
+                          {%- render 'input', name: 'customer[first_name]', label: first_name_label, autocomplete: 'given-name', required: true -%}
+                        {%- else -%}
+                          {%- assign first_name_label = 'customer.register.first_name' | t -%}
+                          {%- render 'input', name: 'customer[first_name]', label: first_name_label, autocomplete: 'given-name', required: true -%}
+
+                          {%- assign last_name_label = 'customer.register.last_name' | t -%}
+                          {%- render 'input', name: 'customer[last_name]', label: last_name_label, autocomplete: 'family-name', required: true -%}
+                        {%- endif -%}
+
+                        {% endcomment %}
+
+                        {%- assign email_label = 'customer.register.email' | t -%}
+                        {%- render 'input', type: 'email', name: 'customer[email]', label: email_label, autocomplete: 'email', required: true -%}
+
+                        {%- assign password_label = 'customer.register.password' | t -%}
+                        {%- render 'input', type: 'password', name: 'customer[password]', label: password_label, autocomplete: 'new-password', required: true -%}
+
+                        {%- if block.settings.show_email_consent -%}
+                          {%- assign consent_label = 'customer.register.accepts_marketing' | t -%}
+                          {%- render 'checkbox', name: 'customer[accepts_marketing]', label: consent_label -%}
+                        {%- endif -%}
+                      </div>
+
+<div class="email_approval">
+  <input type="checkbox" id="email_info" name="customer[email_approval]" value="email" required>
+  <label for="email"> Yes, I would like to recieve a sharp selection of emerging artists, brands and timeless vintage pieces by email.</label> 
+</div>
+  
+                      {%- assign submit_label = 'customer.register.title' | t -%}
+                    {%- render 'button', content: submit_label, type: 'submit', size: 'xl', stretch: true, secondary: true, background: section.settings.button_background, text_color: section.settings.button_text_color -%}
+
+                      <div class="customer_signup_btn">
+                        <p>Already have an account? <span class="link text-subdued">{{ 'customer.register.login' | t }}</span></p>
+                      </div>
+                    {%- endform -%}
+                  </div>
+  </div>
+  </div>
+</div>
+

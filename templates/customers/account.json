@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "custom_dashboard_gxgz3T": {
+      "type": "custom-dashboard",
+      "disabled": true,
+      "settings": {}
+    },
+    "main": {
+      "type": "main-customers-account",
+      "settings": {}
+    },
+    "custom_liquid_KbCbfK": {
+      "type": "custom-liquid",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "liquid": "<script async src=\"https:\/\/referralprogramapp.com\/shopify\/referral\/widget.js?shop=the-oblist.myshopify.com&cmp=9696\"><\/script><div id=\"conjured_referral\"><\/div>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "recently_viewed_products_PFBfkf": {
+      "type": "recently-viewed-products",
+      "custom_css": [
+        ".h2 {font-size: 30px; font-family: Chronicle Display !important; margin-top: 0px; margin-bottom: 30px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "products_count": 24,
+        "stack_products": false,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 5,
+        "subheading": "",
+        "title": "Recently viewed",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "custom_dashboard_gxgz3T",
+    "main",
+    "custom_liquid_KbCbfK",
+    "recently_viewed_products_PFBfkf"
+  ]
+}

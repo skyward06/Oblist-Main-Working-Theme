@@ -1,0 +1,557 @@
+
+{% if customer %}
+    <html>
+ <head>
+  <title>
+   Your Orders
+  </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+<script>
+    // Récupérez l'élément bouton par son ID
+    var bouton = document.getElementById("support_chat");
+
+    // Ajoutez un gestionnaire d'événements pour le clic
+    bouton?.addEventListener("click", function() {
+        // Redirection vers l'ID spécifique (remplacez "id_cible" par l'ID vers lequel vous souhaitez naviguer)
+        window.location.href = "#support_chat";
+    });
+</script>
+  
+  <style>
+   body {
+            font-family: 'proxima-nova', sans-serif;
+     
+        }
+
+    .text-lg {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.text-sm {
+  font-weight:400;
+}
+.gap-4 {
+    border-bottom: 1px solid #D9D9D9;
+    padding-bottom: 10px;
+}
+
+    .rounded {
+    border-radius: 6px;
+    min-width: 210px;
+    text-align: center;
+}
+
+    .px-4 {
+   
+    border: 1px solid #D9D9D9;
+}
+
+    .rounded-lg {
+    border-radius: 6px;
+    border: 1px solid #DEDEDE;
+}
+
+    .w-24 {
+    width: 117px;
+}
+
+.h-24 {
+    height: 158px;
+}
+@media only screen and (max-width: 600px) {
+ 
+
+.justifyend {
+justify-items: normal!important;
+  
+}
+.mx-auto {
+    margin-inline-start: 20px;
+    margin-inline-end: 20px;
+}
+  
+}
+    .justifyend {
+justify-items: end;
+  
+}
+    
+  </style>
+
+<script>
+   function switchTab(tabName) {
+            var tabs = document.getElementsByClassName('tab-content');
+            var tabButtons = document.getElementsByClassName('tab-button');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].style.display = 'none';
+                tabButtons[i].classList.remove('font-bold');
+                tabButtons[i].classList.add('font-normal');
+            }
+            document.getElementById(tabName).style.display = 'block';
+            document.getElementById(tabName + '-button').classList.remove('font-normal');
+            document.getElementById(tabName + '-button').classList.add('font-bold');
+        }
+  </script>
+   
+ </head>
+ 
+  <body class="bg-white p-8">
+  <div class="max-w-4xl mx-auto">
+   <div class="mb-1">
+    <span class="text-xs">
+     <a href="/account"> Your Account</a> / Orders
+    </span>
+   </div>
+   <h1 class="sm:text-lg collection_slider_heading">
+    Your Orders
+   </h1>
+
+<div class="flex space-x-4 border-b pb-2">
+    <button class="tab-button font-bold focus:outline-none" id="orders-button" onclick="switchTab('orders')">
+     Orders
+    </button>
+    <button class="tab-button font-normal text-gray-600 hover:text-black focus:outline-none" id="waiting-for-shipment-button" onclick="switchTab('waiting-for-shipment')">
+     Waiting for Shipment
+    </button>
+    <button class="tab-button font-normal text-gray-600 hover:text-black focus:outline-none" id="orders-cancel-button" onclick="switchTab('orders-cancel')">
+     Orders Cancel
+    </button>
+   </div>
+
+    
+
+
+{%- if customer.orders.size == 0 -%}
+    <div class="empty-state">
+      <div class="empty-state__icon-wrapper icon_hide">
+        {%- render 'icon' with 'picto-box', width: 32, height: 32, stroke_width: 1 -%}
+        <span class="count-bubble count-bubble--lg">0</span>
+      </div>  
+
+      <div class="prose">
+         <p class="cus_size_para" style="font-family: Chronicle Display !important;">{{ 'customer.account.no_orders' | t }}</p>
+
+       {% comment %} {%- assign button_content = 'customer.account.continue_shopping' | t  -%}
+        {%- render 'button', href: routes.all_products_collection_url, size: 'xl', content: button_content -%}{% endcomment %} 
+   <a class="button button--l" href="/collections/shop-all"> SEE THE STORE </a>
+      </div>
+    </div>
+  {%- else -%}
+
+ 
+       
+   <div id="orders" class="tab-content" style="display: block;margin-bottom: 20vw;">
+         {%- for order in customer.orders -%} 
+                {%- if order.fulfillment_status_label == "Fulfilled" -%} 
+         
+   <div class="sm:mt-6 mt-3 bg-white rounded-lg sm:p-6 p-3">
+    <div class="sm:grid sm:grid-cols-4 flex gap-4 sm:mb-4 mb-2" style="justify-content: space-between;">
+     <div class="sm:mb-2 sm:mb-0">
+      <div class="text-sm text-gray-600">
+       ORDER PLACED ON
+      </div>
+      <div class="text-lg font-semibold">
+       {{ order.created_at | date: format: 'date' }}
+      </div>
+     </div>
+     <div class="hide_mobile">
+      <div class="text-sm text-gray-600">
+       TOTAL
+      </div>
+      <div class="text-lg">
+       {{ order.total_net_amount | money }}
+      </div>
+     </div>
+     <div class="hide_mobile">
+      <div class="text-sm text-gray-600">
+       SHIPPING AT
+      </div>
+      <div class="text-lg">
+       {{ order.customer.name }}
+      </div>
+     </div>
+     <div class="text-right">
+      <div class="text-sm text-gray-600">
+       ORDER NUMBER  {{ order.name }}
+      </div>
+     <a href="{{ order.customer_url }}"> <button class="text-blue-600 hover:text-blue-800">
+       View order details
+      </button></a>
+     </div>
+    </div>
+    <div class="sm:grid-cols-2 grid grid-cols gap-2 sm:mb-4 mt-2">
+      <div>
+      <span class="text-lg font-semibold">{{ order.fulfillment_status_label }}</span> 
+     <span class="text-lg font-semibold">{{ order.line_items.first.fulfillment.created_at | date: format: 'date' }}</span>
+<div class="text-sm text-gray-600">
+{%- if order.fulfillment_status_label == "Fulfilled" -%} 
+      This order has been delivered to the delivery address  
+ {%- endif -%}
+
+     </div>
+     
+
+<div class="flex mt-4"> 
+      <img alt="{{ order.line_items.first.product.featured_image.alt }}" class="w-24 h-24 mr-4" height="100" width="100" src="{{ order.line_items.first.product.featured_image.src | image_url }}">
+  
+      <div>
+       <div class="text-lg font-semibold">
+        {{ order.line_items.first.title }}
+        <div class="text-xs font-semibold">
+{%- if order.item_count > 1 -%}
+ + {{ order.item_count| minus: 1  }} more item(s) in this order
+{%- endif -%}
+         </div>
+       </div>
+       <div class="text-sm text-gray-600">
+         {%- if order.line_items.first.product.metafields.mtoproduct.mtop == 'Yes' -%} 
+           <div>
+            MADE TO ORDER 
+              </div>
+        {%- endif -%}
+         {%- if order.line_items.first.product.metafields.mtoproduct.mtop == 'Yes' -%} 
+           <div class="text-lg font-semibold">
+           {%- if order.fulfillment_status_label != "Fulfilled" -%} 
+             Estimated Production Time: {{ order.line_items.first.product.metafields.mindeliverytime.mindeltime }} - {{ order.line_items.first.product.metafields.maxdeliverytime.maxdeltime }}
+             {%- endif -%}
+           </div>
+        {%- endif -%}
+       </div>
+      </div>
+     </div>
+ </div>
+      
+     <div class="grid grid-cols-1 gap-2 justifyend" style="align-self: flex-end;">
+{%- if order.fulfillment_status_label == "Fulfilled" -%} 
+      <button onclick="location.href='{{ order.order_status_url }}'" class="px-4 py-2 bg-black text-white rounded hover:bg-gray-800">
+       Track order
+      </button>
+
+{%- endif -%}
+       
+{% assign current_timestamp = 'now' | date: "%s" | plus: 0 %}
+{% assign fulfillment_timestamp = order.line_items.first.fulfillment.created_at | date: "%s" | plus: 0 %}
+{% assign twenty_days_after_fulfillment_timestamp = fulfillment_timestamp | plus: 1728000 %}
+{% assign normalized_fulfillment_status = order.fulfillment_status_label | downcase %}
+
+{% if normalized_fulfillment_status == 'fulfilled' and current_timestamp <= twenty_days_after_fulfillment_timestamp %}
+    <button onclick="location.href='https://oblist.com/apps/returns'" type="button" class="px-4 py-2 border border-gray-300 rounded hover:border-gray-400">
+        Return item
+    </button>
+{% endif %}
+       <div id="support_chat" class="px-4 py-2 border border-gray-300 rounded hover:border-gray-400">  <button id="support_chat" >
+       Contact the support
+      </button>
+       </div>
+       
+     </div>
+    </div>
+   </div>
+
+{%- if order.fulfillment_status_label != "Fulfilled" -%}
+<div class="mt-6 bg-white rounded-lg p-6" style="margin-bottom: 40vw;">
+     <p class="text-center text-lg">
+     No orders received or in progress at the moment
+     </p>
+    </div>
+
+{%- endif -%}
+
+                  
+       {%- endif -%}{% endfor %}
+
+
+     
+        </div>
+  
+  {%- endif -%}
+  </div>
+
+<div id="waiting-for-shipment" class="tab-content" style="display: none; margin-bottom: 20vw;">
+<div class="max-w-4xl mx-auto">
+{%- for order in customer.orders -%} 
+{%- if order.fulfillment_status_label != "Fulfilled" or order.fulfillment_status_label == "Partial" -%}
+
+   <div class="sm:mt-6 mt-3 bg-white rounded-lg sm:p-6 p-3">
+    <div class="sm:grid sm:grid-cols-4 flex gap-4 sm:mb-4 mb-2" style="justify-content: space-between;">
+     <div class="sm:mb-2 sm:mb-0">
+      <div class="text-sm text-gray-600">
+       ORDER PLACED ON
+      </div>
+      <div class="text-lg font-semibold">
+       {{ order.created_at | date: format: 'date' }}
+      </div>
+     </div>
+     <div class="hide_mobile">
+      <div class="text-sm text-gray-600">
+       TOTAL
+      </div>
+      <div class="text-lg">
+       {{ order.total_net_amount | money }}
+      </div>
+     </div>
+     <div class="hide_mobile">
+      <div class="text-sm text-gray-600">
+       SHIPPING AT
+      </div>
+      <div class="text-lg">
+       {{ order.customer.name }}
+      </div>
+     </div>
+     <div class="text-right">
+      <div class="text-sm text-gray-600">
+       ORDER NUMBER  {{ order.name }}
+      </div>
+     <a href="{{ order.customer_url }}"> <button class="text-blue-600 hover:text-blue-800">
+       View order details
+      </button></a>
+     </div>
+    </div>
+    <div class="sm:grid-cols-2 grid grid-cols gap-2 sm:mb-4 mt-2">
+   
+      <div>
+      <span class="text-lg font-semibold">{{ order.fulfillment_status_label }}</span> 
+     <span class="text-lg font-semibold">{{ order.line_items.first.fulfillment.created_at | date: format: 'date' }}</span>
+<div class="text-sm text-gray-600">
+{%- if order.fulfillment_status_label == "Fulfilled" -%} 
+      This order has been delivered to the delivery address  
+ {%- endif -%}
+
+     </div>
+     
+
+<div class="flex mt-4"> 
+      <img alt="{{ order.line_items.first.product.featured_image.alt }}" class="w-24 h-24 mr-4" height="100" width="100" src="{{ order.line_items.first.product.featured_image.src | image_url }}">
+  
+      <div>
+       <div class="text-lg font-semibold">
+        {{ order.line_items.first.title }}
+       </div>
+       <div class="text-sm text-gray-600">
+         {%- if order.line_items.first.product.metafields.mtoproduct.mtop == 'Yes' -%} 
+           <div>
+            MADE TO ORDER 
+              </div>
+        {%- endif -%}
+         {%- if order.line_items.first.product.metafields.mtoproduct.mtop == 'Yes' -%} 
+           <div class="text-lg font-semibold">
+           {%- if order.fulfillment_status_label != "Fulfilled" -%} 
+             Estimated Production Time: {{ order.line_items.first.product.metafields.mindeliverytime.mindeltime }} - {{ order.line_items.first.product.metafields.maxdeliverytime.maxdeltime }}
+             {%- endif -%}
+           </div>
+        {%- endif -%}
+       </div>
+      </div>
+     </div>
+ </div>
+
+      
+     <div class="grid grid-cols-1 gap-2 justifyend" style="justify-items: end;align-self: flex-end;">
+{%- if order.fulfillment_status_label == "Fulfilled"-%} 
+      <button onclick="location.href='{{ order.order_status_url }}'" class="px-4 py-2 border border-gray-300 rounded hover:border-gray-400">
+       Track order
+      </button>
+{%- endif -%}
+{% assign current_timestamp = 'now' | date: "%s" | plus: 0 %}
+{% assign fulfillment_timestamp = order.line_items.first.fulfillment.created_at | date: "%s" | plus: 0 %}
+{% assign twenty_days_after_fulfillment_timestamp = fulfillment_timestamp | plus: 1728000 %}
+{% assign normalized_fulfillment_status = order.fulfillment_status_label | downcase %}
+
+{% if normalized_fulfillment_status == 'fulfilled' and current_timestamp <= twenty_days_after_fulfillment_timestamp %}
+    <button onclick="location.href='https://oblist.com/apps/returns'" type="button" class="px-4 py-2 border border-gray-300 rounded hover:border-gray-400">
+        Return item
+    </button>
+{% endif %}
+       
+       <button onclick="location.href='{{ order.order_status_url }}'" class="px-4 py-2 bg-black text-white rounded hover:bg-gray-800 font-semibold">
+       Check my order
+      </button>
+
+     
+    <div id="support_chat" class="px-4 py-2 border border-gray-300 rounded hover:border-gray-400">  <button id="support_chat" >
+       Contact the support
+      </button>
+       </div>
+     </div>
+    </div>
+   </div>
+       {%- endif -%}{% endfor %}
+
+
+</div>
+{%- if order.fulfillment_status_label == "unfulfilled" or order.fulfillment_status_label == "Partial" -%} 
+  <div class="mt-6 bg-white rounded-lg p-6" style="margin-bottom: 40vw;">
+     <p class="text-center text-lg">
+     No orders received or in progress at the moment
+     </p>
+    </div>
+
+{%- endif -%}
+
+  
+        </div>
+
+
+
+
+    
+        <div id="orders-cancel" class="tab-content" style="display: none;">
+            <div class="max-w-4xl mx-auto">
+{%- for order in customer.orders -%} 
+{%- if order.cancelled -%} 
+
+
+   <div class="sm:mt-6 mt-3 bg-white rounded-lg sm:p-6 p-3">
+    <div class="sm:grid sm:grid-cols-4 flex gap-4 sm:mb-4 mb-2" style="justify-content: space-between;">
+     <div class="sm:mb-2 sm:mb-0">
+      <div class="text-sm text-gray-600">
+       ORDER PLACED ON
+      </div>
+      <div class="text-lg font-semibold">
+       {{ order.created_at | date: format: 'date' }}
+      </div>
+     </div>
+     <div class="hide_mobile">
+      <div class="text-sm text-gray-600">
+       TOTAL
+      </div>
+      <div class="text-lg">
+       {{ order.total_net_amount | money }}
+      </div>
+     </div>
+     <div class="hide_mobile">
+      <div class="text-sm text-gray-600">
+       SHIPPING AT
+      </div>
+      <div class="text-lg">
+       {{ order.customer.name }}
+      </div>
+     </div>
+     <div class="text-right">
+      <div class="text-sm text-gray-600">
+       ORDER NUMBER  {{ order.name }}
+      </div>
+     <a href="{{ order.customer_url }}"> <button class="text-blue-600 hover:text-blue-800">
+       View order details
+      </button></a>
+     </div>
+    </div>
+    <div class="sm:grid-cols-2 grid grid-cols gap-2 sm:mb-4 mt-2">
+   
+      <div>
+      <span class="text-lg font-semibold" style="color:#d91b1b">Cancelled</span>
+      <span class="text-lg font-semibold">| {{ order.fulfillment_status_label }}</span> 
+     <span class="text-lg font-semibold">{{ order.line_items.first.fulfillment.created_at | date: format: 'date' }}</span>
+      <span class="text-lg font-semibold">| {{ order.financial_status }}</span>
+        <div class="text-sm text-gray-600">
+{%- if order.fulfillment_status_label == "Fulfilled" -%} 
+      Order Cancelled. However, this order has been shipped.  
+ {%- endif -%}
+{%- if order.fulfillment_status_label == "unfulfilled" -%} 
+      Order Cancelled. This order has not been shipped.  
+ {%- endif -%}
+     </div>
+     
+
+<div class="flex mt-4"> 
+      <img alt="{{ order.line_items.first.product.featured_image.alt }}" class="w-24 h-24 mr-4" height="100" width="100" src="{{ order.line_items.first.product.featured_image.src | image_url }}">
+  
+      <div>
+       <div class="text-lg font-semibold">
+        {{ order.line_items.first.title }}
+       </div>
+       <div class="text-sm text-gray-600">
+         {%- if order.line_items.first.product.metafields.mtoproduct.mtop == 'Yes' -%} 
+           <div>
+            MADE TO ORDER 
+              </div>
+        {%- endif -%}
+         {%- if order.line_items.first.product.metafields.mtoproduct.mtop == 'Yes' -%} 
+           <div class="text-lg font-semibold">
+           {%- if order.fulfillment_status_label != "Fulfilled" -%} 
+             Estimated Production Time: {{ order.line_items.first.product.metafields.mindeliverytime.mindeltime }} - {{ order.line_items.first.product.metafields.maxdeliverytime.maxdeltime }}
+             {%- endif -%}
+           </div>
+        {%- endif -%}
+       </div>
+      </div>
+     </div>
+ </div>
+
+      
+     <div class="grid grid-cols-1 gap-2 justifyend" style="justify-items: end;align-self: flex-end;">
+{%- if order.cancelled == "Fulfilled"-%} 
+      <button class="px-4 py-2 border border-gray-300 rounded hover:border-gray-400">
+       Track order
+      </button>
+{%- endif -%}
+{% assign current_timestamp = 'now' | date: "%s" | plus: 0 %}
+{% assign fulfillment_timestamp = order.line_items.first.fulfillment.created_at | date: "%s" | plus: 0 %}
+{% assign twenty_days_after_fulfillment_timestamp = fulfillment_timestamp | plus: 1728000 %}
+{% assign normalized_fulfillment_status = order.fulfillment_status_label | downcase %}
+
+{% if normalized_fulfillment_status == 'fulfilled' and current_timestamp <= twenty_days_after_fulfillment_timestamp %}
+    <button onclick="location.href='https://oblist.com/apps/returns'" type="button" class="px-4 py-2 border border-gray-300 rounded hover:border-gray-400">
+        Return item
+    </button>
+{% endif %}
+      <div id="support_chat" class="px-4 py-2 border border-gray-300 rounded hover:border-gray-400">  <button id="support_chat" >
+       Contact the support
+      </button>
+       </div>
+     </div>
+    </div>
+   </div>
+       {%- endif -%}{% endfor %}
+
+{%- if order.cancelled != "true" -%}
+
+<div class="mt-6 bg-white rounded-lg p-6" style="margin-bottom: 40vw;">
+     <p class="text-center text-lg">
+      No cancelled orders.
+     </p>
+    </div>
+
+{%- endif -%}
+
+
+</div>
+        </div>
+
+
+
+
+
+
+    
+    
+ </body>
+</html>
+
+ 
+
+{% else %}
+  <!-- Message for visitors who are not logged-in -->
+
+  <div class="max-w-4xl mx-auto">
+<div class="sm:mt-6 mt-3 bg-white rounded-lg sm:p-6 p-3">
+  You must be connected to view your orders
+</div>
+  </div>
+{% endif %}
+
+
+
+{% schema %}
+  {
+    "name": "Vieworders",
+    "presets": [
+      {
+        "name": "View Orders"
+      }
+    ]
+  }
+{% endschema %}

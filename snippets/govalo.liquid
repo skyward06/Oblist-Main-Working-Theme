@@ -1,0 +1,25 @@
+{% if template contains 'product' %} 
+	{% if product.metafields.govalo.giftCard == true %}
+		<script>
+			//triggers the cart to open once we press Add to Cart in our modal
+  			window.addEventListener('govalo:productAddedToCart', () => {
+        		SATCB.Widgets.CartSlider.openSlider()
+    		});
+			// Add event listener to dom and remove the event that adds our product to the cart immediately
+			window.addEventListener("load", () => {
+				function handleGovalo() {
+					$('.gvlo-trigger').unbind("click");
+				}
+				// Prep ovserver
+				let observer = new MutationObserver((mutation, me) => {
+
+					const gvlo = document.querySelector("#gvloApp");
+					if (gvlo) {
+ 						handleGovalo();
+					}
+				});
+				observer.observe(document, { childList: true, subtree: true });
+			});
+		</script>
+	{% endif %}
+{% endif %}

@@ -1,0 +1,123 @@
+<script defer>
+  function swymCallbackFn(swat){
+    // your API calls go here
+    document.addEventListener("swym:collections-loaded", function(){
+      swat.initializeActionButtons("<<Collections Grid PARENT Selector >>");
+    })
+  }
+  if(!window.SwymCallbacks){
+    window.SwymCallbacks = [];
+  }
+  window.SwymCallbacks.push(swymCallbackFn);
+
+</script>
+
+<!-- Custom Code to Add Wishlist behind Login. 
+Note : This Implementation will only work for Single Wishlist Implementation.
+For Multiple wishlist implementation, Kindly modify the addProductToWishlist 
+-->
+<script defer> 
+  function swymCallbackFn(swat) {
+    {% if customer %}
+    isLoggedIn = true;
+    {% else %}
+    isLoggedIn = false;
+    {% endif %}
+    if (isLoggedIn == false) {
+      SwymUtils.getHostedURL = function() {
+        /*    	Navigate to login page on click of swym-icons for wishlist page.*/
+        return "/account/login";
+      }
+      //       Override launchpoints.
+      swat.ui.open = function() {
+        console.log("Not Logged IN!");
+        swymRedirectToLogin();
+      }
+      //       Override default Single wishlist API implementations.
+      swat.api.addToWishList = function() {
+        if (swat.retailerSettings.Wishlist.EnableCollections == false) {
+          let product = arguments[0]["product"];
+          saveProductToLocalStorage(product);
+        }
+        swymRedirectToLogin();
+      }
+      //       Override ATW API for multiple lists fn
+      swat.ui.uiRef.addToWishlist = function() {
+        console.log("Not Logged IN!", arguments);
+        if (swat.retailerSettings.Wishlist.EnableCollections == false) {
+          let product = arguments[0]["product"];
+          saveProductToLocalStorage(product);
+        }
+        swymRedirectToLogin();
+      }
+    }
+    //     Login cache mechanism -  Custom work
+    if (isLoggedIn == true && swat.retailerSettings.Wishlist.EnableCollections == false) {
+      postLoginWishlist(swat);
+      //       Check if cookies exists.
+      function postLoginWishlist(swat) {
+        let product = swat.storage.getLocal("historyProduct");
+        let isFirstTimeAdd = swat.storage.getLocal("isFirstTimeAdd");
+        if (isFirstTimeAdd == true) {
+          console.log("First time Add!!");
+          addProductToWishlist(product, swat);
+        }
+      }
+      
+      function addProductToWishlist(product, swat) {
+        let isWishlistNav = false;
+        let navigationUrl = product.du;
+        if (isWishlistNav) {
+          //Wishlist  Store URL
+          navigationUrl = "https://" + window.location.host + SwymUtils.getHostedURL();
+        }
+        swat.addToWishList(product, function() {
+          console.log("Added to wishlist, removing cookies");
+          removeProductHistoryCookies();
+          let notifItem = {
+            empi: product.empi,
+            epi: product.epi,
+            image: product.iu,
+            message: "<span class=\"swym-emphasis\">" + (typeof product.dt == "string" ? product.dt : "Product") + "</span> has been added to <span class=\"swym-emphasis\"> Wishlist</span> successfully.",
+          };
+          swat.ui.uiRef.showNotification(notifItem);
+          window.location.href = navigationUrl;
+        });
+      }
+    }
+    //    Function Definitions
+    function swymRedirectToLogin() {
+      let accountsPageURL = window.origin + "/account/login";
+      window.location = accountsPageURL;
+    }
+    function saveProductToLocalStorage() {
+      console.log("Saving product for first add", );
+                  let product = arguments[0];
+                  if (product && checkIfValidProduct(product)) {
+        setProductHistoryCookies(product, true);
+      }
+    }
+    function setProductHistoryCookies(product, isFirstTimeAdd) {
+      console.log("First time wishlist add", isFirstTimeAdd);
+      if (window._swat) {
+        window._swat.storage.setLocal("historyProduct", product);
+        window._swat.storage.setLocal("isFirstTimeAdd", true);
+      }
+    }
+    function removeProductHistoryCookies() {
+      if (window._swat) {
+        window._swat.storage.removeLocal("historyProduct");
+        window._swat.storage.removeLocal("isFirstTimeAdd");
+      }
+    }
+    //     Check if product has the right schema
+    function checkIfValidProduct(product) {
+      let keys = ["epi", "empi", "du"];
+      return product.hasOwnProperty(...keys);
+    }
+  }
+  if (!window.SwymCallbacks) {
+    window.SwymCallbacks = [];
+  }
+  window.SwymCallbacks.push(swymCallbackFn);
+</script>

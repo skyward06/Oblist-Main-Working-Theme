@@ -1,0 +1,48 @@
+<style>
+  @media only screen and (max-width: 767px) {
+    .section_{{ section.id }} .section {
+      padding-top: 10px!important;
+    }
+  }
+  .section {
+    padding-top:10px!important;
+    padding-bottom:0!important;
+  }
+
+.box22 label {height: 20px;}
+</style>
+
+<div class="section_{{ section.id }}">
+  <div class="section section--tight section--full">
+
+  <div class="box22">
+<input type="checkbox" name="readmore" id="readmore">
+
+  <div class="content">
+    <div class="des collectiondescriptionvendor">
+    {{ collection.description }}
+    </div>
+    <div class="button-collection">
+                <label for="readmore"
+                    data-more="Read More"
+                    data-less="Read Less"
+                ></label>
+            </div>
+  </div>
+</div>      
+    
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "VendorDescription",
+    "settings": [],
+    "presets": [
+      {
+        "name": "Vendor Description"
+      }
+    ]
+  }
+{% endschema %}

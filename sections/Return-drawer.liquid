@@ -1,0 +1,108 @@
+<search-drawer {% if request.design_mode %}handle-section-events{% endif %} class="search-drawer {% if section.settings.full_width %}search-drawer--full{% endif %} drawer drawer--lg" id="Return-drawer">
+  <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}">
+      {%- render 'icon' with 'close' -%}
+    </button>
+
+  <div class="middle-state-drawer">
+      <div class="empty-state__icon-wrapper">
+        <p class="h1 uppercase-first-letter" style="margin-bottom:20px;">Return or exchange </p>
+         <div class="prose">
+           <p><h4>We accept returns within 14 days, starting from the day your order was delivered.*</h4><br>• Items must be returned undamaged and unused, with any tags attached and the original packaging included.<br><br>• Accessories must be returned with the original branded boxes and dust bags, where provided, and placed inside a protective box when returned.<br><br> • Household products must be returned unopened and unused, with the seals of any packaging still intact.</p></div>
+
+
+<p>* Returned items must comply with our return policy </p>
+        
+      </div>
+
+     
+         </div>
+    
+</search-drawer>
+
+
+{% schema %}
+{
+  "name": "Secure drawer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_article_category",
+      "label": "Show blog post category",
+      "info": "Add tag organize blog posts [Learn more](https://help.shopify.com/en/manual/online-store/blogs/writing-blogs#add-tags-to-a-blog-post).",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Search for"
+    },
+    {
+      "type": "checkbox",
+      "id": "search_products",
+      "label": "Products",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "search_blog_posts",
+      "label": "Blog posts",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "search_pages",
+      "label": "Pages",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "search_collections",
+      "label": "Collections",
+      "info": "Collection results are supported on a limited number of languages. [Learn more](https://shopify.dev/api/ajax/reference/predictive-search#supported-languages)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "search_unavailable_products",
+      "label": "Sold out products should...",
+      "options": [
+        {
+          "value": "show",
+          "label": "Always show"
+        },
+        {
+          "value": "hide",
+          "label": "Be hidden"
+        },
+        {
+          "value": "last",
+          "label": "Show last"
+        }
+      ],
+      "default": "last"
+    },
+    {
+      "type": "header",
+      "content": "Featured links",
+      "info": "Promote collections, products or important pages when search terms is empty."
+    },
+    {
+      "type": "link_list",
+      "id": "search_menu",
+      "label": "Menu",
+      "info": "This menu won't show dropdown items."
+    },
+    {
+      "type": "checkbox",
+      "id": "search_menu_show_title",
+      "label": "Show menu title",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

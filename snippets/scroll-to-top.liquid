@@ -1,0 +1,27 @@
+{%- comment -%}
+This file has been modified by the Yoast SEO for Shopify app.
+You can learn more about this (and learn how to cleanly revert these changes) at https://yoa.st/removing-theme-changes.
+{%- endcomment -%}
+{%- liquid
+	assign disabled_by_yoast_seo = true
+	if content_for_header contains 'yoast-active-script'
+		assign disabled_by_yoast_seo = false
+	endif
+-%}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="60px" height="60px" viewBox="0 0 60 60" version="1.1">
+    {%- comment -%}Auto-disabled. Yoast plugin is taking care of SEO output.{%- endcomment -%}
+{%- if disabled_by_yoast_seo -%}
+<title>Group 2</title>
+{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
+{%- endif -%}
+    <g id="PAGES-WEBSITE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Large-Copy-11" transform="translate(-1452.000000, -1439.000000)">
+            <g id="Group-2" transform="translate(1452.000000, 1439.000000)">
+                <rect id="Rectangle-Copy" fill="#08080D" x="0" y="0" width="60" height="60"/>
+                <g id="Group" transform="translate(30.500000, 29.750000) scale(-1, 1) rotate(-270.000000) translate(-30.500000, -29.750000) translate(24.500000, 17.750000)" stroke="#FFFFFF" stroke-width="1.25">
+                    <polyline id="Path" transform="translate(6.000000, 12.000000) scale(1, -1) rotate(-270.000000) translate(-6.000000, -12.000000) " points="-6 6 6 18 18 6"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,388 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "33fa31ce-3d4f-472a-91dc-1ec44e279f62": {
+      "type": "multi-column",
+      "blocks": {
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-0": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "Shipping & Returns",
+            "heading_tag": "h1",
+            "content": "<p>To manage your order, go to <a href=\"\/account\" target=\"_blank\" title=\"\/account\">oblist.com\/account<\/a>. If your order has already been shipped, you can use your tracking link to redirect your shipment to a pickup point, hold it at a secure location, or fill out a signature waiver or shipment release. <br\/><br\/>You can also generate by sending us an email. Then contact the carrier to arrange a free pickup. You can return your product to a vendor within 14 days of the delivery (except for orders marked \"MADE TO ORDER\")<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Topics",
+            "heading_tag": "h2",
+            "content": "<p>Choose a topic:<br\/><a href=\"#shipping_and_delivery\" title=\"Shipping & Delivery\">Shipping & Delivery<br\/><\/a><a href=\"#whats-next\" title=\"#whats-next\">What's Next?<br\/><\/a><a href=\"#text_notifications\" title=\"#text_notifications\">Text Notifications<br\/><\/a><a href=\"#carrier_delivery_options\" title=\"#carrier_delivery_options\">Carrier Delivery Options<br\/><\/a><a href=\"#order_issues\" title=\"#order_issues\">Order Issues<\/a><\/p>",
+            "link_url": "\/account",
+            "link_text": "Go to your Order",
+            "link_style": "button"
+          }
+        }
+      },
+      "block_order": [
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-0",
+        "template--17192210530569__33fa31ce-3d4f-472a-91dc-1ec44e279f62-1674034705ea72d684-1"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h1 {font-size: 2.2rem !important;}",
+        ".h2 {font-size: 1.8rem !important;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "a2e9de77-ad3d-422b-a033-34f0339a5574": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"shipping_and_delivery\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "034a40ae-b8e8-4090-b7a3-8e91c5f4bec0": {
+      "type": "multi-column",
+      "blocks": {
+        "template--17193570271497__034a40ae-b8e8-4090-b7a3-8e91c5f4bec0-1674038826810fc1ac-0": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Shipping & Delivery",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--17193570271497__034a40ae-b8e8-4090-b7a3-8e91c5f4bec0-1674038826810fc1ac-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p>We offer <strong>FREE SHIPPING<\/strong> ON ORDERS OVER A VALUE AND DEPENDING ON DESTINATION:<strong><br\/><br\/>• ALL EUROPE <\/strong>(27 COUNTRIES):<strong> 300€<br\/>• UK: 400€<br\/>• Switzerland: 450€<br\/>• USA: 600€<br\/>• United Arab Emirates: 1000€<br\/>• Singapore: 1000€<br\/>• Australia: 1100€<\/strong><\/p><p>Please note that depending on your destination country, you may have to pay customs duties which are not included in the total price of your order. These customs duties must be paid directly to the carrier or to the authorities in your country.<\/p><p><strong>We currently ship to E.U, U.K, Switzerland, USA, AE, SG & AU.<\/strong><em><strong><br\/><\/strong><\/em>Depending on your delivery address, some products may not be available. Please make sure to select your delivery country (at the bottom of our website) before placing your order.<em><strong> <\/strong><\/em><strong><br\/><br\/>Delivery information<br\/><\/strong>Dispatch and delivery times may vary depending on the product\/vendor you choose. <br\/>We provide you an estimate delivery time on product page, cart and checkout. <br\/><br\/>The delivery options for your destination are displayed at checkout. We require a signature for all orders, so delivery to PO Boxes, Army Post Office (APO) and Fleet Post Office (FPO) addresses is currently unavailable.<\/p><p><strong>Product available<\/strong><br\/>Our vendors will typically aim to dispatch your order within 72 hours.<\/p><p><strong>Made to order products<\/strong> <br\/>Please refer to the product page for more details on lead times and specific delivery information. Due to the nature of made-to-order and custom-made items, manufacturing lead times may vary as your item is created specifically for you. <br\/><br\/><strong>Please note that we do not accept returns and\/or refunds for products labeled \"MADE TO ORDER\". <\/strong><a href=\"\/pages\/returns-and-refunds\" title=\"Returns and Refunds\"><strong>Learn more about refunds and returns for made-to-order products<\/strong><\/a><strong>.<\/strong><br\/><\/p><p><strong>Estimate Delivery Time<br\/><\/strong>The shipping time is an estimate of when the item will leave our warehouse. For example, if an item displays “Delivery between Tuesday,  January 24 and Monday, January<strong> <\/strong>30<strong>.<\/strong>” the item will leave the vendor warehouse 2-3 business day after you place your order. While vendors works hard to ship every order as quickly as possible, items that are personalized, custom-configured, or more popular may have longer shipping times. Occasionally, we will confirm shipping and delivery times, then learn we are unable to fulfill the order due to low product availability. In these rare cases, we will notify you by email of the new shipping and delivery times.<br\/><br\/><strong>Guaranteed shipping services<br\/><\/strong>In some areas in U.E., you can also choose faster delivery options, if available, for an additional fee for items can be placed into a box and sent by regular carriers.<br\/><\/p><p><strong>For small items (can be placed in a box and sent by regular carriers)<br\/><\/strong>Express delivery for most of Europe<strong> <\/strong>: delivered within 2-4 days.<br\/>Standard delivery for selected countries: delivered within 2-6 days.<br\/><\/p><p><strong>For large items (can't be placed in a box and\/or sent by regular carriers)<br\/><\/strong>We work in collaboration with carriers specializing in furniture delivery across Europe.<br\/>However, vendors can also impose a carrier.<br\/><\/p><p>Depending of the choice of the carrier and large items, The Oblist will notify you the estimated delivery date. <a href=\"\/pages\/contact\" target=\"_blank\" title=\"Contact\">Contact us if you have any questions<\/a>.<em><br\/><\/em><br\/>For large items, delivery is made on the sidewalk at the bottom of your home. It's up to you to provide assistance to bring your order to your home. It is your responsibility to ensure that the dimensions of your lift or stairwell allow you to transport the furniture to your home. <br\/>In order to facilitate transport, your item may sometimes arrive disassembled; it remains rare. <br\/>The carrier will not be able to help you reassemble the furniture, however do not hesitate to contact your seller if they did not include assembly instructions in the package.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "template--17193570271497__034a40ae-b8e8-4090-b7a3-8e91c5f4bec0-1674038826810fc1ac-0",
+        "template--17193570271497__034a40ae-b8e8-4090-b7a3-8e91c5f4bec0-1674038826810fc1ac-1"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "0c508f6e-caf5-4d7e-8f20-a382dae91538": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"whats-next\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "35457861-b00c-4e58-8809-5ea0a8d333be": {
+      "type": "multi-column",
+      "blocks": {
+        "4964953f-5a39-48aa-a6f3-8c4fcfc3cc98": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "What's next?",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "f0077e7e-19b7-4114-b7db-0a9a284eebbd": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p>Once your order is placed, we send information about your order by email. If you have multiple items on your order, you may receive additional emails for each item.<\/p><p><strong>Order Acknowledgement<\/strong><\/p><p>The order acknowledgement email provides a summary of the items in your order. The order acknowledgement will display the delivery address and a delivery date. You can click the date to view your order details.<\/p><p><strong>Shipment Notification<\/strong><\/p><p>We'll send a shipment notification email when the item leaves. This email includes the carrier name, tracking number, and a delivery date. You can click the tracking number to track your package using The Oblist online Order Status or enter the tracking number on the carrier's website.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "4964953f-5a39-48aa-a6f3-8c4fcfc3cc98",
+        "f0077e7e-19b7-4114-b7db-0a9a284eebbd"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "8379ba35-a560-40ea-89a8-5a9b341e405b": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"text_notifications\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "206ede44-01ef-4217-8828-cb6468f353b1": {
+      "type": "multi-column",
+      "blocks": {
+        "597ddd9b-ceb4-4613-a6ca-ae50c29df757": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Text Notifications",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "703cb199-9e13-4bb4-810b-f2d4606607c2": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p>We send or the carrrier, updates by text message, so you can stay updated on your delivery. Just add your mobile number at checkout to receive these notifications. The number of messages you'll receive will vary depending on the orders you placed.<\/p><p><strong>What to Expect<br\/><\/strong>Once your order is shipped or available for pickup, we'll send you a text message. This will include your order number and a link to the tracking or pickup store information. We will also send you texts on the day of delivery or after your item has been delivered, depending on your selected delivery method, country and carrier. You may receive 1-4 text messages per item on your order.<\/p><p><strong>Changing Text Message Preferences<br\/><\/strong>You can edit your mobile phone number at any time by signing in to your account and editing notification preferences for your order.<\/p><p>Your privacy is important. So we've developed a Privacy Policy that covers how we collect, use, disclose, transfer, and store your information. Visit <a href=\"https:\/\/oblist.com\/pages\/privacy\" title=\"https:\/\/oblist.com\/pages\/privacy\">oblist.com\/privacy<\/a>. You can also review our Terms of Use at <a href=\"\/pages\/terms-conditions\" target=\"_blank\" title=\"Terms & conditions\">oblist.com<\/a>.<\/p><p><\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "597ddd9b-ceb4-4613-a6ca-ae50c29df757",
+        "703cb199-9e13-4bb4-810b-f2d4606607c2"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "44e3eadf-975d-4bba-ae8f-5be4d3e0bfcd": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"carrier_delivery_options\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "6ed48797-f0ea-4d99-97ed-506f94580ce7": {
+      "type": "multi-column",
+      "blocks": {
+        "2f7bc73e-3eb6-4858-822a-95cea4711900": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Carrier Delivery Options",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "4524a09a-6e53-4aa4-8b87-461767c59c89": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p>The Oblist chooses which carrier will deliver your shipment, and some of our shipments require a signature. Your Shipment Notification email will tell you whether a signature is required. The carrier may also require a signature at their discretion. The carrier may make subsequent delivery attempts before returning the shipment to the vendors. Once your order has prepared for shipment or has shipped, we are unable to change the shipping address. Please contact your carrier if needed.<\/p><p><strong>Pick up package at carrier's local facility<\/strong><\/p><p>After the first delivery attempt, you can request to pick up your package at our carrier's local facility or in a pickup location. Call the number on the carrier's Delivery Notice and inform them you'd like to pick up your package in person.<\/p><p>To pick up your package from the carrier's local facility or in pickup location, you may need:<\/p><ul><li>The Delivery Notice<\/li><li>Government ID (driver's license, passport) that matches the package name and address<\/li><li>Some carrier ask for there QR code<\/li><\/ul><p>The carrier can release the package only to the person included on the shipping address.<\/p><p>In addition to this option, our carriers may offer additional delivery options, which may include electronic signature or estimated delivery time windows, learn more at FedEx Delivery Manager and UPS MyChoice.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "2f7bc73e-3eb6-4858-822a-95cea4711900",
+        "4524a09a-6e53-4aa4-8b87-461767c59c89"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "d9239424-a05f-4a8e-86f2-c0bedc46644f": {
+      "type": "custom-html",
+      "settings": {
+        "full_width": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "html": "<hr>\n<h2 id=\"order_issues\"><\/h2>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "1d8a976a-fbd3-4be6-961b-f557a7d31517": {
+      "type": "multi-column",
+      "blocks": {
+        "fdd2b4b1-41e6-4a1f-958c-2075fc2b02df": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Order Issues",
+            "heading_tag": "h2",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "dd178b0b-2f9c-4323-9d50-0e052e7e25a8": {
+          "type": "item",
+          "settings": {
+            "column_size": "1.5",
+            "title": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Missed deliveries :<\/strong><\/p><p><\/p><ul><li><strong>Delivery by carrier:<\/strong> if you are not there when the carrier tries to deliver your order, it will leave you a delivery notice. You can then contact him directly to set a new delivery date at your convenience during normal office hours or to suggest another delivery address.<br\/><br\/>If the delivery date in your shipping notification email has passed, please <a href=\"\/pages\/contact\" target=\"_blank\" title=\"Contact\">contact us<\/a>. We will inquire with the carrier and do our best to ensure that your order is delivered as soon as possible.<\/li><li><strong>Postal delivery:<\/strong> if you are not on site for a postal delivery or if your order cannot be delivered, a delivery notice indicating the terms of pick up will be left. In most cases, you can pick up your order at the nearest post office or schedule a new delivery.<br\/><br\/>Check the <a href=\"\/account\/login\" target=\"_blank\" title=\"\/account\/login\">Status of your order<\/a> site for an update on the status of your delivery. If your order was not shipped by post and you still haven't received it after five days, please contact <a href=\"\/pages\/contact\" target=\"_blank\" title=\"Contact\">The Oblist Customer Service<\/a>.<\/li><\/ul><p><\/p><p><strong>Damaged or defective orders<br\/><\/strong>If you receive your order and find that its contents are damaged, please inform our <a href=\"\/pages\/contact\" target=\"_blank\" title=\"Contact\">Customer Service<\/a>.<\/p><p>If the contents of your order are damaged, The Oblist will contact the carrier directly to resolve the problem as quickly as possible, with the least inconvenience to you. We will endeavor to contact you and keep you informed of the progress of our investigation and, if necessary, we will send you a replacement product.<\/p><p>If you have any problems with your new product or suspect it's defective, please <a href=\"\/pages\/contact-us\" title=\"Contact Us\">inform us immediately to report it<\/a>.<\/p><p><strong>Missing invoices<br\/><\/strong>You will receive an official The Oblist invoice via email within 3-5 days of delivery of your order. If not, or if you need an extra copy for your records, you can print your invoice from your Oblist account.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "fdd2b4b1-41e6-4a1f-958c-2075fc2b02df",
+        "dd178b0b-2f9c-4323-9d50-0e052e7e25a8"
+      ],
+      "custom_css": [
+        ".multi-column-oblist {margin-inline-end: 10%; margin-inline-start: 10%; margin-block-start: 10px;}",
+        ".h3 {font-size: 1.2rem !important;}",
+        ".multi-column__item {margin-bottom: 30px;}",
+        "strong {font-weight: 700; color: black; font-family: Proxima Nova, sans-serif;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "33fa31ce-3d4f-472a-91dc-1ec44e279f62",
+    "a2e9de77-ad3d-422b-a033-34f0339a5574",
+    "034a40ae-b8e8-4090-b7a3-8e91c5f4bec0",
+    "0c508f6e-caf5-4d7e-8f20-a382dae91538",
+    "35457861-b00c-4e58-8809-5ea0a8d333be",
+    "8379ba35-a560-40ea-89a8-5a9b341e405b",
+    "206ede44-01ef-4217-8828-cb6468f353b1",
+    "44e3eadf-975d-4bba-ae8f-5be4d3e0bfcd",
+    "6ed48797-f0ea-4d99-97ed-506f94580ce7",
+    "d9239424-a05f-4a8e-86f2-c0bedc46644f",
+    "1d8a976a-fbd3-4be6-961b-f557a7d31517"
+  ]
+}

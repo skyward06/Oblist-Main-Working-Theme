@@ -1,0 +1,149 @@
+(function(algolia) {
+  'use strict';
+  var ALGOLIA_INSIGHTS_SRC = 'https://cdn.jsdelivr.net/npm/search-insights@2.13.0/dist/search-insights.min.js';
+
+  !(function (e, a, t, n, s, i, c) {
+    (e.AlgoliaAnalyticsObject = s),
+      (e[s] =
+        e[s] ||
+        function () {
+          (e[s].queue = e[s].queue || []).push(arguments);
+        }),
+      (e[s].version = (n.match(/@([^\/]+)\/?/) || [])[1]),
+      (i = a.createElement(t)),
+      (c = a.getElementsByTagName(t)[0]),
+      (i.async = 1),
+      (i.src = n),
+      c.parentNode.insertBefore(i, c);
+  })(window, document, 'script', ALGOLIA_INSIGHTS_SRC, 'aa');
+
+/**
+ * Extracts the user ID from the Google Analytics device ID.
+ * @example `GA1.1.xxxxxxxxxx.xxxxxxxxxx => xxxxxxxxxx_xxxxxxxxxx`
+ * @link https://support.google.com/analytics/answer/11397207
+ */
+function extractGoogleAnalyticsUserIdFromCookie(gaCookie) {
+  if (gaCookie) {
+    // Remove the Google Analytics tracker from the device ID.
+    const userIdParts = gaCookie.split('.').slice(-2);
+    if (userIdParts.length === 2) {
+      return userIdParts.join('_');
+    }
+  }
+  return undefined;
+}
+
+function getBrowserCookie(cookieName) {
+  // In React Native environments, `document.cookie` doesn't exist.
+  if (typeof document !== 'object' || typeof document.cookie !== 'string') {
+    return undefined;
+  }
+  const name = cookieName + '=';
+  const decodedCookie = decodeURIComponent(document.cookie);
+  const ca = decodedCookie.split(';');
+  for (let i = 0; i < ca.length; i++) {
+    let c = ca[i];
+    while (c.charAt(0) === ' ') {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) === 0) {
+      return c.substring(name.length, c.length);
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Returns the Google Analytics User ID from a browser cookie name.
+ * @example `getGoogleAnalyticsUserIdFromBrowserCookie('_ga')`
+ */
+function getGoogleAnalyticsUserIdFromBrowserCookie(cookieName) {
+  const browserCookie = getBrowserCookie(cookieName);
+
+  if (!browserCookie) {
+    return undefined;
+  }
+
+  return extractGoogleAnalyticsUserIdFromCookie(browserCookie);
+}
+
+aa('setUserToken', getGoogleAnalyticsUserIdFromBrowserCookie('_ga'));
+
+  aa('init', {
+    appId: '{{ settings.custom_algolia_app_id }}',
+    apiKey: '{{ settings.custom_algolia_search_key }}',
+    useCookie: true,
+  });
+
+  window.document.addEventListener('DOMContentLoaded', function () {
+
+    // running this function on product page script
+    // const addToCartButton = document.querySelector("#add-to-cart");
+
+    // addToCartButton?.addEventListener("click", function () {
+    //   console.log("clicked");
+    //   handleAddToCart();
+    // });
+  });
+
+    function handleAddToCart() {
+
+      console.log('Shopify Product data')
+      console.log('title', '{{ product.title }}')
+      console.log('price', '{{ product.price }}')
+      console.log('discount', '{{ product.compare_at_price | money }}')
+      console.log('quantity', '{{ product.quantity }}')
+      console.log('currency', '{{ shop.currency }}')
+
+
+      aa('addedToCartObjectIDs', {
+        {% comment %} userToken: 'anonymous-123456', // required for Node.js {% endcomment %}
+        // Get the user token from the Algolia Insights cookie
+        userToken: aa('getUserToken'),
+        authenticatedUserToken: 'user-123456',
+        eventName: 'Hit Added To Cart',
+        index: '{{ settings.custom_algolia_index_prefix }}',
+        objectIDs: ['objectID-1'],
+        objectData: [
+          {
+            name: '{{ product.title }}',
+            price: {{ product.price | money_without_currency }},
+            {% comment %} discount: 3.99, {% endcomment %}
+            quantity: 1,
+          },
+        ],
+        value: {{ product.price | money_without_currency }},
+        currency: '{{ shop.currency }}',
+      });
+      // const addToCartButton = document.querySelector("#add-to-cart");
+
+      // addToCartButton?.addEventListener("click", function () {
+      //   console.log("clicked");
+      //   sendEvent('conversion', hit, 'Product Added To Cart', {
+      //     // Special subtype
+      //     eventSubtype: 'addToCart',
+      //     // An array of objects representing each item added to the cart
+      //     objectData: [
+      //       {
+      //         // The discount value for this item, if applicable
+      //         // discount: hit.discount || 0,
+      //         // The price value for this item (minus the discount)
+      //         price: 100,
+      //         // How many of this item were added
+      //         quantity: 1,
+      //       },
+      //     ],
+      //     // The total value of all items
+      //     value: 100,
+      //     // The currency code
+      //     currency: 'USD',
+      //   });
+      //   // insights.convertedObjectIDsAfterSearch({
+      //   //   eventName: 'Added to cart',
+      //   //   // index: hit.__autocomplete_indexName,
+      //   //   // objectIDs: [hit.objectID],
+      //   //   // queryID: hit.__autocomplete_queryID,
+      //   // });
+      // });
+  };
+})(window.algoliasearch);

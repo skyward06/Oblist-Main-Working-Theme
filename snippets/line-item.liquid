@@ -1,0 +1,175 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+LINE ITEM
+----------------------------------------------------------------------------------------------------------------------
+
+This component renders a single line item product information, and is used on order and cart page.
+
+********************************************
+Supported variables
+********************************************
+
+* line_item: the line item to render (required)
+* show_desktop_quantity: if set to true (for instance on cart drawer), the quantity is also shown on the line
+{%- endcomment -%}
+
+{%- if line_item.variant.inventory_management != blank and line_item.variant.inventory_policy == 'deny' -%}
+  {%- assign line_max_quantity = line_item.variant.inventory_quantity -%}
+{%- endif -%}
+
+<line-item class="line-item">
+  {%- if line_item.image != blank -%}
+    <div class="line-item__media-wrapper">
+<a href="{{ line_item.url }}">
+      {{- line_item.image | image_url: width: line_item.image.width | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 80px, 96px', widths: '80,96,160,192', class: 'line-item__media rounded-xs' -}}
+</a>
+      <pill-loader class="pill-loader"></pill-loader>
+
+    </div>
+  {%- endif -%}
+
+  <div class="line-item__info">
+    <div class="v-stack gap-0.5">
+      {%- if line_item.url != blank -%}
+        <div>
+        <a href="{{ line_item.url }}" class="title_search_drawer">
+          <span class="title_search_drawer_hover hover:show">{{ line_item.product.title | default: line_item.title }}</span>
+        </a>
+        </div>
+       {%- if line_item.url != blank -%}
+        <a href="{{ line_item.product.vendor | url_for_vendor }}" class="title_search_drawer hide_mobile" style="margin-top: -10px;">
+        <span class="title_search_drawer_hover hover:show" style="font-size:1rem; line-height: 2.2rem;">{{ line_item.product.vendor | default: line_item.title }}</span>
+        </a>
+      
+      {% if template != 'cart' %}
+       {%- render 'price-list', line_item: line_item -%}{% endif %}
+         <div class="cart-info-mto">      
+         {%- render 'inventory-cart', product: line_item.product, form_id: line_item.variant.id -%}  
+         </div>
+   {% if template == 'cart' %} <span class="price-list sm:table-cell" style="text-wrap: nowrap;margin-top: 2px;">{{ line_item.final_line_price | money }}</span> 
+               {% endif %}
+
+      {%- if line_item.url_to_remove -%}
+        {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}
+      <p class="text-sm text-subdued"> Option : {{ line_item.variant.title }}</p>
+    {%- endunless -%}
+        <line-item-quantity class="h-stack gap-3">
+          <input class="quantity-input" type="text" is="quantity-input" inputmode="numeric" {% if line_max_quantity %}max="{{ line_max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
+
+          <span class="text-xs">
+            <a href="{{ line_item.url_to_remove }}" class="link">{{ 'cart.order.remove' | t }}</a>
+          </span>
+          
+        </line-item-quantity>
+
+<div class="text-sm text-subdued"> Shipping from: <span class="shipped-from">{{ line_item.product.metafields.custom.shipping_country | handle }}</span> <br>
+<span class="text-sm text-subdued" style="font-style: italic;"></span> </div>
+
+      {% comment %}
+        {% if template contains 'cart' %}
+          {% if  line_item.product.metafields.mindeliverytime.mindeltime == blank %}{% else %}
+          <div class="estimate_delivery_cart">
+            <p>
+              {{ 'product.general.estimate_delivery' | t }} <span id="fromDate" class="date--from-{{ line_item.title | escape | handleize }}"></span> - <span id="toDate" class="date--to-{{ line_item.title | escape | handleize }}"></span>
+            </p>
+            <script>
+              var fromDate = Date.today().addDays({{ line_item.product.metafields.mindeliverytime.mindeltime }}*7);
+              if (fromDate.is().saturday() || fromDate.is().sunday()) {
+                fromDate = fromDate.next().monday();
+              }
+              var toDate = Date.today().addDays({{ line_item.product.metafields.maxdeliverytime.maxdeltime }}*7);
+              if (toDate.is().saturday() || toDate.is().sunday()) {
+                toDate = toDate.next().monday();
+              }
+              document.querySelector('.date--from-{{ line_item.title | escape | handleize }}').innerHTML = fromDate.toString('MMMM dS');
+              document.querySelector('.date--to-{{ line_item.title | escape | handleize }}').innerHTML = toDate.toString('MMMM dS');
+            </script>
+          </div>
+          {% endif %}
+        {% endif %}
+     
+      {% endcomment %}
+      
+      
+      {%- else -%}
+        {{- 'customer.order.quantity' | t }}: {{ line_item.quantity -}}         
+      {%- endif -%}
+        {%- endif -%}
+      {%- else -%}
+        <p class="bold">{{ line_item.product.title | default: line_item.title }}</p>
+      {%- endif -%}
+      
+{% if template == 'cart' %}
+
+{% else %}
+  
+{% endif %}
+      
+
+     
+    </div>
+
+
+    {%- if line_item.selling_plan_allocation -%}
+      <p class="text-sm text-subdued">{{ line_item.selling_plan_allocation.selling_plan.name }}</p>
+    {%- endif -%}
+
+    {%- unless line_item.properties == blank -%}
+      <ul class="list-disc">
+        {%- for property in line_item.properties -%}
+          {%- assign first_character_in_key = property.first | truncate: 1, '' -%}
+
+          {%- if property.last == blank or first_character_in_key == '_' -%}
+            {%- continue -%}
+          {%- endif -%}
+
+          <li class="text-sm text-subdued">
+            {%- if property.last contains '/uploads/' -%}
+              <a href="{{ property.last }}" class="link">{{ property.last | split: '/' | last }}</a>
+            {%- else -%}
+              {{ property.first }}: {{ property.last }}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endunless -%}
+
+{% comment %}
+  
+    <div class="text-sm text-subdued sm:hidden">
+      {%- if line_item.url_to_remove -%}
+        <line-item-quantity class="h-stack gap-3">
+          <input class="quantity-input" type="text" is="quantity-input" inputmode="numeric" {% if line_max_quantity %}max="{{ line_max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
+
+          <span class="text-xs">
+            <a href="{{ line_item.url_to_remove }}" class="link">{{ 'cart.order.remove' | t }}</a>
+          </span>
+        </line-item-quantity>
+      {%- else -%}
+        {{- 'customer.order.quantity' | t }}: {{ line_item.quantity -}}
+      {%- endif -%}
+    </div>
+
+{% endcomment %}
+
+
+    {%- if line_item.line_level_discount_allocations != blank -%}
+      <ul class="contents" role="list">
+        {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+          <li class="badge">      
+            {%- render 'icon' with 'discount' -%} {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+{% comment %}
+  {%- if show_desktop_quantity -%}
+    <div class="line-item__actions text-subdued hidden sm:block">
+      <line-item-quantity class="v-stack gap-2 hide_mobile_logo_password">
+        <input class="quantity-input" type="text" is="quantity-input" inputmode="numeric" {% if line_max_quantity %}max="{{ line_max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
+      </line-item-quantity>
+    </div>
+  {%- endif -%}{% endcomment %}
+  
+</line-item>

@@ -1,0 +1,69 @@
+<style>
+  [data-popup-toggle] span {
+    min-height: unset!important;
+    margin-block-start: 15px;
+  }
+  .modal_content sale-price {
+    justify-content: center;
+  }
+  .product_info_content form {
+    padding: 0px;
+  }
+</style>
+
+<div>
+  <div data-popup-toggle='product_info' class="custom_contact_modal_trigger cursor_pointer">
+    <span class="button button--outline d_block w-100">MAKE AN OFFER</span>
+  </div>
+  
+  <div class="product_info_content custom_contact_modal modal_container d_none">
+    <div class="modal_content product_info">
+      <p class="text-center h4">Make an Offer</p>
+      <p class="text-center">{{ product.title }}</p>
+      <p class="current_price text-center">Price</p>
+      <hr style="max-width:100px;display: block;margin-inline: auto;margin-block: 20px;" />
+      {% form 'contact' %}
+        <p>Select your offer amount</p>
+        <div class="d_flex" style="gap: 10px;">
+          <div class="button button--outline w-100 cursor_pointer flex_1" style="border-radius: 100px;">
+            <p class="text_xs">5% discount</p>
+            <p class="">5% discount</p>
+          </div>
+          <div class="button button--outline w-100 cursor_pointer flex_1" style="border-radius: 100px;">
+            <p class="text_xs">13% discount</p>
+            <p class="">20% discount</p>
+          </div>
+          <div class="button button--outline w-100 cursor_pointer flex_1" style="border-radius: 100px;">
+            <p class="text_xs">20% discount</p>
+            <p class="">20% discount</p>
+          </div>
+        </div>
+        <label>
+          <input type="email" name="contact[email]" placeholder="Your email" />
+        </label>
+      {% endform %}
+    </div>
+  </div>
+</div>
+
+
+{% comment %}
+<script>
+  (function() {
+    let section = document.querySelector(".custom_contact_modal");
+    let background = document.querySelector(".modal_bg");
+    let trigger = document.querySelector(".custom_contact_modal_trigger");
+    
+
+    trigger.addEventListener("click", ()=>{
+      section.classList.remove("d_none");
+      document.body.classList.add("no_scroll");
+    })
+
+    background.addEventListener("click", ()=>{
+      section.classList.add("d_none");
+      document.body.classList.remove("no_scroll");
+    })
+  })()
+</script>
+{% endcomment %}
