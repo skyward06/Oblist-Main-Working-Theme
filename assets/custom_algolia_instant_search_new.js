@@ -849,17 +849,19 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
               },
               templates: {
                 text(data, { html }) {
-                  let count = '';
+                  let text = '';
+                  console.log(window.translations);
             
                   if (data.hasManyResults) {
-                    count += `${data.nbHits} results`;
+                    text += window.translations.search.results_count?.other?.replace('{{ count }}', data.nbHits)
+                    .replace('&quot;{{ terms }}&quot;', data.query);
                   } else if (data.hasOneResult) {
-                    count += `1 result`;
+                    text += window.translations.search.results_count?.one?.replace('&quot;{{ terms }}&quot;', data.query);
                   } else {
-                    count += `no result`;
+                    text += window.translations.search.results_count?.zero?.replace('&quot;{{ terms }}&quot;', data.query);
                   }
             
-                  return html`<h2 class="h2">${count} for <span>${data.query}</span> </h2>`;
+                  return html`<h2 class="h2">${text} </h2>`;
                 },
               },
           }),

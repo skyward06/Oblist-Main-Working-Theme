@@ -744,7 +744,13 @@ margin-bottom: 16px;
     margin-bottom: 15px;
      text-align:center!important;
 }
-  
+  .tab-product-information-container {
+    flex-wrap: wrap;
+    gap: 30px !important;
+  }
+  .tab-subcontent {
+    width: inherit !important;
+  }
 }
 
 @media only screen and (min-device-width: 767px) and (max-device-width: 1200px) {
@@ -1065,7 +1071,7 @@ a.inline-block.link-faded.break-all {
     .product-gallery--desktop-thumbnails-left {
         display: flex;
         gap: 25px;
-        margin-left: 30px
+        /* margin-left: 30px */
     }
     .product-gallery--desktop-thumbnails-left .product-gallery__thumbnail-list-wrapper {
         width: 12%;
@@ -1074,14 +1080,14 @@ a.inline-block.link-faded.break-all {
         grid-auto-columns: 100%
     }
     .product-gallery__media-list {
-        margin-right: 40px
+        /* margin-right: 40px */
     }
   
     .product-gallery__ar-wrapper {
   width: 88%;
 }
 
-.product-gallery__thumbnail img {
+.product-gallery__thumbnail img, .product-gallery-empty__thumbnail {
   height: 100px!important;
       object-fit: cover;
 }
@@ -1092,7 +1098,7 @@ a.inline-block.link-faded.break-all {
         max-height: 650px;
     }
   
-.product-gallery__thumbnail img {
+.product-gallery__thumbnail img, .product-gallery-empty__thumbnail {
   height: 92px!important;
       object-fit: cover;
 }
@@ -1113,7 +1119,7 @@ a.inline-block.link-faded.break-all {
         max-height: 600px;
     }
 
-  .product-gallery__thumbnail img {
+  .product-gallery__thumbnail img, .product-gallery-empty__thumbnail {
   height: 82px!important;
         object-fit: cover;
 }
@@ -1125,7 +1131,7 @@ a.inline-block.link-faded.break-all {
         max-height: 690px;
     }
 
-.product-gallery__thumbnail img {
+.product-gallery__thumbnail img, .product-gallery-empty__thumbnail {
       object-fit: cover;
 }
   
@@ -1572,8 +1578,8 @@ font-weight: 500;
 
 .buy-buttons div {
     font-family: proxima-nova, system-ui, sans-serif;
-    font-weight:500;
-font-size:1rem;
+    font-weight: 500;
+    font-size: 1rem;
 }
 
 .product-info__buy-buttons .button {
@@ -1597,13 +1603,6 @@ font-size:1rem;
 .product_wishlist {
     display: block !important
 }
-
-.shopify-product-form {
-    display: flex;
-    align-items: center;
-flex-wrap: nowrap;
-}
-
 
 .swym-added svg path {
     fill: #08080d
@@ -2760,11 +2759,11 @@ button.swym-button:disabled {
         top: -2%;
         right: 0%
     }
-    .product_wishlist {
+    /* .product_wishlist {
         position: absolute !important;
         top: 0%;
         right: 0%
-    }
+    } */
     .product-info {
         position: relative
     }

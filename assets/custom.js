@@ -1,4 +1,14 @@
+Date.prototype.addDays = function(days) {
+  const date = new Date(this.valueOf());
+  date.setDate(date.getDate() + days);
+  return date;
+}
 
+Date.prototype.getNextMonday = function() {
+  const d = new Date(this.valueOf());
+  d.setDate(d.getDate() + (1 + 7 - d.getDay()) % 7);
+  return d;
+}
       $(document).ready(function() {
         $(document).on('click', ".panel__scroller.v-stack.gap-8 li button[aria-expanded='false']", function(){
             $('.panel-list__wrapper.side_nav_panel.here').addClass("hides");

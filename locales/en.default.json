@@ -75,7 +75,7 @@
   "product": {
     "general": {
       "shippingfrom": "Shipping from",
-      "wishlistinfo": "PEOPLE HAVE ADDED TO THEIR WISHLIST",
+      "wishlistinfo": "PEOPLE ALSO WANT THIS WORK",
       "returnwindow": "RETURN & EXCHANGE WITHIN 14 DAYS",
       "mtoproduct": "Made for you within",
       "Sentfrom": "Sent from",
@@ -110,7 +110,7 @@
       "view_product": "View product",
       "quick_add": "+ Quick add",
       "add_to_cart_short": "+ Add",
-      "add_to_cart_button": "Add to Bag",
+      "add_to_cart_button": "Add to Cart",
       "pre_order_button": "Pre-order",
       "pre_order_button_template": "Pre-order",
       "sold_out_button": "Sold out",

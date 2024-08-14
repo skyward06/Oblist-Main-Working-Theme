@@ -3263,6 +3263,29 @@ if (!window.customElements.get("product-zoom-button")) {
 if (!window.customElements.get("media-carousel")) {
   window.customElements.define("media-carousel", MediaCarousel);
 }
+window.customElements.whenDefined('media-carousel').then(() => {
+  // Get the instance of MediaCarousel from the DOM
+  const carouselInstance = document.getElementsByClassName('product-gallery__media-list')[0];
+
+  // Ensure it's the correct instance
+  console.log(carouselInstance instanceof MediaCarousel); // Should be true
+
+  // Attach event listeners to buttons
+  const prevButton = document.getElementById('prevButton');
+  const nextButton = document.getElementById('nextButton');
+  const upButton = document.getElementById('slide-arrow-up');
+  const downButton = document.getElementById('slide-arrow-down');
+
+  // Check if methods are accessible id=""
+  console.log(typeof carouselInstance.next); // Should print "function"
+  console.log(typeof carouselInstance.previous); // Should print "function"
+
+  // Attach event listeners to buttons
+  prevButton.addEventListener('click', () => carouselInstance.previous());
+  upButton.addEventListener('click', () => carouselInstance.previous());
+  nextButton.addEventListener('click', () => carouselInstance.next());
+  downButton.addEventListener('click', () => carouselInstance.next());
+});
 
 // js/common/product/quick-add.js
 var _scopeFromPassed, _scopeToReached, _intersectionObserver;

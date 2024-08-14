@@ -1509,7 +1509,7 @@ scroll-carousel {
 
 .drawer::part(content) {
   height: 100%;
-  max-height: var(--drawer-content-max-height);
+  /* max-height: var(--drawer-content-max-height); */
   background: rgb(var(--dialog-background));
   color: rgb(var(--text-color));
   border-radius: 0px;

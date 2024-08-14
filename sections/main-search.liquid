@@ -39,6 +39,18 @@
   <div class="algolia-pagination-container"></div>  
 </div>
 
+<script>
+  window.translations = {
+    search: {
+      results_count: {
+        zero : {{'search.results_count.zero' | t | json}},
+        one : {{'search.results_count.one' | t | json}},
+        other : {{'search.results_count.other' | t | json}},
+      },
+    },
+  }
+</script>
+
 {% render 'custom_algolia_instant_search_product' %}
   
 {% schema %}

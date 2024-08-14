@@ -1,0 +1,52 @@
+{%- assign shipping_country = product.metafields.custom.shipping_country -%}
+{%- assign vendor = product.vendor -%}
+{%- assign vendor_handle = vendor | handle -%}
+{%- assign collection_for_vendor = collections[vendor_handle] -%}
+
+{% if shipping_country != blank %}
+  {%- assign shipping_country = shipping_country | metafield_text -%}
+{% endif %}
+
+<div id="product_vendor">
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const vendorName = "{{ vendor }}";
+    const vendorSlug = "{{ vendor_handle }}";
+    const vendorDescription = "{{ collection_for_vendor.description }}";
+    const shippingCountry = "{{ shipping_country }}";
+    const collectionUrl = "{{ collection_for_vendor.url }}"
+    const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
+    const brandHtml = `
+      <div class="brand-country-info">
+        <div class="brand-info">
+          <span>Sold and delivered by </span>
+          <a href="${collectionUrl}">${vendorName}</a>
+        </div>
+        <div class="country-info">${shippingCountry}</div>
+      </div>
+    `;
+    let logoHtml = "";
+
+    fetch(apiUrl)
+      .then(response => response.json())
+      .then(obj => {
+        if (obj.data) {
+          const brandLogoUrl = `${obj.data.vendor.brandLogo}?tr=h-50`;
+          const brandLogoImage = document.getElementById('brandLogo');
+          logoHtml = `<img src="${brandLogoUrl}" alt="Logo de ${obj.data.vendor.brandName}" />`;
+        }        
+      })
+      .catch(error => {
+        console.error('Erreur lors de la récupération des données: ', error);
+      })
+      .finally(() => {
+        document.getElementById("product_vendor").innerHTML = `<div class="product-vendor">${logoHtml}${brandHtml}</div>`;
+        document.getElementById("the-artist-logo").innerHTML = `${logoHtml}`;
+        console.log('vendor: ', vendorDescription);
+        document.getElementById("vendor-description").innerHTML = `${vendorDescription}`;
+
+      })
+});
+</script>

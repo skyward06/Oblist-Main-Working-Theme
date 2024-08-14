@@ -50,11 +50,11 @@
   
     <div class="product_info_content">
       <div class="product_info">
-        <p class="h5 mobile_h2" style="margin-bottom:30px;">Item location</p>
-        <p class="">This item is located in {% if product.metafields.custom.shipping_country %}{{ product.metafields.custom.shipping_country | metafield_text }}{% else %}France{% endif %} and will be shipped by the seller directly to you.</p>
+        <p class="popup-title" style="margin-bottom:30px;">Item Location</p>
+        <p style="margin-bottom: 20px;">This item is located in {% if product.metafields.custom.shipping_country %}{{ product.metafields.custom.shipping_country | metafield_text }}{% else %}France{% endif %} and will be shipped by the seller directly to you.</p>
 
         {% if product.metafields.mtoproduct.mtop == "Yes" %}
-          <p style="margin-top: 30px;">Once your order is confirmed, we will notify the seller that you requested this item. It will take {{product.metafields.mindeliverytime.mindeltime}}-{{product.metafields.maxdeliverytime.maxdeltime}} weeks to be produced and usually 48h to be shipped.</p>
+          <p>Once your order is confirmed, we will notify the seller that you requested this item. It will take {{product.metafields.mindeliverytime.mindeltime}}-{{product.metafields.maxdeliverytime.maxdeltime}} weeks to be produced and usually 48h to be shipped.</p>
         {% endif %}
       </div>
     </div>
@@ -63,7 +63,7 @@
   
     <div class="product_info_content">
       <div class="product_info">
-        <p class="h5 mobile_h2" style="margin-bottom:30px;">Item Condition</p>
+        <p class="popup-title">Item Condition</p>
         
         <p style="margin-bottom:20px;"><em class="text_bold">Excellent -</em> Brand-new, unused item, not previously owned. Shows absolutely no signs of wear.</p>
         <p style="margin-bottom:20px;"><em class="text_bold">Great -</em> Like new or has never been used. Absolutely no scratches or wear. Has no structural issues and is in perfect condition.</p>

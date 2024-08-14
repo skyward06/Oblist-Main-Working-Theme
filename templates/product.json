@@ -11,6 +11,10 @@
           "type": "badges",
           "settings": {}
         },
+        "delivery_RQbCTL": {
+          "type": "delivery",
+          "settings": {}
+        },
         "price": {
           "type": "price",
           "settings": {
@@ -59,8 +63,13 @@
             "payment_button_text_color": ""
           }
         },
+        "accordion_zVUQLP": {
+          "type": "accordion",
+          "settings": {}
+        },
         "cba3e7f6-d086-4ffa-b12b-7e30a708c85d": {
           "type": "liquid",
+          "disabled": true,
           "settings": {
             "liquid": "<div class=\"d_flex text_sm\">\n<?xml version=\"1.0\" ?><svg class=\"feather feather-shield\" fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\" width=\"16\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"\/><\/svg>\n\n<span style=\"margin-left:0px;\">Buy With Confidence With Our<\/span>\n\n<a href=\"https:\/\/oblist.com\/pages\/buyer-protection\" target=\"_blank\" class=\"inline_hover_button\">Buyer Protection Program<\/a>\n<\/div>"
           }
@@ -82,6 +91,7 @@
         },
         "verified_professional_G9Ed4n": {
           "type": "verified_professional",
+          "disabled": true,
           "settings": {
             "verified_heading": "",
             "verified_content": "",
@@ -90,6 +100,7 @@
         },
         "short_product_info_3pwC4a": {
           "type": "short_product_info",
+          "disabled": true,
           "settings": {
             "show_made_for_you": true,
             "show_location_country": true,
@@ -107,7 +118,9 @@
         "quantity_selector",
         "variant_picker",
         "metafield_BMcfRr",
+        "delivery_RQbCTL",
         "buy_buttons",
+        "accordion_zVUQLP",
         "cba3e7f6-d086-4ffa-b12b-7e30a708c85d",
         "b00ca3e4-3ab1-4dc4-a3ce-133d0233b6f3",
         "f68d4a7d-adc1-4371-ae4c-e09b88fb7b9e",

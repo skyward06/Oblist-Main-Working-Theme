@@ -1,0 +1,36 @@
+<div class="return-policy-content">
+  <div class="metafield-title">
+    <span class="return-policy-popup-link" data-popup-toggle="product_info">
+      
+    {%- if product.metafields.arforproduct.arfp == 'No' -%}
+      No Returns
+    {%- endif %}
+    {%- if product.metafields.arforproduct.arfp == 'Yes' or product.metafields.arforproduct.arfp == blank -%}
+      Return accepted
+    {%- endif %}
+    </span>
+  
+    <div class="product_info_content">
+      <div class="product_info">
+        <p class="popup-title">Return Policy{% if product.metafields.arforproduct.arfp == 'No' %} not{% endif %} applicable for {{ product.title }}</p>
+        <div class="">
+          <div class="">
+            {%- if product.metafields.arforproduct.arfp == 'No' -%}
+              This product is final sale. Once the order has been placed, the artist will make this unique piece for you.
+              Non-refundable. No returns.
+            {%- endif %}
+            {%- if product.metafields.arforproduct.arfp == 'Yes' or product.metafields.arforproduct.arfp == blank -%}
+              <strong>Return or Exchange accepted within 14 days after delivery.</strong>
+              <br>
+              <br>
+              <p>
+                Buyers are responsible for return postage costs. If the item is not returned in its original condition, the
+                buyer is responsible for any loss in value.
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

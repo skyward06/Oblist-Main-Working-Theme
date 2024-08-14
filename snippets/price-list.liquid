@@ -26,6 +26,12 @@ Supported variables
     {%- assign compare_at_price_classes = 'text-subdued line-through' -%}
     {%- assign unit_price_classes = 'text-subdued' -%}
 
+  {%- when '24' -%}
+    {%- assign regular_price_classes = 'text-24' -%}
+    {%- assign on_sale_price_classes = 'text-24 text-on-sale' -%}
+    {%- assign compare_at_price_classes = 'text-subdued line-through' -%}
+    {%- assign unit_price_classes = 'text-subdued' -%}
+
   {%- else -%}
     {%- assign regular_price_classes = 'text-subdued' -%}
     {%- assign on_sale_price_classes = 'text-on-sale' -%}

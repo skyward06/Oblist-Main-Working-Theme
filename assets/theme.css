@@ -7801,7 +7801,7 @@ split-lines {
 
   .product-gallery__thumbnail-list-wrapper {
     align-items: center;
-    gap: var(--spacing-4);
+    gap: var(--spacing-1);
     grid-auto-flow: column;
     display: grid;
     position: relative;
@@ -7908,7 +7908,7 @@ split-lines {
     order: -1;
     grid-auto-flow: row;
     justify-items: center;
-    overflow: auto;
+    /* overflow: auto; */
   }
 
   .product-gallery--desktop-thumbnails-left .product-gallery__thumbnail-list {
@@ -9938,6 +9938,11 @@ split-lines {
 
 .text-lg {
   font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.text-24 {
+  font-size: 24px;
   line-height: 1.6;
 }
 
