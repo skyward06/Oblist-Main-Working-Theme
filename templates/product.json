@@ -11,15 +11,9 @@
           "type": "badges",
           "settings": {}
         },
-        "delivery_RQbCTL": {
-          "type": "delivery",
+        "specification_GBNq8g": {
+          "type": "specification",
           "settings": {}
-        },
-        "price": {
-          "type": "price",
-          "settings": {
-            "show_taxes_notice": false
-          }
         },
         "e16f8dc3-3496-468e-ac19-ae10153a680a": {
           "type": "inventory",
@@ -37,21 +31,21 @@
           "disabled": true,
           "settings": {}
         },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "hide_sold_out_variants": false,
-            "stack_blocks": true,
-            "selector_mode": "block",
-            "color_mode": "dropdown",
-            "size_chart_page": ""
-          }
-        },
         "metafield_BMcfRr": {
           "type": "metafield",
           "settings": {
             "metafield_identifier": "asd"
           }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "delivery_HfHabH": {
+          "type": "delivery",
+          "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -62,10 +56,6 @@
             "payment_button_background": "",
             "payment_button_text_color": ""
           }
-        },
-        "accordion_zVUQLP": {
-          "type": "accordion",
-          "settings": {}
         },
         "cba3e7f6-d086-4ffa-b12b-7e30a708c85d": {
           "type": "liquid",
@@ -107,25 +97,29 @@
             "show_delivered_to_home": true,
             "show_secured_payments": true
           }
+        },
+        "accordion_FWEx8Q": {
+          "type": "accordion",
+          "settings": {}
         }
       },
       "block_order": [
         "vendor",
         "badges",
-        "price",
+        "specification_GBNq8g",
         "e16f8dc3-3496-468e-ac19-ae10153a680a",
         "short-description",
         "quantity_selector",
-        "variant_picker",
         "metafield_BMcfRr",
-        "delivery_RQbCTL",
+        "price",
+        "delivery_HfHabH",
         "buy_buttons",
-        "accordion_zVUQLP",
         "cba3e7f6-d086-4ffa-b12b-7e30a708c85d",
         "b00ca3e4-3ab1-4dc4-a3ce-133d0233b6f3",
         "f68d4a7d-adc1-4371-ae4c-e09b88fb7b9e",
         "verified_professional_G9Ed4n",
-        "short_product_info_3pwC4a"
+        "short_product_info_3pwC4a",
+        "accordion_FWEx8Q"
       ],
       "custom_css": [
         ".bg-custom {background: rgb(var(--background)); display: flex; justify-content: center;}",

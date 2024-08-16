@@ -66,7 +66,6 @@ var searchClient = algoliasearch(
 
 
 const algoliarecommend = window['@algolia/recommend'];
-console.log(window);
 const recommendClient = algoliarecommend.recommendClient(
    AL_CRED.appId,
    AL_CRED.searchKey
@@ -154,26 +153,34 @@ const aisThreshold = 40;
 const aisShowRecsItems = true;
 let recsQueryId = '';
 function fetchRecommededProducts() {
-    return new Promise((resolve, reject) => {
-        var indexName = AL_RECS_PRODUCTS_IDX_NAME;
+  return new Promise((resolve, reject) => {
+    var indexName = AL_RECS_PRODUCTS_IDX_NAME;
 		var threshold = aisThreshold;
 		var maxRecommendations = aisMaxRecs;
-        recommendClient.getTrendingItems([{
-            indexName,
-			threshold,
-            maxRecommendations,
-        }]).then(response => {
-            const results = response.results[0].hits;
-            recsQueryId = response.results[0].queryID || '';            
-            aisRecsItemsArr = results.map(		
-				mapHitToRecsProduct
-			);
-            resolve(aisRecsItemsArr);
-        }).catch(err => {
-            console.error('Please configure the "Trending items" recommend model on Algolia Dashboard:', err);
-            resolve([]);
-        });
+    recommendClient.getRecommendations({
+      requests: [
+        {
+          indexName: indexName,
+          // objectID: 'objectID',
+          model: 'trending-items',
+          threshold: threshold,
+          maxRecommendations,
+        },
+      ],
+    }).then(response => {
+      console.log('recs:');
+      console.log(response);
+      const results = response.results[0].hits;
+      recsQueryId = response.results[0].queryID || '';            
+      aisRecsItemsArr = results.map(		
+        mapHitToRecsProduct
+      );
+      resolve(aisRecsItemsArr);
+    }).catch(err => {
+      console.error('Please configure the "Trending items" recommend model on Algolia Dashboard:', err);
+      resolve([]);
     });
+  });
 }
 
 function mapHitToRecsProduct(hit) {
@@ -486,7 +493,7 @@ const categoriesPlugin = {
 	plugins: [
 		recsItemsPlugin,		 
 		productsPlugin,
-	    recentSearchesPlugin,
+    recentSearchesPlugin,
 		querySuggestionsPlugin,
 		categoriesPlugin 
 	],

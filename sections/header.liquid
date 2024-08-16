@@ -711,12 +711,12 @@
   var sticky = 150;
   function headerFunctionForSticky() {
       if (window.pageYOffset > sticky) {
-         header.classList.add("header_scroll");
-         header.classList.add("visible");
+         header?.classList.add("header_scroll");
+         header?.classList.add("visible");
         
       } else {
-        header.classList.remove("visible");
-        header.classList.remove("header_scroll");
+        header?.classList.remove("visible");
+        header?.classList.remove("header_scroll");
       }
   }
     

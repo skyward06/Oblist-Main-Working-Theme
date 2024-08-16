@@ -13,15 +13,19 @@
       {%- when 'metafield' -%}
         {% if block.settings.metafield_identifier != blank %}
           <ul class="custom_metafield">
-            <li class="exclusive-work">
-              {% render 'icon', icon: '3_stars' %}
-              {% render 'exclusive-work' %}
-            </li>
-
-            <li class="authenticity-certificate">
-              {% render 'icon', icon: 'medal' %}
-              {% render 'authenticity-certificate' %}
-            </li>
+            {% if product.metafields.custom.rarity_classification %} 
+              {% assign rarity = product.metafields.custom.rarity_classification %}
+              <li class="exclusive-work">
+                {% render 'icon', icon: '3_stars' %}
+                {% render 'exclusive-work' rarity : rarity %}
+              </li>
+            {% endif %}
+            {% if product.metafields.custom.certificate_of_authenticity == true %} 
+              <li class="authenticity-certificate">
+                {% render 'icon', icon: 'medal' %}
+                {% render 'authenticity-certificate' %}
+              </li>
+            {% endif %}
             {% comment %}
               {%- unless product.metafields.arforproduct.arfp == 'No' -%}
                 <li>
@@ -1033,3 +1037,8 @@
     {%- endform -%}
   {%- endunless -%}
 </safe-sticky>
+<script>
+  document.getElementById("chat-with-us").addEventListener("click", function() {
+    Intercom('show');
+  });
+</script>

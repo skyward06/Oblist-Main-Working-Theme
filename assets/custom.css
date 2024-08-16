@@ -620,7 +620,7 @@ font-weight:normal;
 .popup_close {
     position: absolute;
     top: 25px;
-    right: 26px;
+    right: 15px;
     cursor: pointer;
     height: 24px;
     width: 24px;
@@ -941,9 +941,6 @@ sale-price {
   }
   .product_accordion_content {
     margin-top: 20px;
-  }
-  .popup_close {
-    top: 50px;
   }
 }
 /* .........customer login popup........ */
