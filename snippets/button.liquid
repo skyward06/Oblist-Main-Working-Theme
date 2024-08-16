@@ -76,6 +76,10 @@ Supported variables
     {%- if style == 'outline' -%}
       --button-outline-color: {{ text_color.rgb }};
     {%- endif -%}
+    
+    {%- if border_radius != blank -%}
+      border-radius: {{ border_radius }};
+    {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
 

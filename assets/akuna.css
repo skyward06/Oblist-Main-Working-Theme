@@ -385,10 +385,9 @@ margin-bottom: 16px;
 
 .readmoredescription, .link {
     background: none !important;
-    font-family: Proxima Nova Medium, sans-serif;
-    font-size: .62rem;
-    letter-spacing: .8px;
-    text-transform: uppercase;
+    font-family: Proxima Nova Light, sans-serif;
+    font-size: 12px;
+    /* letter-spacing: .8px; */
     font-weight: 600
 }
 
@@ -910,6 +909,9 @@ a.inline-block.link-faded.break-all {
 @media only screen and (max-width:   1023px) {
     .header__wrapper {
         padding-top: 12px !important
+    }
+    .custom_header__wrapper {
+        padding-top: 31px !important
     }
     .language-selector-header {
         display: none
@@ -2383,6 +2385,9 @@ button.swym-button:disabled {
   .header__wrapper{
     padding-top: 13px;
   }
+  .custom_header__wrapper {
+      padding-top: 31px !important
+  }
   .header__logo {
     /* transform: scale(.7); */
 }
@@ -3052,6 +3057,9 @@ button.swym-button:disabled {
 @media only screen and (min-device-width: 1024px) and (max-device-width: 1365px) and (orientation: portrait) {
   .header__wrapper{
         padding-top: 13px;
+  }
+  .custom_header__wrapper {
+      padding-top: 31px !important
   }
   .header__logo {
     /* transform: scale(.8); */

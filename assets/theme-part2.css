@@ -2279,7 +2279,7 @@ split-lines {
 }
 
 .customer-form__box {
-  padding: var(--spacing-14) var(--container-gutter);
+  padding: var(--spacing-10) var(--container-gutter);
 }
 
 .customer-form__box-inner {
@@ -2291,23 +2291,25 @@ split-lines {
 
 @media screen and (min-width: 700px) {
   .customer-form {
+    display: flex;
     margin-block-start: var(--spacing-10);
     margin-block-end: var(--spacing-10);
   }
 
   .customer-form__box {
-    border-radius: var(--rounded);
-    padding-inline-start: var(--spacing-16);
-    padding-inline-end: var(--spacing-16);
+    width: 500px;
+    border: 1px solid #dbdbdb;
+    border-radius: 6px;
+    padding-inline-start: var(--spacing-6);
+    padding-inline-end: var(--spacing-6);
   }
 }
 
 @media screen and (min-width: 1000px) {
   .customer-form {
-    gap: var(--spacing-6);
-    grid: auto / auto-flow minmax(0, 680px);
-    justify-content: center;
-    display: grid;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
   }
 
   .customer-form__image {

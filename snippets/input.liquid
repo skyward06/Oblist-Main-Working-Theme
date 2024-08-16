@@ -36,15 +36,14 @@ Supported variables
   {% if required %}required{% endif %}
 {%- endcapture -%}
 
-<div class="form-control" {{ block.shopify_attributes }}>
+<div class="input-field" {{ block.shopify_attributes }}>
+  {%- if label != blank -%}
+    <label for="{{ id }}" class="input-label">{{ label }}</label>
+  {%- endif -%}
   {%- if multiline != blank -%}
     <textarea id="{{ id }}" class="textarea is-floating" is="resizable-textarea" name="{{ name }}" placeholder=" " rows="{{ multiline }}" {{ optional_attributes }}>{{- value -}}</textarea>
   {%- else -%}
     <input id="{{ id }}" class="input is-floating" type="{{ type | default: 'text' }}" {% if type == 'email' or type == 'tel' %}dir="ltr"{% endif %} name="{{ name }}" placeholder=" " {{ optional_attributes }}>
-  {%- endif -%}
-
-  {%- if label != blank -%}
-    <label for="{{ id }}" class="floating-label">{{ label }}</label>
   {%- endif -%}
 
 {% comment %}  

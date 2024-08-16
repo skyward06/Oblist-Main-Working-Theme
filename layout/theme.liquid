@@ -713,11 +713,11 @@
       {%- endif -%}
     </main>
 
-    {%- if request.page_type != 'password' and request.page_type != 'cart' -%}
+    {%- if request.page_type != 'password' and request.page_type != 'cart' and request.page_type != 'customers/login' and request.page_type != 'customers/register' -%}
       {%- section 'footer' -%}
     {%- endif -%}
 
-    {%- if template.name == 'cart' -%}
+    {%- if template.name == 'cart' or request.page_type == 'customers/login' or request.page_type == 'customers/register' -%}
       {%- section 'footer-cart' -%}
     {%- endif -%}
 
@@ -1045,6 +1045,7 @@
     </script>
 
     <script>
+      console.log('{{request.page_type}}');
       $(document).on('click', '.popup_content_submit_button', function (e) {
         e.preventDefault();
 
