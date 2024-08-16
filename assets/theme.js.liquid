@@ -1182,6 +1182,10 @@ var ScrollCarousel = class extends BaseCarousel {
       this._dispatchEvent("carousel:change", index);
       this._transitionTo(fromSlide, toSlide, { animate: animate11 });
     }
+    if(index === indexBeforeChange && index > 0) {
+      console.log('index overflow!');
+      document.getElementById('want-more-pictures-container').style.display = 'flex';
+    }
   }
   _transitionTo(fromSlide, toSlide, { animate: animate11 = true } = {}) {
     fromSlide.classList.remove("is-selected");
@@ -3281,7 +3285,12 @@ window.customElements.whenDefined('media-carousel').then(() => {
   console.log(typeof carouselInstance.previous); // Should print "function"
 
   // Attach event listeners to buttons
-  prevButton.addEventListener('click', () => carouselInstance.previous());
+  prevButton.addEventListener('click', () => {
+    const emtpycontainer = document.getElementById('want-more-pictures-container');
+    if(emtpycontainer.style.display == 'none')
+      carouselInstance.previous();
+    else emtpycontainer.style.display = 'none';
+  });
   upButton.addEventListener('click', () => carouselInstance.previous());
   nextButton.addEventListener('click', () => carouselInstance.next());
   downButton.addEventListener('click', () => carouselInstance.next());
