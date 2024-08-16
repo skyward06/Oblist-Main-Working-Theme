@@ -2288,10 +2288,14 @@ split-lines {
   margin-inline-end: auto;
   display: block;
 }
+.customer-form {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
 
 @media screen and (min-width: 700px) {
   .customer-form {
-    display: flex;
     margin-block-start: var(--spacing-10);
     margin-block-end: var(--spacing-10);
   }
@@ -2306,11 +2310,6 @@ split-lines {
 }
 
 @media screen and (min-width: 1000px) {
-  .customer-form {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-  }
 
   .customer-form__image {
     height: 100%;

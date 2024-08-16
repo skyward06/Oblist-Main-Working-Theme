@@ -5,7 +5,7 @@
     {%- endif -%}
 
     <div {% render 'surface', class: 'customer-form__box', background_gradient: section.settings.background_gradient, background: section.settings.background, text_color: section.settings.text_color, %}>
-      <div class="customer-form__box-inner text-center">
+      <div class="customer-form__box-inner">
         <div  class="v-stack gap-12">
           <h1 class="h2">
             {%- assign content = 'customer.register.title' | t -%}
@@ -38,35 +38,36 @@
 
                         {%- if request.locale.iso_code == 'ja' -%}
                           {%- assign last_name_label = 'customer.register.last_name' | t -%}
-                          {%- render 'input', name: 'customer[last_name]', label: last_name_label, autocomplete: 'family-name', required: true -%}
+                          {%- render 'customized-input', name: 'customer[last_name]', label: last_name_label, autocomplete: 'family-name', required: true -%}
 
                           {%- assign first_name_label = 'customer.register.first_name' | t -%}
-                          {%- render 'input', name: 'customer[first_name]', label: first_name_label, autocomplete: 'given-name', required: true -%}
+                          {%- render 'customized-input', name: 'customer[first_name]', label: first_name_label, autocomplete: 'given-name', required: true -%}
                         {%- else -%}
                           {%- assign first_name_label = 'customer.register.first_name' | t -%}
-                          {%- render 'input', name: 'customer[first_name]', label: first_name_label, autocomplete: 'given-name', required: true -%}
+                          {%- render 'customized-input', name: 'customer[first_name]', label: first_name_label, autocomplete: 'given-name', required: true -%}
 
                           {%- assign last_name_label = 'customer.register.last_name' | t -%}
-                          {%- render 'input', name: 'customer[last_name]', label: last_name_label, autocomplete: 'family-name', required: true -%}
+                          {%- render 'customized-input', name: 'customer[last_name]', label: last_name_label, autocomplete: 'family-name', required: true -%}
                         {%- endif -%}
 
                         {%- assign email_label = 'customer.register.email' | t -%}
-                        {%- render 'input', type: 'email', name: 'customer[email]', label: email_label, autocomplete: 'email', required: true -%}
+                        {%- render 'customized-input', type: 'email', name: 'customer[email]', label: email_label, autocomplete: 'email', required: true -%}
 
                         {%- assign password_label = 'customer.register.password' | t -%}
-                        {%- render 'input', type: 'password', name: 'customer[password]', label: password_label, autocomplete: 'new-password', required: true -%}
+                        {%- render 'customized-input', type: 'password', name: 'customer[password]', label: password_label, autocomplete: 'new-password', required: true -%}
 
                         {%- if block.settings.show_email_consent -%}
                           {%- assign consent_label = 'customer.register.accepts_marketing' | t -%}
                           {%- render 'checkbox', name: 'customer[accepts_marketing]', label: consent_label -%}
                         {%- endif -%}
                       </div>
+                      {% render 'terms-and-condition' %}
 
                       {%- assign submit_label = 'customer.register.submit' | t -%}
-                    {%- render 'button', content: submit_label, type: 'submit', size: 'xl', stretch: true, secondary: true, background: section.settings.button_background, text_color: section.settings.button_text_color -%}
+                    {%- render 'button', content: submit_label, type: 'submit', size: 'xl', stretch: true, secondary: true, background: section.settings.button_background, text_color: section.settings.button_text_color border_radius: "30px" -%}
 
-                      <div>
-                        <a href="{{ routes.account_login_url }}" class="link text-subdued">{{ 'customer.register.login' | t }}</a>
+                      <div class="already-have-account">
+                        Already have an account? <a href="{{ routes.account_login_url }}" class="link text-subdued"><u>{{ 'customer.register.login' | t }}</u></a>
                       </div>
                     {%- endform -%}
                   </div>

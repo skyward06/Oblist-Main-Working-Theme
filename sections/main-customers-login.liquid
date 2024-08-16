@@ -41,13 +41,13 @@ LIQUID
                         {%- endif -%}
 
                         {%- assign email_label = 'customer.login.email' | t -%}
-                        {%- render 'input', type: 'email', name: 'customer[email]', label: email_label, autocomplete: 'email', required: true -%}
+                        {%- render 'customized-input', type: 'email', name: 'customer[email]', label: email_label, autocomplete: 'email', required: true -%}
 
                         {%- assign password_label = 'customer.login.password' | t -%}
-                        {%- render 'input', type: 'password', name: 'customer[password]', label: password_label, autocomplete: 'current-password', required: true -%}
+                        {%- render 'customized-input', type: 'password', name: 'customer[password]', label: password_label, autocomplete: 'current-password', required: true -%}
 
                         <div class="fieldset-link justify-self-end">
-                          <a href="#recover" class="link text-sm">{{ 'customer.login.forgot_password' | t }}</a>
+                          <a id="forgot-password" href="#recover" class="link text-sm">{{ 'customer.login.forgot_password' | t }}</a>
                         </div>
                       </div>
 
@@ -58,6 +58,7 @@ LIQUID
                   </div>
                 {%- endcase -%}
             {%- endfor -%}
+            {% render 'terms-and-condition' %}
           </div>
         </div>
 
@@ -78,7 +79,7 @@ LIQUID
                 {%- render 'banner', status: 'success', content: success_message -%}
               {%- else -%}
                 {%- assign email_label = 'customer.recover_password.email' | t -%}
-                {%- render 'input', type: 'email', name: 'email', label: email_label, autocomplete: 'email', required: true -%}
+                {%- render 'customized-input', type: 'email', name: 'email', label: email_label, autocomplete: 'email', required: true -%}
               {%- endif -%}
             </div>
 
@@ -87,23 +88,40 @@ LIQUID
               {%- render 'button', content: submit_label, type: 'submit', size: 'xl', stretch: true, secondary: true, background: section.settings.button_background, text_color: section.settings.button_text_color -%}
             {%- endunless -%}
 
-            <div>
+            {% comment %} <div>
               <a href="#login" class="link text-subdued">{{ 'customer.recover_password.back_to_login' | t }}</a>
+            </div> {% endcomment %}
+              
+            <div class="popup-paragraph">
+              <b>Has your e-mail address or mobile phone number changed?</b>
+              <p>
+                If you no longer use the e-mail address associated with your The Oblist account, you may contact <u id="customer-service">Customer Service</u> for help restoring access to your account.
+              </p>
             </div>
           {%- endform -%}
         </div>
       </account-login>
     </div>
-    <div style="position: relative;">
-      <div class="back-line"></div>
-      <div class="new-to-oblist">
-        New to The Oblist?
+    <div id="login-show-only" style="width: 500px;">
+      <div style="position: relative;">
+        <div class="back-line"></div>
+        <div class="new-to-oblist">
+          New to The Oblist?
+        </div>
       </div>
+      <a href="{{ routes.account_register_url }}" class="sign-up-button button button--xl button--secondary">{{ 'customer.login.sign_up' | t }}</a>
     </div>
-    <a href="{{ routes.account_register_url }}" class="sign-up-button button button--xl button--secondary">{{ 'customer.login.sign_up' | t }}</a>
   
   </div>
 </div>
+<script>
+  document.getElementById('forgot-password').addEventListener('click', () => {
+    document.getElementById('login-show-only').style.display = 'none';
+  });
+  document.getElementById("customer-service").addEventListener("click", function() {
+    Intercom('show');
+  });
+</script>
 
 {% schema %}
 {

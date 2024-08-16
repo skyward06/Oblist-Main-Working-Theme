@@ -1038,6 +1038,11 @@ select {
   display: block;
   /* line-height: 14px; */
 }
+.popup-paragraph p {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 17px;
+}
 
 .metafield-title {
   font-size: 12px;
@@ -1256,4 +1261,21 @@ button.small {
   width: 500px;
   height: 30px;
   border-bottom: 1px solid #767676;
+}
+
+.terms-and-condition{
+  font-family: Proxima Nova Light, system-ui, sans-serif;
+  font-size: 12px;
+  color: #000;
+  font-weight: 400;
+}
+
+.already-have-account{
+  font-family: Proxima Nova Light, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.font-Proxima{
+  font-family: Proxima Nova Light, system-ui, sans-serif;
 }

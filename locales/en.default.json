@@ -254,29 +254,29 @@
       "continue_shopping": "Continue shopping"
     },
     "login": {
-      "title": "Login",
+      "title": "Login to your account",
       "email": "E-mail",
       "password": "Password",
-      "submit": "Login",
+      "submit": "Continue",
       "forgot_password": "Forgot your password?",
-      "sign_up": "New? Create an Account"
+      "sign_up": "Create your The Oblist account"
     },
     "recover_password": {
-      "title": "Recover password",
-      "email": "E-mail",
-      "submit": "Recover",
+      "title": "Recover your password",
+      "email": "Email",
+      "submit": "Continue",
       "back_to_login": "Back to login",
       "success_message": "An e-mail has been sent to your address with instructions to reset your password."
     },
     "register": {
-      "title": "Create your account",
+      "title": "Register",
       "first_name": "First name",
       "last_name": "Last name",
-      "email": "E-mail",
+      "email": "Email Address",
       "password": "Password",
       "accepts_marketing": "Register to our newsletter",
-      "submit": "Create account",
-      "login": "Login to your account"
+      "submit": "Continue",
+      "login": "Login here"
     },
     "activate_account": {
       "title": "Activate account",
