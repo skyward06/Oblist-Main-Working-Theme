@@ -1173,6 +1173,9 @@ var ScrollCarousel = class extends BaseCarousel {
     if (!this.offsetParent || this._scrollArea.scrollDirection === "none") {
       return this._selectedIndex = index;
     }
+    if(index === indexBeforeChange && index > 0) {
+      document.getElementById('want-more-pictures-container').style.display = 'flex';
+    }
     const indexAmongVisible = this.visibleItems.indexOf(this.items[index]);
     index = this.items.indexOf(this.visibleItems[Math.min(this.totalPages, indexAmongVisible)]);
     this._selectedIndex = index;
@@ -1181,10 +1184,6 @@ var ScrollCarousel = class extends BaseCarousel {
       const [fromSlide, toSlide] = [this.items[indexBeforeChange], this.items[index]];
       this._dispatchEvent("carousel:change", index);
       this._transitionTo(fromSlide, toSlide, { animate: animate11 });
-    }
-    if(index === indexBeforeChange && index > 0) {
-      console.log('index overflow!');
-      document.getElementById('want-more-pictures-container').style.display = 'flex';
     }
   }
   _transitionTo(fromSlide, toSlide, { animate: animate11 = true } = {}) {
