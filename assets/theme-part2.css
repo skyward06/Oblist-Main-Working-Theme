@@ -2279,7 +2279,9 @@ split-lines {
 }
 
 .customer-form__box {
-  padding: var(--spacing-10) var(--container-gutter);
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  padding: var(--spacing-14) var(--container-gutter);
 }
 
 .customer-form__box-inner {
@@ -2301,11 +2303,10 @@ split-lines {
   }
 
   .customer-form__box {
-    width: 500px;
-    border: 1px solid #dbdbdb;
-    border-radius: 6px;
-    padding-inline-start: var(--spacing-6);
-    padding-inline-end: var(--spacing-6);
+    width: inherit;
+    border-radius: var(--rounded);
+    padding-inline-start: var(--spacing-16);
+    padding-inline-end: var(--spacing-16);
   }
 }
 

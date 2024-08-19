@@ -32,9 +32,9 @@
       .then(response => response.json())
       .then(obj => {
         if (obj.data) {
-          const brandLogoUrl = `${obj.data.vendor.brandLogo}?tr=h-50`;
+          const brandLogoUrl = `${obj.data.vendor.brandLogo}`;
           const brandLogoImage = document.getElementById('brandLogo');
-          logoHtml = `<img src="${brandLogoUrl}" alt="Logo de ${obj.data.vendor.brandName}" />`;
+          logoHtml = `<a href="${collectionUrl}"><img src="${brandLogoUrl}" alt="Logo de ${obj.data.vendor.brandName}" /></a>`;
         }        
       })
       .catch(error => {
@@ -43,9 +43,6 @@
       .finally(() => {
         document.getElementById("product_vendor").innerHTML = `<div class="product-vendor">${logoHtml}${brandHtml}</div>`;
         document.getElementById("the-artist-logo").innerHTML = `${logoHtml}`;
-        console.log('vendor: ', vendorDescription);
-        document.getElementById("vendor-description").innerHTML = `${vendorDescription}`;
-
       })
 });
 </script>

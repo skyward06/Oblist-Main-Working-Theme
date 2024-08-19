@@ -318,11 +318,21 @@
           {% if product.metafields.mindeliverytime.mindeltime != blank %}
             <div id="delivery_date" class="delivery-date"></div>
             <script>
-              console.log("deltime: ", product.metafields.mindeliverytime);
               function formatDeliveryDate(dt) {
                 return `${dt.toLocaleString('default', { month: 'long' })} ${dt.getDate()}`;
               }
 
+              Date.prototype.addDays = function(days) {
+                const date = new Date(this.valueOf());
+                date.setDate(date.getDate() + days);
+                return date;
+              }
+
+              Date.prototype.getNextMonday = function() {
+                const d = new Date(this.valueOf());
+                d.setDate(d.getDate() + (1 + 7 - d.getDay()) % 7);
+                return d;
+              }
               const dtNow = new Date();
               let _startDate = dtNow.addDays({{ product.metafields.mindeliverytime.mindeltime }} * 7);
               let _toDate = dtNow.addDays({{ product.metafields.maxdeliverytime.maxdeltime }} * 7);

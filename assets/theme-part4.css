@@ -131,6 +131,12 @@ margin-top: 3px;
 }
 
 @media screen and (min-width:   1024px) {
+  .slide-vertical {
+    display: block !important;
+  }
+  .slide-horizontal {
+    display: none !important;
+  }
   .images-scrolling-desktop {
     column-gap: var(--spacing-28);
   }

@@ -1344,8 +1344,8 @@
   --footer-block-list-gap: var(--spacing-10);
   --footer-block-gap: var(--spacing-4);
   --footer-aside-gap: var(--spacing-10);
-  /* background: rgb(var(--background)); */
-  border-top: 1px solid #DBDBDB;
+  background: rgb(var(--background));
+  /* border-top: 1px solid #DBDBDB; */
   color: rgb(var(--text-color));
   padding-block-start: var(--footer-padding-block);
   padding-block-end: var(--footer-padding-block);

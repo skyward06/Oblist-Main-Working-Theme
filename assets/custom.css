@@ -963,7 +963,7 @@ select {
 
 .product-info__buy-buttons .button, 
 .product-info__buy-buttons .buy-buttons {
-  max-height: 40px;
+  /* max-height: 40px; */
   min-height: auto;
 }
 
@@ -1208,7 +1208,7 @@ button.small {
 
 .want-more-pictures-container {
   position: absolute;
-  width: 100%;
+  width: 100vw;
   height: 100%;
   background-color: #faf8f3;
   display: flex;
@@ -1244,7 +1244,7 @@ button.small {
   color: #767676;
   font-weight: 400;
   border-radius: 40px;
-  width: 500px;
+  width: 100%;
   margin-top: 20px;
 }
 .new-to-oblist {
@@ -1258,7 +1258,6 @@ button.small {
   left: calc(50% - 63px);
 }
 .back-line {
-  width: 500px;
   height: 30px;
   border-bottom: 1px solid #767676;
 }
@@ -1278,4 +1277,11 @@ button.small {
 
 .font-Proxima{
   font-family: Proxima Nova Light, system-ui, sans-serif;
+}
+
+.account-form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 20px;
 }

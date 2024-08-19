@@ -1070,5 +1070,17 @@
         registerForm.submit();
       });
     </script>
+    <script>
+      console.log(window.location.href);
+      if(window.location.href.includes('/account/')){
+        console.log('customer yes');
+        console.log(document.getElementsByClassName('footer')[0]);
+        document.getElementsByClassName('footer')[0]?.classList.add('no-background');
+      }
+      else {
+        console.log('customer no');
+        document.getElementsByClassName('footer')[0]?.classList.remove('no-background');
+      }
+    </script>
   </body>
 </html>

@@ -9,6 +9,7 @@ LIQUID
       {{- section.settings.image | image_url: width: section.settings.image.width | image_tag: loading: 'lazy', sizes: '50vw', widths: '300,400,500,600,700,800,1000,1200,1400', class: 'customer-form__image rounded' -}}
     {%- endif -%}
 
+    <div class="account-form-container">
     <div {% render 'surface', class: 'customer-form__box', background_gradient: section.settings.background_gradient, text_color: section.settings.text_color %}>
       <account-login class="customer-form__box-inner">
         <div id="login" class="v-stack gap-12">
@@ -85,7 +86,7 @@ LIQUID
 
             {%- unless form.posted_successfully? -%}
               {%- assign submit_label = 'customer.recover_password.submit' | t -%}
-              {%- render 'button', content: submit_label, type: 'submit', size: 'xl', stretch: true, secondary: true, background: section.settings.button_background, text_color: section.settings.button_text_color -%}
+              {%- render 'button', content: submit_label, type: 'submit', size: 'xl', stretch: true, secondary: true, background: section.settings.button_background, text_color: section.settings.button_text_color, border_radius: "30px" -%}
             {%- endunless -%}
 
             {% comment %} <div>
@@ -101,15 +102,16 @@ LIQUID
           {%- endform -%}
         </div>
       </account-login>
-    </div>
-    <div id="login-show-only" style="width: 500px;">
-      <div style="position: relative;">
-        <div class="back-line"></div>
-        <div class="new-to-oblist">
-          New to The Oblist?
-        </div>
       </div>
-      <a href="{{ routes.account_register_url }}" class="sign-up-button button button--xl button--secondary">{{ 'customer.login.sign_up' | t }}</a>
+      <div id="login-show-only" style="width: 100%;">
+        <div style="position: relative;">
+          <div class="back-line"></div>
+          <div class="new-to-oblist">
+            New to The Oblist?
+          </div>
+        </div>
+        <a href="{{ routes.account_register_url }}" class="sign-up-button button button--xl button--secondary">{{ 'customer.login.sign_up' | t }}</a>
+      </div>
     </div>
   
   </div>

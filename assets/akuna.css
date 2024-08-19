@@ -45,6 +45,15 @@ font-weight: 400;
 
 
 @media only screen and (max-width: 450px) {
+.tab-artist-information-container {
+  padding: 38px 20px 90px !important;
+}
+.tab-logo img {
+  width: 50px !important;
+  height: 50px !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+}
 .header__main-nav{
     width: 64px !important;
 }
@@ -798,7 +807,21 @@ margin-bottom: 16px;
     -webkit-font-smoothing: antialiased;
 }
 
+.slide-vertical {
+  display: none;
+}
+.slide-horizontal {
+  display: block;
+  padding: 0 10px;
+}
+
 @media only screen and (max-width: 1000px) {
+    .slide-vertical {
+      display: block !important;
+    }
+    .slide-horizontal {
+      display: none !important;
+    }
     .hide_product_count {
         display: none
     }
@@ -939,6 +962,9 @@ a.inline-block.link-faded.break-all {
 }
 
 @media only screen and (max-width: 699px) {
+    .customer-form {
+      margin-block-end: var(--spacing-10);
+    }
     .hidden699px:first-child{
         display: none !important;
     }
@@ -1699,6 +1725,11 @@ button.swym-button:disabled {
 .footer {
     padding-top: 20px;
     padding-bottom: 8px
+}
+
+.no-background {
+  background: none;
+  border-top: 1px solid #dbdbdb;
 }
 
 .footer_bottom_aside {
@@ -3127,6 +3158,13 @@ button.swym-button:disabled {
     .collSliderDiv .content-over-media {
         max-height: 85px
     }
+    .want-more-pictures-container {
+      width: 100% !important;
+    }
+    .full-bleed {
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
 }
 
 @media only screen and (min-device-width: 768px) and (max-device-width: 1342px) {
@@ -3201,8 +3239,8 @@ button.swym-button:disabled {
     }
     .shopify-section--main-product .section--tight,
     .shopify-section--product-recommendations .section-full {
-        padding-left: 80px;
-        padding-right: 80px
+        /* padding-left: 80px; */
+        /* padding-right: 80px */
     }
     .shopify-section--product-recommendations .section-full {
         overflow: hidden

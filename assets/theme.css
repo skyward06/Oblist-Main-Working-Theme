@@ -4190,14 +4190,6 @@ split-lines {
     margin-block-start: var(--spacing-10);
     margin-block-end: var(--spacing-10);
   }
-
-  .customer-form__box {
-    width: 500px;
-    border: 1px solid #dbdbdb;
-    border-radius: 6px;
-    padding-inline-start: var(--spacing-6);
-    padding-inline-end: var(--spacing-6);
-  }
 }
 
 @media screen and (min-width: 1000px) {

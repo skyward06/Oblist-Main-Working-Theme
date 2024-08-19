@@ -1065,8 +1065,8 @@ var BaseCarousel = class extends HTMLElement {
   _transitionTo(fromSlide, toSlide, options = {}) {
   }
   _adjustHeight() {
-    if (this.hasAttribute("adaptive-height") && this.selectedSlide.clientHeight !== this.clientHeight) {
-      this.style.maxHeight = `${this.selectedSlide.clientHeight}px`;
+    if (this.hasAttribute("adaptive-height") && this.selectedSlide?.clientHeight !== this.clientHeight) {
+      this.style.maxHeight = `${this.selectedSlide?.clientHeight}px`;
     }
   }
   _filterItems(event) {
@@ -1173,11 +1173,18 @@ var ScrollCarousel = class extends BaseCarousel {
     if (!this.offsetParent || this._scrollArea.scrollDirection === "none") {
       return this._selectedIndex = index;
     }
-    if(index === indexBeforeChange && index > 0) {
-      document.getElementById('want-more-pictures-container').style.display = 'flex';
-    }
     const indexAmongVisible = this.visibleItems.indexOf(this.items[index]);
     index = this.items.indexOf(this.visibleItems[Math.min(this.totalPages, indexAmongVisible)]);
+    if(index === this.items.length-1 && index > 0) {
+      if(document.getElementById('want-more-pictures-container').style.display == 'none')
+      {
+        document.getElementById('want-more-pictures-container').style.display = 'flex';
+      }
+      else{
+        document.getElementById('want-more-pictures-container').style.display = 'none';
+        index = 0;
+      }
+    }
     this._selectedIndex = index;
     this._dispatchEvent("carousel:select", index);
     if (index !== indexBeforeChange || force) {
@@ -1187,8 +1194,8 @@ var ScrollCarousel = class extends BaseCarousel {
     }
   }
   _transitionTo(fromSlide, toSlide, { animate: animate11 = true } = {}) {
-    fromSlide.classList.remove("is-selected");
-    toSlide.classList.add("is-selected");
+    fromSlide?.classList.remove("is-selected");
+    toSlide?.classList.add("is-selected");
     let slideAlign = this._extractSlideAlign(toSlide), scrollAmount = 0;
     switch (slideAlign) {
       case "start":
@@ -1211,6 +1218,10 @@ var ScrollCarousel = class extends BaseCarousel {
       this._dispatchEvent("carousel:select", this.selectedIndex);
       this._dispatchEvent("carousel:change", this.selectedIndex);
     }
+    else if(newIndex == this.items.length - 1){
+      console.log(`${newIndex} overflow`);
+      document.getElementById('want-more-pictures-container').style.display = 'flex';
+    }
   }
   _onScrollSettled() {
     this._hasPendingProgrammaticScroll = false;
@@ -1223,7 +1234,7 @@ var ScrollCarousel = class extends BaseCarousel {
     }
   }
   _extractSlideAlign(slide) {
-    return getComputedStyle(slide).scrollSnapAlign === "center" ? "center" : "start";
+    return getComputedStyle(slide)?.scrollSnapAlign === "center" ? "center" : "start";
   }
 };
 if (!window.customElements.get("scroll-carousel")) {
@@ -3151,15 +3162,15 @@ var ProductGallery = class extends HTMLElement {
     this.photoswipe.loadAndOpen(index, dataSource);
   }
   _updateViewInSpaceButton(event) {
-    if (event.detail.slide.getAttribute("data-media-type") === "model") {
-      this._viewInSpaceButton.setAttribute("data-shopify-model3d-id", event.detail.slide.getAttribute("data-media-id"));
+    if (event.detail.slide?.getAttribute("data-media-type") === "model") {
+      this._viewInSpaceButton.setAttribute("data-shopify-model3d-id", event.detail.slide?.getAttribute("data-media-id"));
     } else {
       this._viewInSpaceButton.setAttribute("data-shopify-model3d-id", this._viewInSpaceButton.getAttribute("data-shopify-model3d-default-id"));
     }
   }
   _onCarouselChanged(event) {
     if (this._customCursor) {
-      this._customCursor.toggleAttribute("hidden", event.detail.slide.getAttribute("data-media-type") !== "image");
+      this._customCursor.toggleAttribute("hidden", event.detail.slide?.getAttribute("data-media-type") !== "image");
     }
   }
   _onVariantChanged(event) {
@@ -3201,11 +3212,11 @@ var MediaCarousel = class extends ScrollCarousel {
   _onMediaSettled(event) {
     const media = event.detail.slide;
     this.items.filter((item) => ["video", "external_video", "model"].includes(item.getAttribute("data-media-type"))).forEach((item) => item.firstElementChild.pause());
-    switch (media.getAttribute("data-media-type")) {
+    switch (media?.getAttribute("data-media-type")) {
       case "external_video":
       case "video":
         if (this.hasAttribute("autoplay")) {
-          media.firstElementChild.play();
+          media?.firstElementChild.play();
         }
         break;
       case "model":
@@ -3288,9 +3299,20 @@ window.customElements.whenDefined('media-carousel').then(() => {
     const emtpycontainer = document.getElementById('want-more-pictures-container');
     if(emtpycontainer.style.display == 'none')
       carouselInstance.previous();
-    else emtpycontainer.style.display = 'none';
+    else{
+      emtpycontainer.style.display = 'none';
+      carouselInstance.previous();
+    }
   });
-  upButton.addEventListener('click', () => carouselInstance.previous());
+  upButton.addEventListener('click', () => {
+    const emtpycontainer = document.getElementById('want-more-pictures-container');
+    if(emtpycontainer.style.display == 'none')
+      carouselInstance.previous();
+    else{
+      emtpycontainer.style.display = 'none';
+      carouselInstance.previous();
+    }
+  });
   nextButton.addEventListener('click', () => carouselInstance.next());
   downButton.addEventListener('click', () => carouselInstance.next());
 });
