@@ -2559,12 +2559,17 @@ font-weight: 600;
     transition: 0.5s ease-in-out;
 }
 
+.boxproduct {
+  margin-top: 30px !important;
+}
 
 .boxproduct input[name="readmore"]{
     display: none;
 } 
 
 .boxproduct .des{
+    font-family: Proxima Nova Light, system-ui, sans-serif!important;
+    font-weight: 400;
     text-align: justify;
     position: relative;
     overflow: hidden;
@@ -2595,6 +2600,7 @@ font-weight: 600;
 
 }
 .boxproduct label::before{
+    text-decoration: underline;
     position: absolute;
     top:0;
     left:0;

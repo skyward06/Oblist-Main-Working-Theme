@@ -1285,3 +1285,9 @@ button.small {
   align-items: center;
   margin: 0 20px;
 }
+
+.learn-more {
+  color: #767676;
+  text-decoration: underline;
+  margin: 10px 0;
+}

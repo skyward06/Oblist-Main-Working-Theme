@@ -13,6 +13,7 @@
         },
         "specification_GBNq8g": {
           "type": "specification",
+          "disabled": true,
           "settings": {}
         },
         "e16f8dc3-3496-468e-ac19-ae10153a680a": {
@@ -23,7 +24,6 @@
         },
         "short-description": {
           "type": "short-description",
-          "disabled": true,
           "settings": {}
         },
         "quantity_selector": {

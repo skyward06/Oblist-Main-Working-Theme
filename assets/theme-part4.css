@@ -809,14 +809,14 @@ margin-top: 3px;
 @media screen and (min-width:   1024px) {
   .product {
     column-gap: var(--spacing-6);
-    margin-top: -50px;
+
   }
 }
 
 @media screen and (min-width: 1600px) {
   .product {
     column-gap: var(--spacing-12);
-    margin-top: -50px;
+   
   }
 }
 
