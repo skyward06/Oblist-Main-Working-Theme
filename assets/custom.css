@@ -768,7 +768,7 @@ sale-price {
 }
 
 .custom_metafield {
-  margin: 12px 0px 4px;
+  margin:0px 0 25px;
 }
 .custom_metafield li {
     display: flex;
@@ -943,7 +943,7 @@ sale-price {
     padding: 16px 20px;
   }
   .product_accordion_content {
-    margin-top: 20px;
+    margin-top: 0px;
   }
 }
 /* .........customer login popup........ */
@@ -1025,7 +1025,7 @@ select {
   color: #08080d;
   font-size: 26px;
   font-weight: 600;
-  margin-bottom: 36px;
+  margin-bottom: 20px;
 }
 
 .popup-paragraph {
@@ -1102,6 +1102,7 @@ select {
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-color: #888888;
+  cursor:pointer;
 }
 .product_accordion_content {
   cursor: default;
@@ -1207,6 +1208,7 @@ button.small {
   font-size: 14px;
   font-weight: 400;
   text-decoration: underline;
+  cursor:pointer;
 }
 
 .want-more-pictures-container {
@@ -1293,4 +1295,11 @@ button.small {
   color: #767676;
   text-decoration: underline;
   margin: 10px 0;
+}
+
+.slider-menu-icons-group {
+  display: flex;
+  justify-content: flex-start !important;
+  place-items: start !important;
+  gap: 15px;
 }

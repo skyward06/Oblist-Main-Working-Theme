@@ -2573,7 +2573,7 @@ font-weight: 600;
     text-align: justify;
     position: relative;
     overflow: hidden;
-    max-height: 70px;
+    max-height: 62px;
     transition: 0.5s ease-in-out;
 }
 .boxproduct .des::before{

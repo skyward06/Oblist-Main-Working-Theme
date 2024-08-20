@@ -685,14 +685,18 @@
     <div class="mobile-only-show">
       <button
         is="close-button"
-        onclick="on_earth_click()"
         aria-label="{{ 'general.accessibility.close' | t | escape }}"
-        class="jtpl-nav-close">
+        class="jtpl-nav-close slider-menu-icons-group">
         <span data-popup-toggle="currency_selector_modal" class="earth-icon">
 
-        {% comment %} <i aria-hidden="true" focusable="false" role="presentation"></i> {% endcomment %}
-        {%- render 'icon' with 'globe-icon', width: 19, height: 19  -%}
+          {% comment %} <i aria-hidden="true" focusable="false" role="presentation"></i> {% endcomment %}
+          {%- render 'icon' with 'globe-icon', width: 19, height: 19  -%}
+          
         </span>
+        <a href="{{ routes.account_login_url }}" id="customer_login_link" class="lockclass hidden tap-area sm:block">
+          <span class="sr-only">{{ 'header.general.open_account' | t }}</span>
+          {%- render 'icon' with 'account' -%}
+        </a>
       </button>
       <div class="currency_selector_modal" style="display:none;">
         

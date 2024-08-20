@@ -247,7 +247,7 @@ only way to do it on Shopify right now.
           </div>
         </span>
         <page-dots align-selected class="product-gallery__thumbnail-list scroll-area bleed md:unbleed" aria-controls="{{ product_gallery_id }}">
-          {% assign loopsize = 5 %}
+          {% assign loopsize = 1 %}
           {% if loopsize < product.media.size %}
             {% assign loopsize = product.media.size %}
           {% endif %}
@@ -268,12 +268,12 @@ only way to do it on Shopify right now.
                   </div>
                 {% endunless %}
               </button>
-          {% else  %}
-            {% assign media = null %}
-            <button type="button" onclick="showempty()" class="product-gallery-empty__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
-              <div class="full-content"></div>
-            </button>
-          {% endif %}
+            {% else  %}
+              {% assign media = null %}
+              <button type="button" onclick="showempty()" class="product-gallery-empty__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
+                <div class="full-content"></div>
+              </button>
+            {% endif %}
           {%- endfor -%}
         </page-dots>
         <span id="slide-arrow-down" class="scale-1_5">
@@ -292,6 +292,7 @@ only way to do it on Shopify right now.
   function showempty() {
     const emtpycontainer = document.getElementById('want-more-pictures-container');
     emtpycontainer.style.display="flex";
+    console.log('show want more');
   }
   function hideempty() {
     const emtpycontainer = document.getElementById('want-more-pictures-container');

@@ -38,22 +38,6 @@
         "overlay_opacity": 30
       }
     },
-    "b99817b7-2923-401b-b3b0-29d2c4f22d34": {
-      "type": "custom-liquid",
-      "disabled": true,
-      "custom_css": [
-        ".h1 {margin-top: -35px;}"
-      ],
-      "settings": {
-        "full_width": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false,
-        "liquid": "<h1 class=\"h1\">{{ page.title }}<\/h1>",
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
     "9ebb5157-64b0-49ac-8c06-53c763e7a1b1": {
       "type": "rich-text",
       "blocks": {
@@ -94,7 +78,7 @@
         "liquid_bWErtH"
       ],
       "custom_css": [
-        ".rich-text {margin-top: 0;}",
+        ".rich-text {margin-top: -35px;}",
         "H1 {margin-left: 0;}"
       ],
       "settings": {
@@ -151,7 +135,7 @@
         "full_width": true,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false,
-        "liquid": "<div class=\"collectiondescriptionvendor\">{{collection.description}}\n<\/div>",
+        "liquid": "<div class=\"boxproduct\">\n<input type=\"checkbox\" name=\"readmore\" id=\"readmore\"> \n<div class=\"contentproduct collectiondescriptionvendor\">\n    <div class=\"des\">\n    {{collection.description}}\n    <\/div>\n    <div class=\"button-collection\">\n                <label for=\"readmore\"\n                    data-more=\"Read More\"\n                    data-less=\"Read Less\"\n                ><\/label>\n            <\/div>\n  <\/div>\n<\/div>\n<\/div>",
         "background": "",
         "background_gradient": "",
         "text_color": ""
@@ -260,7 +244,6 @@
   "order": [
     "bf644847-ad20-4daf-8f7b-d7b8d9142228",
     "banner",
-    "b99817b7-2923-401b-b3b0-29d2c4f22d34",
     "9ebb5157-64b0-49ac-8c06-53c763e7a1b1",
     "custom_liquid_hq8h3P",
     "custom_liquid_WgteHT",
