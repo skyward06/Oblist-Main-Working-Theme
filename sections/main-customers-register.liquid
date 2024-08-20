@@ -1,4 +1,5 @@
 <div class="sm:container">
+  <div class="account-form-container">
   <div class="customer-form">
     {%- if section.settings.image != blank -%}
       {{- section.settings.image | image_url: width: section.settings.image.width | image_tag: loading: 'lazy', sizes: '50vw', widths: '300,400,500,600,700,800,1000,1200,1400', class: 'customer-form__image rounded' -}}
@@ -78,7 +79,33 @@
       </div>
     </div>
   </div>
+  </div>
+  <div class="mobile-customer-form">
+    {% render 'mobile-customer-form' url: "register" %}
+    {% render 'mobile-customer-reset-password-form' %}
+  </div>
 </div>
+<script>
+  document.querySelectorAll("[data-accordion-toggle='product_accordion']").forEach(element => {
+    element?.addEventListener("click", (e)=>{
+      // if (element.parentElement.querySelector(".product_accordion_content").classList.contains("shown")) {
+        element.parentElement.parentElement.querySelectorAll(".product_accordion_content").forEach(el => {
+          el.classList.remove("shown");
+        });
+        element.parentElement.parentElement.querySelectorAll("[data-accordion-toggle='product_accordion']").forEach(el => {
+          el.classList.remove("accordion-selected");
+        });
+      // } else {
+        element.parentElement.querySelector(".product_accordion_content").classList.add("shown");
+        element.classList.add('accordion-selected');
+      // }
+    })
+  });
+  document.getElementById("mobile-customer-service").addEventListener("click", function() {
+    console.log('cliked customer service');
+    Intercom('show');
+  });
+</script>
 {% if customer.id %}
   <script>
     drop_close();

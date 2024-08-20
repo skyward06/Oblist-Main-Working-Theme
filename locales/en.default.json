@@ -262,7 +262,7 @@
       "sign_up": "Create your The Oblist account"
     },
     "recover_password": {
-      "title": "Recover your password",
+      "title": "Reset your password",
       "email": "Email",
       "submit": "Continue",
       "back_to_login": "Back to login",

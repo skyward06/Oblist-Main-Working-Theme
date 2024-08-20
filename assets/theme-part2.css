@@ -2296,6 +2296,10 @@ split-lines {
   flex-direction: column;
 }
 
+.mobile-customer-form {
+  display: none;
+}
+
 @media screen and (min-width: 700px) {
   .customer-form {
     margin-block-start: var(--spacing-10);

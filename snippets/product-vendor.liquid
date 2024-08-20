@@ -17,6 +17,7 @@
     const shippingCountry = "{{ shipping_country }}";
     const collectionUrl = "{{ collection_for_vendor.url }}"
     const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
+    console.log(apiUrl);
     const brandHtml = `
       <div class="brand-country-info">
         <div class="brand-info">
@@ -33,7 +34,8 @@
       .then(obj => {
         if (obj.data) {
           const brandLogoUrl = `${obj.data.vendor.brandLogo}`;
-          const brandLogoImage = document.getElementById('brandLogo');
+          if(brandLogoUrl === 'https://ik.imagekit.io/marketcube/mc/prod/user/63c10eb2b93d39001af0ff6c/mc_n2cT4cPSK.png')
+            return;
           logoHtml = `<a href="${collectionUrl}"><img src="${brandLogoUrl}" alt="Logo de ${obj.data.vendor.brandName}" /></a>`;
         }        
       })

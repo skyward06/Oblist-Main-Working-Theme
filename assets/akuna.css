@@ -45,6 +45,51 @@ font-weight: 400;
 
 
 @media only screen and (max-width: 450px) {
+.customer-form {
+  display: none;
+}
+.mobile-customer-form {
+  margin: 0 20px 120px;
+  display: block;
+}
+.account_accordion_container {
+  border: none !important;
+  flex-direction: column;
+}
+.account_accordion_container .account_info_block {
+  border: none !important;
+}
+.account_accordion_container .account_info_block[data-accordion-toggle] {
+  border: 1px solid #97979740 !important;
+  border-radius: 3px !important;
+  background-color: #f6f6f6;
+}
+.account_accordion_container .accordion-selected {
+  background-color: #fff !important;
+}
+.account_accordion_container .account_info_block {
+  margin-block: 2px !important;
+  padding: 10px 20px;
+}
+.account_accordion_container .d_flex.justify_start label {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.account_accordion_container .titleaccordeon{
+  margin-left: 5px;
+  font-family: Chronicle Display, serif !important;
+  font-size: 20px !important;
+  font-weight: 100 !important;
+}
+.account_accordion_container .customer-form__box .h2 {
+  font-family: Chronicle Display, serif !important;
+  font-size: 20px !important;
+  font-weight: 100 !important;
+}
+.account_accordion_container .customer-form__box-inner .h2 {
+  display: none !important;
+}
 .tab-artist-information-container {
   padding: 38px 20px 90px !important;
 }
@@ -2343,6 +2388,9 @@ button.swym-button:disabled {
 }
 
 @media only screen and (min-width: 376px) and (max-width: 440px) {
+    .mobile-customer-form .h2{
+      font-size: 24px !important;
+    }
     .collection_slider_block .product-card,
     .image_column_slide .image_column_sub_block {
         width: 170px !important
