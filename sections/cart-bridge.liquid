@@ -1,10 +1,16 @@
 <h1>Cart Bridge</h1>
 
+{{ cart.items | json }}
 
 {% schema %}
   {
     "name": "Cart Bridge",
     "class": "shopify-section--main-page",
-    "tag": "section"
+    "tag": "section",
+    "presets": [
+      {
+        "name": "Cart Bridge"
+      }
+    ]
   }
 {% endschema %}

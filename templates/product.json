@@ -43,6 +43,16 @@
             "show_taxes_notice": false
           }
         },
+        "variant_picker_7G4M6E": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "stack_blocks": true,
+            "selector_mode": "dropdown",
+            "color_mode": "dropdown",
+            "size_chart_page": ""
+          }
+        },
         "delivery_HfHabH": {
           "type": "delivery",
           "settings": {}
@@ -112,6 +122,7 @@
         "quantity_selector",
         "metafield_BMcfRr",
         "price",
+        "variant_picker_7G4M6E",
         "delivery_HfHabH",
         "buy_buttons",
         "cba3e7f6-d086-4ffa-b12b-7e30a708c85d",

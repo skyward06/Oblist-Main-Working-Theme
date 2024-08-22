@@ -16,11 +16,11 @@ $(function () {
        var contentnewTop = parseInt(contentTop) + 200 ;  
         $(this).scrollTop() > contentnewTop ? $(".product_quick_add").addClass("is-visible") : $(".product_quick_add").removeClass("is-visible");
     }),
-    $(window).on("scroll", function () {
-        var contentTopyy = $(".product-info").offset().top;
-     var contentnewTopyy = parseInt(contentTopyy) - 450 ; 
-        $(this).scrollTop() < contentnewTopyy ? $(".product_quick_add").addClass("is--jtpl-visible") : $(".product_quick_add").removeClass("is--jtpl-visible");
-    });
+    // $(window).on("scroll", function () {
+    //     var contentTopyy = $(".product-info").offset().top;
+    //  var contentnewTopyy = parseInt(contentTopyy) - 450 ; 
+    //     $(this).scrollTop() < contentnewTopyy ? $(".product_quick_add").addClass("is--jtpl-visible") : $(".product_quick_add").removeClass("is--jtpl-visible");
+    // });
 //# sourceMappingURL=/s/files/1/0671/5290/4457/t/21/assets/product-script.js.map?v=1682652096
 $(document).ready(function () {
     $(".product_quick_add").addClass("is--jtpl-visible");
