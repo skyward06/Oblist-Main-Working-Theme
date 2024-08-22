@@ -86,7 +86,8 @@
       "available_colors_count": {
         "one": "{{ count }} color disponible",
         "other": "{{ count }} colores disponibles"
-      }
+      },
+      "mto_info1": "Una vez confirmado su pedido, notificaremos al vendedor que solicitó este artículo. tomará"
     },
     "gallery": {
       "close": "Cerrar galería",

@@ -403,7 +403,7 @@
               {%- render 'icon' with 'account' -%}
             </a>
           {% else %}
-            <a href="{{ routes.account_login_url }}" id="customer_login_link" class="lockclass hidden tap-area sm:block hide_mobile_acccount">
+            <a href="{{ routes.account_login_url }}" id="customer_login_link" class="lockclass hidden tap-area sm:block mobile-only-hidden">
               <span class="sr-only">{{ 'header.general.open_account' | t }}</span>
               {%- render 'icon' with 'account' -%}
             </a>

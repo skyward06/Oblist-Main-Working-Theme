@@ -720,12 +720,12 @@ sale-price {
   min-height: 150px;
 }
 .tab-product-information-container {
-  padding: 38px 50px 90px;
+  padding: 20px 30px;
   display: flex;
   gap: 130px;
 }
 .tab-artist-information-container {
-  padding: 38px 50px 90px;
+  padding:  20px 30px;
   display: flex;
   gap: 5px;
 }

@@ -50,11 +50,11 @@
   
     <div class="product_info_content">
       <div class="product_info">
-        <p class="popup-title" style="margin-bottom:30px;">Item Location</p>
-        <p style="margin-bottom: 20px;">This item is located in {% if product.metafields.custom.shipping_country %}{{ product.metafields.custom.shipping_country | metafield_text }}{% else %}France{% endif %} and will be shipped by the seller directly to you.</p>
+        <p class="popup-title" style="margin-bottom:30px;">{{- 'product.general.Item_Location' | t -}}</p>
+        <p style="margin-bottom: 20px;">{{- 'product.general.located_in' | t -}} {% if product.metafields.custom.shipping_country %}{{ product.metafields.custom.shipping_country | metafield_text }}{% else %}France{% endif %} {{- 'product.general.shipped_by' | t -}}</p>
 
         {% if product.metafields.mtoproduct.mtop == "Yes" %}
-          <p>Once your order is confirmed, we will notify the seller that you requested this item. It will take {{product.metafields.mindeliverytime.mindeltime}}-{{product.metafields.maxdeliverytime.maxdeltime}} weeks to be produced and usually 48h to be shipped.</p>
+          <p>{{- 'product.general.mto_info1' | t -}} {{product.metafields.mindeliverytime.mindeltime}}-{{product.metafields.maxdeliverytime.maxdeltime}} {{- 'product.general.mto_info2' | t -}}</p>
         {% endif %}
       </div>
     </div>

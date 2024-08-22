@@ -4,7 +4,7 @@
   <div>
     <div class="product_info_block" data-accordion-toggle="product_accordion">
       <div class="d_flex align_center justify_between">
-        <h4 class="titleaccordeon">Product Details</h4>
+        <h4 class="titleaccordeon">{{- 'product.general.product_details' | t -}}</h4>
         <span class="plus_icon shown">
           {% render 'icon', icon: 'arrow-down' %}
         </span>
@@ -27,7 +27,7 @@
   <div>
     <div class="product_info_block shipping-accordion" data-accordion-toggle="product_accordion">
       <div class="d_flex align_center justify_between">
-        <h4 class="titleaccordeon">Shipping and taxes</h4>
+        <h4 class="titleaccordeon">{{- 'product.general.shipping_and_taxes' | t -}}</h4>
         <span class="plus_icon shown">
           {% render 'icon', icon: 'arrow-down' %}
         </span>
@@ -40,21 +40,21 @@
         {%- assign shipping_country = product.metafields.custom.shipping_country -%}
         {% if shipping_country != blank %}
           <div class="shipping-location">
-            Sent from <span>{{ shipping_country | metafield_text }}</span>
+            {{- 'product.general.Sentfrom' | t -}} <span> {{ shipping_country | metafield_text }}</span>
             <span class="more-info" data-popup-toggle="product_info">
               {{- 'product.general.moreinfo' | t -}}
             </span>
             <br/>
-            Shipping cost will be indicated at checkout.
+            {{- 'product.general.shipping_costs' | t -}}
 
             {% render 'product_info_content', content: 'location_details' %}
           </div>
         {% endif %}
 
         {% if product.metafields.mtoproduct.mtop != 'Yes' %}
-          <p>This product is in stock and ready to be shipped by the seller in maximum 72h.</p>
+          <p>{{- 'product.general.express_shipping' | t -}}</p>
         {% endif %}
-        <p>If you are located in a different economic zone, you may be subject to customs duties. <a href="https://help.oblist.com/en/articles/9527718-do-i-have-to-pay-customs-fees-for-my-order" target="_blank" class="learn-more">Learn more</a></p>
+        <p>{{- 'product.general.economic_zone' | t -}}&nbsp;<a href="https://help.oblist.com/en/articles/9527718-do-i-have-to-pay-customs-fees-for-my-order" target="_blank" class="learn-more"> {{- 'product.general.learn_more' | t -}}</a></p>
       </div>
     </div>
   </div>

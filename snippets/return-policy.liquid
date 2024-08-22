@@ -3,16 +3,16 @@
     <span class="return-policy-popup-link" data-popup-toggle="product_info">
       
     {%- if product.metafields.arforproduct.arfp == 'No' -%}
-      Final Sale
+      {{ 'product.general.deny_return' | t }}
     {%- endif %}
     {%- if product.metafields.arforproduct.arfp == 'Yes' or product.metafields.arforproduct.arfp == blank -%}
-      Return accepted
+      {{ 'product.general.accept_return' | t }}
     {%- endif %}
     </span>
   
     <div class="product_info_content">
       <div class="product_info">
-        <p class="popup-title">Return Policy{% if product.metafields.arforproduct.arfp == 'No' %} {% endif %} for {{ product.title }}</p>
+        <p class="popup-title">{{ 'product.general.rppopup' | t }}{% if product.metafields.arforproduct.arfp == 'No' %} {% endif %} {{ 'product.general.for' | t }} {{ product.title }}</p>
         <div class="">
           <div class="">
             {%- if product.metafields.arforproduct.arfp == 'No' -%}
@@ -24,8 +24,7 @@
               <br>
               <br>
               <p>
-                Buyers are responsible for return postage costs. If the item is not returned in its original condition, the
-                buyer is responsible for any loss in value.
+ {{ 'product.general.responsability_buyers' | t }}
               </p>
             {% endif %}
           </div>

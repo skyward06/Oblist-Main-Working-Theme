@@ -275,6 +275,10 @@ recently-viewed-products {
   img {
     max-width: min(var(--image-max-width, 100%), 100%);
   }
+.boxproduct .des{
+    max-height: 62px;
+  
+}
 }
 
 .pswp {
@@ -2573,7 +2577,7 @@ font-weight: 600;
     text-align: justify;
     position: relative;
     overflow: hidden;
-    max-height: 62px;
+    max-height: 71px;
     transition: 0.5s ease-in-out;
 }
 .boxproduct .des::before{

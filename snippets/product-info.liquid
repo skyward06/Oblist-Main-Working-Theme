@@ -314,7 +314,7 @@
         <div class="product-delivery">
           {%- assign shipping_country = product.metafields.custom.shipping_country -%}
           {% if shipping_country != blank %}
-            <div class="delivery-location">Delivery to: <span class="earth-icon">{{ localization.country }}</span></div>
+            <div class="delivery-location">{{- 'product.general.delivery_to' | t -}} <span class="earth-icon">{{ localization.country }}</span></div>
           {% endif %}
           {% if product.metafields.mindeliverytime.mindeltime != blank %}
             <div id="delivery_date" class="delivery-date"></div>
@@ -344,7 +344,7 @@
               if ([0, 6].includes(_toDate.getDay())) {
                 _toDate = _toDate.getNextMonday();
               }
-              const deliveryDate = `Receive it between <b>${formatDeliveryDate(_startDate)} - ${formatDeliveryDate(_toDate)}</b>`;
+              const deliveryDate = `{{- 'product.general.receiveit' | t -}}<b>${formatDeliveryDate(_startDate)} - ${formatDeliveryDate(_toDate)}</b>`;
               document.getElementById('delivery_date').innerHTML = deliveryDate;
             </script>
           {% endif %}
@@ -376,7 +376,7 @@
           <div class="contentproduct">
             <div class="des">{{ product.description }}</div>
             <div class="button-collection">
-              <label for="readmore" data-more="Read More" data-less="Read Less"></label>
+              <label for="readmore" data-more="{{- 'general.accessibility.read_more' | t -}}" data-less="{{- 'general.accessibility.read_less' | t -}}"></label>
             </div>
           </div>
         </div>
