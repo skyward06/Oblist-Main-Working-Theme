@@ -1,0 +1,64 @@
+        
+{%- case section.settings.desktop_media_layout -%}
+  {%- when 'carousel_thumbnails_bottom' -%}
+    {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(760px, 42vw){%- endcapture -%}
+
+  {%- when 'carousel_thumbnails_left' -%}
+    {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(730px, 40vw){%- endcapture -%}
+
+  {%- when 'grid' -%}
+    {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(580px, 30vw){%- endcapture -%}
+
+  {% when 'grid_highlight' %}
+    {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), {% if forloop.first or media_attached_to_variant contains media.src %}min(1200px, 60vw){% else %}min(580px, 30vw){% endif %}{%- endcapture -%}
+{%- endcase -%}
+
+<button class="product-gallery__media {% if temp_media == true %} temp_media {% endif %} {% if media.alt contains '@expand' %}product-gallery__media--expand{% endif %} {% if section.settings.mobile_carousel_control != 'free_scroll' %}snap-center{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" {% if filtered_indexes contains media.position %}hidden{% endif %}>
+{% comment %} <div class="jtpl_bestseller_curator_wrapper hide_desktop">
+<div class="jtpl_bestseller_wrapper hide_desktop">
+{%- render 'product-badges', product: product, types: 'custom', form_id: product_form_id, class: 'product-info__badge-list', block: block -%}
+    </div>  </div>       {% endcomment %}
+  
+  
+  
+  {% if product.metafields.custom.best_seller_product == true or product.metafields.custom.curators_product == true %} 
+  <div class="jtpl_bestseller_curator_wrapper">
+  {% if product.metafields.custom.best_seller_product == true %}
+    <div class="jtpl_bestseller_wrapper">
+      BEST SELLER
+    </div>
+    {% endif %}
+    {% if product.metafields.custom.curators_product == true %}
+    <div class="jtpl_curators_wrapper">
+      {% render 'cursor-product-icon' %}<div class="tooltipcurator">CURATOR'S CHOICE
+      <span class="title-shipping-info tooltiptextcurator">{{ 'product.general.curatorpick'| t }}</span>
+    </div></div>
+    {% endif %}
+</div>
+{% endif %}
+  {%- if default_media == media -%}
+    {%- assign preload = true -%}
+  {%- else -%}
+    {%- assign preload = false -%}
+  {%- endif -%}
+
+  {% if nopicture == true %}
+    <div id="want-more-pictures-container" class="want-more-pictures-container full-bleed">
+      <div class="want-more-pictures-title">
+        <span class="h4">Would you like more pictures?</span>
+      </div>
+      <a class="ask-an-expert">Ask an Expert</a>
+    </div>
+    {%- render 'media', media: media, sizes: sizes, preload: preload, autoplay: section.settings.enable_video_autoplay, loop: section.settings.enable_video_looping, group: 'product', opacity: 0 -%}
+  {% else %}
+    {%- render 'media', media: media, sizes: sizes, preload: preload, autoplay: section.settings.enable_video_autoplay, loop: section.settings.enable_video_looping, group: 'product' -%}
+  {% endif %}
+  {%- if section.settings.enable_image_zoom and section.settings.desktop_media_layout contains 'grid' and media.media_type == 'image' -%}
+    <div class="product-gallery__zoom hidden md:block">
+      <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">
+        <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
+        {%- render 'icon' with 'image-zoom' -%}
+      </button>
+    </div>
+  {%- endif -%}
+</button>

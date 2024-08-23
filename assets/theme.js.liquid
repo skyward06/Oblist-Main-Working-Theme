@@ -281,7 +281,9 @@ var PageDots = class extends HTMLElement {
   connectedCallback() {
     this._abortController = new AbortController();
     this.items = Array.from(this.children);
-    this.items.forEach((button, index) => button?.addEventListener("click", () => this.select(index), { signal: this._abortController.signal }));
+    this.items.forEach((button, index) => button?.addEventListener("click", () => {
+      this.select(index+2);
+    }, { signal: this._abortController.signal }));
     this?.addEventListener("control:filter", this._filterItems, { signal: this._abortController.signal });
     if (this.controlledElement) {
       this.controlledElement?.addEventListener("carousel:change", (event) => this.select(event.detail.index, false), { signal: this._abortController.signal });
@@ -300,10 +302,11 @@ var PageDots = class extends HTMLElement {
     return this.items.findIndex((button) => button.getAttribute("aria-current") === "true");
   }
   select(selectedIndex, dispatchEvent = true) {
+    selectedIndex -= 1;
     if (this.hasAttribute("align-selected")) {
       this.scrollTo({
-        left: this.items[selectedIndex].offsetLeft - this.clientWidth / 2 + this.items[selectedIndex].clientWidth / 2,
-        top: this.items[selectedIndex].offsetTop - this.clientHeight / 2 - this.items[selectedIndex].clientHeight / 2,
+        left: this.items[selectedIndex]?.offsetLeft - this.clientWidth / 2 + this.items[selectedIndex]?.clientWidth / 2,
+        top: this.items[selectedIndex]?.offsetTop - this.clientHeight / 2 - this.items[selectedIndex]?.clientHeight / 2,
         behavior: window.matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto"
       });
     }
@@ -1175,16 +1178,6 @@ var ScrollCarousel = class extends BaseCarousel {
     }
     const indexAmongVisible = this.visibleItems.indexOf(this.items[index]);
     index = this.items.indexOf(this.visibleItems[Math.min(this.totalPages, indexAmongVisible)]);
-    if(index === this.items.length-1 && index > 0) {
-      if(document.getElementById('want-more-pictures-container').style.display == 'none')
-      {
-        document.getElementById('want-more-pictures-container').style.display = 'flex';
-      }
-      else{
-        document.getElementById('want-more-pictures-container').style.display = 'none';
-        index = 0;
-      }
-    }
     this._selectedIndex = index;
     this._dispatchEvent("carousel:select", index);
     if (index !== indexBeforeChange || force) {
@@ -1212,15 +1205,11 @@ var ScrollCarousel = class extends BaseCarousel {
     if (this._hasPendingProgrammaticScroll || this._scrollArea.scrollDirection === "none") {
       return;
     }
-    const newIndex = this.items.indexOf(this.visibleItems[Math.round(this.scrollLeft / this.itemOffset)]);
+    const newIndex = this.items.indexOf(this.visibleItems[Math.round(this?.scrollLeft / this?.itemOffset)]);
     if (newIndex !== this.selectedIndex) {
       this._selectedIndex = newIndex;
       this._dispatchEvent("carousel:select", this.selectedIndex);
       this._dispatchEvent("carousel:change", this.selectedIndex);
-    }
-    else if(newIndex == this.items.length - 1){
-      console.log(`${newIndex} overflow`);
-      document.getElementById('want-more-pictures-container').style.display = 'flex';
     }
   }
   _onScrollSettled() {
@@ -3208,6 +3197,23 @@ var MediaCarousel = class extends ScrollCarousel {
     this?.addEventListener("gesturestart", this._onGestureStart, { capture: false, signal: this._abortController.signal });
     this?.addEventListener("carousel:settle", this._onMediaSettled, { signal: this._abortController.signal });
     this?.addEventListener("click", this._onGalleryClick);
+    // Select the second item immediately after the DOM is created
+    this.select(1, { animate: false, force: true }); // Select the second item without 
+  }
+  _onScrollSettled() {
+    this._hasPendingProgrammaticScroll = false;
+    if(this.selectedIndex == 0)
+    {
+      this._selectedIndex = this.items.length - 2;
+      this._dispatchEvent("carousel:settle", this.selectedIndex);
+      this.select(this.selectedIndex, { animate: false, force: true });
+    }
+    else if(this.selectedIndex == this.items.length - 1)
+    {
+      this._selectedIndex = 1;
+      this._dispatchEvent("carousel:settle", this.selectedIndex);
+      this.select(this.selectedIndex, { animate: false, force: true });
+    }
   }
   _onMediaSettled(event) {
     const media = event.detail.slide;
@@ -3295,24 +3301,8 @@ window.customElements.whenDefined('media-carousel').then(() => {
   console.log(typeof carouselInstance.previous); // Should print "function"
 
   // Attach event listeners to buttons
-  prevButton.addEventListener('click', () => {
-    const emtpycontainer = document.getElementById('want-more-pictures-container');
-    if(emtpycontainer.style.display == 'none')
-      carouselInstance.previous();
-    else{
-      emtpycontainer.style.display = 'none';
-      carouselInstance.previous();
-    }
-  });
-  upButton.addEventListener('click', () => {
-    const emtpycontainer = document.getElementById('want-more-pictures-container');
-    if(emtpycontainer.style.display == 'none')
-      carouselInstance.previous();
-    else{
-      emtpycontainer.style.display = 'none';
-      carouselInstance.previous();
-    }
-  });
+  prevButton.addEventListener('click', () => {carouselInstance.previous();});
+  upButton.addEventListener('click', () => {carouselInstance.previous();});
   nextButton.addEventListener('click', () => carouselInstance.next());
   downButton.addEventListener('click', () => carouselInstance.next());
 });

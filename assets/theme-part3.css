@@ -2051,7 +2051,7 @@
 }
 
 .navigation-drawer [is="close-button"] {
-  width: var(--spacing-10);
+  /* width: var(--spacing-10); */
   height: var(--spacing-10);
   border-radius: var(--rounded-full);
   border-width: 0px;

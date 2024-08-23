@@ -45,6 +45,8 @@
       .finally(() => {
         document.getElementById("product_vendor").innerHTML = `<div class="product-vendor">${logoHtml}${brandHtml}</div>`;
         document.getElementById("the-artist-logo").innerHTML = `${logoHtml}`;
+        const title = document.getElementById("artist-title").innerHTML;
+        document.getElementById("artist-title").innerHTML = `<a href="${collectionUrl}">${title}</a>`;
       })
 });
 </script>

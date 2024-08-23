@@ -152,7 +152,8 @@
                 {%- if block.settings.title != blank or block.settings.content != blank -%}
                   <div class="footer-panel footer__block footer__block--text" {{ block.shopify_attributes }}>
                     {%- if block.settings.title != blank -%}
-                      <p class="footer__header bold">{{ block.settings.title | escape }} <i class="fa-solid fa-chevron-down"></i></p>
+                      <p class="footer__header bold">{{ block.settings.title | escape }} {%- render 'icon' with 'chevron-right' -%}
+                        </p>
                     {%- endif -%}
 
                     {%- if block.settings.content != blank -%}
@@ -167,7 +168,8 @@
                 {%- if block.settings.menu != blank -%}
                   <div class="footer-panel footer__block footer__block--menu" {{ block.shopify_attributes }}>
                     {%- if block.settings.show_menu_title -%}
-                      <p class="footer__header bold">{{ block.settings.menu.title }} <i class="fa-solid fa-chevron-down"></i></p>
+                      <p class="footer__header bold">{{ block.settings.menu.title }} {%- render 'icon' with 'chevron-right' -%}
+                        </p>
                     {%- endif -%}
 
                     <ul class="footer__body v-stack gap-1 " role="list">

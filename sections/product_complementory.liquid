@@ -23,12 +23,12 @@
               <div class="p-description">
                 <p>{{- 'product.general.Buyer_protect' | t -}}</p>
                 <div class="learn-more">
-                  <a href="https://oblist.com/pages/buyer-protection" class="learn-more" target="_blank">{{- 'product.general.learn_more' | t -}}</a>
+                  <a id="learn-more-product-info" href="https://oblist.com/pages/buyer-protection" class="learn-more" target="_blank">{{- 'product.general.learn_more' | t -}}</a>
                 </div>
               </div>
             </div>
             <div class="tab-subcontent">
-              <h3 class="h4 mobile_h3 tab-sub-content-header">{{- 'product.general.general_info' | t -}}</h3>
+              <span class="h4 mobile_h3 tab-sub-content-header">{{- 'product.general.general_info' | t -}}</span>
 
               <div class="general_information_container">
                 {% comment %} <div class="d_flex" style="align-items: center; gap:10px;">
@@ -86,7 +86,7 @@
           <div class="tab-artist-information-container w-full">
             <div id="the-artist-logo" class="tab-logo"></div>
             <div class="description-container">
-              <h3 class="h4 mobile_h3 tab-sub-content-header">{{product.vendor}}</h3>
+              <h3 id="artist-title" class="h4 mobile_h3 tab-sub-content-header">{{product.vendor}}</h3>
               <div id="vendor-description" class="p-description">
                 {{ product.metafields.custom.product_artist_details }}
               </div>

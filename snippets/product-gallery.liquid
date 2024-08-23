@@ -66,6 +66,10 @@ only way to do it on Shopify right now.
       --------------------------------------------------------------------------------------------------------------------
       {%- endcomment -%}
       <media-carousel desktop-mode="{{ section.settings.desktop_media_layout }}" adaptive-height initial-index="{{ default_media.position | minus: 1 }}" {% if section.settings.enable_video_autoplay %}autoplay{% endif %} id="{{ product_gallery_id }}" class="product-gallery__media-list {% if section.settings.mobile_media_size == 'expanded' %}full-bleed{% else %}bleed{% endif %} scroll-area md:unbleed">
+        
+        {% assign media = product.media.last %}
+        {% render 'media-card' section: {{section}} media: media product: product nopicture: true temp_media: true %}
+
         {%- assign media_attached_to_variant = product.images | where: 'attached_to_variant?', true | map: 'src' -%}
 
         {%- for media in product.media -%}
@@ -124,72 +128,12 @@ only way to do it on Shopify right now.
             {%- endif -%} {% endcomment %}
           </button>
         {%- endfor -%}
-
         {% assign media = product.media.last %}
-        
-        {%- case section.settings.desktop_media_layout -%}
-          {%- when 'carousel_thumbnails_bottom' -%}
-            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(760px, 42vw){%- endcapture -%}
+        {% render 'media-card' section: {{section}} media: media product: product nopicture: true %}
 
-          {%- when 'carousel_thumbnails_left' -%}
-            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(730px, 40vw){%- endcapture -%}
-
-          {%- when 'grid' -%}
-            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(580px, 30vw){%- endcapture -%}
-
-          {% when 'grid_highlight' %}
-            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), {% if forloop.first or media_attached_to_variant contains media.src %}min(1200px, 60vw){% else %}min(580px, 30vw){% endif %}{%- endcapture -%}
-        {%- endcase -%}
-
-        <button is="product-zoom-button" class="product-gallery__media {% if media.alt contains '@expand' %}product-gallery__media--expand{% endif %} {% if section.settings.mobile_carousel_control != 'free_scroll' %}snap-center{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" {% if filtered_indexes contains media.position %}hidden{% endif %}>
-        {% comment %} <div class="jtpl_bestseller_curator_wrapper hide_desktop">
-  <div class="jtpl_bestseller_wrapper hide_desktop">
-  {%- render 'product-badges', product: product, types: 'custom', form_id: product_form_id, class: 'product-info__badge-list', block: block -%}
-            </div>  </div>       {% endcomment %}
-          
-          
-          
-          {% if product.metafields.custom.best_seller_product == true or product.metafields.custom.curators_product == true %} 
-          <div class="jtpl_bestseller_curator_wrapper">
-          {% if product.metafields.custom.best_seller_product == true %}
-            <div class="jtpl_bestseller_wrapper">
-              BEST SELLER
-            </div>
-            {% endif %}
-            {% if product.metafields.custom.curators_product == true %}
-            <div class="jtpl_curators_wrapper">
-              {% render 'cursor-product-icon' %}<div class="tooltipcurator">CURATOR'S CHOICE
-              <span class="title-shipping-info tooltiptextcurator">{{ 'product.general.curatorpick'| t }}</span>
-            </div></div>
-            {% endif %}
-        </div>
-        {% endif %}
-          {%- if default_media == media -%}
-            {%- assign preload = true -%}
-          {%- else -%}
-            {%- assign preload = false -%}
-          {%- endif -%}
-
-          {%- render 'media', media: media, sizes: sizes, preload: preload, autoplay: section.settings.enable_video_autoplay, loop: section.settings.enable_video_looping, group: 'product' -%}
-  {% comment %} 
-          {%- if section.settings.enable_image_zoom and section.settings.desktop_media_layout contains 'grid' and media.media_type == 'image' -%}
-            <div class="product-gallery__zoom hidden md:block">
-              <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">
-                <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
-                {%- render 'icon' with 'image-zoom' -%}
-              </button>
-            </div>
-          {%- endif -%} {% endcomment %}
-        </button>
-
-        
+        {% assign media = product.media.first %}
+        {% render 'media-card' section: {{section}} media: media product: product temp_media: true %}
         </media-carousel>
-        <div id="want-more-pictures-container" class="want-more-pictures-container full-bleed" style="display: none;">
-          <div class="want-more-pictures-title">
-            <h4>Would you like more pictures?</h4>
-          </div>
-          <a id="ask-an-expert" class="ask-an-expert">Ask an Expert</a>
-        </div>
 {% comment %} 
       {%- if section.settings.enable_image_zoom -%}
         <div class="product-gallery__zoom {% if section.settings.desktop_media_layout contains 'grid' %}md:hidden{% endif %}">
@@ -255,7 +199,7 @@ only way to do it on Shopify right now.
             {% if index < product.media.size %} 
               {% assign media = product.media[index] %}
 
-              <button onclick="hideempty()" type="button" class="product-gallery__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
+              <button type="button" class="product-gallery__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
                 {{- media | image_url: width: media.preview_image.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 56px, 64px', widths: '56,64,112,128,168,192', class: 'object-contain rounded-sm' -}}
 
                 {%- unless media.media_type == 'image' -%}
@@ -270,7 +214,7 @@ only way to do it on Shopify right now.
               </button>
             {% else  %}
               {% assign media = null %}
-              <button type="button" onclick="showempty()" class="product-gallery-empty__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
+              <button type="button" class="product-gallery-empty__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
                 <div class="full-content"></div>
               </button>
             {% endif %}
@@ -289,13 +233,9 @@ only way to do it on Shopify right now.
   {%- endif -%}
 </product-gallery>
 <script>
-  function showempty() {
-    const emtpycontainer = document.getElementById('want-more-pictures-container');
-    emtpycontainer.style.display="flex";
-    console.log('show want more');
-  }
-  function hideempty() {
-    const emtpycontainer = document.getElementById('want-more-pictures-container');
-    emtpycontainer.style.display="none";
-  }
+  document.querySelectorAll(".ask-an-expert").forEach(el => {
+    el.addEventListener("click", function() {
+      Intercom('show');
+    });
+  });
 </script>
