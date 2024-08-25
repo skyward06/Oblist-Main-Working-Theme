@@ -134,7 +134,7 @@
       "curated": "Sélectionné par The Oblist",
       "exclu": "Sélection exclusive, fabrication de qualité",
       "returnwindow": "RETOUR & ÉCHANGE SOUS 14 JOURS",
-      "wishlistinfo": "PERSONNES AIMENT ÉGALEMENT CETTE ŒUVRE.",
+      "wishlistinfo": "PERSONNES L'ONT AJOUTÉ À LEUR WISHLIST",
       "shippingfrom": "Expédié depuis",
       "delivered_directly_by": "Livraison réalisée par",
       "shipping_and_taxes": "Livraison et taxes",
@@ -155,14 +155,15 @@
       "learn_more": "En savoir plus",
       "economic_zone": "Si vous résidez dans une autre zone économique, vous pourrez être soumis à des droits de douane.",
       "call_us": "ou appelez le",
-      "chat_with_us": "Discutez par Chat",
+      "chat_with_us": "Discuter par Chat",
       "express_shipping": "Ce produit est en stock et prêt à être expédié par le vendeur sous 72h maximum.",
       "customer_support_help": "Consultez un expert par chat ou appelez-nous.",
       "we_speak": "Nous parlons français, anglais et allemand.",
       "add_to_wishlist": "Ajouter à la liste de souhaits",
       "rppopup": "Politique de retour",
       "for": "pour",
-      "receiveit": "Recevez-le entre le "
+      "receiveit": "Recevez-le entre le ",
+      "returnwindow2": "Retour et échange acceptés"
     },
     "gallery": {
       "close": "Fermer la galerie",

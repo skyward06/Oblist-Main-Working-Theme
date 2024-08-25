@@ -427,7 +427,7 @@ const categoriesPlugin = {
 };
  
  const autocompleteOptions = {  
-	placeholder: hbAlgOpts.phTxt || 'Find your next piece',
+	placeholder: hbAlgOpts.phTxt || 'Search by brand, article...',
 	openOnFocus: true,
 	detachedMediaQuery: detachedMediaQuery,
 	debug: false,

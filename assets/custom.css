@@ -647,7 +647,8 @@ sale-price {
   gap: 10px;
   align-items: center;
   font-weight: 400;
-  /* font-size: 24px !important; */
+  font-size:0.85rem;
+  
   /* line-height: 1 !important; */
 }
 
@@ -1057,8 +1058,8 @@ select {
   height: 26.39px;
   border-radius: 3px;
   background: #f2f2f2;
-  font-size: 12.1px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 300!important;
   text-transform: uppercase;
   letter-spacing: 0.88px;
 }
@@ -1084,7 +1085,7 @@ select {
 }
 
 .product-info__price {
-  margin: 4px 0px 14px;
+  margin: 0px 0px 15px;
 }
 
 .product_info_block[data-accordion-toggle] {
@@ -1159,6 +1160,7 @@ select {
 .product-vendor .country-info {
   color: #888888;
   font-size: 12px;
+  margin-top:3px;
 }
 .brand-country-info {
   line-height: 1;

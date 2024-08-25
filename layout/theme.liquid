@@ -11,7 +11,8 @@
 
 <html class="js remove_padding" id="theoblist" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-    {% render 'pandectes-rules' %}
+	{% render 'pandectes-rules' %}
+    
 
     {%- if settings.favicon -%}
       <link rel="shortcut icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">

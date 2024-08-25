@@ -69,7 +69,8 @@
       "open_menu": "Open navigation menu",
       "open_search": "Open search",
       "open_account": "Open account page",
-      "open_cart": "Open cart"
+      "open_cart": "Open cart",
+      "placeholder_search": "Search"
     }
   },
   "product": {
@@ -100,10 +101,11 @@
       "shipping_costs": "Shipping cost will be indicated at checkout.",
       "product_details": "Product Details",
       "shipping_and_taxes": "Shipping and taxes",
-      "delivered_directly_by": "Delivered directly by",
+      "delivered_directly_by": "",
       "shippingfrom": "Shipping from",
-      "wishlistinfo": "PEOPLE ALSO LIKE THIS WORK",
+      "wishlistinfo": "PEOPLE ALSO ADDED TO THEIR WISHLIST",
       "returnwindow": "RETURN & EXCHANGE WITHIN 14 DAYS",
+      "returnwindow2": "Return & Exchange accepted",
       "mtoproduct": "Made for you within",
       "Sentfrom": "Sent from",
       "SecurePayments": "Secure Payments",

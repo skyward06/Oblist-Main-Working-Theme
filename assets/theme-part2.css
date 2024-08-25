@@ -1582,7 +1582,7 @@ font-weight:400!important;
 .badge:not(.badge--lg) {
     font-size: 0.6rem;
     letter-spacing: .7px;
-    font-family: Proxima Nova Medium, system ui, sans-serif;
+    font-family: Proxima Nova, system ui, sans-serif;
     padding-block-start: var(--spacing-1);
     padding-block-end: var(--spacing-1);
     padding-inline-start: var(--spacing-2);

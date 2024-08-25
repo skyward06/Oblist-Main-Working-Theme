@@ -282,8 +282,8 @@ var PageDots = class extends HTMLElement {
     this._abortController = new AbortController();
     this.items = Array.from(this.children);
     this.items.forEach((button, index) => button?.addEventListener("click", () => {
-      this.select(index+2);
-    }, { signal: this._abortController.signal }));
+      this.select(index+1);
+  }, { signal: this._abortController.signal }));
     this?.addEventListener("control:filter", this._filterItems, { signal: this._abortController.signal });
     if (this.controlledElement) {
       this.controlledElement?.addEventListener("carousel:change", (event) => this.select(event.detail.index, false), { signal: this._abortController.signal });
@@ -1020,7 +1020,7 @@ var BaseCarousel = class extends HTMLElement {
       this?.addEventListener("carousel:filter", this._filterItems, { signal: this._abortController.signal });
       this?.addEventListener("control:prev", this.previous, { signal: this._abortController.signal });
       this?.addEventListener("control:next", this.next, { signal: this._abortController.signal });
-      this?.addEventListener("control:select", (event) => this.select(event.detail.index), { signal: this._abortController.signal });
+      this?.addEventListener("control:select", (event) => this.select(event.detail.index + 1), { signal: this._abortController.signal });
     }
     if (this.selectedIndex === 0) {
       this._dispatchEvent("carousel:select", 0);

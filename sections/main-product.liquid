@@ -106,6 +106,7 @@
           {%- render 'vendor' with product.vendor, class: 'text-xs' -%}
         {%- endif -%}
       {% endcomment %}
+      <a href="{{ product.url }}" class="bold truncate-text">{{ product.title }}</a>
       <div class="add_to_popup_cart_jtpl">
         {%- render 'price-list',
           product: product,
@@ -121,7 +122,7 @@
           </p>
         {% endif %}
       </div>
-      <a href="{{ product.url }}" class="bold truncate-text">{{ product.title }}</a>
+      
     </div>
             
     {%- if product.template_suffix contains 'pre-order-the-oblist' -%}
@@ -214,8 +215,15 @@
             {%- render 'vendor' with product.vendor, class: 'text-xs' -%}
           {%- endif -%}
         {% endcomment %}
-
+<a
+          href="{{ product.url }}"
+          class="product-info__title h1"
+          style="font-size:18px!important;margin-block-start: 2px;"
+        >
+          {{- product.title -}}
+        </a>
         <div class="add_to_popup_cart_jtpl">
+
           {%- render 'price-list',
             product: product,
             variant: product.selected_or_first_available_variant,
@@ -226,17 +234,11 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
                 <path fill="black" d="M18.9 8.1L9 18l-4.95-4.95l.71-.71L9 16.59l9.19-9.2l.71.71Z"/>
               </svg>
-              Return & Exchange accepted
+              {{ 'product.general.returnwindow2' | t }}
             </p>
           {% endif %}
         </div>
-        <a
-          href="{{ product.url }}"
-          class="product-info__title h1"
-          style="font-size:18px!important;margin-block-start: 2px;margin-block-end: 10px;"
-        >
-          {{- product.title -}}
-        </a>
+        
         {% assign variant_count = product.options.size %}
         <div class="btn_drpdwn_jtpl2  jtpl_variant_{{ variant_count }} ">
           {% unless product.has_only_default_variant %}

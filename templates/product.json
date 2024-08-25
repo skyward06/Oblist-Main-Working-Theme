@@ -7,6 +7,12 @@
           "type": "vendor",
           "settings": {}
         },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
         "badges": {
           "type": "badges",
           "settings": {}
@@ -35,12 +41,6 @@
           "type": "metafield",
           "settings": {
             "metafield_identifier": "asd"
-          }
-        },
-        "price": {
-          "type": "price",
-          "settings": {
-            "show_taxes_notice": false
           }
         },
         "variant_picker_7G4M6E": {
@@ -115,13 +115,13 @@
       },
       "block_order": [
         "vendor",
+        "price",
         "badges",
         "specification_GBNq8g",
         "e16f8dc3-3496-468e-ac19-ae10153a680a",
         "short-description",
         "quantity_selector",
         "metafield_BMcfRr",
-        "price",
         "variant_picker_7G4M6E",
         "delivery_HfHabH",
         "buy_buttons",

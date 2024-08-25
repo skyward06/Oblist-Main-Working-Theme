@@ -1673,7 +1673,7 @@
   gap: var(--header-part-gap);
   padding: var(--header-padding-block) max(var(--container-gutter), 50% - var(--container-max-width-header) / 2);
   padding-bottom: 13px;
-  padding-top: 31px;
+  padding-top: 21px;
   border-top: 9px solid #000;
   border-radius: inherit;
   transition: inherit;

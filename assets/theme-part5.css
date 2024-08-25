@@ -1166,7 +1166,7 @@
 }
 
 .text-subdued {
-  color: #535355;
+  color: #838384;
 }
 
 .text-on-sale {
@@ -1957,8 +1957,9 @@
 }
 
 .text-24 {
-  font-size: 24px;
-  line-height: 0;
+  font-size: 1.05rem;
+    line-height: 1;
+    font-weight: 400;
 }
 
 .heading, .h0, .h1, .h2, .h3, .h4, .h5, .h6, .prose :is(h1, h2, h3, h4, h5, h6) {

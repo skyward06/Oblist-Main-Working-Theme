@@ -175,7 +175,11 @@ button[title*="Fill query"] {
     flex-wrap: wrap;
     grid-area: logo;
     display: flex;
-    font-weight: 500;
+    font-weight: 400;
+    font-size: 0.77rem;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: #111;
 }
 .header__secondary-nav.icons-one{
     justify-content: flex-end;

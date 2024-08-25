@@ -1367,12 +1367,16 @@ a.inline-block.link-faded.break-all {
     padding-bottom: 15px;
     position: relative;
     display: flex;
-    letter-spacing: 0.8px;
-font-weight: 500;
+    letter-spacing: .9px;
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: #111;
 }
 
+
 .header_nav_below_logo .link-faded-reverse:hover {
-    text-decoration: none
+    text-decoration: none;
+    font-weight: 500;
 }
 
 .header_nav_below_logo .link-faded-reverse:after {
@@ -2462,8 +2466,13 @@ button.swym-button:disabled {
 
 @media screen and (min-width:   1024px) and (max-width: 1342px) {
   .header__wrapper{
-    padding-top: 13px;
+    padding-top: 16px;
   }
+
+.header_nav_below_logo {
+    padding:8px max(var(--container-gutter),50% - var(--container-max-width-header) / 2) 0;
+  }
+
   .custom_header__wrapper {
       padding-top: 31px !important
   }

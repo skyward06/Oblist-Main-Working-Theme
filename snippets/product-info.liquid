@@ -11,7 +11,7 @@
         {%- render block -%}
 
       {%- when 'metafield' -%}
-        {% if block.settings.metafield_identifier != blank %}
+        {% if metafield.custom.rarity_classification != blank or metafields.custom.certificate_of_authenticity != blank %}
           <ul class="custom_metafield">
             {% if product.metafields.custom.rarity_classification %} 
               {% assign rarity = product.metafields.custom.rarity_classification %}
