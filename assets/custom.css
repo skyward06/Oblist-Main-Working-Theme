@@ -922,6 +922,9 @@ sale-price {
 }
 
 @media only screen and (max-width: 767px) {
+  .section-blends-- {
+    display: none;
+  }
   .flex_column_mobile {
     flex-direction: column;
   }

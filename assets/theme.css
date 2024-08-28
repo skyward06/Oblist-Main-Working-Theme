@@ -4190,6 +4190,12 @@ split-lines {
     margin-block-start: var(--spacing-10);
     margin-block-end: var(--spacing-10);
   }
+
+  .customer-form__box {
+    border-radius: var(--rounded);
+    padding-inline-start: var(--spacing-16);
+    padding-inline-end: var(--spacing-16);
+  }
 }
 
 @media screen and (min-width: 1000px) {
@@ -9933,11 +9939,6 @@ split-lines {
 
 .text-lg {
   font-size: var(--text-lg);
-  line-height: 1.6;
-}
-
-.text-24 {
-  font-size: 24px;
   line-height: 1.6;
 }
 

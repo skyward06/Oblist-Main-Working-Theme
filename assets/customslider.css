@@ -1,3 +1,7 @@
+.marginLeftCol{
+  margin-left: -4px;  
+}
+
 .collection_slider
 {
   margin-bottom:20px;
@@ -9,6 +13,21 @@
 section#shopify-section-template--17983783698697__7af30ad5-b9d7-44ab-a791-f4a1dcc80815 {
     display: none !important;
 }
+
+.image__slider{
+  overflow: hidden!important;
+  position: relative !important;
+}
+
+.image__slider-slides::-webkit-scrollbar{
+  display: none;
+}
+
+.image__slider-slides{
+  display: flex!important;
+  transition: 0.5s ease-in-out;
+}
+
 .carousel__activator {
   display: none;
 }
@@ -16,14 +35,14 @@ section#shopify-section-template--17983783698697__7af30ad5-b9d7-44ab-a791-f4a1dc
   display: none;
 }
 .carousel__controls {
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   position: absolute;
-  top: -70px;
-  right: 0px;
-  left: 0px;
-  bottom: 0;
+  top: 0%;
+  right: 6.8%;
+  left: 2%;
+  bottom: 20%;
 }
 .carousel__controls:first-of-type {
   justify-content: flex-end;
@@ -86,12 +105,12 @@ label.carousel__control1.carousel__control--forward {
   display: flex;
 }
 
-/*.carousel__activator:nth-of-type(3):checked
+.carousel__activator:nth-of-type(3):checked
 ~ .carousel__screen
 .carousel__track {
   -webkit-transform: translateX(-200%);
           transform: translateX(-200%);
-} */
+}
 
 .carousel__activator:nth-of-type(4):checked
 ~ .carousel__controls:nth-of-type(4) {
@@ -110,12 +129,12 @@ label.carousel__control1.carousel__control--forward {
   display: flex;
 }
 
-.carousel__activator:nth-of-type(5):checked
+/* .carousel__activator:nth-of-type(5):checked
 ~ .carousel__screen
 .carousel__track {
   -webkit-transform: translateX(-400%);
           transform: translateX(-400%);
-}
+} */
 
 .carousel__activator:nth-of-type(6):checked
 ~ .carousel__controls:nth-of-type(6) {
@@ -266,7 +285,7 @@ label.carousel__control1.carousel__control--forward {
 
 .carousel1 {
   position: relative;
-    padding-left: 6px;
+    padding-left: 17px;
     padding-right: 15px;
 }
 }
@@ -437,7 +456,7 @@ label.carousel__control1.carousel__control--forward {
   overflow: hidden;
   margin-left: -16px;
   margin-right: -16px;
-  padding-right: 25px;
+  padding-right: 0px;
 }
 
 .carousel__track1 {
@@ -472,7 +491,7 @@ label.carousel__control1.carousel__control--forward {
 }
 
 .carousel__item--desktop-in-5 {
-  width: 17%;
+  min-width: 17%;
 }
 
 
@@ -524,7 +543,7 @@ label.carousel__control1.carousel__control--forward {
 
 
 
-@media screen and (max-width: 1023px) {
+@media screen and (max-width: 1381px) {
   .carousel {
     padding-left: 0;
     padding-right: 0;

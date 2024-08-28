@@ -212,11 +212,6 @@ only way to do it on Shopify right now.
                   </div>
                 {% endunless %}
               </button>
-            {% else  %}
-              {% assign media = null %}
-              <button type="button" class="product-gallery-empty__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
-                <div class="full-content"></div>
-              </button>
             {% endif %}
           {%- endfor -%}
         </page-dots>

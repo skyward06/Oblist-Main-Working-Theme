@@ -2,7 +2,7 @@
   "store": {
     "id": 67152904457,
     "plan": "plus",
-    "theme": "Copy of Working: oblist-algolia-collections/main",
+    "theme": "oblist-algolia-collections/main",
     "primaryLocale": "en",
     "adminMode": false,
     "headless": false,
@@ -10,7 +10,7 @@
     "checkoutRootDomain": "",
     "storefrontAccessToken": ""
   },
-  "tsPublished": 1724427740,
+  "tsPublished": 1722760318,
   "declaration": {
     "showPurpose": false,
     "showProvider": false,
@@ -359,7 +359,6 @@
     "defaultBlocked": 0,
     "showLink": true,
     "showImprintLink": false,
-    "showGoogleLink": false,
     "enabled": true,
     "cookie": {
       "name": "_pandectes_gdpr",
@@ -1177,7 +1176,6 @@
       "isActive": false,
       "ldu": false
     },
-    "microsoft": {},
     "rakuten": {
       "isActive": false,
       "cmp": false,

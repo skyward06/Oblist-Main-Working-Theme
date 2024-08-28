@@ -1,0 +1,95 @@
+<link rel="stylesheet" href="{{ 'curator-collection.css' | asset_url }}">
+
+<div class="collection_slider_container section padding_inline_end_collection_section" style="display:block !important;">
+  <div class="collection_slider_flex curator_slider_flex">
+    <div>
+    <div class="curator_content">
+      <span class="collection_slider_sub_heading h4">{{ section.settings.sub_heading }}</span>
+      <h2 class="collection_slider_heading curator_slider_heading">{{ section.settings.heading }}</h2>
+      <div class="curator_slider_text_container">
+       <h2 class="curator_slider_text">{{ section.settings.details }}</h2>
+      <a href="{{ section.settings.button_link }}" class="collection_slider_link curtor_slider_link marginBottom alignCenter" ><span>{{ section.settings.button }}</span> <p class="right_arrow">></p></a>
+      </div>
+      <!-- <div class="collection_slider_details">{{ section.settings.details }}</div> -->
+    </div>
+    </div>
+    <div class="collection_slider_block">
+      {%- assign collection = collections[section.settings.collection] -%}
+      
+      <div class="curator_image__slider">
+         <div class='carousel__controls' style="display: none;">
+                      <label class='carousel__control carousel__control--forward' for='carousel-slide-activator-2'>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+                      </label>
+                    </div>
+                    <div class='carousel__controls' style="display: flex;" id="curator_carousel_btn">
+                      <label class='carousel__control collection__carousel__control--backward' id="curator_prev">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+                      </label>
+                      <label class='carousel__control collection__carousel__control--forward' id="curator_next">
+                        <svg xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-180deg) !important;" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+                      </label>
+                    </div>
+                    <div class='carousel__controls' style="display: none;">
+                      <label class='carousel__control carousel__control--backward' for='carousel-slide-activator-2'>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+                      </label>
+                    </div>
+              <div class="curator_image__slider-slides">
+                {% for product in collection.products %}
+                  <div class="image__slider-item">
+                    {% render 'curator-card' , product: product %}
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+      
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Collection Slider",
+  "tag": "section",
+  "class": "curator_slider",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Sub Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "details",
+      "label": "Details"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Slider"
+    }
+  ]
+}
+{% endschema %}
+

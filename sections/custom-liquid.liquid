@@ -8,8 +8,23 @@
     }
   </style>
 
-  <div {% render 'section-properties' %}>
-    {{ section.settings.liquid }}
+  <div {% render 'section-properties' updated_blends: true %}>
+    <!-- {{ section.settings.liquid }} -->
+    <div class="section_four_container">
+      <p class="section_four_container_text">Login for a personalized experience</p>
+      <div class="section_four_buttons_container">
+          <a href="/">
+        <div class="section_four_button_one">
+            Access to your Account
+        </div>
+          </a>
+          <a href="/">
+        <div class="section_four_button_two">
+            Create an Account
+        </div>
+          </a>
+      </div>
+    </div>
   </div>
 {%- endif -%}
 

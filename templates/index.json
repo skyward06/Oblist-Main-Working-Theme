@@ -11,7 +11,7 @@
             "title": "The Finest Selection for Singular Interiors",
             "subtitle": "Discover our curation of the latest pieces from emerging artists, brands and vintage curators from all over the world.",
             "heading_tag": "h1",
-            "link_url": "\/collections\/shop-all",
+            "link_url": "shopify:\/\/collections\/shop-all",
             "link_text": "SHOP NOW",
             "mobile_text_position": "place-self-center text-center",
             "desktop_column_span": 4,
@@ -52,10 +52,11 @@
       "blocks": {
         "c983aa74-2c3f-44f9-b68a-03d09a6402dd": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify:\/\/shop_images\/IMG_4326_IMG_4326_Copy_Mask_7bc59580-318b-4a22-acd7-d33d927993d6.webp",
             "title": "",
-            "subtitle": "Promote your products",
+            "subtitle": "",
             "heading_tag": "h1",
             "link_url": "shopify:\/\/collections\/shop-all",
             "link_text": "",
@@ -76,16 +77,17 @@
         "440f07ed-bf4c-4d20-b99d-3ca31500f6f3": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/IMG_4321.webp",
+            "image": "shopify:\/\/shop_images\/theoblist_1714665619_3359181142639315028_56836568176.webp",
+            "mobile_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-2_full.webp",
             "title": "The Finest Selection for Singular Interiors",
-            "subtitle": "Discover our curation of the latest pieces from emerging artists, brands and vintage curators from all over the world.",
+            "subtitle": "Shop from +3000 Home Decor Pieces from Emerging Artists, Designers and Vintage Curators.",
             "heading_tag": "h1",
             "link_url": "shopify:\/\/collections\/shop-all",
-            "link_text": "SHOP NOW",
-            "mobile_text_position": "place-self-end-center text-center",
-            "desktop_column_span": 2,
+            "link_text": "Explore the curation",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 4,
             "desktop_row_span": 2,
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
             "background": "#f7f7f7",
             "background_gradient": "",
             "text_color": "#ffffff",
@@ -93,7 +95,7 @@
             "button_background": "#000000",
             "button_text_color": "#000000",
             "overlay_color": "#000000",
-            "overlay_opacity": 0
+            "overlay_opacity": 0,
           }
         }
       },
@@ -102,17 +104,101 @@
         "440f07ed-bf4c-4d20-b99d-3ca31500f6f3"
       ],
       "custom_css": [
-        ".button--lg {font-family: Proxima Nova Light, sans-serif; font-weight: 300 !important; font-size: 0.79rem !important; padding-right: 30px; padding-left: 30px; background: #08080d; border: 2px solid #08080d; margin-bottom: 30px !important; color: #f6f6f2;}",
-        ".h1,.prose {line-height: 1.1; max-width: 500px; margin-bottom: -10px;}",
-        ".h1 {font-size: 3rem; margin-bottom: 15px;}"
+        ".button--lg {font-family: Proxima Nova, sans-serif; font-weight: 700 !important; font-size: 15.5px !important; text-transform: uppercase; padding-right: 30px; padding-left: 30px; background: #fff; border: 2px solid #fff; margin-bottom: 30px !important; color: #000000;}",
+        ".h1,.prose {line-height: 1.1; max-width: 450px; margin-bottom: -10px;}",
+        ".prose {font-size: 18px; font-weight: 400;}",
+        ".h1 {font-size: 54px; margin-bottom: 15px; letter-spacing: -1.13px; line-height: 60px; font-weight: 400; font-family: Chronicle Display;}"
       ],
       "settings": {
         "full_width": false,
         "reduce_width": false,
-        "desktop_row_height": 270,
-        "mobile_row_height": 230,
+        "desktop_row_height": 280,
+        "mobile_row_height": 170,
         "background": "",
         "background_gradient": ""
+      }
+    },
+    "86cd5039-61fc-4fcd-aa6b-f8f734b99885": {
+      "type": "image-column",
+      "blocks": {
+        "f3c4f386-df39-49e8-b91b-5b1c538ff32c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-04-07_a_22.32.18.png",
+            "heading": "Lighting",
+            "link": "shopify:\/\/collections\/lighting"
+          }
+        },
+        "16c2faad-b231-4907-b7eb-6bfe4ed0365b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/000336710011.jpg",
+            "heading": "Vases",
+            "link": "shopify:\/\/collections\/decorative-objects"
+          }
+        },
+        "image_rKajzK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/invalid_layer_name.png",
+            "heading": "Furniture",
+            "link": "shopify:\/\/collections\/furniture"
+          }
+        },
+        "image_zBNi7A": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/invalid_layer_name_3d439ae5-3f7f-4d85-b3de-5275aa336c51.png",
+            "heading": "Decor",
+            "link": "shopify:\/\/collections\/home-decoration"
+          }
+        },
+        "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_16.47.17_72b20a10-f915-4ac5-9bb5-deaba6855ca2.webp",
+            "heading": "Tableware",
+            "link": "shopify:\/\/collections\/tableware"
+          }
+        },
+        "5483807e-ed6b-4b0b-8877-4bf6f1256d3e": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mc_3TmgpGboX_e22e6f05-2c09-4c6d-8e3f-c5863b455118.jpg",
+            "heading": "Vintage",
+            "link": "shopify:\/\/collections\/vintage"
+          }
+        },
+        "4831410c-4d12-4fce-91d1-1f531a9601af": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/p-mc_oJt5tqZUU_1.webp",
+            "heading": "Library",
+            "link": "shopify:\/\/collections\/library"
+          }
+        },
+        "6a84fd25-b39e-4e41-81f9-506833bc6f23": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_81b3049b-0ac8-41d6-b068-5b80e0e013d9.jpg",
+            "heading": "Art",
+            "link": "shopify:\/\/collections\/collectibles"
+          }
+        }
+      },
+      "block_order": [
+        "f3c4f386-df39-49e8-b91b-5b1c538ff32c",
+        "16c2faad-b231-4907-b7eb-6bfe4ed0365b",
+        "image_rKajzK",
+        "image_zBNi7A",
+        "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2",
+        "5483807e-ed6b-4b0b-8877-4bf6f1256d3e",
+        "4831410c-4d12-4fce-91d1-1f531a9601af",
+        "6a84fd25-b39e-4e41-81f9-506833bc6f23"
+      ],
+      "custom_css": [],
+      "settings": {
+        "slide": true
       }
     },
     "collection_list_waGRR9": {
@@ -243,12 +329,35 @@
         "@media only screen and (max-width: 767px) {.text-xs {padding-top: 10px; padding-bottom: 3px; } .collection_slider_heading {font-size:25px!important;} .collection_slider_flex {margin-top:-30px;}"
       ],
       "settings": {
-        "heading": "These Objects Would Be PERFECT in Your Interior ",
+        "heading": "The latest to refresh your space.",
         "sub_heading": "",
         "details": "",
         "collection": "home-page-newest",
-        "button": "SHOP THE EDIT",
-        "button_link": "shopify:\/\/collections\/home-decoration"
+        "button": "EXPLORE NEW ARRIVALS",
+        "button_link": "shopify:\/\/collections\/new-arrivals"
+      }
+    },
+    "curator_collection_4HMmRM": {
+      "type": "curator-collection",
+      "settings": {
+        "heading": "Curators’ Picks: Emerging",
+        "sub_heading": "",
+        "details": "<p>The best works by rising talents<\/p>",
+        "collection": "armchair",
+        "button": "SHOP THE CURATION",
+        "button_link": ""
+      }
+    },
+    "custom_liquid_y3qKTk": {
+      "type": "custom-liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "<p style=\"text-align: center\">Write or copy\/paste Liquid code<\/p>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
       }
     },
     "eb597067-f235-4f46-a1fe-62fda2735090": {
@@ -285,6 +394,7 @@
         "template--17918201954569__eb597067-f235-4f46-a1fe-62fda2735090-16813736516dea96d3-1",
         "template--17918201954569__eb597067-f235-4f46-a1fe-62fda2735090-16813736516dea96d3-0"
       ],
+      "disabled": true,
       "custom_css": [
         ".h2 {font-size: 1.7rem;}",
         ".prose {font-size: 0.85rem; line-height: 1.2rem;}"
@@ -300,71 +410,6 @@
         "background": "",
         "background_gradient": "",
         "text_color": ""
-      }
-    },
-    "86cd5039-61fc-4fcd-aa6b-f8f734b99885": {
-      "type": "image-column",
-      "blocks": {
-        "f3c4f386-df39-49e8-b91b-5b1c538ff32c": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.52.00_Copy_3279fcd2-52d1-496b-89c9-19e1a46ec166.webp",
-            "heading": "Lighting",
-            "link": "shopify:\/\/collections\/lighting"
-          }
-        },
-        "16c2faad-b231-4907-b7eb-6bfe4ed0365b": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.04.15_321cce90-bdf3-495e-b7ee-8c17c29be537.webp",
-            "heading": "Decor",
-            "link": "shopify:\/\/collections\/decorative-objects"
-          }
-        },
-        "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_16.47.17_72b20a10-f915-4ac5-9bb5-deaba6855ca2.webp",
-            "heading": "Tableware",
-            "link": "shopify:\/\/collections\/tableware"
-          }
-        },
-        "6a84fd25-b39e-4e41-81f9-506833bc6f23": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_81b3049b-0ac8-41d6-b068-5b80e0e013d9.jpg",
-            "heading": "Collectibles",
-            "link": "shopify:\/\/collections\/collectibles"
-          }
-        },
-        "5483807e-ed6b-4b0b-8877-4bf6f1256d3e": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_a6a0db40-e7e0-4849-b468-bd5fcc49ccd7.webp",
-            "heading": "Vintage",
-            "link": "shopify:\/\/collections\/vintage"
-          }
-        },
-        "4831410c-4d12-4fce-91d1-1f531a9601af": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_8f371a9b-6e94-40bf-ba0c-d56dee914cde.webp",
-            "heading": "Candles",
-            "link": "shopify:\/\/collections\/candles-and-holders"
-          }
-        }
-      },
-      "block_order": [
-        "f3c4f386-df39-49e8-b91b-5b1c538ff32c",
-        "16c2faad-b231-4907-b7eb-6bfe4ed0365b",
-        "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2",
-        "6a84fd25-b39e-4e41-81f9-506833bc6f23",
-        "5483807e-ed6b-4b0b-8877-4bf6f1256d3e",
-        "4831410c-4d12-4fce-91d1-1f531a9601af"
-      ],
-      "custom_css": [],
-      "settings": {
-        "slide": true
       }
     },
     "1931e19a-436f-4cfb-bde2-61b2fb236e6b": {
@@ -398,6 +443,7 @@
       "block_order": [
         "template--16997465620745__1931e19a-436f-4cfb-bde2-61b2fb236e6b-16732788561930cc5f-0"
       ],
+      "disabled": true,
       "custom_css": [
         ".prose {font-size: 0.85rem; line-height: 1.2rem; text-align: center !important;}",
         ".button--xl {padding: 15px 15px 15px 15px; background: #f6f6f2; color: #000; border: 1px solid #000; min-width: 200px !important; font-family: Proxima Nova Light, sans-serif; font-size: 12px; font-weight: 500; border-radius: 0px;}",
@@ -441,20 +487,189 @@
         "18a72238-61c1-4929-83c2-df4d626f9218",
         "b63f50cc-a12e-4cf3-ac8e-303ef19cedff"
       ],
+      "disabled": true,
       "custom_css": [],
       "settings": {
         "heading": ""
+      }
+    },
+    "fifth_section_image_column_CPkFdz": {
+      "type": "fifth-section-image-column",
+      "blocks": {
+        "image_Kbz3te": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/shop-all.webp",
+            "heading": "Timeless Selection",
+            "sub_heading": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed in neque odio. Vivamus id arcu ut sapien sodales lobortis.",
+            "link": ""
+          }
+        },
+        "image_LiAKCd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_266f1066-3236-418c-8fa9-9fdfdf92efc7.jpg",
+            "heading": "Most Wanted Pieces",
+            "sub_heading": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed in neque odio. Vivamus id arcu ut sapien sodales lobortis.",
+            "link": ""
+          }
+        },
+        "image_HRk3my": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_a9593157-3dd1-4f89-8be3-9b2fc92114d7.jpg",
+            "heading": "Exclusive Pieces",
+            "sub_heading": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed in neque odio. Vivamus id arcu ut sapien sodales lobortis.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_Kbz3te",
+        "image_LiAKCd",
+        "image_HRk3my"
+      ],
+      "settings": {
+        "slide": true
+      }
+    },
+    "no_room_image_column_cxFrcY": {
+      "type": "no-room-image-column",
+      "blocks": {
+        "image_zgYP4Q": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2024-02-08_a_15.14.35.webp",
+            "heading": "Living Room",
+            "sub_heading": "",
+            "link": "shopify:\/\/collections\/living-room"
+          }
+        },
+        "image_H4iiLF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Dining_Table_Room_Idea_inspiration.webp",
+            "heading": "Dinning Room",
+            "sub_heading": "",
+            "link": "shopify:\/\/collections\/dining-room"
+          }
+        },
+        "image_GATVW7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/IMG_51E170D08536-1.webp",
+            "heading": "Bedroom",
+            "sub_heading": "",
+            "link": "shopify:\/\/collections\/bedroom"
+          }
+        },
+        "image_rAmEzr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2024-02-09_a_14.24.45.webp",
+            "heading": "Bathroom",
+            "sub_heading": "",
+            "link": "shopify:\/\/collections\/bathroom"
+          }
+        },
+        "image_qUDBDK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Office_The_Oblist_ea5ca0b3-91da-4381-9947-cb746ba4a1e3.webp",
+            "heading": "Home Office",
+            "sub_heading": "",
+            "link": "shopify:\/\/collections\/home-office"
+          }
+        }
+      },
+      "block_order": [
+        "image_zgYP4Q",
+        "image_H4iiLF",
+        "image_GATVW7",
+        "image_rAmEzr",
+        "image_qUDBDK"
+      ],
+      "settings": {
+        "slide": true,
+        "details": "No Room Left Behind",
+        "button": "EXPLORE ALL ROOMS",
+        "button_link": "shopify:\/\/collections\/rooms"
+      }
+    },
+    "oblist_works_image_column_m7aW7q": {
+      "type": "oblist-works-image-column",
+      "blocks": {
+        "image_CgLrfL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/D5E00A0F-50D6-4558-B608-4B479191E1BB_1_201_a_0042764e-df66-421d-9c2b-71fd5dd4dc04.jpg",
+            "heading": "We Curate",
+            "description": "We scout for and select high-quality, unique design objects from talented creators and curators worldwide, ensuring each piece meets our standards for craftsmanship and aesthetic appeal.",
+            "link": "",
+            "button": "",
+            "button_link": ""
+          }
+        },
+        "image_kLD9TR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/05542C01-0FD0-4397-9BDB-14BCCC7E91D5_1_201_a.jpg",
+            "heading": "Buy Extraordinary",
+            "description": "Customers can browse our marketplace, securely purchase their chosen extraordinary items, and have them delivered to their doorstep.",
+            "link": "",
+            "button": "",
+            "button_link": ""
+          }
+        },
+        "image_NiXayA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/730D6F9A-96FD-4009-9204-0A1819282181_1_201_a.jpg",
+            "heading": "Direct From Artist",
+            "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
+            "link": "",
+            "button": "LEARN MORE",
+            "button_link": ""
+          }
+        },
+        "image_ELTzCR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/91F59CC8-2BFF-445D-BFB9-BD700F63B1CB_1_201_a.jpg",
+            "heading": "Customer Service",
+            "description": "Our dedicated support team is available to assist with any questions or concerns, ensuring a smooth and satisfying shopping experience.",
+            "link": "",
+            "button": "CONTACT US",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_CgLrfL",
+        "image_kLD9TR",
+        "image_NiXayA",
+        "image_ELTzCR"
+      ],
+      "settings": {
+        "slide": true,
+        "details": "How The Oblist works?",
+        "sub_heading": "Discover The Oblist Marketplace: Exceptional Curation and Seamless Service in Four Simple Steps"
       }
     }
   },
   "order": [
     "7af30ad5-b9d7-44ab-a791-f4a1dcc80815",
     "565ed77d-7e5a-4ade-b109-2dbb43cd1228",
+    "86cd5039-61fc-4fcd-aa6b-f8f734b99885",
     "collection_list_waGRR9",
     "fccf60f4-4cb0-4342-8ffc-717edd53efc8",
+    "curator_collection_4HMmRM",
+    "custom_liquid_y3qKTk",
     "eb597067-f235-4f46-a1fe-62fda2735090",
-    "86cd5039-61fc-4fcd-aa6b-f8f734b99885",
     "1931e19a-436f-4cfb-bde2-61b2fb236e6b",
-    "22f987ea-385c-486e-9ad9-d7be6605c8a8"
+    "22f987ea-385c-486e-9ad9-d7be6605c8a8",
+    "fifth_section_image_column_CPkFdz",
+    "no_room_image_column_cxFrcY",
+    "oblist_works_image_column_m7aW7q"
   ]
 }

@@ -11,8 +11,12 @@
 
 <html class="js remove_padding" id="theoblist" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
+<script src="https://kit.fontawesome.com/7b1cc873f9.js" crossorigin="anonymous"></script>
+
 	{% render 'pandectes-rules' %}
     
+    <link href="{{ 'Chronicle-Display-Roman.otf' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'proximanova_light.otf' | asset_url }}" rel="stylesheet">
 
     {%- if settings.favicon -%}
       <link rel="shortcut icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">
@@ -57,6 +61,8 @@
     <link rel="preconnect" href="https://cdn.shopify.com">
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+    <link rel="stylesheet" href="{{ 'customslider.css' | asset_url }}">
+
 
     {%- comment -%}Some preload{%- endcomment -%}
     {% if template contains 'index' %}
@@ -184,8 +190,23 @@
           background-color: black;
           color: white;
       }
-    </style>
 
+          @font-face {
+        font-family: 'Chronicle Display';
+        src: url('{{ 'Chronicle-Display-Roman.otf' | asset_url }}') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+    }
+
+      @font-face {
+        font-family: 'Proxima Nova';
+        src: url('{{ 'proximanova_light.otf' | asset_url }}') format('otf');
+        font-weight: 400;
+        font-style: normal;
+    }
+      
+    </style>
+ 
    <script>
     document.addEventListener('DOMContentLoaded', function () {
         var followButton = document.getElementById('follow-button');
@@ -288,8 +309,196 @@
             });
         }
     });
-</script>
 
+
+     document.addEventListener('DOMContentLoaded', function () {
+  let translateX = 0;
+  const container = document.querySelector('.image__slider');
+  const slides = container.querySelector('.image__slider-slides');
+  const nextArrow = document.getElementById('next');
+  const prevArrow = document.getElementById('prev');
+
+  let cardWidth;
+  const gap = 10; // Gap between cards
+  let max;
+
+  function updateCardWidth() {
+    const screenWidth = window.innerWidth;
+    cardWidth = screenWidth < 426 ? 137 : 205; // Update cardWidth based on current screen width
+  }
+
+  function getPerPage() {
+    updateCardWidth(); // Update cardWidth before calculating perPage
+    return Math.floor(container.clientWidth / (cardWidth + gap));
+  }
+
+  function calculateMax() {
+    const totalWidth = slides.children.length * (cardWidth + gap);
+    const visibleWidth = container.clientWidth;
+    return Math.max(0, totalWidth - visibleWidth);
+  }
+
+  function updateArrowVisibility() {
+    prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
+    nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
+  }
+
+  function attachArrows() {
+    nextArrow.addEventListener('click', () => {
+      if (translateX > -max) {
+        translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
+        slides.style.transform = `translateX(${translateX}px)`;
+      }
+      updateArrowVisibility();
+    });
+
+    prevArrow.addEventListener('click', () => {
+      if (translateX < 0) {
+        translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
+        slides.style.transform = `translateX(${translateX}px)`;
+      }
+      updateArrowVisibility();
+    });
+  }
+
+  function setPerPage() {
+    updateCardWidth(); // Ensure card width is up-to-date
+
+    const slideElements = slides.children;
+    [...slideElements].forEach((slide) => {
+      slide.style.minWidth = `${cardWidth}px`;
+      slide.style.marginRight = `${gap}px`;
+    });
+
+    max = calculateMax(); // Recalculate max based on updated values
+  }
+
+  function toggleArrowVisibility() {
+    const screenWidth = window.innerWidth;
+    const carouselBtn = document.getElementById('carousel_btn');
+
+    if (screenWidth < 768) {
+      carouselBtn.style.display = 'none';
+      slides.style.overflowX = 'scroll';
+    } else {
+      carouselBtn.style.display = 'flex';
+      slides.style.overflowX = 'visible';
+    }
+    updateArrowVisibility(); // Ensure arrow visibility is updated on resize
+  }
+
+  function initializeSlider() {
+    updateCardWidth(); // Initialize card width
+    setPerPage();
+    toggleArrowVisibility();
+    attachArrows();
+    updateArrowVisibility(); // Set initial visibility
+  }
+
+  window.addEventListener('resize', () => {
+    translateX = 0; // Reset translateX on resize to avoid issues
+    slides.style.transform = `translateX(${translateX}px)`; // Reset transform
+    initializeSlider(); // Re-initialize the slider on window resize
+  });
+
+  initializeSlider();
+});
+     
+     document.addEventListener('DOMContentLoaded', function () {
+  let translateX = 0;
+  const container = document.querySelector('.curator_image__slider');
+  const slides = container.querySelector('.curator_image__slider-slides');
+  const nextArrow = document.getElementById('curator_next');
+  const prevArrow = document.getElementById('curator_prev');
+
+  let cardWidth;
+  const gap = 10; // Gap between cards
+  let max;
+
+  function updateCardWidth() {
+    const screenWidth = window.innerWidth;
+    cardWidth = screenWidth < 426 ? 206 : 300; // Update cardWidth based on current screen width
+  }
+
+  function getPerPage() {
+    updateCardWidth(); // Update cardWidth before calculating perPage
+    return Math.floor(container.clientWidth / (cardWidth + gap));
+  }
+
+  function calculateMax() {
+    const totalWidth = slides.children.length * (cardWidth + gap);
+    const visibleWidth = container.clientWidth;
+    return Math.max(0, totalWidth - visibleWidth);
+  }
+
+  function updateArrowVisibility() {
+    prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
+    nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
+
+  }
+
+  function attachArrows() {
+    nextArrow.addEventListener('click', () => {
+      if (translateX > -max) {
+        translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
+        slides.style.transform = `translateX(${translateX}px)`;
+      }
+      updateArrowVisibility();
+    });
+
+    prevArrow.addEventListener('click', () => {
+      if (translateX < 0) {
+        translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
+        slides.style.transform = `translateX(${translateX}px)`;
+      }
+      updateArrowVisibility();
+    });
+  }
+
+  function setPerPage() {
+    updateCardWidth(); // Ensure card width is up-to-date
+
+    const slideElements = slides.children;
+    [...slideElements].forEach((slide) => {
+      slide.style.minWidth = `${cardWidth}px`;
+      slide.style.marginRight = `${gap}px`;
+    });
+
+    max = calculateMax(); // Recalculate max based on updated values
+  }
+
+  function toggleArrowVisibility() {
+    const screenWidth = window.innerWidth;
+    const carouselBtn = document.getElementById('curator_carousel_btn');
+
+    if (screenWidth < 768) {
+      carouselBtn.style.display = 'none';
+      slides.style.overflowX = 'scroll';
+    } else {
+      carouselBtn.style.display = 'flex';
+      slides.style.overflowX = 'visible';
+    }
+    updateArrowVisibility(); // Ensure arrow visibility is updated on resize
+  }
+
+  function initializeSlider() {
+    updateCardWidth(); // Initialize card width
+    setPerPage();
+    toggleArrowVisibility();
+    attachArrows();
+    updateArrowVisibility(); // Set initial visibility
+  }
+
+  window.addEventListener('resize', () => {
+    translateX = 0; // Reset translateX on resize to avoid issues
+    slides.style.transform = `translateX(${translateX}px)`; // Reset transform
+    initializeSlider(); // Re-initialize the slider on window resize
+  });
+
+  initializeSlider();
+});
+
+</script>
 
 
     <script>
@@ -1046,7 +1255,6 @@
     </script>
 
     <script>
-      console.log('{{request.page_type}}');
       $(document).on('click', '.popup_content_submit_button', function (e) {
         e.preventDefault();
 
