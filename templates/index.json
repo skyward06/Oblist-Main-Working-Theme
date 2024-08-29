@@ -105,7 +105,7 @@
       ],
       "custom_css": [
         ".button--lg {font-family: Proxima Nova, sans-serif; font-weight: 700 !important; font-size: 15.5px !important; text-transform: uppercase; padding-right: 30px; padding-left: 30px; background: #fff; border: 2px solid #fff; margin-bottom: 30px !important; color: #000000;}",
-        ".h1,.prose {line-height: 1.1; max-width: 450px; margin-bottom: -10px;}",
+        ".h1,.prose {line-height: 1.1; max-width: 550px; margin-bottom: -10px;}",
         ".prose {font-size: 18px; font-weight: 400;}",
         ".h1 {font-size: 54px; margin-bottom: 15px; letter-spacing: -1.13px; line-height: 60px; font-weight: 400; font-family: Chronicle Display;}"
       ],
@@ -349,7 +349,7 @@
       }
     },
     "custom_liquid_y3qKTk": {
-      "type": "custom-liquid",
+      "type": "home-account-suggestion",
       "settings": {
         "full_width": true,
         "remove_vertical_spacing": false,

@@ -73,6 +73,30 @@ font-weight: 400;
   object-fit: unset!important;
 }
 
+.personalized_home_options::-webkit-scrollbar {
+  display: none;
+}
+
+.personalized_home_options {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 40px;
+  overflow-x: scroll;
+}
+
+.btn_personalized_home_option {
+  font-size: 16px;
+  font-weight: 400;
+  font-family: Proxima Nova Light, sans-serif;
+  color: #08080d;
+  border: 1px solid #08080d;
+  border-radius: 40px;
+  padding: 8px;
+  min-width: 406px;
+  text-align: center;
+}
+
 @media screen and (max-width: 910px){
   .image_column_container{
     display: block!important;
@@ -440,6 +464,15 @@ font-weight: 400;
 }
 
 @media screen and (max-width: 699px){
+  .btn_personalized_home_option {
+    min-width: 216px !important;
+    font-size: 14px !important;
+  }
+
+  .personalized_home_options{
+    gap: 18px !important;
+  }
+
   .curator_slider_text_container{
     flex-direction: column;
     align-items: flex-start
@@ -1790,18 +1823,13 @@ a.inline-block.link-faded.break-all {
 }
 
 .collection_slider_heading {
-    /* font-size: 32px;
+    font-size: 32px;
     margin-bottom: 0;
     line-height: 41px;
     font-weight: var(--heading-font-weight);
-    font-family: Chronicle display, sans-serif; */
+    font-family: Chronicle display, sans-serif;
     -webkit-font-smoothing: antialiased;
     margin-top: 5px;
-    font-family: Chronicle Display;
-    font-weight: 400; 
-    font-size: 46px;
-    letter-spacing: -1.6px;
-    line-height: 44px;
 }
 
 .collection_slider_sub_heading {
@@ -4076,9 +4104,6 @@ button.swym-button:disabled {
 }
 
 @media only screen and (min-width: 1600px) {
-    .image_block_five_section img {
-        height: 432px !important;
-    }
     .collection--filters-horizontal .collection__facets {
         max-width: 10%
     }

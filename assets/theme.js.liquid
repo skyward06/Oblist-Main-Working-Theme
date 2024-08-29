@@ -3159,7 +3159,7 @@ var ProductGallery = class extends HTMLElement {
   }
   _onCarouselChanged(event) {
     if (this._customCursor) {
-      this._customCursor.toggleAttribute("hidden", event.detail.slide?.getAttribute("data-media-type") !== "image");
+      this._customCursor.toggleAttribute("hidden", event.detail.slide?.getAttribute("data-media-type") !== "image" && event.detail.slide?.getAttribute("data-media-type") !== "video");
     }
   }
   _onVariantChanged(event) {

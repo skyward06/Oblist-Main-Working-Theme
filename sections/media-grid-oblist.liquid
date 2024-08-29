@@ -97,7 +97,12 @@ LIQUID
               <div class="H1">
                 {%- if block.settings.title != blank -%}
                   <h1 class="{{ block.settings.heading_tag }}">
-                    {% render 'styled-text', content: block.settings.title, gradient: block.settings.text_gradient %}
+                    {% if customer %}
+                      {% assign welcomeText = "Welcome Home, " | append: customer.first_name %}
+                      {% render 'styled-text', content: welcomeText, gradient: block.settings.text_gradient %}
+                    {% else %}
+                      {% render 'styled-text', content: block.settings.title, gradient: block.settings.text_gradient %}
+                    {% endif %}
                   </h1>
                 {%- endif -%}
          

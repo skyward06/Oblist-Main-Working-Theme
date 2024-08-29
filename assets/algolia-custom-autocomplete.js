@@ -42,6 +42,7 @@ console.log(market_key, algoliaShopify.config.markets_mapping);
 const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
 const hypen = market_suffix === '' ? '' : '_';
 const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
+localStorage.setItem('algolia_Index', AL_PRODUCTS_IDX_NAME);
 var collectionPageEnabled = is_collection_results_page;
 if(collectionPageEnabled) {
 	AIS_COLLECTION_IDX_NAME = 'shopify_theoblistcollections' + hypen + market_suffix; 
