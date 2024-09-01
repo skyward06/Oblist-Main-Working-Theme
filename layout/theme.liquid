@@ -412,11 +412,11 @@
   const prevArrow = document.getElementById('curator_prev');
 
   let cardWidth;
-  const gap = 10; // Gap between cards
+  const screenWidth = window.innerWidth;
+  const gap = screenWidth < 426 ? 0: 10; // Gap between cards
   let max;
 
   function updateCardWidth() {
-    const screenWidth = window.innerWidth;
     cardWidth = screenWidth < 426 ? 206 : 300; // Update cardWidth based on current screen width
   }
 
@@ -497,7 +497,118 @@
 
   initializeSlider();
 });
+     
+     document.addEventListener('DOMContentLoaded', function () {
+  let translateX = 0;
+  const container = document.querySelector('.image_column__screen1');
+  const slides = container.querySelector('.image_column__track1');
+  const nextArrow = document.getElementById('image_next');
+  const prevArrow = document.getElementById('image_prev');
 
+  let cardWidth;
+  const gap = 15; // Gap between cards
+  let max;
+
+  function updateCardWidth() {
+    const screenWidth = window.innerWidth;
+    cardWidth = screenWidth < 1000 ? 110 : 145; // Update cardWidth based on current screen width
+  }
+
+  function getPerPage() {
+    updateCardWidth(); // Update cardWidth before calculating perPage
+    return Math.floor(container.clientWidth / (cardWidth + gap));
+  }
+
+  function calculateMax() {
+    const totalWidth = slides.children.length * (cardWidth + gap);
+    const visibleWidth = container.clientWidth;
+    return Math.max(0, totalWidth - visibleWidth);
+  }
+
+  function updateArrowVisibility() {
+    prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
+    nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
+
+  }
+
+  function attachArrows() {
+    nextArrow.addEventListener('click', () => {
+      if (translateX > -max) {
+        translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
+        slides.style.transform = `translateX(${translateX}px)`;
+      }
+      updateArrowVisibility();
+    });
+
+    prevArrow.addEventListener('click', () => {
+      if (translateX < 0) {
+        translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
+        slides.style.transform = `translateX(${translateX}px)`;
+      }
+      updateArrowVisibility();
+    });
+  }
+
+  function setPerPage() {
+    updateCardWidth(); // Ensure card width is up-to-date
+
+    const slideElements = slides.children;
+    [...slideElements].forEach((slide) => {
+      slide.style.minWidth = `${cardWidth}px`;
+      slide.style.marginRight = `${gap}px`;
+    });
+
+    max = calculateMax(); // Recalculate max based on updated values
+  }
+
+  function toggleArrowVisibility() {
+    const screenWidth = window.innerWidth;
+    const carouselBtn = document.getElementById('image_carousel_btn');
+
+    if (screenWidth < 768) {
+      carouselBtn.style.display = 'none';
+      slides.style.overflowX = 'scroll';
+    } else {
+      carouselBtn.style.display = 'flex';
+      slides.style.overflowX = 'visible';
+    }
+    updateArrowVisibility(); // Ensure arrow visibility is updated on resize
+  }
+
+  function initializeSlider() {
+    updateCardWidth(); // Initialize card width
+    setPerPage();
+    toggleArrowVisibility();
+    attachArrows();
+    updateArrowVisibility(); // Set initial visibility
+  }
+
+  window.addEventListener('resize', () => {
+    translateX = 0; // Reset translateX on resize to avoid issues
+    slides.style.transform = `translateX(${translateX}px)`; // Reset transform
+    initializeSlider(); // Re-initialize the slider on window resize
+  });
+
+  initializeSlider();
+});
+
+</script>
+<script>
+  function isMobile() {
+    const toMatch = [
+        /Android/i,
+        /webOS/i,
+        /iPhone/i,
+        /iPad/i,
+        /iPod/i,
+        /BlackBerry/i,
+        /Windows Phone/i
+    ];
+    
+    return toMatch.some((toMatchItem) => {
+        return navigator.userAgent.match(toMatchItem);
+    });
+  }
 </script>
 
 

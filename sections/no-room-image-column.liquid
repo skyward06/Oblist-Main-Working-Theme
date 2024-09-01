@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="{{ 'no-room-image-column.css' | asset_url }}">
 
-<div style="display:block !important;" class="section padding_inline_end_for_all_section fifth_section_image_column image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
+<div style="display:block !important;padding-top:0px;" class="section padding_inline_end_for_all_section fifth_section_image_column image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
        <div class="no_room-heading_container">
               <h1 class="image_column_heading five_section_image_column_heading five_section_image_column_heading_two no_room_detail"><span class="no_room_detail">{{ section.settings.details }}</span></h1>
                <a href="{{ section.settings.button_link }}" class="collection_slider_link no_room-button marginTop alignCenter"><span>{{ section.settings.button }}</span> <p class="right_arrow">></p></a>
@@ -58,7 +58,7 @@
             (max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, {{ settings.page_width }}px) / {{ section.settings.products_per_row_desktop }} - (24px / {{ section.settings.products_per_row_desktop }} * {{ section.settings.products_per_row_desktop | minus: 1 }}))
           {%- endif -%}
         {%- endcapture -%}
-      {{- block.settings.image | image_url: width: 200 | image_tag: loading: 'lazy', sizes: sizes, widths: '400', class: image_class -}}
+      {{- block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: sizes, widths: '400', class: image_class -}}
 
     </div>
       <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_one no_room_main_heading"><span>{{ block.settings.heading }}</span></p>
@@ -72,6 +72,32 @@
 
   </div>
 </div>
+<script>
+  if(!isMobile()){
+    const noroom_container = document.querySelector(".no_room_column__track1");
+    noroom_container.classList.add('no_room_colum__desktop_track');
+    const noroom_items = noroom_container.children;
+    for (let index = 0; index < noroom_items.length; index++) {
+      const element = noroom_items[index];
+      element.classList.remove('no_room_section');
+      element.classList.remove('no_room_column__item--desktop-in-5');
+      element.classList.add('no_room_column__desktop_item');
+      console.log(element.classList);      
+    }
+  }
+  else{
+    const noroom_container = document.querySelector(".no_room_column__track1");
+    noroom_container.classList.remove('no_room_colum__desktop_track');
+    const noroom_items = noroom_container.children;
+    for (let index = 0; index < noroom_items.length; index++) {
+      const element = noroom_items[index];
+      element.classList.remove('no_room_column__desktop_item');
+      element.classList.add('no_room_section');
+      element.classList.add('no_room_column__item--desktop-in-5');
+      console.log(element.classList);      
+    }
+  }
+</script>
 
 {% schema %}
 {

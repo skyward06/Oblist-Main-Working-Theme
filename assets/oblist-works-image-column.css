@@ -442,6 +442,15 @@ label.oblist_works__control1.oblist_works__control--forward {
   margin-right: -16px;
   padding-right: 0px;
 }
+.oblist_works_column__desktop_item {
+  width: 25%;
+}
+
+.oblist_works__desktop_track {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
 
 .oblist_works__track1 {
   font-size: 0;

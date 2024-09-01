@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="{{ 'image-column.css' | asset_url }}">
 
-<div class="section image_column_container padding_inline_end_for_all_section {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
+<div class="section image_column_container padding_inline_end_for_all_section {% if section.settings.slide == true %} image_column_slide_container {% endif %} padding_inline_end_collection_section" style="padding-top: 35px;">
   {% if customer %}
     <div class="personalized_home_options">
       <a href="/" class="btn_personalized_home_option">Pick Up Where You Left Off</a>
@@ -43,6 +43,14 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs nk mz nj">
             <g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g>
           </svg>
+        </label>
+      </div>
+      <div class='carousel__controls' style="display: flex;" id="image_carousel_btn">
+        <label class='carousel__control collection__carousel__control--backward' id="image_prev">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
+        </label>
+        <label class='carousel__control collection__carousel__control--forward' id="image_next">
+          <svg xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-180deg) !important;" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
         </label>
       </div>
       <div class="image_column__screen1">

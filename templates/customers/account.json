@@ -10,7 +10,7 @@
       "settings": {}
     },
     "custom_liquid_KbCbfK": {
-      "type": "custom-liquid",
+      "type": "home-account-suggestion",
       "settings": {
         "full_width": false,
         "remove_vertical_spacing": true,

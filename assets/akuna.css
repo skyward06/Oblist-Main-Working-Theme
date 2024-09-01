@@ -129,14 +129,14 @@ font-weight: 400;
 
 .five_section_image_column_heading_one{
   font-family: Chronicle Display !important;
-  font-weight: 400; 
-  font-size: 28px !important;
+  
+  font-size: 26px !important;
   padding-right: 10px;
 }
 
 .five_section_image_column_heading_two{
   font-family: Proxima Nova, sans-serif;
-  font-weight: 400; 
+  
   font-size: 14px !important;
   padding-right: 10px;
 }
@@ -146,13 +146,13 @@ font-weight: 400;
 }
 
 .curator_slider_text{
-  font-family: Chronicle Display;
-    font-weight: 300; 
-    font-style: italic; 
-    font-size: 36.32px;
-    letter-spacing: -1.32px;
+  font-family: 'chronicle display';
+    font-weight: 300;
+    font-style: italic;
+    font-size: 26px;
+    letter-spacing: -1.2px;
     line-height: 39px;
-  padding-top: 5px !important;
+    -webkit-font-smoothing: antialiased;
 }
 
 .section_four_container{
@@ -166,6 +166,8 @@ font-weight: 400;
 }
 
 .section_four_buttons_container{
+  width: 100%;
+  justify-content: space-between;
   display: flex;
   gap: 2rem;
 }
@@ -173,13 +175,13 @@ font-weight: 400;
 .section_four_container_text{
     font-family: Chronicle Display;
     font-weight: 400;
-    font-size: 28px;
+    font-size: 26px;
     padding-bottom: 10px;
     text-align: center
 }
 
 .section_four_button_one{
-  width: 234px;
+  width: 50%;
   height: 40px;
   background-color: #08080D;
   color: #fff;
@@ -187,14 +189,14 @@ font-weight: 400;
   justify-content: center;
   align-items: center;
   border-radius: 20px;
-  text-decoration: underline;
+  
   font-family: 'Proxima Nova', sans-serif;
   font-weight: 500;
   font-size: 16px;
 }
 
 .section_four_button_two{
-  width: 234px;
+  width: 50%;
   height: 40px;
   color: #08080D;
   border: 1px solid #08080D;
@@ -202,7 +204,7 @@ font-weight: 400;
   justify-content: center;
   align-items: center;
   border-radius: 20px;
-  text-decoration: underline;
+ 
    font-family: 'Proxima Nova', sans-serif;
   font-weight: 500;
   font-size: 16px;
@@ -254,13 +256,13 @@ font-weight: 400;
 }
 
 .collection_slider_container{
-  margin-top: 10px!important;
-  padding-top: 10px!important;
+  margin-top: 0px!important;
+  padding-top: 20px!important;
 }
 
 .first_section{
-  width: 12.5%;
-  /* min-width: 145px !important; */
+  width: 145px;
+  min-width: 145px !important;
   margin: 0 0px 0px 0px !important;
 }
 
@@ -286,9 +288,9 @@ font-weight: 400;
 }
 
 .curator-card_title{
-    font-family: 'Chronicle Display', serif;
-    font-weight: 400;
-    font-size: 22px !important;
+    font-family: 'chronicle display', serif;
+   
+    font-size: 18px !important;
 }
 
 .no_room-button{
@@ -298,12 +300,13 @@ font-weight: 400;
 
 .no_room-heading_container{
   padding-bottom: 20px!important;
+    line-height:1.2;
   /* margin-left: -9px!important; */
 }
 
 .no_room_main_heading span{
-     font-family: 'Chronicle Display', serif !important;
-    font-weight: 400; 
+     font-family: 'chronicle display', serif !important;
+   
     font-size: 24px!important;
 }
 
@@ -313,9 +316,9 @@ font-weight: 400;
 
 .no_room_detail{
    font-family: 'Chronicle Display', serif !important; 
-  font-weight: 400 !important; 
-  font-size: 46px !important;
-  letter-spacing: -1.6px !important;
+  
+ font-size: 32px !important;
+    letter-spacing: -1.2px !important;
   line-height: 39px !important; 
 }
 
@@ -333,27 +336,27 @@ font-weight: 400;
 
 .oblist_works_sub_heading{
   font-family: 'Proxima Nova', sans-serif; 
-  font-weight: 500; 
-  font-size: 18px;
+  font-weight: 300; 
+  font-size: 16px;
 }
 
 .oblist_works_heading{
-   font-family: 'Chronicle Display', serif !important; 
-  font-weight: 400 !important; 
-  font-size: 46px !important;
-  letter-spacing: -1.6px !important;
+    font-family: 'Chronicle Display', serif !important; 
+  
+ font-size: 32px !important;
+    letter-spacing: -1.2px !important;
   line-height: 39px !important; 
 }
 
 .oblist_works_card_heading{
    font-family: 'Chronicle Display', serif; 
-  font-weight: 400; 
+  
   font-size: 24px !important;
 }
 
 .oblist_works_card_desc{
   font-family: 'Proxima Nova', sans-serif;
-  font-weight: 400; 
+ 
   font-size: 14px !important;
 }
 
@@ -394,8 +397,10 @@ font-weight: 400;
   min-width: 140px!important;
 }
 .image_column_sub_block{
-    padding: 0 10px !important;
+    /* padding: 0 10px !important; */
+    margin-right: 10px;
     width: 100% !important;
+    margin-bottom:10px;
 }
 .image_column__track1 {
     gap: 0 !important;
@@ -419,7 +424,7 @@ font-weight: 400;
 
   .five_section{
     width: 270px !important;
-    min-width: 270px !important;
+    min-width: 250px !important;
   }
 
   .image_block_five_section img{
@@ -447,14 +452,14 @@ font-weight: 400;
   }
 
   .oblist_works_section{
-    width: 230px !important;
-    min-width: 230px !important;
+    width: 206px !important;
+    min-width: 206px !important;
     margin: 0 !important;
 }
 
   .oblist_works_block img{
     width: 195px !important;
-    height: 200px !important;
+    height: 150px !important;
     border-radius: 4px;
   }
 
@@ -935,7 +940,7 @@ margin-bottom: 16px;
 
 .product-card__title{
    font-family: Chronicle Display !important;
-    font-weight: 400 !important; 
+    
     font-size: 16px ;
 }
 
@@ -1492,7 +1497,7 @@ a.inline-block.link-faded.break-all {
         /* margin-top: -83px; */
         display: flex;
         align-items: flex-end;
-        margin-bottom: 25px;
+        margin-bottom: 15px;
     }
 }
 
@@ -1582,8 +1587,8 @@ a.inline-block.link-faded.break-all {
         margin-top: 30px
     }
     a.inline-block.link-faded.break-all {
-        padding-bottom: 15px;
-        padding-top: 15px
+        padding-bottom: 7px;
+        padding-top: 7px
     }
     .collection_slider_block .product-card__image--secondary {
         display: none !important
@@ -1801,6 +1806,12 @@ a.inline-block.link-faded.break-all {
 
   .collection_slider_link{
     margin-top: 0px!important;
+ 
+  }
+
+  .collection_slider_link span{
+ font-size: 12px!important;
+    -webkit-font-smoothing: antialiased!important;
   }
 
   .image_column_one_heading span{
@@ -1824,8 +1835,9 @@ a.inline-block.link-faded.break-all {
 
 .collection_slider_heading {
     font-size: 32px;
-    margin-bottom: 0;
+    margin-bottom: 2px;
     line-height: 41px;
+    letter-spacing:-1.2px;
     font-weight: var(--heading-font-weight);
     font-family: Chronicle display, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -2812,7 +2824,8 @@ button.swym-button:disabled {
     padding-top: 15px;
     display: flex;
     align-items: center;
-    gap: 10px
+    gap: 10px;
+    -webkit-font-smoothing: antialiased;
 }
 
 .image_column_heading .fa-chevron-right {
@@ -2858,8 +2871,9 @@ button.swym-button:disabled {
 .image_column_one_heading span {
     position: relative;
     padding-bottom: 0;
-    font-size: 17px;
-    letter-spacing: -0.2px;
+    font-size: 16px;
+font-weight: 400;
+    -webkit-font-smoothing: antialiased;
 }
 
 .image_column_one_heading span:after {
@@ -2951,6 +2965,8 @@ button.swym-button:disabled {
     margin-left: 20px;
     cursor: pointer !important;
     z-index: 999;
+    margin-bottom:5px;
+    margin-top:10px;
 }
 
 .marginBottom{
@@ -2958,7 +2974,7 @@ button.swym-button:disabled {
 }
 
 .marginTop{
-  margin-top: 20px
+  margin-top: 5px
 }
 
 .alignCenter{
@@ -3260,6 +3276,7 @@ button.swym-button:disabled {
     .image_column_container {
         margin-bottom: 0 !important;
         padding-top: 25px !important;
+        padding-bottom:15px;
     }
     .text_column_flex {
         flex-direction: column;
@@ -3562,8 +3579,9 @@ button.swym-button:disabled {
     }
     .collection_slider_heading {
         font-size: 26px !important;
+   
     margin-top: 0;
-    margin-bottom: 10px;
+    margin-bottom: 0px;
     line-height: 2rem !important;
     letter-spacing: -1px;
     }
@@ -3573,7 +3591,8 @@ button.swym-button:disabled {
     }
   
     .curator_slider_text{
-      font-size: 25px !important;
+      font-size: 22px !important;
+      line-height: 24px;
     }
     .collection_slider .slick-dots li button:before {
         font-family: FontAwesome !important;
@@ -3687,7 +3706,8 @@ button.swym-button:disabled {
     }
 
   .collection_content{
-    align-items: center
+    align-items: center;
+        margin-bottom: 5px !important;
     }
 }
 
@@ -3723,6 +3743,7 @@ button.swym-button:disabled {
     }
     .collection_slider_heading {
         font-size: 32px
+     
     }
     .header_nav_below_logo {
         display: none !important;

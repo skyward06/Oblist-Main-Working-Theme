@@ -444,6 +444,16 @@ label.five_section_column__control1.five_section_column__control--forward {
           transform: translateX(-900%);
 }
 
+.five_section_column__desktop_item{
+  width: 33%;
+}
+
+.five_section__desktop_track {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
 .five_section_column__screen1 {
   overflow: hidden;
   /* margin-left: -16px; */

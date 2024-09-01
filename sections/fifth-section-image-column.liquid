@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="{{ 'fifth-section-image-column.css' | asset_url }}">
 
-<div style="display:block !important;" class="section padding_inline_end_for_all_section fifth_section_image_column image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
+<div style="display:block !important;" class="section fifth_section_image_column image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
   <div class="image_column_block {% if section.settings.slide == true %} image_column_slide {% else %} image_column_flex {% endif %}">
           <div class='five_section_column'>
                     <input checked='checked' class='five_section_column__activator1' id='five_section_column-slide-activator-4' name='five_section_column' type='radio'>
@@ -68,6 +68,32 @@
   </div>
 </div>
 
+<script>
+  if(!isMobile()){
+    const noroom_container = document.querySelector(".five_section_column__track1");
+    noroom_container.classList.add('five_section__desktop_track');
+    const noroom_items = noroom_container.children;
+    for (let index = 0; index < noroom_items.length; index++) {
+      const element = noroom_items[index];
+      element.classList.remove('five_section');
+      element.classList.remove('five_section_column__item--desktop-in-5');
+      element.classList.add('five_section_column__desktop_item');
+      console.log(element.classList);      
+    }
+  }
+  else{
+    const noroom_container = document.querySelector(".five_section_column__track1");
+    noroom_container.classList.remove('five_section__desktop_track');
+    const noroom_items = noroom_container.children;
+    for (let index = 0; index < noroom_items.length; index++) {
+      const element = noroom_items[index];
+      element.classList.remove('five_section_column__desktop_item');
+      element.classList.add('five_section');
+      element.classList.add('five_section_column__item--desktop-in-5');
+      console.log(element.classList);      
+    }
+  }
+</script>
 {% schema %}
 {
   "name": "Fifth Image Column",

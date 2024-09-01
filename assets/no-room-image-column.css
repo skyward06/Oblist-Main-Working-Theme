@@ -442,6 +442,17 @@ label.no_room_column__control1.no_room_column__control--forward {
   padding-right: 0px;
 }
 
+.no_room_column__desktop_item img {
+  width: 100% !important;
+  height: auto;
+}
+
+.no_room_colum__desktop_track {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
 .no_room_column__track1 {
   font-size: 0;
   transition: all 0.3s ease 0s;
