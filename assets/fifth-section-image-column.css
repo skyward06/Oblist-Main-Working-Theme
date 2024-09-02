@@ -5,7 +5,7 @@
 
 .five_section_column__track1{
     display: flex;
-    justify-content: space-around;
+    /* justify-content: space-around; */
     gap: 13px
 }
 
