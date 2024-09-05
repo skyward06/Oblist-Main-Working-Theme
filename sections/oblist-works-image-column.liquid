@@ -1,10 +1,10 @@
 <link rel="stylesheet" href="{{ 'oblist-works-image-column.css' | asset_url }}">
 
 
-<div style="display:block !important;padding-top:0px;" class="section padding_inline_end_for_all_section fifth_section_image_column image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
+<div style="display:block !important;padding-top:0px;margin-top: -10px;" class="section padding_inline_end_for_all_section fifth_section_image_column image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
        <div class="no_room-heading_container">
-              <h1 class="image_column_heading five_section_image_column_heading five_section_image_column_heading_two no_room_detail"><span class="oblist_works_heading">{{ section.settings.details }}</span></h1>
-              <p><span class="oblist_works_sub_heading">{{ section.settings.sub_heading }}</span></p>
+              <h2 class="h1 image_column_heading five_section_image_column_heading five_section_image_column_heading_two no_room_detail"><span class="oblist_works_heading">{{ section.settings.details }}</span></h2>
+              <p><h3 class="oblist_works_sub_heading">{{ section.settings.sub_heading }}</h3></p>
             </div>
   <div class="image_column_block {% if section.settings.slide == true %} image_column_slide {% else %} image_column_flex {% endif %}">
           <div class='oblist_works1'>
@@ -50,7 +50,7 @@
  <div class='oblist_works__item1 oblist_works_section oblist_works__item--mobile-in-2 oblist_works__item--tablet-in-4 oblist_works__item--desktop-in-5'>
 <!-- class="image_column_sub_block" -->
 <div >
-  <a class="image_column_link" href="{{ block.settings.link }}">
+  <a class="image_column_link" >
     <div class="oblist_works_block">
           {%- capture sizes -%}
           {%- if stacked -%}
@@ -62,7 +62,7 @@
       {{- block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: sizes, widths: '400', class: image_class -}}
 
     </div>
-      <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_one"><span class="oblist_works_card_heading">{{ block.settings.heading }}</span></p>
+      <h4 class="image_column_heading five_section_image_column_heading five_section_image_column_heading_one"><span class="oblist_works_card_heading">{{ block.settings.heading }}</span></h4>
       <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_two oblist_works_desc"><span class="oblist_works_card_desc">{{ block.settings.description }}</span></p>
       <a href="{{ block.settings.button_link }}" class="collection_slider_link curtor_slider_link no_room-button" ><span>{{ block.settings.button }}</span></a>
   </a>
@@ -85,7 +85,6 @@
       element.classList.remove('oblist_works_section');
       element.classList.remove('oblist_works__item--desktop-in-5');
       element.classList.add('oblist_works_column__desktop_item');
-      console.log(element.classList);      
     }
   }
   else{
@@ -97,7 +96,6 @@
       element.classList.remove('oblist_works_column__desktop_item');
       element.classList.add('oblist_works_section');
       element.classList.add('noblist_works__item--desktop-in-5');
-      console.log(element.classList);      
     }
   }
 </script>

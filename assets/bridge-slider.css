@@ -1,0 +1,67 @@
+/* Main Bridge Recommend Slider */
+.bridge-recommend-container{
+  position: relative;
+}
+.bridge-recommend-slider {
+  position: relative !important;
+  overflow: hidden!important;
+  width: 90%;
+  margin: auto;
+}
+.bridge-recommend-slides::-webkit-scrollbar{
+  display: none;
+}
+.bridge-recommend-slides{
+  display: flex!important;
+  transition: 0.5s ease-in-out;
+}
+
+.bridge-card {
+  position: relative;
+  min-width: 170px;
+  width: 170px;
+}
+
+.bridge-recommend-cursor {
+  top: calc(50% - 40px); 
+}
+.bridge-recommend-cursor.chevron-left {
+  left: 0;
+}
+.bridge-recommend-cursor.chevron-right {
+  right: 0;
+}
+
+/* Main Bridge Trending Slider */
+.bridge-trending-container{
+  position: relative;
+}
+.bridge-trending-slider {
+  position: relative !important;
+  overflow: hidden!important;
+  width: 90%;
+  margin: auto;
+}
+.bridge-trending-slides::-webkit-scrollbar{
+  display: none;
+}
+.bridge-trending-slides{
+  display: flex!important;
+  transition: 0.5s ease-in-out;
+}
+
+.bridge-card {
+  position: relative;
+  min-width: 170px;
+  width: 170px;
+}
+
+.bridge-trending-cursor {
+  top: calc(50% - 40px); 
+}
+.bridge-trending-cursor.chevron-left {
+  left: 0;
+}
+.bridge-trending-cursor.chevron-right {
+  right: 0;
+}

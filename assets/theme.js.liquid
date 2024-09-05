@@ -1736,28 +1736,31 @@ var CartDrawer = class extends Drawer {
     return "right";
   }
   async _onCartChanged(event) {
-    const updatedDrawerContent = new DOMParser().parseFromString(event.detail.cart["sections"]["cart-drawer"], "text/html");
-    if (event.detail.cart["item_count"] > 0) {
-      const currentLineItemsElement = this.querySelector(".cart-drawer__line-items"), updatedLineItemsElement = updatedDrawerContent.querySelector(".cart-drawer__line-items");
-      if (!currentLineItemsElement) {
-        this.replaceChildren(document.createRange().createContextualFragment(updatedDrawerContent.querySelector(".cart-drawer").innerHTML));
-      } else {
-        setTimeout(() => {
-          currentLineItemsElement.innerHTML = updatedLineItemsElement.innerHTML;
-        }, event.detail.baseEvent === "variant:add" ? 0 : 1250);
-        this.querySelector('[slot="footer"]').replaceChildren(...updatedDrawerContent.querySelector('[slot="footer"]').childNodes);
-      }
-    } else {
-      await animate4(this.children, { opacity: 0 }, { duration: 0.15 }).finished;
-      this.replaceChildren(...updatedDrawerContent.querySelector(".cart-drawer").childNodes);
-      animate4(this.querySelector(".empty-state"), { opacity: [0, 1], transform: ["translateY(20px)", "translateY(0)"] }, { duration: 0.15 });
-    }
+    // const updatedDrawerContent = new DOMParser().parseFromString(event.detail.cart["sections"]["cart-drawer"], "text/html");
+    // if (event.detail.cart["item_count"] > 0) {
+    //   const currentLineItemsElement = this.querySelector(".cart-drawer__line-items"), updatedLineItemsElement = updatedDrawerContent.querySelector(".cart-drawer__line-items");
+    //   if (!currentLineItemsElement) {
+    //     this.replaceChildren(document.createRange().createContextualFragment(updatedDrawerContent.querySelector(".cart-drawer").innerHTML));
+    //   } else {
+    //     setTimeout(() => {
+    //       currentLineItemsElement.innerHTML = updatedLineItemsElement.innerHTML;
+    //     }, event.detail.baseEvent === "variant:add" ? 0 : 1250);
+    //     this.querySelector('[slot="footer"]').replaceChildren(...updatedDrawerContent.querySelector('[slot="footer"]').childNodes);
+    //   }
+    // } else {
+    //   await animate4(this.children, { opacity: 0 }, { duration: 0.15 }).finished;
+    //   this.replaceChildren(...updatedDrawerContent.querySelector(".cart-drawer").childNodes);
+    //   animate4(this.querySelector(".empty-state"), { opacity: [0, 1], transform: ["translateY(20px)", "translateY(0)"] }, { duration: 0.15 });
+    // }
+    // window.location.href = "/pages/recommend-bridge";
   }
   _onVariantAdded(event) {
     if (window.themeVariables.settings.cartType !== "drawer" || event.detail?.blockCartDrawerOpening) {
       return;
     }
-    this.show();
+    console.log(event);
+    window.location.href = "/pages/recommend-bridge";
+    // this.show();
   }
   async _onCartRefresh() {
     const tempDiv = document.createElement("div");
@@ -1795,7 +1798,7 @@ var CartNotificationDrawer = class extends Drawer {
     const tempContent = document.createElement("div");
     tempContent.innerHTML = event.detail.cart["sections"]["variant-added"];
     this.replaceChildren(...tempContent.querySelector(".shopify-section").children);
-    this.show();
+    // this.show();
   }
 };
 var LineItem = class extends HTMLElement {
@@ -3287,24 +3290,17 @@ window.customElements.whenDefined('media-carousel').then(() => {
   // Get the instance of MediaCarousel from the DOM
   const carouselInstance = document.getElementsByClassName('product-gallery__media-list')[0];
 
-  // Ensure it's the correct instance
-  console.log(carouselInstance instanceof MediaCarousel); // Should be true
-
   // Attach event listeners to buttons
-  const prevButton = document.getElementById('prevButton');
+  const prev_button = document.getElementById('prevButton');
   const nextButton = document.getElementById('nextButton');
   const upButton = document.getElementById('slide-arrow-up');
   const downButton = document.getElementById('slide-arrow-down');
 
-  // Check if methods are accessible id=""
-  console.log(typeof carouselInstance.next); // Should print "function"
-  console.log(typeof carouselInstance.previous); // Should print "function"
-
   // Attach event listeners to buttons
-  prevButton.addEventListener('click', () => {carouselInstance.previous();});
-  upButton.addEventListener('click', () => {carouselInstance.previous();});
-  nextButton.addEventListener('click', () => carouselInstance.next());
-  downButton.addEventListener('click', () => carouselInstance.next());
+  upButton?.addEventListener('click', () => carouselInstance.previous());
+  prev_button?.addEventListener('click', () => carouselInstance.previous());
+  nextButton?.addEventListener('click', () => carouselInstance.next());
+  downButton?.addEventListener('click', () => carouselInstance.next());
 });
 
 // js/common/product/quick-add.js

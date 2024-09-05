@@ -247,13 +247,14 @@ font-weight: 400;
 }
 
 .curator-card_image{
-  width: 300px;
-  height: 370px; 
+  /* width: 300px; */
+  /* height: 370px;  */
+  aspect-ratio: auto;
 }
 
 .curator_slider .product-card{
           /* padding: 0 4px; */
-        margin: 0 15px 0 0;
+        /* margin: 0 15px 0 0; */
         width: 100% !important;
 }
 
@@ -285,7 +286,6 @@ font-weight: 400;
 
 .curator_content{
   margin-bottom: 20px!important;
-  z-index: 9999999 !important;
   position: relative !important;
   /* margin-left: -20px!important; */
 }
@@ -306,19 +306,22 @@ font-weight: 400;
 }
 
 .no_room-heading_container{
-  padding-bottom: 20px!important;
+  padding-bottom: 25px!important;
     line-height:1.2;
   /* margin-left: -9px!important; */
 }
 
-.no_room_main_heading span{
-     font-family: 'chronicle display', serif !important;
-   
-    font-size: 24px!important;
+.no_room_main_heading h3{
+       font-size: 25px;     
+      font-family: 'Chronicle Display', serif !important; 
+      -webkit-font-smoothing: antialiased;
 }
 
 .no_room_main_heading{
   padding-top: 3px!important;
+ font-size: 22px; 
+      font-family: Chronicle Display;      
+      -webkit-font-smoothing: antialiased;
 }
 
 .no_room_detail{
@@ -375,7 +378,7 @@ font-weight: 400;
 
 .oblist_works_block img{
   width: 318px;
-  height: 245px;
+  /* height: 245px; */
   border-radius: 4px;
 }
 
@@ -383,15 +386,21 @@ font-weight: 400;
   padding-top: 0px!important
 }
 
+.collection_slider .product-card {
+  padding: 0;
+  margin: 0;
+  min-width: 110px !important
+}
+
 @media screen and (max-width: 425px){
   .curator-card_image{
-    width: 206px!important;
-    height: 250px !important;
+    /* width: 206px!important;
+    height: 250px !important; */
   }
 
   .curator_slider .product-card{
-          padding: 0 4px;
-        margin: 0 15px 0 0;
+          /* padding: 0 4px; */
+        /* margin: 0 15px 0 0; */
         width: 100% !important;
 }
   .curator_item{
@@ -471,7 +480,7 @@ font-weight: 400;
   }
 
   .collection_slider .product-card{
-    width: 137px !important;
+    /* width: 137px !important; */
   }
 }
 
@@ -1665,7 +1674,8 @@ a.inline-block.link-faded.break-all {
   }
 
   .oblist_works_sub_heading{
-    font-size: 12px !important;
+    font-size: 14px !important;
+        text-wrap: balance;
   }
 
   .oblist_works_card_heading{
@@ -1684,11 +1694,6 @@ a.inline-block.link-faded.break-all {
 }
 
 @media screen and (min-width: 1158px) {
-    .collection_slider .product-card {
-        padding: 0;
-        margin: 0;
-        width: 200px !important
-    }
     .product-gallery--desktop-thumbnails-left {
         display: flex;
         gap: 25px;
@@ -1841,7 +1846,13 @@ a.inline-block.link-faded.break-all {
 
 .collection_slider .product-card {
     /* padding: 0 5px; */
-    width: 200px;
+    /* width: 200px; */
+}
+
+.curator_image__slider .product-card {
+    /* padding: 0 5px; */
+    min-width: 130px;
+    height: auto;
 }
 
 .collection_slider_heading {
@@ -2780,13 +2791,15 @@ button.swym-button:disabled {
 .image_block_ img{
     /* width: 145px; */
     height: auto;
+    aspect-ratio: 0.82 !important;
     border-radius: 4px!important;
 }
 
 .image_block_five_section img{
   /* width: 480px; */
-  height: 332px;
+  /* height: 332px; */
   border-radius: 4px !important;
+  aspect-ratio: auto !important;
 }
 
 .image_column_slide .slick-prev:hover,
@@ -2843,7 +2856,7 @@ button.swym-button:disabled {
     font-size: 12px
 }
 
-.image_column_heading span {
+.image_column_heading h3 {
     position: relative;
     padding-bottom: 0;
     font-size: 1.4rem;
@@ -2908,7 +2921,7 @@ font-weight: 400;
 
 .image_column_link img {
    /* width: 100%; */
-    aspect-ratio: 4 / 5;
+    aspect-ratio: auto;
 
 }
 
@@ -3246,6 +3259,9 @@ font-weight: 400;
   
 }
 @media only screen and (max-width: 767px) {
+    .bridge-recommend-slides {
+      overflow: auto; 
+    }
     .label_sty {
         display: none
     }
@@ -3664,7 +3680,13 @@ font-weight: 400;
         display: block
     }
     .hide_mobile {
-        display: none
+        display: none !important;
+    }
+    .product-added-to-cart-description {
+      padding: 40px 10px !important;
+    }
+    .product-added-to-cart-container {
+      width: 100% !important;
     }
     .padding_ {
         padding-top: 30px;

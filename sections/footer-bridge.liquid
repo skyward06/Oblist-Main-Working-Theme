@@ -1,0 +1,19 @@
+<div class="footer">
+  <div class="footer__wrapper">
+    <div class="bridge-footer">
+      <div class="recommend-footer-title">See personalized recommendations</div>
+      <button class="recommend-footer-login"><a href="{{ routes.account_login_url }}">Login to your account</a></button>
+      <div class="recommend-footer-link">
+        New customer? <a href="{{ routes.account_register_url }}"><u>Start here</u></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "footer-bridge",
+  "class": "footer-bridge",
+  "tag": "section"
+}
+{% endschema %}

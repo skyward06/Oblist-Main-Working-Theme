@@ -1312,3 +1312,35 @@ button.small {
 
 .temp_media {
 }
+
+.bridge-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  justify-items: center;
+  justify-content: center;
+}
+.recommend-footer-login{
+  width: 280px;
+  height: 40px;
+  border-radius: 40px;
+  background-color: #08080D;
+  color: #fff;
+  text-align: center;
+  font-weight: 400;
+  font-size: 16px;
+}
+.recommend-footer-title {
+  font-family: 'chronicle display', serif !important;
+  color: #000;
+  font-size: 28px;
+}
+.recommend-footer-link {
+  font-family: Proxima Nova Light, system-ui, sans-serif!important;
+  font-size: 14px;
+  font-weight: 400;
+}
+.recommend-footer-link a {
+  color: #0E1Af2;
+}

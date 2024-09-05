@@ -66,7 +66,9 @@ var searchClient = algoliasearch(
 );
 
 
-const algoliarecommend = window['@algolia/recommend'];
+let algoliarecommend = window['@algolia/recommend'];
+if(!algoliarecommend)
+  algoliarecommend = window['recommendClient'];
 const recommendClient = algoliarecommend.recommendClient(
    AL_CRED.appId,
    AL_CRED.searchKey

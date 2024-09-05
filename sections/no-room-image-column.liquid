@@ -1,8 +1,8 @@
 <link rel="stylesheet" href="{{ 'no-room-image-column.css' | asset_url }}">
 
-<div style="display:block !important;padding-top:0px;" class="section padding_inline_end_for_all_section fifth_section_image_column image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
+<div style="display:block !important;padding-top:0px;margin-top: -20px;" class="section padding_inline_end_for_all_section fifth_section_image_column image_column_container {% if section.settings.slide == true %} image_column_slide_container {% endif %}">
        <div class="no_room-heading_container">
-              <h1 class="image_column_heading five_section_image_column_heading five_section_image_column_heading_two no_room_detail"><span class="no_room_detail">{{ section.settings.details }}</span></h1>
+              <h2 class="h1 image_column_heading five_section_image_column_heading five_section_image_column_heading_two no_room_detail"><span class="no_room_detail">{{ section.settings.details }}</span></h2>
                <a href="{{ section.settings.button_link }}" class="collection_slider_link no_room-button marginTop alignCenter"><span>{{ section.settings.button }}</span> <p class="right_arrow">></p></a>
             </div>
   <div class="image_column_block {% if section.settings.slide == true %} image_column_slide {% else %} image_column_flex {% endif %}">
@@ -61,7 +61,7 @@
       {{- block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: sizes, widths: '400', class: image_class -}}
 
     </div>
-      <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_one no_room_main_heading"><span>{{ block.settings.heading }}</span></p>
+      <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_one no_room_main_heading"><h3 class="no_room_main_heading">{{ block.settings.heading }}</h3></p>
   </a>
 </div>
  </div>
@@ -82,7 +82,6 @@
       element.classList.remove('no_room_section');
       element.classList.remove('no_room_column__item--desktop-in-5');
       element.classList.add('no_room_column__desktop_item');
-      console.log(element.classList);      
     }
   }
   else{
@@ -94,7 +93,6 @@
       element.classList.remove('no_room_column__desktop_item');
       element.classList.add('no_room_section');
       element.classList.add('no_room_column__item--desktop-in-5');
-      console.log(element.classList);      
     }
   }
 </script>

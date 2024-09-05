@@ -96,6 +96,7 @@ aa('setUserToken', getGoogleAnalyticsUserIdFromBrowserCookie('_ga'));
       console.log('currency', '{{ shop.currency }}')
 
 
+      const index = localStorage.getItem('algolia_Index');
       aa('addedToCartObjectIDs', {
         {% comment %} userToken: 'anonymous-123456', // required for Node.js {% endcomment %}
         // Get the user token from the Algolia Insights cookie

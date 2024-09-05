@@ -1,4 +1,5 @@
 {%- render 'section-spacing-collapsing' -%}
+<link rel="stylesheet" href="{{ 'bridge-slider.css' | asset_url }}">
 
 {%- comment -%}
 ------------------------------------------------------------------------------------------------------------------------
@@ -36,9 +37,9 @@ LIQUID
 ------------------------------------------------------------------------------------------------------------------------
 {%- endcomment -%}
 
-<div {% render 'section-properties' %}>
-  <div class="section-stack">
-    {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content -%}
+<div class="section no_section-padding">
+  <div class="section-stack" style="gap: 15px;">
+    {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content, heading_class: "h4" -%}
 
     <div class="scrollable-with-controls">
       {%- assign scroll_area_id = 'scroll-area-' | append: section.id -%}
@@ -59,29 +60,30 @@ LIQUID
           {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
         {%- endif -%}
       {%- else -%}
-        <product-recommendations product="{{ product.id }}" limit="{{ section.settings.recommendations_count }}" intent="related" class="contents">
-          {%- if recommendations.performed and recommendations.products_count > 0 -%}
-            <scroll-carousel selector="product-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.settings.recommendations_count > section.settings.products_per_row_desktop %}is-scrollable{% endif %}">
-              <reveal-items selector=".product-list > *">
-                <product-list class="product-list">
-                  {%- for product in recommendations.products -%}
-                    {%- render 'product-card', product: product, stacked: section.settings.stack_products, background: section.settings.product_card_background, text_color: section.settings.product_card_text_color, show_badges: false -%}
-                  {%- endfor -%}
-                </product-list>
-              </reveal-items>
-            </scroll-carousel>
-
-            {%- if section.settings.stack_products == false and section.settings.show_progress_bar -%}
-              {%- assign default_progress = section.settings.products_per_row_desktop | times: 1.0 | divided_by: section.settings.recommendations_count -%}
-              {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
-            {%- endif -%}
-          {%- endif -%}
+      {%- assign product = cart.items.last -%}
+        <product-recommendations product="{{ product.product_id }}" limit="{{ section.settings.recommendations_count }}" intent="related" class="contents">
+          <div class="bridge-recommend-container">
+            <div class="chevrons" id="bridge-recommend_btn">
+              <button id="bridge_rec_prev" class="chevron-left bridge-recommend-cursor">
+                {%- render 'icon' with 'chevron-left' -%}
+              </button>
+              <button id="bridge_rec_next" class="chevron-right bridge-recommend-cursor">
+                {%- render 'icon' with 'chevron-right' -%}
+              </button>
+            </div>
+            <div class="bridge-recommend-slider">
+              <div class="bridge-recommend-slides">
+                {%- for product in recommendations.products -%}
+                  {%- render 'product-card', product: product, stacked: section.settings.stack_products, background: section.settings.product_card_background, text_color: section.settings.product_card_text_color, show_badges: false, class: 'bridge-card' -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
         </product-recommendations>
       {%- endif -%}
     </div>
   </div>
 </div>
-
 {% schema %}
 {
   "name": "Bridge Recommendations",
@@ -158,7 +160,7 @@ LIQUID
       "type": "text",
       "id": "title",
       "label": "Heading",
-      "default": "You may also like"
+      "default": "The Oblist Recommendations"
     },
     {
       "type": "richtext",

@@ -20,7 +20,7 @@ section#shopify-section-template--17983783698697__7af30ad5-b9d7-44ab-a791-f4a1dc
 }
 .curator_image__slider-slides{
   display: flex!important;
-  gap: 5px;
+  /* gap: 5px; */
   transition: 0.5s ease-in-out;
 }
 

@@ -4,9 +4,9 @@
       <div>
       <h2 class="collection_slider_heading">{{ section.settings.heading }}</h2>
       </div>
-      <h2>
+      <span>
       <a href="{{ section.settings.button_link }}" class="collection_slider_link" style="align-items: flex-start;"><span>{{ section.settings.button }}</span> <p class="right_arrow">></p></a>
-    </h2>
+    </span>
     </div>
     <div class="collection_slider_block">
       {%- assign collection = collections[section.settings.collection] -%}
@@ -18,10 +18,10 @@
                       </label>
                     </div>
                     <div class='carousel__controls' style="display: flex;" id="carousel_btn">
-                      <label class='carousel__control collection__carousel__control--backward' id="prev">
+                      <label class='carousel__control collection__carousel__control--backward' id="image_carousel_prev">
                       <svg xmlns="http://www.w3.org/2000/svg" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
                       </label>
-                      <label class='carousel__control collection__carousel__control--forward' id="next">
+                      <label class='carousel__control collection__carousel__control--forward' id="image_carousel_next">
                         <svg xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-180deg) !important;" width="10" height="20" class="ba kc cs nk mz nj"><g fill="none" fill-rule="evenodd"><path d="M-7-2v24h24V-2z"></path><path fill="#000" fill-rule="nonzero" d="M9.28 19.266l.53-.531L1.075 10 9.81 1.265l-.53-.53L.015 10z"></path></g></svg>
                       </label>
                     </div>

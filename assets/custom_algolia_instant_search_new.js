@@ -357,7 +357,9 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
           _useRequestCache: true,
         }
       ),       
-      routing: aisInstantRouting,
+      routing: {
+        stateMapping: instantsearch.stateMappings.simple(),
+      },
     }),
     stalledSearchDelay: 500,
     selector: results_selector + ", .algolia-shopify-instantsearch , #ais-page", //+ ", .algolia-shopify-instantsearch",

@@ -31,7 +31,7 @@
           "type": "image",
           "settings": {
             "image": "shopify:\/\/shop_images\/theoblist_1714665619_3359181142639315028_56836568176.webp",
-            "mobile_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-2_full.webp",
+            "mobile_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-2_full_861efc0e-abc9-4bd3-b46c-250f449cbf20.webp",
             "title": "The Finest Selection for Singular Interiors",
             "subtitle": "Shop from +3000 Home Decor Pieces from Emerging Artists, Designers and Vintage Curators.",
             "heading_tag": "h1",
@@ -71,22 +71,6 @@
         "background_gradient": ""
       }
     },
-    "first_section_images": {
-      "type": "image-collections",
-      "custom_css": [
-        ".product-card__title {font-size: 16px; margin-top: 0px;}",
-        ".jtpl_bestseller_curator_mobile,.jtpl_bestseller_wrapper {display: none;}",
-        "@media only screen and (max-width: 767px) {.collection_slider_heading {font-size: 26px !important; } .collection_slider_flex {margin-top: -30px; } .jtpl_curators_wrapper {display: none; }}"
-      ],
-      "settings": {
-        "heading": "The latest to refresh your space",
-        "sub_heading": "",
-        "details": "",
-        "collection": "home-page-newest",
-        "button": "EXPLORE NEW ARRIVALS",
-        "button_link": "shopify:\/\/collections\/new-arrivals"
-      }
-    },
     "86cd5039-61fc-4fcd-aa6b-f8f734b99885": {
       "type": "image-column",
       "blocks": {
@@ -101,7 +85,7 @@
         "image_rKajzK": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/invalid_layer_name.webp",
+            "image": "shopify:\/\/shop_images\/Furniture_The_Oblist.webp",
             "heading": "Furniture",
             "link": "shopify:\/\/collections\/furniture"
           }
@@ -109,7 +93,7 @@
         "f3c4f386-df39-49e8-b91b-5b1c538ff32c": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-04-07_a_22.32.18.png",
+            "image": "shopify:\/\/shop_images\/Table_Lamp.png",
             "heading": "Lighting",
             "link": "shopify:\/\/collections\/lighting"
           }
@@ -117,7 +101,7 @@
         "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.26.15.webp",
+            "image": "shopify:\/\/shop_images\/Glass.webp",
             "heading": "Tableware",
             "link": "shopify:\/\/collections\/tableware"
           }
@@ -125,7 +109,7 @@
         "image_zBNi7A": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/invalid_layer_name_3d439ae5-3f7f-4d85-b3de-5275aa336c51.png",
+            "image": "shopify:\/\/shop_images\/Candle_Holder.png",
             "heading": "Decor",
             "link": "shopify:\/\/collections\/home-decoration"
           }
@@ -133,7 +117,7 @@
         "6a84fd25-b39e-4e41-81f9-506833bc6f23": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_81b3049b-0ac8-41d6-b068-5b80e0e013d9.jpg",
+            "image": "shopify:\/\/shop_images\/Art_and_Collectible.jpg",
             "heading": "Art",
             "link": "shopify:\/\/collections\/collectibles"
           }
@@ -141,7 +125,7 @@
         "5483807e-ed6b-4b0b-8877-4bf6f1256d3e": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/mc_3TmgpGboX.webp",
+            "image": "shopify:\/\/shop_images\/Vintage_Home_Decor.webp",
             "heading": "Vintage",
             "link": "shopify:\/\/collections\/vintage"
           }
@@ -149,7 +133,7 @@
         "4831410c-4d12-4fce-91d1-1f531a9601af": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/p-mc_oJt5tqZUU_1_de572814-89e3-4af5-aabb-f455ebfe634d.webp",
+            "image": "shopify:\/\/shop_images\/Library_Vintage_Book.webp",
             "heading": "Library",
             "link": "shopify:\/\/collections\/library"
           }
@@ -157,7 +141,7 @@
         "image_PaKdPt": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/IMG_4519_2.png",
+            "image": "shopify:\/\/shop_images\/Vide_Poches.png",
             "heading": "Vide Poches",
             "link": "shopify:\/\/collections\/vide-poches"
           }
@@ -206,7 +190,7 @@
         "sub_heading": "",
         "details": "<p>The best works by rising talents<\/p>",
         "collection": "curators-picks",
-        "button": "SHOP THE CURTION",
+        "button": "SHOP THE CURATION",
         "button_link": "shopify:\/\/collections\/curators-picks"
       }
     },
@@ -231,28 +215,28 @@
         "image_Kbz3te": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/shop-all_dbfaf403-58ac-4c0c-9e1f-c82358149eaa.webp",
+            "image": "shopify:\/\/shop_images\/Interior_Design_1d3a3bbc-8215-401d-96b4-7a96c189a31d.webp",
             "heading": "Timeless Selection",
             "sub_heading": "A curated collection of pieces that embody enduring elegance and classic style. These items are carefully chosen for their ability to transcend trends, offering a touch of sophistication that will never go out of fashion.",
-            "link": ""
+            "link": "shopify:\/\/collections\/objects-that-stand-the-test-of-time"
           }
         },
         "image_LiAKCd": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_a9593157-3dd1-4f89-8be3-9b2fc92114d7.jpg",
+            "image": "shopify:\/\/shop_images\/Exclusive_piece_of_art.jpg",
             "heading": "Exclusive Pieces",
             "sub_heading": "These limited-edition treasures offer a one-of-a-kind opportunity to own something truly special. Elevate your collection with these exclusive finds.",
-            "link": ""
+            "link": "shopify:\/\/collections\/exclusive-the-oblist"
           }
         },
         "image_HRk3my": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_be7a063d-7220-48fc-b5e6-40da104893fb.webp",
+            "image": "shopify:\/\/shop_images\/Trend_Home_Design.webp",
             "heading": "Most Wanted Pieces",
             "sub_heading": "Explore the Most Wanted Pieces collection, where the most coveted designs meet timeless elegance. Curated for collectors and trendsetters alike, these highly sought-after items are the epitome of style and sophistication.",
-            "link": ""
+            "link": "shopify:\/\/collections\/most-wanted-pieces"
           }
         }
       },
@@ -271,7 +255,7 @@
         "image_zgYP4Q": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2024-02-08_a_15.14.35_d97e4620-e51a-46fd-81d9-48ccc37dee86.webp",
+            "image": "shopify:\/\/shop_images\/Living_Room.webp",
             "heading": "Living Room",
             "sub_heading": "",
             "link": "shopify:\/\/collections\/living-room"
@@ -280,7 +264,7 @@
         "image_H4iiLF": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Dining_Table_Room_Idea_inspiration_89bdca6e-83c9-4317-b429-cbbf54f189c9.png",
+            "image": "shopify:\/\/shop_images\/Dining_Room_Idea_inspiration.png",
             "heading": "Dinning Room",
             "sub_heading": "",
             "link": "shopify:\/\/collections\/dining-room"
@@ -289,7 +273,7 @@
         "image_GATVW7": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/IMG_51E170D08536-1_08e12073-32b4-48d8-ae06-54ed35bb61fd.webp",
+            "image": "shopify:\/\/shop_images\/Bedroom_idea_inspiration.webp",
             "heading": "Bedroom",
             "sub_heading": "",
             "link": "shopify:\/\/collections\/bedroom"
@@ -298,7 +282,7 @@
         "image_qUDBDK": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Home_Office_The_Oblist_124dd2b7-894f-439e-a634-6f0b2f89361e.webp",
+            "image": "shopify:\/\/shop_images\/Home_Office_Idea_Inspiration.webp",
             "heading": "Home Office",
             "sub_heading": "",
             "link": "shopify:\/\/collections\/home-office"
@@ -307,7 +291,7 @@
         "image_rAmEzr": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2024-02-09_a_14.24.45_eb692e22-4b07-483c-90e7-fe8de4ab02f6.webp",
+            "image": "shopify:\/\/shop_images\/Bathroom_Idea_Inspiration.webp",
             "heading": "Bathroom",
             "sub_heading": "",
             "link": "shopify:\/\/collections\/bathroom"
@@ -320,6 +304,9 @@
         "image_GATVW7",
         "image_qUDBDK",
         "image_rAmEzr"
+      ],
+      "custom_css": [
+        ".fifth_section_image_column {margin-bottom: 0px !important;}"
       ],
       "settings": {
         "slide": true,
@@ -334,7 +321,7 @@
         "image_CgLrfL": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/theoblist_1705591396_3283061045370167976_56836568176_1.webp",
+            "image": "shopify:\/\/shop_images\/Curation_Home_Decor.webp",
             "heading": "We Curate",
             "description": "We scout for and select high-quality, unique design objects from talented creators and curators worldwide, ensuring each piece meets our standards for craftsmanship and aesthetic appeal.",
             "link": "",
@@ -345,7 +332,7 @@
         "image_kLD9TR": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/theoblist_1705591396_3283061045445592964_56836568176.webp",
+            "image": "shopify:\/\/shop_images\/Furniture_Artistry.webp",
             "heading": "Buy Extraordinary",
             "description": "Customers can browse our marketplace, securely purchase their chosen extraordinary items, and have them delivered to their doorstep.",
             "link": "",
@@ -356,7 +343,7 @@
         "image_NiXayA": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/theoblist_1700496476_3240321756048106210_56836568176.webp",
+            "image": "shopify:\/\/shop_images\/Art_and_Painting_from_artists.webp",
             "heading": "Direct From Artist",
             "description": "Enjoy a personal connection with each piece, knowing it comes straight from the hands of the artist. Experience art in its purest form with these authentic, one-of-a-kind creations.",
             "link": "shopify:\/\/pages\/authenticity-and-trust",
@@ -367,7 +354,7 @@
         "image_ELTzCR": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/theoblist_1698686808_3225141160300030241_56836568176.webp",
+            "image": "shopify:\/\/shop_images\/Tableware_design.webp",
             "heading": "Customer Service",
             "description": "Our dedicated support team is available to assist with any questions or concerns, ensuring a smooth and satisfying shopping experience.",
             "link": "shopify:\/\/pages\/contact-us",
@@ -382,6 +369,7 @@
         "image_NiXayA",
         "image_ELTzCR"
       ],
+      "custom_css": [],
       "settings": {
         "slide": true,
         "details": "How The Oblist works?",
@@ -391,7 +379,6 @@
   },
   "order": [
     "565ed77d-7e5a-4ade-b109-2dbb43cd1228",
-    "first_section_images",
     "86cd5039-61fc-4fcd-aa6b-f8f734b99885",
     "fccf60f4-4cb0-4342-8ffc-717edd53efc8",
     "curator_collection_4HMmRM",

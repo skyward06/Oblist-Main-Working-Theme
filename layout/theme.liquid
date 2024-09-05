@@ -222,12 +222,14 @@
         }
 
         function updateButtonText(isFollowing) {
+          if(followButton?.textContent != undefined)
             followButton.textContent = isFollowing ? '✔ Following' : 'Follow';
         }
 
         function handleApiError(error) {
             console.error('API Error:', error);
-            followButton.textContent = 'Error';
+            if(followButton?.textContent != undefined)
+              followButton.textContent = 'Error';
         }
 
         function fetchInitialStatus() {
@@ -250,6 +252,7 @@
         }
 
         function updateFollowerCount(count) {
+          if(followerNumber?.textContent != undefined)
             followerNumber.textContent = count;
              if (count > 10) {
                 followerCountDiv.style.display = 'block';
@@ -274,7 +277,7 @@
                         spinner.remove();
                     }, 2000);
 
-                    var isFollowing = followButton.textContent === '✔ Following';
+                    var isFollowing = followButton?.textContent === '✔ Following';
                     var apiUrl = isFollowing
                         ? 'https://follow-collections.vercel.app/vendors/unfollow'
                         : 'https://follow-collections.vercel.app/vendors/follow';
@@ -297,7 +300,7 @@
                     })
                     .then((data) => {
                         updateButtonText(!isFollowing);
-                        var currentCount = parseInt(followerNumber.textContent);
+                        var currentCount = parseInt(followerNumber?.textContent);
                         var newCount = isFollowing ? currentCount - 1 : currentCount + 1;
                         updateFollowerCount(newCount);
                     })
@@ -311,39 +314,43 @@
     });
 
 
-     document.addEventListener('DOMContentLoaded', function () {
+    const handleImageslider = () => {
   let translateX = 0;
   const container = document.querySelector('.image__slider');
+  if(!container) return;
   const slides = container.querySelector('.image__slider-slides');
-  const nextArrow = document.getElementById('next');
-  const prevArrow = document.getElementById('prev');
+  const nextArrow = document.getElementById('image_carousel_next');
+  const prevArrow = document.getElementById('image_carousel_prev');
 
   let cardWidth;
-  const gap = 10; // Gap between cards
+  let screenWidth = window.innerWidth;
+  let gap = screenWidth < 426 ? 10: 20; // Gap between cards
   let max;
 
-  function updateCardWidth() {
-    const screenWidth = window.innerWidth;
+  const updateCardWidth = () => {
+    screenWidth = window.innerWidth;
+    gap = screenWidth < 426 ? 10: 20; // Gap between cards
     cardWidth = screenWidth < 426 ? 137 : 205; // Update cardWidth based on current screen width
+    cardWidth = screenWidth > 1000 ? cardWidth : screenWidth * 0.36; // Update cardWidth based on current screen width
   }
 
-  function getPerPage() {
+  const getPerPage = () => {
     updateCardWidth(); // Update cardWidth before calculating perPage
     return Math.floor(container.clientWidth / (cardWidth + gap));
   }
 
-  function calculateMax() {
+  const calculateMax = () => {
     const totalWidth = slides.children.length * (cardWidth + gap);
     const visibleWidth = container.clientWidth;
     return Math.max(0, totalWidth - visibleWidth);
   }
 
-  function updateArrowVisibility() {
+  const updateArrowVisibility = () => {
     prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
     nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
   }
 
-  function attachArrows() {
+  const attachArrows = () => {
     nextArrow.addEventListener('click', () => {
       if (translateX > -max) {
         translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
@@ -361,7 +368,7 @@
     });
   }
 
-  function setPerPage() {
+  const setPerPage = () => {
     updateCardWidth(); // Ensure card width is up-to-date
 
     const slideElements = slides.children;
@@ -373,7 +380,7 @@
     max = calculateMax(); // Recalculate max based on updated values
   }
 
-  function toggleArrowVisibility() {
+  const toggleArrowVisibility = () => {
     const screenWidth = window.innerWidth;
     const carouselBtn = document.getElementById('carousel_btn');
 
@@ -387,7 +394,7 @@
     updateArrowVisibility(); // Ensure arrow visibility is updated on resize
   }
 
-  function initializeSlider() {
+  const initializeSlider = () => {
     updateCardWidth(); // Initialize card width
     setPerPage();
     toggleArrowVisibility();
@@ -402,42 +409,46 @@
   });
 
   initializeSlider();
-});
+};
      
-     document.addEventListener('DOMContentLoaded', function () {
+const handleCuratorImageSlider = () => {
   let translateX = 0;
   const container = document.querySelector('.curator_image__slider');
+  if(!container) return;
   const slides = container.querySelector('.curator_image__slider-slides');
   const nextArrow = document.getElementById('curator_next');
   const prevArrow = document.getElementById('curator_prev');
 
   let cardWidth;
-  const screenWidth = window.innerWidth;
-  const gap = screenWidth < 426 ? 0: 10; // Gap between cards
+  let screenWidth = window.innerWidth;
+  let gap = screenWidth < 426 ? 10: 20; // Gap between cards
   let max;
 
-  function updateCardWidth() {
+  const updateCardWidth = () => {
+    screenWidth = window.innerWidth;
+    gap = screenWidth < 426 ? 10: 20; // Gap between cards
     cardWidth = screenWidth < 426 ? 206 : 300; // Update cardWidth based on current screen width
+    cardWidth = screenWidth > 1000 ? cardWidth : screenWidth * 0.6; // Update cardWidth based on current screen width
   }
 
-  function getPerPage() {
+  const getPerPage = () => {
     updateCardWidth(); // Update cardWidth before calculating perPage
     return Math.floor(container.clientWidth / (cardWidth + gap));
   }
 
-  function calculateMax() {
+  const calculateMax = () => {
     const totalWidth = slides.children.length * (cardWidth + gap);
     const visibleWidth = container.clientWidth;
     return Math.max(0, totalWidth - visibleWidth);
   }
 
-  function updateArrowVisibility() {
+  const updateArrowVisibility = () => {
     prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
     nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
 
   }
 
-  function attachArrows() {
+  const attachArrows = () => {
     nextArrow.addEventListener('click', () => {
       if (translateX > -max) {
         translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
@@ -455,7 +466,7 @@
     });
   }
 
-  function setPerPage() {
+  const setPerPage = () => {
     updateCardWidth(); // Ensure card width is up-to-date
 
     const slideElements = slides.children;
@@ -467,7 +478,7 @@
     max = calculateMax(); // Recalculate max based on updated values
   }
 
-  function toggleArrowVisibility() {
+  const toggleArrowVisibility = () => {
     const screenWidth = window.innerWidth;
     const carouselBtn = document.getElementById('curator_carousel_btn');
 
@@ -481,7 +492,7 @@
     updateArrowVisibility(); // Ensure arrow visibility is updated on resize
   }
 
-  function initializeSlider() {
+  const initializeSlider = () => {
     updateCardWidth(); // Initialize card width
     setPerPage();
     toggleArrowVisibility();
@@ -496,11 +507,12 @@
   });
 
   initializeSlider();
-});
+};
      
-     document.addEventListener('DOMContentLoaded', function () {
+const handleImageColumnScreen = () => {
   let translateX = 0;
   const container = document.querySelector('.image_column__screen1');
+  if(!container) return;
   const slides = container.querySelector('.image_column__track1');
   const nextArrow = document.getElementById('image_next');
   const prevArrow = document.getElementById('image_prev');
@@ -509,29 +521,29 @@
   const gap = 15; // Gap between cards
   let max;
 
-  function updateCardWidth() {
+  const updateCardWidth = () => {
     const screenWidth = window.innerWidth;
     cardWidth = screenWidth < 1000 ? 110 : 145; // Update cardWidth based on current screen width
   }
 
-  function getPerPage() {
+  const getPerPage = () => {
     updateCardWidth(); // Update cardWidth before calculating perPage
     return Math.floor(container.clientWidth / (cardWidth + gap));
   }
 
-  function calculateMax() {
+  const calculateMax = () => {
     const totalWidth = slides.children.length * (cardWidth + gap);
     const visibleWidth = container.clientWidth;
     return Math.max(0, totalWidth - visibleWidth);
   }
 
-  function updateArrowVisibility() {
+  const updateArrowVisibility = () => {
     prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
     nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
 
   }
 
-  function attachArrows() {
+  const attachArrows = () => {
     nextArrow.addEventListener('click', () => {
       if (translateX > -max) {
         translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
@@ -549,7 +561,7 @@
     });
   }
 
-  function setPerPage() {
+  const setPerPage = () => {
     updateCardWidth(); // Ensure card width is up-to-date
 
     const slideElements = slides.children;
@@ -561,7 +573,7 @@
     max = calculateMax(); // Recalculate max based on updated values
   }
 
-  function toggleArrowVisibility() {
+  const toggleArrowVisibility = () => {
     const screenWidth = window.innerWidth;
     const carouselBtn = document.getElementById('image_carousel_btn');
 
@@ -575,7 +587,7 @@
     updateArrowVisibility(); // Ensure arrow visibility is updated on resize
   }
 
-  function initializeSlider() {
+  const initializeSlider = () => {
     updateCardWidth(); // Initialize card width
     setPerPage();
     toggleArrowVisibility();
@@ -590,7 +602,13 @@
   });
 
   initializeSlider();
-});
+};
+
+window.addEventListener('load', () => {
+  handleImageslider();
+  handleCuratorImageSlider();
+  handleImageColumnScreen();
+})
 
 </script>
 <script>
@@ -1034,6 +1052,9 @@
       {%- endif -%}
     </main>
 
+    {%- if request.path contains 'recommend-bridge' and customer == null -%}
+      {%- section 'footer-bridge' -%}
+    {%- endif -%}
     {%- if request.page_type != 'password' and request.page_type != 'cart' and request.page_type != 'customers/login' and request.page_type != 'customers/register' -%}
       {%- section 'footer' -%}
     {%- endif -%}
@@ -1322,7 +1343,8 @@
             if (customSortBySelect) {
               var sortLabel = document.createElement('span');
               sortLabel.classList.add('sortLabel');
-              sortLabel.textContent = 'Sort By :';
+              if(sortLabel?.textContent != undefined)
+                sortLabel.textContent = 'Sort By :';
               customSortBySelect.parentNode.insertBefore(sortLabel, customSortBySelect);
             }
           }, 1300);
@@ -1386,19 +1408,14 @@
         }
         let registerForm = document.querySelector('#localization_form_id');
 
-        console.log('registerForm', registerForm);
         registerForm.submit();
       });
     </script>
     <script>
-      console.log(window.location.href);
       if(window.location.href.includes('/account/')){
-        console.log('customer yes');
-        console.log(document.getElementsByClassName('footer')[0]);
         document.getElementsByClassName('footer')[0]?.classList.add('no-background');
       }
       else {
-        console.log('customer no');
         document.getElementsByClassName('footer')[0]?.classList.remove('no-background');
       }
       if(window.location.href.includes('/fr/products'))

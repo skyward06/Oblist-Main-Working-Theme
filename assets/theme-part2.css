@@ -1032,9 +1032,9 @@ model-media model-viewer, model-media .shopify-model-viewer-ui {
 }
 
 @media screen and (min-width: 1400px) {
-  .product-card__info {
+  /* .product-card__info {
     --product-card-info-padding: var(--spacing-2) var(--spacing-8) var(--spacing-8) var(--spacing-8);
-  }
+  } */
 }
 
 @media screen and (pointer: fine) {

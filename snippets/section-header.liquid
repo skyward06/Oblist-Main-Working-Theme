@@ -27,8 +27,16 @@ Supported variables
           <p class="bold">{{- subheading | escape -}}</p>
         {%- endif -%}
 
+        {%- capture class_attr -%}
+          {%- if heading_class != blank -%}
+            {{ heading_class }}
+          {% else %}
+            h2
+          {%- endif -%}
+        {%- endcapture -%}
+
         {%- if heading != blank -%}
-          <h2 class="h2" {% if settings.heading_apparition != 'none' %}reveal-on-scroll="true"{% endif %}>
+          <h2 class={{ class_attr }} {% if settings.heading_apparition != 'none' %}reveal-on-scroll="true"{% endif %}>
             {%- render 'styled-text', content: heading, text_color: heading_color, gradient: heading_gradient, apparition_effect: true -%}
           </h2>
         {%- endif -%}

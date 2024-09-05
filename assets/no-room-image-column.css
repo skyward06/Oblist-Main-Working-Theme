@@ -445,6 +445,7 @@ label.no_room_column__control1.no_room_column__control--forward {
 .no_room_column__desktop_item img {
   width: 100% !important;
   height: auto;
+  aspect-ratio: auto;
 }
 
 .no_room_colum__desktop_track {

@@ -32,14 +32,14 @@
     
     {% assign count = 0 %}     
     {% for block in section.blocks %}  {% assign count = count | plus: 1 %}
-      {% if count>10 %}
+      {% comment %} {% if count>10 %}
         <style>.five_section_column__activator1:nth-of-type(3):checked
 ~ .five_section_column__screen1
 .five_section_column__track1 {
   -webkit-transform: translateX(-200%);
           transform: translateX(-200%);
 }</style>
-        {% endif %}
+        {% endif %} {% endcomment %}
  <div class='five_section_column__item1 five_section five_section_column__item--mobile-in-2 five_section_column__item--tablet-in-4 five_section_column__item--desktop-in-5'>
 <!-- class="image_column_sub_block" -->
 <div >
@@ -55,7 +55,7 @@
       {{- block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: sizes, widths: '800', class: image_class -}}
 
     </div>
-      <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_one margin_top_fix"><span class="five_section_image_column_heading_one">{{ block.settings.heading }}</span></p>
+      <h2 class="image_column_heading five_section_image_column_heading five_section_image_column_heading_one margin_top_fix"><span class="five_section_image_column_heading_one">{{ block.settings.heading }}</span></h2>
       <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_two margin_top_fix"><span class="five_section_image_column_heading_two">{{ block.settings.sub_heading }}</span></p>
   </a>
 </div>
@@ -76,9 +76,7 @@
     for (let index = 0; index < noroom_items.length; index++) {
       const element = noroom_items[index];
       element.classList.remove('five_section');
-      element.classList.remove('five_section_column__item--desktop-in-5');
       element.classList.add('five_section_column__desktop_item');
-      console.log(element.classList);      
     }
   }
   else{
@@ -89,8 +87,6 @@
       const element = noroom_items[index];
       element.classList.remove('five_section_column__desktop_item');
       element.classList.add('five_section');
-      element.classList.add('five_section_column__item--desktop-in-5');
-      console.log(element.classList);      
     }
   }
 </script>
