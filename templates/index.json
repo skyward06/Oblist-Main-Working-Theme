@@ -110,7 +110,7 @@
           "type": "image",
           "settings": {
             "image": "shopify:\/\/shop_images\/Candle_Holder.png",
-            "heading": "Decor",
+            "heading": "Home Decor",
             "link": "shopify:\/\/collections\/home-decoration"
           }
         },
@@ -321,7 +321,7 @@
         "image_CgLrfL": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Curation_Home_Decor.webp",
+            "image": "shopify:\/\/shop_images\/theoblist_1705591396_3283061045370167976_56836568176_1_f905734b-0257-41fa-ac70-ca264239862f.jpg",
             "heading": "We Curate",
             "description": "We scout for and select high-quality, unique design objects from talented creators and curators worldwide, ensuring each piece meets our standards for craftsmanship and aesthetic appeal.",
             "link": "",
@@ -344,7 +344,7 @@
           "type": "image",
           "settings": {
             "image": "shopify:\/\/shop_images\/Art_and_Painting_from_artists.webp",
-            "heading": "Direct From Artist",
+            "heading": "Direct From The Artist",
             "description": "Enjoy a personal connection with each piece, knowing it comes straight from the hands of the artist. Experience art in its purest form with these authentic, one-of-a-kind creations.",
             "link": "shopify:\/\/pages\/authenticity-and-trust",
             "button": "LEARN MORE",

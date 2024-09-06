@@ -11,12 +11,11 @@
 
 <html class="js remove_padding" id="theoblist" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-<script src="https://kit.fontawesome.com/7b1cc873f9.js" crossorigin="anonymous"></script>
-
 	{% render 'pandectes-rules' %}
+	
+	
+	
     
-    <link href="{{ 'Chronicle-Display-Roman.otf' | asset_url }}" rel="stylesheet">
-    <link href="{{ 'proximanova_light.otf' | asset_url }}" rel="stylesheet">
 
     {%- if settings.favicon -%}
       <link rel="shortcut icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">
@@ -1052,9 +1051,6 @@ window.addEventListener('load', () => {
       {%- endif -%}
     </main>
 
-    {%- if request.path contains 'recommend-bridge' and customer == null -%}
-      {%- section 'footer-bridge' -%}
-    {%- endif -%}
     {%- if request.page_type != 'password' and request.page_type != 'cart' and request.page_type != 'customers/login' and request.page_type != 'customers/register' -%}
       {%- section 'footer' -%}
     {%- endif -%}

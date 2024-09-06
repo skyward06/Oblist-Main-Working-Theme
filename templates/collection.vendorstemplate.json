@@ -78,8 +78,8 @@
         "liquid_bWErtH"
       ],
       "custom_css": [
-        ".rich-text {margin-top: -35px;}",
-        "H1 {margin-left: 0;}"
+        ".rich-text {margin-top: -40px;}",
+        "H1 {margin-left: 0; margin-bottom: -15px;}"
       ],
       "settings": {
         "full_width": false,
@@ -129,7 +129,7 @@
     "6742eeb9-1b2f-4000-b068-f712dabdc880": {
       "type": "custom-liquid",
       "custom_css": [
-        ".collectiondescriptionvendor {margin-top: -67px;}"
+        ".collectiondescriptionvendor {margin-top: -90px; margin-bottom: -25px;}"
       ],
       "settings": {
         "full_width": true,
@@ -178,7 +178,8 @@
       "custom_css": [
         ".product-card__badge-list {display: none;}",
         ".h2 {font-size: 1.8rem;}",
-        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}"
+        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}",
+        ".section-stack {gap: 20px; margin-top: -40px;}"
       ],
       "settings": {
         "full_width": false,

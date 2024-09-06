@@ -442,7 +442,7 @@
             {% unless recoArticle.title == article.title or count >= 3 %}
               {% assign count = count | plus: 1 %}
               <a class="bggle-latest-article" href="{{recoArticle.url}}">
-                {% if recoArticle.image %}<img class="bggle-latest-article-img lazybloggle" data-src="{{ recoArticle.image | img_url }}" alt="{{ recoArticle.image.alt }}">{% endif %}
+                {% if recoArticle.image %}<img class="bggle-latest-article-img lazybloggle" data-src="{{ recoArticle.image | image_url: width: 250 }}" alt="{{ recoArticle.image.alt }}">{% endif %}
                 <p>{{recoArticle.title}}</p>
               </a>
             {% endunless %}
@@ -463,6 +463,11 @@
       padding: 0px;
       top: 100px;
       background: #ffffff;
+      }
+      @media screen and (min-width: 768px) {
+        #bloggle_sideBar .bggle--product-info {
+          margin-top: 15px;
+        }
       }
       #bloggle_sideBar .bggle--product-info p, #bloggle_sideBar p, #bloggle_sideBar li{
         color: #000000;

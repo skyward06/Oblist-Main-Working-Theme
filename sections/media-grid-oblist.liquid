@@ -94,11 +94,11 @@ LIQUID
 
           {%- if block.settings.title != blank or block.settings.link_text != blank -%}
             <div class="{{ block.settings.mobile_text_position }} {{ block.settings.desktop_text_position }}">
-              <div class="H1">
+              <div class="H1" style="text-wrap: unset;">
                 {%- if block.settings.title != blank -%}
                   <h1 class="{{ block.settings.heading_tag }}">
                     {% if customer %}
-                      {% assign welcomeText = "Welcome Home, " | append: customer.first_name %}
+                      {% assign welcomeText = 'general.accessibility.welcome' | t :  first_name: customer.first_name %}
                       {% render 'styled-text', content: welcomeText, gradient: block.settings.text_gradient %}
                     {% else %}
                       {% render 'styled-text', content: block.settings.title, gradient: block.settings.text_gradient %}

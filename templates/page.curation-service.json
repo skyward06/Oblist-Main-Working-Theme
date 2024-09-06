@@ -1,0 +1,198 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "45f6f957-bc59-4005-bb5e-13060388c3b0": {
+      "type": "rich-text",
+      "blocks": {
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-subheading-1": {
+          "type": "subheading",
+          "settings": {
+            "text": "Introducing our"
+          }
+        },
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-heading-1": {
+          "type": "heading",
+          "settings": {
+            "text": "Exclusive Curation Service",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-richtext-1": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Curation Service by The Oblist offers a bespoke approach to interior design, crafted for clients who seek the extraordinary. We provide an unparalleled experience, where every detail is meticulously curated to reflect your unique vision and taste. From selecting the finest art pieces to handpicking vintage treasures, our experts ensure that your space not only meets but exceeds your expectations.<\/p>"
+          }
+        },
+        "908f2fa0-e10b-4d85-b765-a07d4ba324e5": {
+          "type": "button",
+          "settings": {
+            "style": "fill",
+            "size": "xl",
+            "text": "Book your Consultation",
+            "url": "https:\/\/calendly.com\/manuela-oblist\/curation-service-consultation",
+            "background": "#08080d",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-subheading-1",
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-heading-1",
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-richtext-1",
+        "908f2fa0-e10b-4d85-b765-a07d4ba324e5"
+      ],
+      "custom_css": [
+        ".bold {font-weight: 100; font-style: italic; font-family: Time New Roman; letter-spacing: -1px; font-size: 22px;}",
+        ".h1 {margin-block-start: 0px; font-size: 60px; font-family: New Time Roman, serif; letter-spacing: -3px; text-wrap: balance;}",
+        ".bg-custom {margin-block-end: 0px; padding-block: 90px;}",
+        "@media screen and (max-width: 769px) {.bg-custom {margin-block-end: 0px; padding-block: 50px; } .h1 {margin-block-start: 0px; font-size: 45px; font-family: New Time Roman, serif; letter-spacing: -3px; -webkit-hyphens: none; } .bold {font-size: 18px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "content_width": "medium",
+        "text_position": "center",
+        "background": "#fcf8ee",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "78376631-0d23-489c-9788-333995fa180d": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "@media screen and (max-width: 769px) {.text-custom {padding: 0px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "lg",
+        "image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-3.jpg",
+        "mobile_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-3_4-5.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "0f85267f-c8ec-4c01-8d5f-77eaf54729aa": {
+      "type": "multi-column-new",
+      "blocks": {
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "2",
+            "title": "We Guide You Every Step of the Way",
+            "heading_tag": "h1",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-2": {
+          "type": "item",
+          "settings": {
+            "column_size": "2",
+            "title": "",
+            "heading_tag": "h3",
+            "content": "<h3>Personalized Expertise<\/h3><p>Our team of seasoned curators collaborates with you to understand your style, preferences, and aspirations. We then create a design narrative that seamlessly blends luxury, functionality, and aesthetic appeal.<\/p><h3>Exclusive Access<\/h3><p>Gain entry to a world of limited-edition art, designer pieces, and rare vintage finds that are not available to the general public. Our network of artists, brands, and curators ensures that your space features only the most coveted items.<\/p><h3>From Vision to Reality<\/h3><p>Our curated spaces are not just designed for today but for a lifetime. We focus on creating environments that are both contemporary and enduring, ensuring that your investment in design stands the test of time.<br\/><br\/>From concept to completion, our curation service is designed to be effortless for you. We handle every aspect of the project, including sourcing, logistics, and installation, allowing you to enjoy the process without any hassle.<\/p><h3>Comprehensive Support<\/h3><p>We’re with you every step of the way. From initial moodboards and styling solutions to the final installation, our team ensures that every detail is perfectly executed to bring your vision to life.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-1",
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-2"
+      ],
+      "custom_css": [
+        ".snap-start {scroll-snap-align: start; display: flex; align-items: center;}",
+        ".h1 {font-size: 60px;}",
+        ".gap-4 {gap: var(--spacing-4); margin-block-start: 80px; margin-block-end: 80px;}",
+        ".section-boxed {margin-block-end: 0;}",
+        "@media screen and (max-width: 1400px) {:root {--text-h3: 2rem; }}",
+        "@media screen and (max-width: 769px) {.gap-4 {gap: var(--spacing-4); margin-block-start: 46px; margin-block-end: -17px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "#fcf8ee",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_tqr8YX": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_jBd8KE": {
+          "type": "heading",
+          "settings": {
+            "text": "Schedule your personalized consultation",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_3URLF4": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>From moodboards to final installation, we handle every detail to transform your space into a luxurious, curated masterpiece. Book a consultation today.<\/p>"
+          }
+        },
+        "button_3XnpXJ": {
+          "type": "button",
+          "settings": {
+            "style": "fill",
+            "size": "xl",
+            "text": "Book your Consultation",
+            "url": "https:\/\/calendly.com\/manuela-oblist\/curation-service-consultation",
+            "background": "#08080d",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_jBd8KE",
+        "richtext_3URLF4",
+        "button_3XnpXJ"
+      ],
+      "custom_css": [
+        ".bold {font-weight: 100; font-style: italic; font-family: Time New Roman; letter-spacing: -1px; font-size: 22px;}",
+        ".h2 {font-size: 45px; font-family: New Time Roman, serif; letter-spacing: -3px;}",
+        ".bg-custom {margin-block-end: 0px; padding-block: 90px;}",
+        "@media screen and (max-width: 769px) {.bg-custom {margin-block-end: 0px; padding-block: 50px; } .h1 {margin-block-start: 0px; font-size: 45px; font-family: New Time Roman, serif; letter-spacing: -3px; -webkit-hyphens: none; } .bold {font-size: 18px; }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "#f5f3eb",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "45f6f957-bc59-4005-bb5e-13060388c3b0",
+    "78376631-0d23-489c-9788-333995fa180d",
+    "0f85267f-c8ec-4c01-8d5f-77eaf54729aa",
+    "rich_text_tqr8YX"
+  ]
+}

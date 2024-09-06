@@ -3828,14 +3828,6 @@ font-weight: 400;
     font-size: 40px!important;
     line-height: 40px !important;
   }
-
-   .prose p{
-    font-size: 16px !important;
-  }
-
-  .button{
-    font-size: 11px!important;
-    }
 }
 
 @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: landscape) {

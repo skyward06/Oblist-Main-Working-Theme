@@ -3,6 +3,7 @@
     "page": "Page {{ page }}",
     "home": "Home",
     "accessibility": {
+      "welcome": "Welcome Home, {{first_name}}",
       "skip_to_content": "Skip to content",
       "pagination": "Pagination navigation",
       "go_to_page": "Go to page {{ index }}",

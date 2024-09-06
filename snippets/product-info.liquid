@@ -11,7 +11,6 @@
         {%- render block -%}
 
       {%- when 'metafield' -%}
-        {% if metafield.custom.rarity_classification != blank or metafields.custom.certificate_of_authenticity != blank %}
           <ul class="custom_metafield">
             {% if product.metafields.custom.rarity_classification %} 
               {% assign rarity = product.metafields.custom.rarity_classification %}
@@ -19,7 +18,7 @@
                 {% render 'icon', icon: '3_stars' %}
                 {% render 'exclusive-work' rarity : rarity %}
               </li>
-            {% endif %}
+          {% endif %}
             {% if product.metafields.custom.certificate_of_authenticity == true %} 
               <li class="authenticity-certificate">
                 {% render 'icon', icon: 'medal' %}
@@ -47,7 +46,7 @@
               </li>
             {% endif %}
           </ul>
-        {% endif %}
+        
 
       {%- when 'verified_professional' -%}
         <div class="verified_professional_badge product_info_block">

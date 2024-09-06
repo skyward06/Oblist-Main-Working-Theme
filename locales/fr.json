@@ -20,7 +20,8 @@
       "previous": "Précédent",
       "play_video": "Lancer la video",
       "read_more": "Lire la suite",
-      "read_less": "Réduire"
+      "read_less": "Réduire",
+      "welcome": "Bienvenue chez vous, {{first_name}}"
     },
     "label": {
       "color": "Couleur, Cuir",

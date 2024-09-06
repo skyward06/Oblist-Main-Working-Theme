@@ -7,7 +7,7 @@
       ],
       "settings": {}
     },
-    "bridge_recommendations_aAbtRa": {
+    "bridge_recommendations_LfeNEP": {
       "type": "bridge-recommendations",
       "settings": {
         "recommendations_count": 6,
@@ -18,7 +18,7 @@
         "products_per_row_mobile": "1",
         "products_per_row_desktop": 3,
         "subheading": "",
-        "title": "The Oblist Recommendations",
+        "title": "You may also like",
         "content": "",
         "background": "",
         "background_gradient": "",
@@ -29,7 +29,7 @@
         "product_card_text_color": ""
       }
     },
-    "bridge_trendings_exUy6Q": {
+    "bridge_trendings_4NVyMm": {
       "type": "bridge-trendings",
       "settings": {
         "recommendations_count": 6,
@@ -40,7 +40,7 @@
         "products_per_row_mobile": "1",
         "products_per_row_desktop": 3,
         "subheading": "",
-        "title": "Trending Right now",
+        "title": "You may also like",
         "content": "",
         "background": "",
         "background_gradient": "",
@@ -54,7 +54,7 @@
   },
   "order": [
     "main",
-    "bridge_recommendations_aAbtRa",
-    "bridge_trendings_exUy6Q"
+    "bridge_recommendations_LfeNEP",
+    "bridge_trendings_4NVyMm"
   ]
 }

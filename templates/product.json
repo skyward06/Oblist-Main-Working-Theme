@@ -165,7 +165,8 @@
       "custom_css": [
         ".product-card__badge-list {display: none;}",
         ".h2 {font-size: 1.8rem;}",
-        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}"
+        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}",
+        ".section-stack {margin-top: -20px; margin-bottom: -20px;}"
       ],
       "settings": {
         "recommendations_count": 10,
@@ -187,7 +188,8 @@
       "type": "product-recommendations",
       "custom_css": [
         ".h2 {font-size: 1.8rem;}",
-        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}"
+        "@media only screen and (max-width: 600px) {.product-list {--product-list-carousel-item-width: 35vw; }}",
+        ".section-stack {gap: var(--spacing-7-5); grid-auto-columns: minmax(0, 1fr); display: grid; margin-top: -35px;}"
       ],
       "settings": {
         "recommendations_count": 10,
@@ -214,6 +216,56 @@
       "settings": {
         "full_width": false
       }
+    },
+    "rich_text_VRKUhA": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zJ8xy6": {
+          "type": "heading",
+          "settings": {
+            "text": "Need help choosing the perfect piece?",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_UwCXQA": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Discover how we can help you create a space that truly feels like you.<\/p>"
+          }
+        },
+        "button_E3agcL": {
+          "type": "button",
+          "settings": {
+            "style": "fill",
+            "size": "xl",
+            "text": "Learn More",
+            "url": "shopify:\/\/pages\/curation-service",
+            "background": "#08080d",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_zJ8xy6",
+        "richtext_UwCXQA",
+        "button_E3agcL"
+      ],
+      "custom_css": [
+        ".prose :is(.h0, .h1, .h2, h1, h2) + * {margin-block-start: var(--spacing-4);}",
+        ".rich-text {margin-top: -40px; margin-bottom: 30px;}",
+        ".prose * + .button {margin-block-start: var(--spacing-4) !important;}",
+        ".h2 {font-size: 2rem; text-wrap: balance;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
     }
   },
   "order": [
@@ -221,6 +273,7 @@
     "product_complementory_PG9XfR",
     "product_recommendations_vendors_fn6paw",
     "product-recommendations",
-    "cb66fba8-36d2-4629-9ae4-333fe9614220"
+    "cb66fba8-36d2-4629-9ae4-333fe9614220",
+    "rich_text_VRKUhA"
   ]
 }
