@@ -87,3 +87,6 @@
 .no_section-padding {
   padding-block-start: 0 !important;
 }
+.cart-bridge-top-padding {
+  padding-block-start: 30px !important;
+}

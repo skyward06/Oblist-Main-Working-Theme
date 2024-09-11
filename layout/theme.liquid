@@ -314,6 +314,7 @@
 
 
     const handleImageslider = () => {
+  let attached = false;
   let translateX = 0;
   const container = document.querySelector('.image__slider');
   if(!container) return;
@@ -350,6 +351,7 @@
   }
 
   const attachArrows = () => {
+    if(attached) return;
     nextArrow.addEventListener('click', () => {
       if (translateX > -max) {
         translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
@@ -365,6 +367,7 @@
       }
       updateArrowVisibility();
     });
+    attached = true;
   }
 
   const setPerPage = () => {
@@ -411,6 +414,7 @@
 };
      
 const handleCuratorImageSlider = () => {
+  let attached = false;
   let translateX = 0;
   const container = document.querySelector('.curator_image__slider');
   if(!container) return;
@@ -448,6 +452,7 @@ const handleCuratorImageSlider = () => {
   }
 
   const attachArrows = () => {
+    if(attached) return;
     nextArrow.addEventListener('click', () => {
       if (translateX > -max) {
         translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
@@ -463,6 +468,7 @@ const handleCuratorImageSlider = () => {
       }
       updateArrowVisibility();
     });
+    attached = true;
   }
 
   const setPerPage = () => {
@@ -509,6 +515,7 @@ const handleCuratorImageSlider = () => {
 };
      
 const handleImageColumnScreen = () => {
+  let attached = false;
   let translateX = 0;
   const container = document.querySelector('.image_column__screen1');
   if(!container) return;
@@ -543,6 +550,7 @@ const handleImageColumnScreen = () => {
   }
 
   const attachArrows = () => {
+    if(attached) return;
     nextArrow.addEventListener('click', () => {
       if (translateX > -max) {
         translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
@@ -558,6 +566,7 @@ const handleImageColumnScreen = () => {
       }
       updateArrowVisibility();
     });
+    attached = false;
   }
 
   const setPerPage = () => {
@@ -603,7 +612,7 @@ const handleImageColumnScreen = () => {
   initializeSlider();
 };
 
-window.addEventListener('load', () => {
+document.addEventListener('DOMContentLoaded', () => {
   handleImageslider();
   handleCuratorImageSlider();
   handleImageColumnScreen();
@@ -630,6 +639,8 @@ window.addEventListener('load', () => {
     <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
     <script type="module" src="{{ 'sections.js' | asset_url }}"></script>
+
+    <script rel="dns-prefetch" defer src="{{ 'pixel-heapjs.js' | asset_url }}"></script>
     <script src="{{ 'script.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'header.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'collection-script.js' | asset_url }}" defer="defer"></script>
@@ -645,7 +656,7 @@ window.addEventListener('load', () => {
     </script>
     {% if template.name == 'product' %}
       <script rel="dns-prefetch" src="{{ 'product-script.js' | asset_url }}" defer="defer"></script>
-      <script rel="dns-prefetch" src="{{ 'algolia-pdp.js' | asset_url }}" defer="defer"></script>
+      {% comment %} <script rel="dns-prefetch" src="{{ 'algolia-pdp.js' | asset_url }}" defer="defer"></script> {% endcomment %}
     {% endif %}
 
     {%- if template.name != 'index1' -%}
@@ -973,6 +984,17 @@ window.addEventListener('load', () => {
     {% comment %} PRODUCT PAGE SLIDER APP CODE END {% endcomment %}
 
     {% render 'gsf-conversion-pixels' %}
+    <script>
+      document.addEventListener('algolia.hooks.initialize', function() {
+      algoliaShopify.hooks.registerHook('beforeAlgoliaAnalyticsOptions', function(options) {
+        console.log('+++++++++++++++algolia hooks: ', options);
+        return {
+          ...options,
+          userHasOptedOut: true
+        };
+      });
+    });
+    </script>
   </head>
 
   <body class="template-{{ template.name }} {% if settings.show_page_transition %}page-transition{% endif %} {% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
@@ -1041,6 +1063,11 @@ window.addEventListener('load', () => {
       {%- endif -%}
     </main>
 
+    {% if request.path contains 'recommend-bridge' %}
+      {% if customer == null %}
+        {%- section 'footer-bridge' -%}
+      {% endif %}
+    {% endif %}
     {%- if request.page_type != 'password' and request.page_type != 'cart' and request.page_type != 'customers/login' and request.page_type != 'customers/register' -%}
       {%- section 'footer' -%}
     {%- endif -%}

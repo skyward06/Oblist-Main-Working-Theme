@@ -176,103 +176,103 @@ if (window.location.pathname.includes("/fr/collections/")) {
   algoliaIndexName = algoliaShopify.config.index_prefix + 'products' + hypen + market_suffix;
 }
 
-  // if(collectionPageEnabled) {
-  //        aisInstantRouting = {    
-  //         router: instantsearch.routers.history({
-  //           windowTitle({ category, query }) {
-  //             if(!collectionPageEnabled) {
-  //               const queryTitle = query ? `Results for "${query}"` : 'Search';  
-  //               if (category) {
-  //                 return `${category} – ${queryTitle}`;
-  //               }
-  //               return queryTitle;
-  //             }            
-  //           },
-  //           createURL({ qsModule, routeState, location }) {
-  //             const urlParts = location.href.match(/^(.*?)\/search/);
-  //             const { origin, pathname, hash, search } = location;
-  //             const indexState = routeState[algoliaIndexName] || {};
-  //             if (!indexState.query) {
-  //               return `${origin}${pathname}${hash}`;
-  //             }
+  if(collectionPageEnabled) {
+         aisInstantRouting = {    
+          router: instantsearch.routers.history({
+            windowTitle({ category, query }) {
+              if(!collectionPageEnabled) {
+                const queryTitle = query ? `Results for "${query}"` : 'Search';  
+                if (category) {
+                  return `${category} – ${queryTitle}`;
+                }
+                return queryTitle;
+              }            
+            },
+            createURL({ qsModule, routeState, location }) {
+              const urlParts = location.href.match(/^(.*?)\/search/);
+              const { origin, pathname, hash, search } = location;
+              const indexState = routeState[algoliaIndexName] || {};
+              if (!indexState.query) {
+                return `${origin}${pathname}${hash}`;
+              }
               
-  //             let baseUrl = `${urlParts ? urlParts[1] : ""}/`;               
-  //             if (window.location.pathname.includes("/fr/collections/")) {
-  //               baseUrl = baseUrl + "fr/";
-  //             }
+              let baseUrl = `${urlParts ? urlParts[1] : ""}/`;               
+              if (window.location.pathname.includes("/fr/collections/")) {
+                baseUrl = baseUrl + "fr/";
+              }
      
-  //             const queryParameters = {};
-  //             if (routeState.query) {
-  //               queryParameters.query = encodeURIComponent(routeState.query) || customQuery;
-  //             } else {
-  //               queryParameters.query = customQuery;
-  //             }
-  //             if (routeState.page !== 1) {
-  //               queryParameters.page = routeState.page;
-  //             }
-  //             if (routeState.product_type) {
-  //               queryParameters.product_type =
-  //                 routeState.product_type.map(encodeURIComponent);
-  //             }
+              const queryParameters = {};
+              if (routeState.query) {
+                queryParameters.query = encodeURIComponent(routeState.query) || customQuery;
+              } else {
+                queryParameters.query = customQuery;
+              }
+              if (routeState.page !== 1) {
+                queryParameters.page = routeState.page;
+              }
+              if (routeState.product_type) {
+                queryParameters.product_type =
+                  routeState.product_type.map(encodeURIComponent);
+              }
   
-  //             const queryString = qsModule.stringify(queryParameters, {
-  //               addQueryPrefix: true,
-  //               arrayFormat: "repeat",
-  //             });
-  //             let middle_path= 'search/';
-  //             if(is_collection_results_page) {
-  //               middle_path = 'collections/'+collection_name;
-  //             }
-  //             return `${baseUrl}${middle_path}${queryString}`;
-  //           },
+              const queryString = qsModule.stringify(queryParameters, {
+                addQueryPrefix: true,
+                arrayFormat: "repeat",
+              });
+              let middle_path= 'search/';
+              if(is_collection_results_page) {
+                middle_path = 'collections/'+collection_name;
+              }
+              return `${baseUrl}${middle_path}${queryString}`;
+            },
   
-  //           parseURL({ qsModule, location }) {
-  //             const {
-  //               query = "",
-  //               page,
-  //               product_type = [],
-  //             } = qsModule.parse(location.search.slice(1));
-  //             // `qs` does not return an array when there's a single value.
-  //             const allProductTypes = Array.isArray(product_type)
-  //               ? product_type
-  //               : [product_type].filter(Boolean);
+            parseURL({ qsModule, location }) {
+              const {
+                query = "",
+                page,
+                product_type = [],
+              } = qsModule.parse(location.search.slice(1));
+              // `qs` does not return an array when there's a single value.
+              const allProductTypes = Array.isArray(product_type)
+                ? product_type
+                : [product_type].filter(Boolean);
   
-  //             return {
-  //               query: decodeURIComponent(query),
-  //               page,
-  //               product_type: allProductTypes.map(decodeURIComponent),
-  //             };
-  //           },
-  //         }),
-  //         stateMapping: {
-  //           stateToRoute(uiState) {
-  //             const indexUiState = uiState[algoliaIndexName];
-  //             return {
-  //               query: indexUiState.query,
-  //               q: indexUiState.query,
-  //               product_type:
-  //                 indexUiState.refinementList &&
-  //                 indexUiState.refinementList.product_type,
-  //               page: indexUiState.page,
-  //             };
-  //           },
-  //           routeToState(routeState) {
-  //             return {
-  //               [algoliaIndexName]: {
-  //                 ...initialUiState.algoliaIndexName,
-  //                 query: routeState.query
-  //                     ? routeState.query
-  //                     : initialUiState[algoliaIndexName].query,
-  //                 refinementList: {
-  //                   product_type: routeState.product_type,
-  //                 },
-  //                 page: routeState.page,
-  //               },
-  //             };
-  //           },
-  //         },
-  //   };  
-  // } 
+              return {
+                query: decodeURIComponent(query),
+                page,
+                product_type: allProductTypes.map(decodeURIComponent),
+              };
+            },
+          }),
+          stateMapping: {
+            stateToRoute(uiState) {
+              const indexUiState = uiState[algoliaIndexName];
+              return {
+                query: indexUiState.query,
+                q: indexUiState.query,
+                product_type:
+                  indexUiState.refinementList &&
+                  indexUiState.refinementList.product_type,
+                page: indexUiState.page,
+              };
+            },
+            routeToState(routeState) {
+              return {
+                [algoliaIndexName]: {
+                  ...initialUiState.algoliaIndexName,
+                  query: routeState.query
+                      ? routeState.query
+                      : initialUiState[algoliaIndexName].query,
+                  refinementList: {
+                    product_type: routeState.product_type,
+                  },
+                  page: routeState.page,
+                },
+              };
+            },
+          },
+    };  
+  } 
   
 
   
@@ -809,6 +809,9 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
 
       instantsearch.widgets.hits({
         container: "#ais-hits",
+        transformItems(items, {results}) {
+          return items.filter(item => item.published_at != undefined);
+        },
         templates: {
           item(hit, { html, components }) {
             return algolia.instantSearchProductTemplate(hit, html, components);
@@ -835,9 +838,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
        
       instantsearch.widgets.configure({
         query: !collectionPageEnabled ? customQuery : '',
-        filters: collectionPageEnabled 
-        ? `collections:${collection_handle} AND published_at != null` // Include collection filter and exclude draft products
-        : 'published_at != null', // Exclude draft products if not on collection page
+        filters: collectionPageEnabled ? `collections: ${collection_handle}` : '',
         hitsPerPage: 40,
         clickAnalytics: true,
         analyticsTags: [ collectionPageEnabled ? `${collection_handle}` : '' ],

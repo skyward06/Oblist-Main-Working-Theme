@@ -1320,6 +1320,7 @@ button.small {
   gap: 8px;
   justify-items: center;
   justify-content: center;
+  border-bottom: 1px solid #d7d7d7;
 }
 .recommend-footer-login{
   width: 280px;

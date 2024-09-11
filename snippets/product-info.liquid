@@ -1063,4 +1063,30 @@
   document.getElementById("chat-with-us").addEventListener("click", function() {
     Intercom('show');
   });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    let algoliaRecommend = window['@algolia/recommend'];
+    if(!algoliaRecommend)
+      algoliaRecommend = window['recommendClient'];
+    const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
+    const current_market = algoliaShopify.shopify.market.id;
+    const market_key = `${current_market}_${current_locale}`;
+    const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
+    const hypen = market_suffix === '' ? '' : '_';
+    const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
+    
+    const product_handle = {{ product | json }}.handle;
+    console.log('---------------------------------:');
+    console.log({{ product | json }});
+    const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
+    const index = client.initIndex(AL_PRODUCTS_IDX_NAME);
+    let queryID;
+    let firstHit;
+    await index.search(product_handle, clickAnalytics = true).then((response) => {
+      console.log(response);
+      firstHit = response.hits[0];
+      queryID = response.queryID;
+    });
+    localStorage.setItem("ais_query_id", queryID);      
+  });
 </script>

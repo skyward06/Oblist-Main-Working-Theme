@@ -1289,6 +1289,12 @@ margin-bottom: 16px;
   
 }
 @media only screen and (max-width: 767px) {
+  .bridge-trending-slider {
+    width: 100% !important;
+  }
+  .bridge-recommend-slider {
+    width: 100% !important;
+  }
     .hide_filter,
     .collection__facets,
     .filter_hide_show_container {
