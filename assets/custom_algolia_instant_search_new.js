@@ -97,7 +97,6 @@
   const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
   const current_market = algoliaShopify.shopify.market.id;
   const market_key = `${current_market}_${current_locale}`;
-  console.log(market_key, algoliaShopify.config.markets_mapping);
   const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
   const hypen = market_suffix === '' ? '' : '_';
   var algoliaIndexName = algoliaShopify.config.index_prefix + 'products' + hypen + market_suffix;
@@ -303,6 +302,8 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
    var url_string = window.location.protocol + "//" + window.location.host + "/" + window.location.pathname + window.location.search; //window.location.href
    var url = new URL(url_string);
    var customQuery = url.searchParams.get("q") || '';
+   let statedPage = url.searchParams.get("page");
+   statedPage = statedPage ? statedPage - 1: 0;
 
   // const client = algoliasearch(
   //   algoliaShopify.config.app_id,
@@ -316,7 +317,6 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
   //   console.log('Index settings updated');
   // });
 
-  console.log('content is changing');
 
   var instant = {
     distinct: true,
@@ -839,6 +839,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
       instantsearch.widgets.configure({
         query: !collectionPageEnabled ? customQuery : '',
         filters: collectionPageEnabled ? `collections: ${collection_handle}` : '',
+        page: statedPage || 0,
         hitsPerPage: 40,
         clickAnalytics: true,
         analyticsTags: [ collectionPageEnabled ? `${collection_handle}` : '' ],
