@@ -389,12 +389,13 @@
         "collection_KNG8Ca"
       ],
       "custom_css": [
-        ".section-header {margin-top: -40px;}"
+        ".section-header {margin-top: -40px;}",
+        "@media only screen and (max-width: 600px) {.collection-list {--collection-list-grid: auto \/ auto-flow 53vw;}.h2 {font-size:2rem;}}"
       ],
       "settings": {
         "full_width": true,
         "stack_collections": false,
-        "collections_per_row": 4,
+        "collections_per_row": 3,
         "show_progress_bar": false,
         "subheading": "",
         "title": "Inspiring Decor Ideas for Every Room",

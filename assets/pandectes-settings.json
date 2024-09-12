@@ -2,7 +2,7 @@
   "store": {
     "id": 67152904457,
     "plan": "plus",
-    "theme": "Copy of Live oblist-algolia-collections/main",
+    "theme": "on Publish oblist-algolia-collections/main",
     "primaryLocale": "en",
     "adminMode": false,
     "headless": false,
@@ -10,7 +10,7 @@
     "checkoutRootDomain": "",
     "storefrontAccessToken": ""
   },
-  "tsPublished": 1725553586,
+  "tsPublished": 1726125652,
   "declaration": {
     "showPurpose": false,
     "showProvider": false,
