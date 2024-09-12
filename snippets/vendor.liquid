@@ -32,6 +32,6 @@ Supported variables
 {%- if vendor == 'Rooms Studio' -%}
 
   
- <a href="/collections/studio-rooms" class="{{ class }}">{{- vendor -}}</a>
+ <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/collections/studio-rooms" class="{{ class }}">{{- vendor -}}</a>
 
 {%- endif -%}

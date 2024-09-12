@@ -487,7 +487,7 @@
                           <strong>{{ 'product.general.Buyer_protect_title' | t }}</strong><br>
                           {{ 'product.general.Buyer_protect_text' | t }} —
                           <a
-                            href="/pages/buyer-protection"
+                            href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/buyer-protection"
                             target="_blank"
                             rel="noreferrer noopener"
                             class=" link link-faded-reverse"
@@ -592,7 +592,7 @@
                             <strong>{{ 'product.general.Buyer_protect_title' | t }}</strong><br>
                             {{ 'product.general.Buyer_protect_text' | t }} —
                             <a
-                              href="/pages/buyers-protection"
+                              href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/buyers-protection"
                               target="_blank"
                               rel="noreferrer noopener"
                               class="link link-faded-reverse"

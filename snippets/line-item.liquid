@@ -12,7 +12,9 @@ Supported variables
 * line_item: the line item to render (required)
 * show_desktop_quantity: if set to true (for instance on cart drawer), the quantity is also shown on the line
 {%- endcomment -%}
-
+{%- assign vendor = line_item.product.vendor -%}
+{%- assign vendor_handle = vendor | handle -%}
+{%- assign collection_for_vendor = collections[vendor_handle] -%}
 {%- if line_item.variant.inventory_management != blank and line_item.variant.inventory_policy == 'deny' -%}
   {%- assign line_max_quantity = line_item.variant.inventory_quantity -%}
 {%- endif -%}
@@ -37,7 +39,7 @@ Supported variables
         </a>
         </div>
        {%- if line_item.url != blank -%}
-        <a href="{{ line_item.product.vendor | url_for_vendor }}" class="title_search_drawer hide_mobile" style="margin-top: -10px;">
+        <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/collections/{{ vendor_handle }}" class="title_search_drawer hide_mobile" style="margin-top: -10px;">
         <span class="title_search_drawer_hover hover:show" style="font-size:1rem; line-height: 2.2rem;">{{ line_item.product.vendor | default: line_item.title }}</span>
         </a>
       

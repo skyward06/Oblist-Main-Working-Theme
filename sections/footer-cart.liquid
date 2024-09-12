@@ -33,9 +33,9 @@
     
  <div class="footer__copyright text-legal-footer-oblist">
       
-            <a class="text-legal-footer-oblist" href="/pages/privacy/" data-analytics-title="privacy policy">{{ 'header.general.label_policy' | t }}</a>
-            <a class="text-legal-footer-oblist" href="/pages/terms-conditions" data-analytics-title="Terms of Use">{{ 'header.general.label_term_of_use' | t }}</a>
-            <a class="text-legal-footer-oblist" href="/pages/Legal" data-analytics-title="Legal">{{ 'header.general.label_legal' | t }}</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/privacy/" data-analytics-title="privacy policy">{{ 'header.general.label_policy' | t }}</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/terms-conditions" data-analytics-title="Terms of Use">{{ 'header.general.label_term_of_use' | t }}</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/Legal" data-analytics-title="Legal">{{ 'header.general.label_legal' | t }}</a>
 
  </div>
  <p class="footer__copyright text-sm mobile_hide text-subdued">© {{ 'now' | date: '%Y' }} {{ 'header.general.copyrights_footer' | t }} </p>

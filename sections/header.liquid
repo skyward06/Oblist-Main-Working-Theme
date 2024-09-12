@@ -409,7 +409,7 @@
             </a>
           {%- endif -%}
 
-          <a href="/pages/wishlist-1" class="swym-wishlist tap-area sm:block ">
+          <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/wishlist-1" class="swym-wishlist tap-area sm:block ">
             <i aria-hidden="true" focusable="false" role="presentation"></i>
             {%- render 'icon' with 'heart' -%}
           </a>

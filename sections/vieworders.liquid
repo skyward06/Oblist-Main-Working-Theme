@@ -102,7 +102,7 @@ justify-items: end;
   <div class="max-w-4xl mx-auto">
    <div class="mb-1">
     <span class="text-xs">
-     <a href="/account"> Your Account</a> / Orders
+     <a href={{ routes.account_url }}> Your Account</a> / Orders
     </span>
    </div>
    <h1 class="sm:text-lg collection_slider_heading">
@@ -136,7 +136,7 @@ justify-items: end;
 
        {% comment %} {%- assign button_content = 'customer.account.continue_shopping' | t  -%}
         {%- render 'button', href: routes.all_products_collection_url, size: 'xl', content: button_content -%}{% endcomment %} 
-   <a class="button button--l" href="/collections/shop-all"> SEE THE STORE </a>
+   <a class="button button--l" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/collections/shop-all"> SEE THE STORE </a>
       </div>
     </div>
   {%- else -%}

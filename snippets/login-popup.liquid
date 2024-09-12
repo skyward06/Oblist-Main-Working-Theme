@@ -25,7 +25,7 @@
 
                         
                         <div class="fieldset-link justify-self-start">
-                          <a href="/account/login?return_url=%2Faccount#recover" class="link text-sm text-subdued">{{ 'customer.login.forgot_password' | t }}</a>
+                          <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/account/login?return_url=%2Faccount#recover" class="link text-sm text-subdued">{{ 'customer.login.forgot_password' | t }}</a>
                         </div>
                       </div>
 
@@ -36,7 +36,7 @@
                         <p>Don't have an account? <span  class="link text-subdued signup_btn">{{ 'customer.login.sign_up' | t }}</span></p>
                       </div>
       
-      <p class="user_agreement">I have read and accecpted The Oblist <span>User Agreement</span> and <a href="/pages/privacy">Privacy Policy</a></p>
+      <p class="user_agreement">I have read and accecpted The Oblist <span>User Agreement</span> and <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/privacy">Privacy Policy</a></p>
                       
                     {%- endform -%}
                      

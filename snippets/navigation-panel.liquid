@@ -236,12 +236,12 @@ Supported variables
 <div class="navigation_header_logged_in_side_bar">
   <div class="navigation_header_logged_in_side_bar_flex">
     <span class="customer_name">{{ 'customer.account.welcome_title' | t }}, {{ customer.first_name }}</span>
-    <a href="/pages/dashboard">Dashboard</a>
-    <a href="/account">{{ 'customer.account.orders' | t }}</a>
-    <a href="/pages/information">{{ 'customer.account.personal_information' | t }}</a>
-    <a href="/account/addresses">{{ 'customer.account.delivery' | t }}</a>
-    <a href="/pages/whislists">{{ 'customer.account.whislist' | t }}</a>
-    <a href="/account/logout">{{ 'customer.account.logout' | t }}</a>
+    <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/dashboard">Dashboard</a>
+    <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/account">{{ 'customer.account.orders' | t }}</a>
+    <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/information">{{ 'customer.account.personal_information' | t }}</a>
+    <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/account/addresses">{{ 'customer.account.delivery' | t }}</a>
+    <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/whislists">{{ 'customer.account.whislist' | t }}</a>
+    <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/account/logout">{{ 'customer.account.logout' | t }}</a>
   </div>
 </div>      
 {% else %}
@@ -254,7 +254,7 @@ Supported variables
     <div class="navigation_side_block navigation_side_text_block">
       <div class="navigation_side_text_sub_block">
       <span class="h3">{{ section.settings.mobile_heading }}</span>
-      <a href="/account/register" class="nav_button_register">{{ 'customer.register.title' | t }}</a>
+      <a href={{ routes.account_register_url}} class="nav_button_register">{{ 'customer.register.title' | t }}</a>
       <a href="{{ routes.account_url }}" class="nav_button_log_in">{{ 'customer.register.login' | t }}</a>
     </div>
     </div>

@@ -34,7 +34,7 @@ LIQUID
                 {%- when 'fields' -%}
                   <div {{ block.shopify_attributes }}>
                     {%- form 'customer_login', class: 'form' -%}
-                      <input type="hidden" name="checkout_url" value="{{ block.settings.return_to | default: routes.account_url }}">
+                      <input type="hidden" id="login_return_to" name="checkout_url" value="{{ block.settings.return_to | default: routes.account_url }}">
 
                       <div class="fieldset">
                         {%- if form.errors -%}
@@ -146,6 +146,8 @@ LIQUID
     console.log('cliked customer service');
     Intercom('show');
   });
+  const lastUrl = localStorage.getItem("lasturl");
+  document.getElementById("login_return_to").value = lastUrl || '/';
 </script>
 
 {% schema %}

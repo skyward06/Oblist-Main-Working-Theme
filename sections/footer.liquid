@@ -50,7 +50,7 @@
                     {%- endform -%}
                   </div>
 
-<p class="footer_newsletter_info">{{ 'general.newsletter.policy_text_newsletter' | t }} <a href="/pages/privacy/">{{ 'general.newsletter.privacy_policy' | t }}</a></p>
+<p class="footer_newsletter_info">{{ 'general.newsletter.policy_text_newsletter' | t }} <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/privacy/">{{ 'general.newsletter.privacy_policy' | t }}</a></p>
 
 <div class="footer_newsletter_social_icon">
   {%- render 'social-media' -%}
@@ -280,9 +280,9 @@
   
   <div class="footer__copyright text-legal-footer-oblist">
       
-            <a class="text-legal-footer-oblist" href="/pages/privacy/" data-analytics-title="privacy policy">{{ 'header.general.label_policy' | t }}</a>
-            <a class="text-legal-footer-oblist" href="/pages/terms-conditions" data-analytics-title="Terms of Use">{{ 'header.general.label_term_of_use' | t }}</a>
-            <a class="text-legal-footer-oblist" href="/pages/Legal" data-analytics-title="Legal">{{ 'header.general.label_legal' | t }}</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/privacy/" data-analytics-title="privacy policy">{{ 'header.general.label_policy' | t }}</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/terms-conditions" data-analytics-title="Terms of Use">{{ 'header.general.label_term_of_use' | t }}</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/Legal" data-analytics-title="Legal">{{ 'header.general.label_legal' | t }}</a>
          
           </div>
           </div>
@@ -329,11 +329,11 @@
           <p class="footer__copyright text-sm text-subdued">© {{ 'now' | date: '%Y' }} The Oblist - All rights reserved. </p>
           <div class="footer__copyright text-legal-footer-oblist hide_mobile_description">
             
-            <a class="text-legal-footer-oblist" href="/pages/privacy/" data-analytics-title="privacy policy">{{ 'header.general.label_policy' | t }}</a>
-            <a class="text-legal-footer-oblist" href="/pages/use-of-cookies/" data-analytics-title="Use of Cookies">Use of Cookies</a>
-            <a class="text-legal-footer-oblist" href="/pages/Terms-of-Use/" data-analytics-title="Terms of Use">Terms of Use</a>
-            <a class="text-legal-footer-oblist" href="pages/Sales-and-Refunds" data-analytics-title="Sales and Refunds">Sales and Refunds</a>
-            <a class="text-legal-footer-oblist" href="pages/Legal" data-analytics-title="Legal">Legal</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/privacy/" data-analytics-title="privacy policy">{{ 'header.general.label_policy' | t }}</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/use-of-cookies/" data-analytics-title="Use of Cookies">Use of Cookies</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/Terms-of-Use/" data-analytics-title="Terms of Use">Terms of Use</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/Sales-and-Refunds" data-analytics-title="Sales and Refunds">Sales and Refunds</a>
+            <a class="text-legal-footer-oblist" href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/Legal" data-analytics-title="Legal">Legal</a>
           
           </div>
           

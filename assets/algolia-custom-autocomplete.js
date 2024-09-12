@@ -628,16 +628,17 @@ function CategoryItem({ html, item, components }) {
 			`${item.collections.length - 1}`
 		]
 	);*/
-	return html`<div className="aa-ItemWrapper aa-CategoryItem">
+	return html`<a href="${AIS_SEARCH_PAGE}${item.title}" title="aa-ItemCategoryLink">
+  <div className="aa-ItemWrapper aa-CategoryItem">
       <div className="aa-ItemContent">         
         <div className="aa-ItemContentBody">
           <div className="aa-ItemContentTitle">
-          <a href="${AIS_SEARCH_PAGE}${item.title}" title="aa-ItemCategoryLink">
-              ${components.Highlight({ hit: item, attribute: "title",tagName: "mark"})}
-			</a></div>
+          
+              ${components.Highlight({ hit: item, attribute: "title",tagName: "mark"})}</div>
         </div>
       </div>
-	</div>`;
+	</div>
+  </a>`;
 }
 
 function formatPrice(value, currency = false) {

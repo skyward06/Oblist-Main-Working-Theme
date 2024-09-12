@@ -31,7 +31,7 @@
     
 
       <li class="account-nav__item custom_item" {% if dashboard_tab_active %}aria-current="page"{% endif %}>
-         <a href="/pages/dashboard" class=" {% unless dashbord_tab_active %}link-faded{% endunless %}">
+         <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/dashboard" class=" {% unless dashbord_tab_active %}link-faded{% endunless %}">
               <i aria-hidden="true" focusable="false" role="presentation"></i>
               Dashboard
           </a>
@@ -41,12 +41,11 @@
         <a href="{{ routes.account_url }}" class=" {% unless orders_tab_active %}link-faded{% endunless %}">
          {% comment  %} {{- 'customer.account.orders' | t -}} {% endcomment %} {{ 'customer.account.orders' | t }}
         </a>
-        </a>
       </li>
 
 
       <li class="account-nav__item custom_item" {% if info_tab_active %}aria-current="page"{% endif %}>
-        <a href="/pages/information" class=" {% unless info_tab_active %}link-faded{% endunless %}">
+        <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/information" class=" {% unless info_tab_active %}link-faded{% endunless %}">
          {% comment  %} {{- 'customer.account.info' | t -}} {% endcomment %} {{ 'customer.account.personal_information' | t }}
         </a>
       </li>
@@ -59,7 +58,7 @@
 
 
         <li class="account-nav__item custom_item" {% if whislist_tab_active %}aria-current="page"{% endif %}>
- <a href="/pages/whislists" class=" {% unless whislist_tab_active %}link-faded{% endunless %}">
+ <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/whislists" class=" {% unless whislist_tab_active %}link-faded{% endunless %}">
           {{ 'customer.account.whislist' | t }}
         </a>
      

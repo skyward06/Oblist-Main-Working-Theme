@@ -7,7 +7,7 @@
       <div class="prose">
         <p class="h1">{{ 'cart.general.empty' | t }}</p>
         <p>There’s nothing in your bag yet. Sign in or create an account to personalised recommendations and <br>wishlist feature to methodically archive your product preferences across all devices.</p><br>
-<p><a href="/collections/shop-all">Continue Shopping</a></p><br>
+<p><a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/collections/shop-all">Continue Shopping</a></p><br>
         {%- assign button_content = 'cart.general.continue_shopping' | t -%}
         {%- render 'button', href: settings.cart_empty_button_link, size: 'xl', content: button_content -%}
       </div>
@@ -43,7 +43,7 @@
     <tr>
     <td style="text-wrap: wrap!important;">
     <div class="cart-info-text"><span style="margin-right:20px;"><img width="150" height="50" loading="lazy" src="https://img.icons8.com/ios/50/security-checked--v1.png" alt="info--v1"/></span>
-    <p class="chat-with-us-title-p-product"><strong>Shop with confidence on The Oblist</strong>: in the rare instance your piece doesn't reach you, arrives damaged, or diverges from its description, we commit to a full reimbursement. <a href="/pages/buyers-protection" target="_blank" rel="noreferrer noopener" class="link-faded-reverse" style="text-decoration: underline;">Learn more</a></p>
+    <p class="chat-with-us-title-p-product"><strong>Shop with confidence on The Oblist</strong>: in the rare instance your piece doesn't reach you, arrives damaged, or diverges from its description, we commit to a full reimbursement. <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/buyers-protection" target="_blank" rel="noreferrer noopener" class="link-faded-reverse" style="text-decoration: underline;">Learn more</a></p>
     </div>
     </td>
     </tr>
@@ -74,7 +74,7 @@
     <tr>
     <td style="text-wrap: wrap!important;">
     <div class="cart-info-text"><span style="margin-right:20px;"><img width="50" height="50" loading="lazy" src="https://img.icons8.com/ios/50/security-checked--v1.png" alt="info--v1"/></span>
-    <p class="chat-with-us-title-p-product">Shop with confidence on The Oblist: in the rare instance your piece doesn't reach you, arrives damaged, or diverges from its description, we commit to a full reimbursement. <a href="/pages/buyers-protection" target="_blank" rel="noreferrer noopener" class="link-faded-reverse" style="text-decoration: underline;">Learn more</a></p>
+    <p class="chat-with-us-title-p-product">Shop with confidence on The Oblist: in the rare instance your piece doesn't reach you, arrives damaged, or diverges from its description, we commit to a full reimbursement. <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/buyers-protection" target="_blank" rel="noreferrer noopener" class="link-faded-reverse" style="text-decoration: underline;">Learn more</a></p>
     
     
     </div>

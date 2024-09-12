@@ -213,7 +213,6 @@
         var followButton = document.getElementById('follow-button');
         var loginFollowButton = document.getElementById('login-follow-button');
         var followerNumber = document.getElementById('follower-number');
-        var followerNumber = document.getElementById('follower-number');
         var followerCountDiv = document.getElementById('follower-count');
 
         if (loginFollowButton) {
@@ -1426,6 +1425,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if(window.location.href.includes('/fr/products'))
         document.getElementById("learn-more-product-info").href="https://oblist.com/fr/pages/protection-des-acheteurs";
+    </script>
+    <script>
+      if(!window.location.pathname.includes('/account'))
+        localStorage.setItem('lasturl', window.location.href);
     </script>
   </body>
 </html>
