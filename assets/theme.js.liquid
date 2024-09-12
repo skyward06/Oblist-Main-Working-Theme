@@ -1758,7 +1758,8 @@ var CartDrawer = class extends Drawer {
     if (window.themeVariables.settings.cartType !== "drawer" || event.detail?.blockCartDrawerOpening) {
       return;
     }
-    window.location.href = "/pages/recommend-bridge";
+    const newUrl = window.location.pathname.includes('/fr/') ? "/fr/pages/recommend-bridge" : "/pages/recommend-bridge"
+    window.location.href = newUrl;
     // this.show();
   }
   async _onCartRefresh() {

@@ -44,7 +44,7 @@
       <div class="cart-subtotal-price">Cart Subtotal: {{ cart.items_subtotal_price |  money }}</div>
       <div class="cart-subtotal-buttons">
         <form action="{{ routes.cart_url }}" method="POST" >
-          <button type="submt" name="checkout" class="proceed-to-checkout">Proceed to checkout ({{ cart.item_count }} item)</button>
+          <button type="submt" name="checkout" class="proceed-to-checkout">Proceed to checkout ({{ cart.item_count }} item {%- if cart.item_count > 1 -%}s{%- endif -%})</button>
         </form>
         <a href="{{ routes.cart_url }}"><button class="secondary-button">Go to Cart</button></a>
       </div>
@@ -189,6 +189,7 @@
     const mapHitToRecsProduct = (hit) => {
       let proUrl = Shopify.routes.root + 'products/' + hit.handle + '?queryID=' + recsQueryId;
       return {
+        price: Math.round(hit.price),
         label: hit.title,
         name: hit.title,
         objectID: hit.objectID,
@@ -224,7 +225,7 @@
       
       const product_handle = {{ product | json }}.handle;
       const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
-      const index = client.initIndex(indexName);
+      const index = client.initIndex(AL_PRODUCTS_IDX_NAME);
       let objectID;
       await index.search(product_handle).then(({ hits }) => {
         hits.forEach(hit => {
@@ -253,7 +254,7 @@
         console.error('Please configure the "Trending items" recommend model on Algolia Dashboard:', err);
       });
       if(aisRecsItemsArr.length == 0){
-        document.getElementById('shopify-section-template--22222202044681__bridge_recommendations_LfeNEP').style.display = 'none';
+        document.querySelector('.section-bridge-recommendations').style.display = 'none';
         return;
       }
 
@@ -264,7 +265,7 @@
             <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
                 <a href="${product.url}">
                 <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-                </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3></div></div>
+                </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${product.price} €</sale-price></price-list></div></div>
           </product-card>`;
         })
         .join('');
@@ -289,7 +290,7 @@
         aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
       });
       if(aisRecsItemsArr.length == 0){
-        document.getElementById('shopify-section-template--22222202044681__bridge_recommendations_LfeNEP').style.display = 'none';
+        document.querySelector('.section-personalized-recommendations').style.display = 'none';
         return;
       }
 
@@ -300,7 +301,7 @@
             <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
                 <a href="${product.url}">
                 <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-                </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3></div></div>
+                </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${product.price} €</sale-price></price-list></div></div>
           </product-card>`;
         })
         .join('');
@@ -338,7 +339,7 @@
       });
 
       if(aisRecsItemsArr.length == 0){
-        document.getElementById('shopify-section-template--22222202044681__bridge_trendings_4NVyMm').style.display = 'none';
+        document.querySelector('.section-bridge-trendings').style.display = 'none';
         return;
       }
       const productCard_array = aisRecsItemsArr
@@ -348,7 +349,7 @@
           <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
               <a href="${product.url}">
               <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-              </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3></div></div>
+              </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${product.price} €</sale-price></price-list></div></div>
         </product-card>`;
       })
       .join('');
