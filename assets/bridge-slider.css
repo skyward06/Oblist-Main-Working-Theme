@@ -50,12 +50,6 @@
   transition: 0.5s ease-in-out;
 }
 
-.bridge-card {
-  position: relative;
-  min-width: 170px;
-  width: 170px;
-}
-
 .bridge-trending-cursor {
   top: calc(50% - 40px); 
 }
@@ -63,5 +57,34 @@
   left: 0;
 }
 .bridge-trending-cursor.chevron-right {
+  right: 0;
+}
+
+/* Main Personalized Recommendations Slider */
+.personalized-recs-container{
+  position: relative;
+}
+.personalized-recs-slider {
+  position: relative !important;
+  overflow: hidden!important;
+  width: 90%;
+  margin: auto;
+}
+.personalized-recs-slides::-webkit-scrollbar{
+  display: none;
+}
+.personalized-recs-slides{
+  display: flex!important;
+  transition: 0.5s ease-in-out;
+}
+
+
+.personalized-recs-cursor {
+  top: calc(50% - 40px); 
+}
+.personalized-recs-cursor.chevron-left {
+  left: 0;
+}
+.personalized-recs-cursor.chevron-right {
   right: 0;
 }

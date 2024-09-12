@@ -27,11 +27,17 @@
     <div class="cart-header">
         
     {%- if cart.item_count == 1 -%}
-    <h1 class="h2">{% comment %}{{ cart.item_count }} {{ 'cart.general.item_cart' | t }} {% endcomment %}{{ 'cart.general.title' | t }}</h1>
+    <h1 class="h2">{{ 'cart.general.title' | t }}
+
+                         <span class="h5" style="font-size: 1.1rem!important;-webkit-font-smoothing: initial;">({{ cart.item_count }} item)</span>
+                        
+              
+
+    </h1>
       {%- if settings.cart_show_free_shipping_threshold -%}
             {%- render 'free-shipping-bar' -%}<br>
           {%- endif -%}
-<div class="hide_desktop">
+<div class="hide_desktop hide_mobile">
 <table class="order-summary tablecart-info" style="background-color:#f6f6f2;justify-content: center;margin-bottom: 20px;padding: 20px!important;/* margin:0px; */margin-top: -10px;padding-bottom: 10px!important;border-radius: 12px;">
     <tbody class="order-summary__body cartinfo">
     <tr>
@@ -48,7 +54,8 @@
 
     {% endif %}
     {%- if cart.item_count > 1 -%}
-    <h1 class="h2">{% comment %}{{ cart.item_count }} {{ 'cart.general.items_cart' | t }} {% endcomment %}{{ 'cart.general.title' | t }}</h1>
+    <h1 class="h2">{% comment %}{{ cart.item_count }} {{ 'cart.general.items_cart' | t }} {% endcomment %}{{ 'cart.general.title' | t }}
+    <span class="h5" style="font-size: 1.1rem!important;-webkit-font-smoothing: initial;">({{ cart.item_count }} items)</span></h1>
     {% endif %}
 
 
@@ -58,32 +65,11 @@
 
 
  {%- if cart.item_count >= 2 -%}
-<div class="only_phone">
-<form action="{{ routes.cart_url }}" method="POST">
-                    {%- assign checkout_button = 'cart.general.checkout' | t -%}
-                   {%- render 'button', type: 'submit', content: checkout_button, size: 'xl', name: 'checkout', stretch: true, block: block -%}
-</form>
-  
 
-    <table class="order-summary tablecart-info" style="background-color:#f6f6f2 ;justify-content: center; margin-bottom: 20px;padding: 20px!important;margin:0px;margin-top:20px;padding-bottom: 10px!important; border-radius: 12px;">
-    <tbody class="order-summary__body cartinfo">
-    <tr>
-    <td style="text-wrap: wrap!important;">
-    <div class="cart-info-text"><span style="margin-right:20px;"><img width="150" height="50" loading="lazy" src="https://img.icons8.com/ios/50/security-checked--v1.png" alt="info--v1"/></span>
-    <p class="chat-with-us-title-p-product">Shop with confidence on The Oblist: in the rare instance your piece doesn't reach you, arrives damaged, or diverges from its description, we commit to a full reimbursement. <a href="/pages/buyers-protection" target="_blank" rel="noreferrer noopener" class="link-faded-reverse" style="text-decoration: underline;">Learn more</a></p>
-    </div>
-    </td>
-    </tr>
-    </tbody>
-    </table>
-
-
-  
-    </div>
     {% endif %}
         </div>
-<div class="hide_mobile">
- <table class="order-summary tablecart-info" style="background-color:#f6f6f2;justify-content: center;margin-bottom: 30px;padding: 20px!important;margin: 20px;border-radius: 12px;margin-top: 10px;">
+<div class="hide_mobile hide_desktop">
+ <table class="order-summary tablecart-info hide_mobile hide_desktop" style="background-color:#f6f6f2;justify-content: center;margin-bottom: 30px;padding: 20px!important;margin: 20px;border-radius: 12px;margin-top: 10px;">
      <tbody class="order-summary__body cartinfo">
     <tr>
     <td style="text-wrap: wrap!important;">
@@ -102,7 +88,7 @@
 
 
     
-            <table class="order-summary tablecart" style="background-color: #FFF;justify-content: center; margin-top: -20px;">
+            <table class="order-summary tablecart" style="background-color: #FFF;justify-content: center; margin-top: 0px;">
              
 
               <tbody class="order-summary__body">
@@ -147,7 +133,7 @@
           <safe-sticky class="cart-order__recap v-stack gap-6 margin-total" style="background-color: #f7f7f7; margin: 15px;margin-bottom: 30px !important;">
 
             <form action="{{ routes.cart_url }}" method="POST" class="cart-form rounded">
-<h2 class="h2">Order Summary</h2>
+
 
               {%- for block in section.blocks -%}
                 {%- case block.type -%}
@@ -162,12 +148,11 @@
                           <span class="text-subdued">{{ cart.total_weight | weight_with_unit }}</span>
                         </div>
                       {%- endif -%}
-
+{% comment %}
                       <div class="h-stack gap-4 justify-between">
                         <span class="text-subdued">{{ 'cart.general.subtotal' | t }}</span>
                         <span class="text-subdued">{{ cart.items_subtotal_price | money }}</span>
-                      </div>
-
+                      </div>{% endcomment %}
                  {% comment %} <div class="h-stack gap-4 justify-between">
                         <span class="text-subdued">{{ 'cart.general.Delivery' | t }}</span>
                         <span class="text-subdued">{{ 'cart.general.Calculated_at_Checkout' | t }}</span>
@@ -186,12 +171,12 @@
                       <div class="h-stack gap-4 justify-between">
 
                         {%- if cart.item_count == 1 -%}
-                         <span class="h5" style="font-size: 1.1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }} </span>
+                         <span class="text-subdued" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }}: </span>
                          {% endif %}
                         {%- if cart.item_count > 1 -%}
-                         <span class="h5" style="font-size: 1.1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }} </span>
+                         <span class="text-subdued" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }}: </span>
                         {% endif %}
-                        <span class="h5" style="font-size: 1.1rem!important;-webkit-font-smoothing: initial;">{{- cart.total_price | money_with_currency -}}</span>
+                        <span class="text-subdued" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{- cart.total_price | money_with_currency -}}</span>
                       </div>
 
                       {%- if block.settings.show_shipping_text -%}
@@ -255,7 +240,11 @@
        <li style="list-style: none outside none;">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }} </li>
     {%- endfor -%}
 </ul>
-             
+             <!-- TrustBox widget - Micro Star -->
+<div style="margin-top:10px;"class="trustpilot-widget" data-locale="en-GB" data-template-id="5419b732fbfb950b10de65e5" data-businessunit-id="6572e9266f42569ef1a9b649" data-style-height="24px" data-style-width="100%" data-theme="light">
+  <a href="https://uk.trustpilot.com/review/oblist.com" target="_blank" rel="noopener">Trustpilot</a>
+</div>
+<!-- End TrustBox widget -->
             </form>
 
              

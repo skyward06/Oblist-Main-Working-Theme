@@ -50,11 +50,34 @@
         "product_card_background": "",
         "product_card_text_color": ""
       }
+    },
+    "personalized_recommendations_Up6eY6": {
+      "type": "personalized-recommendations",
+      "settings": {
+        "recommendations_count": 6,
+        "products": [],
+        "full_width": true,
+        "stack_products": true,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "title": "Recommended just for you",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
     }
   },
   "order": [
     "main",
     "bridge_recommendations_LfeNEP",
-    "bridge_trendings_4NVyMm"
+    "bridge_trendings_4NVyMm",
+    "personalized_recommendations_Up6eY6"
   ]
 }

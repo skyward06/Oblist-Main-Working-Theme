@@ -67,8 +67,8 @@ only way to do it on Shopify right now.
       {%- endcomment -%}
       <media-carousel desktop-mode="{{ section.settings.desktop_media_layout }}" adaptive-height initial-index="{{ default_media.position | minus: 1 }}" {% if section.settings.enable_video_autoplay %}autoplay{% endif %} id="{{ product_gallery_id }}" class="product-gallery__media-list {% if section.settings.mobile_media_size == 'expanded' %}full-bleed{% else %}bleed{% endif %} scroll-area md:unbleed">
         
-        {% assign media = product.media.last %}
-        {% render 'media-card' section: {{section}}, media: media product: product, nopicture: true temp_media: true %}
+        {% comment %} {% assign media = product.media.last %}
+        {% render 'media-card' section: {{section}}, media: media product: product, nopicture: true temp_media: true %} {% endcomment %}
 
         {%- assign media_attached_to_variant = product.images | where: 'attached_to_variant?', true | map: 'src' -%}
 
@@ -128,11 +128,11 @@ only way to do it on Shopify right now.
             {%- endif -%} {% endcomment %}
           </button>
         {%- endfor -%}
-        {% assign media = product.media.last %}
+        {% comment %} {% assign media = product.media.last %}
         {% render 'media-card' section: {{section}} media: media product: product nopicture: true %}
 
         {% assign media = product.media.first %}
-        {% render 'media-card' section: {{section}} media: media product: product temp_media: true %}
+        {% render 'media-card' section: {{section}} media: media product: product temp_media: true %} {% endcomment %}
         </media-carousel>
 {% comment %} 
       {%- if section.settings.enable_image_zoom -%}

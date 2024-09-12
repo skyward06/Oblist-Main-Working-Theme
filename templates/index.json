@@ -74,6 +74,14 @@
     "86cd5039-61fc-4fcd-aa6b-f8f734b99885": {
       "type": "image-column",
       "blocks": {
+        "f3c4f386-df39-49e8-b91b-5b1c538ff32c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Table_Lamp.png",
+            "heading": "Table Lamps",
+            "link": "shopify:\/\/collections\/table-lamps"
+          }
+        },
         "16c2faad-b231-4907-b7eb-6bfe4ed0365b": {
           "type": "image",
           "settings": {
@@ -88,14 +96,6 @@
             "image": "shopify:\/\/shop_images\/Furniture_The_Oblist.webp",
             "heading": "Furniture",
             "link": "shopify:\/\/collections\/furniture"
-          }
-        },
-        "f3c4f386-df39-49e8-b91b-5b1c538ff32c": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Table_Lamp.png",
-            "heading": "Lighting",
-            "link": "shopify:\/\/collections\/lighting"
           }
         },
         "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2": {
@@ -148,9 +148,9 @@
         }
       },
       "block_order": [
+        "f3c4f386-df39-49e8-b91b-5b1c538ff32c",
         "16c2faad-b231-4907-b7eb-6bfe4ed0365b",
         "image_rKajzK",
-        "f3c4f386-df39-49e8-b91b-5b1c538ff32c",
         "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2",
         "image_zBNi7A",
         "6a84fd25-b39e-4e41-81f9-506833bc6f23",

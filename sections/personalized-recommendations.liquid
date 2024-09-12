@@ -1,86 +1,89 @@
-{%- render 'section-spacing-collapsing' -%}
-<link rel="stylesheet" href="{{ 'bridge-slider.css' | asset_url }}">
-
-{%- comment -%}
-------------------------------------------------------------------------------------------------------------------------
-CSS
-------------------------------------------------------------------------------------------------------------------------
-{%- endcomment -%}
-
-<style>
-  #shopify-section-{{ section.id }} .product-list {
-    --product-list-gap: {% if section.settings.stack_products %}{% if section.settings.products_per_row_mobile == '1' %}var(--grid-gutter){% else %}var(--product-list-row-gap){% endif %} var(--spacing-2){% else %}var(--product-list-row-gap) var(--product-list-column-gap){% endif %};
-    --product-list-items-per-row: {{ section.settings.products_per_row_mobile | times: 1 }};
-    --product-list-carousel-item-width: 74vw;
-    --product-list-grid: {% if section.settings.stack_products %}auto / repeat(var(--product-list-items-per-row), minmax(0, 1fr)){% else %}auto / auto-flow var(--product-list-carousel-item-width){% endif %};
-  }
-
-  @media screen and (min-width: 700px) {
+{% if customer %}
+  
+  {%- render 'section-spacing-collapsing' -%}
+  <link rel="stylesheet" href="{{ 'bridge-slider.css' | asset_url }}">
+  
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  CSS
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+  
+  <style>
     #shopify-section-{{ section.id }} .product-list {
-      --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
-      --product-list-items-per-row: 2;
-      --product-list-carousel-item-width: 36vw;
+      --product-list-gap: {% if section.settings.stack_products %}{% if section.settings.products_per_row_mobile == '1' %}var(--grid-gutter){% else %}var(--product-list-row-gap){% endif %} var(--spacing-2){% else %}var(--product-list-row-gap) var(--product-list-column-gap){% endif %};
+      --product-list-items-per-row: {{ section.settings.products_per_row_mobile | times: 1 }};
+      --product-list-carousel-item-width: 74vw;
+      --product-list-grid: {% if section.settings.stack_products %}auto / repeat(var(--product-list-items-per-row), minmax(0, 1fr)){% else %}auto / auto-flow var(--product-list-carousel-item-width){% endif %};
     }
-  }
-
-  @media screen and (min-width: 1000px) {
-    #shopify-section-{{ section.id }} .product-list {
-      --product-list-items-per-row: {{ section.settings.products_per_row_desktop }};
-      --product-list-carousel-item-width: calc(var(--container-inner-width) / {{ section.settings.products_per_row_desktop }} - (var(--product-list-column-gap) / {{ section.settings.products_per_row_desktop }} * {{ section.settings.products_per_row_desktop | minus: 1 }}));
+  
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .product-list {
+        --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+        --product-list-items-per-row: 2;
+        --product-list-carousel-item-width: 36vw;
+      }
     }
-  }
-</style>
-
-{%- comment -%}
-------------------------------------------------------------------------------------------------------------------------
-LIQUID
-------------------------------------------------------------------------------------------------------------------------
-{%- endcomment -%}
-
-<div class="section no_section-padding">
-  <div class="section-stack" style="gap: 15px;">
-    {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content, heading_class: "h4" -%}
-
-    <div class="scrollable-with-controls">
-      {%- assign scroll_area_id = 'scroll-area-' | append: section.id -%}
-
-      {%- if section.settings.products.count > 0 -%}
-        <scroll-carousel selector="product-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.settings.products.count > section.settings.products_per_row_desktop %}is-scrollable{% endif %}">
-          <reveal-items selector=".product-list > *">
-            <product-list class="product-list">
-              {%- for product in section.settings.products -%}
-                {%- render 'product-card', product: product, stacked: section.settings.stack_products, background: section.settings.product_card_background, text_color: section.settings.product_card_text_color, show_badges: false -%}
-              {%- endfor -%}
-            </product-list>
-          </reveal-items>
-        </scroll-carousel>
-
-        {%- if section.settings.stack_products == false and section.settings.show_progress_bar -%}
-          {%- assign default_progress = section.settings.products_per_row_desktop | times: 1.0 | divided_by: section.settings.products.count -%}
-          {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
-        {%- endif -%}
-      {%- else -%}
-      {%- assign product = cart.items.first -%}
-        <trending-items product="{{ product.product_id }}" limit="{{ section.settings.recommendations_count }}" intent="related" class="contents">
-          <div class="personalized-recs-container">
-            <div class="chevrons" id="personalized-recs_btn">
-              <button id="bridge_tred_prev" class="chevron-left personalized-recs-cursor">
-                {%- render 'icon' with 'chevron-left' -%}
-              </button>
-              <button id="bridge_tred_next" class="chevron-right personalized-recs-cursor">
-                {%- render 'icon' with 'chevron-right' -%}
-              </button>
-            </div>
-            <div class="personalized-recs-slider">
-              <div class="personalized-recs-slides">
+  
+    @media screen and (min-width: 1000px) {
+      #shopify-section-{{ section.id }} .product-list {
+        --product-list-items-per-row: {{ section.settings.products_per_row_desktop }};
+        --product-list-carousel-item-width: calc(var(--container-inner-width) / {{ section.settings.products_per_row_desktop }} - (var(--product-list-column-gap) / {{ section.settings.products_per_row_desktop }} * {{ section.settings.products_per_row_desktop | minus: 1 }}));
+      }
+    }
+  </style>
+  
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  LIQUID
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+  
+  <div class="section no_section-padding">
+    <div class="section-stack" style="gap: 15px;">
+      {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content, heading_class: "h4" -%}
+  
+      <div class="scrollable-with-controls">
+        {%- assign scroll_area_id = 'scroll-area-' | append: section.id -%}
+  
+        {%- if section.settings.products.count > 0 -%}
+          <scroll-carousel selector="product-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.settings.products.count > section.settings.products_per_row_desktop %}is-scrollable{% endif %}">
+            <reveal-items selector=".product-list > *">
+              <product-list class="product-list">
+                {%- for product in section.settings.products -%}
+                  {%- render 'product-card', product: product, stacked: section.settings.stack_products, background: section.settings.product_card_background, text_color: section.settings.product_card_text_color, show_badges: false -%}
+                {%- endfor -%}
+              </product-list>
+            </reveal-items>
+          </scroll-carousel>
+  
+          {%- if section.settings.stack_products == false and section.settings.show_progress_bar -%}
+            {%- assign default_progress = section.settings.products_per_row_desktop | times: 1.0 | divided_by: section.settings.products.count -%}
+            {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
+          {%- endif -%}
+        {%- else -%}
+        {%- assign product = cart.items.first -%}
+          <trending-items product="{{ product.product_id }}" limit="{{ section.settings.recommendations_count }}" intent="related" class="contents">
+            <div class="personalized-recs-container">
+              <div class="chevrons" id="personalized-recs_btn">
+                <button id="personalized_recs_prev" class="chevron-left personalized-recs-cursor">
+                  {%- render 'icon' with 'chevron-left' -%}
+                </button>
+                <button id="personalized_recs_next" class="chevron-right personalized-recs-cursor">
+                  {%- render 'icon' with 'chevron-right' -%}
+                </button>
+              </div>
+              <div class="personalized-recs-slider">
+                <div class="personalized-recs-slides">
+                </div>
               </div>
             </div>
-          </div>
-        </trending-items>
-      {%- endif -%}
+          </trending-items>
+        {%- endif -%}
+      </div>
     </div>
   </div>
-</div>
+{% endif %}
 {% schema %}
 {
   "name": "Personalized Recs",

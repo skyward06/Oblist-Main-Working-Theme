@@ -13,7 +13,8 @@
   <head>
 	{% render 'pandectes-rules' %}
 	
-	
+	<script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+
 	
     
 
@@ -639,8 +640,6 @@ document.addEventListener('DOMContentLoaded', () => {
     <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
     <script type="module" src="{{ 'sections.js' | asset_url }}"></script>
-
-    <script rel="dns-prefetch" defer src="{{ 'pixel-heapjs.js' | asset_url }}"></script>
     <script src="{{ 'script.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'header.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'collection-script.js' | asset_url }}" defer="defer"></script>
@@ -656,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </script>
     {% if template.name == 'product' %}
       <script rel="dns-prefetch" src="{{ 'product-script.js' | asset_url }}" defer="defer"></script>
-      {% comment %} <script rel="dns-prefetch" src="{{ 'algolia-pdp.js' | asset_url }}" defer="defer"></script> {% endcomment %}
+      <!-- <script rel="dns-prefetch" src="{{ 'algolia-pdp.js' | asset_url }}" defer="defer"></script> -->
     {% endif %}
 
     {%- if template.name != 'index1' -%}
@@ -984,16 +983,9 @@ document.addEventListener('DOMContentLoaded', () => {
     {% comment %} PRODUCT PAGE SLIDER APP CODE END {% endcomment %}
 
     {% render 'gsf-conversion-pixels' %}
-    <script>
-      document.addEventListener('algolia.hooks.initialize', function() {
-      algoliaShopify.hooks.registerHook('beforeAlgoliaAnalyticsOptions', function(options) {
-        console.log('+++++++++++++++algolia hooks: ', options);
-        return {
-          ...options,
-          userHasOptedOut: true
-        };
-      });
-    });
+    <script type="text/javascript">
+      window.heapReadyCb=window.heapReadyCb||[],window.heap=window.heap||[],heap.load=function(e,t){window.heap.envId=e,window.heap.clientConfig=t=t||{},window.heap.clientConfig.shouldFetchServerConfig=!1;var a=document.createElement("script");a.type="text/javascript",a.async=!0,a.src="https://cdn.us.heap-api.com/config/"+e+"/heap_config.js";var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(a,r);var n=["init","startTracking","stopTracking","track","resetIdentity","identify","getSessionId","getUserId","getIdentity","addUserProperties","addEventProperties","removeEventProperty","clearEventProperties","addAccountProperties","addAdapter","addTransformer","addTransformerFn","onReady","addPageviewProperties","removePageviewProperty","clearPageviewProperties","trackPageview"],i=function(e){return function(){var t=Array.prototype.slice.call(arguments,0);window.heapReadyCb.push({name:e,fn:function(){heap[e]&&heap[e].apply(heap,t)}})}};for(var p=0;p<n.length;p++)heap[n[p]]=i(n[p])};
+      heap.load("1304339316");
     </script>
   </head>
 

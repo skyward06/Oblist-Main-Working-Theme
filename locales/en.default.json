@@ -386,7 +386,7 @@
       "Easy_return_text": "You can return your order within 14 days. And we can collect it from your home or work address.",
       "Calculated_at_Checkout": "Calculated at Check Out",
       "Delivery": "Shipping",
-      "title": "Your Bag",
+      "title": "My Cart",
       "empty": "Your Cart",
       "continue_shopping": "Create an account",
       "weight": "Weight",
@@ -401,7 +401,7 @@
       "order_note": "Order note",
       "save_note": "Save",
       "view_cart": "Review Bag",
-      "checkout": "Checkout",
+      "checkout": "Proceed to Checkout ",
       "we_accept": "Payment Methods"
     },
     "order": {

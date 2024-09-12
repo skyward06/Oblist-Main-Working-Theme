@@ -282,7 +282,7 @@ var PageDots = class extends HTMLElement {
     this._abortController = new AbortController();
     this.items = Array.from(this.children);
     this.items.forEach((button, index) => button?.addEventListener("click", () => {
-      this.select(index+1);
+      this.select(index);
   }, { signal: this._abortController.signal }));
     this?.addEventListener("control:filter", this._filterItems, { signal: this._abortController.signal });
     if (this.controlledElement) {
@@ -302,7 +302,7 @@ var PageDots = class extends HTMLElement {
     return this.items.findIndex((button) => button.getAttribute("aria-current") === "true");
   }
   select(selectedIndex, dispatchEvent = true) {
-    selectedIndex -= 1;
+    // selectedIndex -= 1;
     if (this.hasAttribute("align-selected")) {
       this.scrollTo({
         left: this.items[selectedIndex]?.offsetLeft - this.clientWidth / 2 + this.items[selectedIndex]?.clientWidth / 2,
@@ -1020,7 +1020,7 @@ var BaseCarousel = class extends HTMLElement {
       this?.addEventListener("carousel:filter", this._filterItems, { signal: this._abortController.signal });
       this?.addEventListener("control:prev", this.previous, { signal: this._abortController.signal });
       this?.addEventListener("control:next", this.next, { signal: this._abortController.signal });
-      this?.addEventListener("control:select", (event) => this.select(event.detail.index + 1), { signal: this._abortController.signal });
+      this?.addEventListener("control:select", (event) => this.select(event.detail.index), { signal: this._abortController.signal });
     }
     if (this.selectedIndex === 0) {
       this._dispatchEvent("carousel:select", 0);
@@ -1758,7 +1758,6 @@ var CartDrawer = class extends Drawer {
     if (window.themeVariables.settings.cartType !== "drawer" || event.detail?.blockCartDrawerOpening) {
       return;
     }
-    console.log(event);
     window.location.href = "/pages/recommend-bridge";
     // this.show();
   }
@@ -1798,7 +1797,7 @@ var CartNotificationDrawer = class extends Drawer {
     const tempContent = document.createElement("div");
     tempContent.innerHTML = event.detail.cart["sections"]["variant-added"];
     this.replaceChildren(...tempContent.querySelector(".shopify-section").children);
-    // this.show();
+    this.show();
   }
 };
 var LineItem = class extends HTMLElement {
@@ -3195,28 +3194,32 @@ var ProductGallery = class extends HTMLElement {
 };
 var MediaCarousel = class extends ScrollCarousel {
   connectedCallback() {
-    super.connectedCallback();
-    this._onGestureChangedListener = this._onGestureChanged.bind(this);
-    this?.addEventListener("gesturestart", this._onGestureStart, { capture: false, signal: this._abortController.signal });
-    this?.addEventListener("carousel:settle", this._onMediaSettled, { signal: this._abortController.signal });
-    this?.addEventListener("click", this._onGalleryClick);
-    // Select the second item immediately after the DOM is created
-    this.select(1, { animate: false, force: true }); // Select the second item without 
+    try {
+      super.connectedCallback();
+      this._onGestureChangedListener = this._onGestureChanged.bind(this);
+      this?.addEventListener("gesturestart", this._onGestureStart, { capture: false, signal: this._abortController.signal });
+      this?.addEventListener("carousel:settle", this._onMediaSettled, { signal: this._abortController.signal });
+      this?.addEventListener("click", this._onGalleryClick);
+      // Select the second item immediately after the DOM is created
+      // this.select(1, { animate: false, force: true }); // Select the second item without 
+    } catch (error){
+      console.error('Error in connectedCallback:', error);
+    }
   }
   _onScrollSettled() {
     this._hasPendingProgrammaticScroll = false;
-    if(this.selectedIndex == 0)
-    {
-      this._selectedIndex = this.items.length - 2;
-      this._dispatchEvent("carousel:settle", this.selectedIndex);
-      this.select(this.selectedIndex, { animate: false, force: true });
-    }
-    else if(this.selectedIndex == this.items.length - 1)
-    {
-      this._selectedIndex = 1;
-      this._dispatchEvent("carousel:settle", this.selectedIndex);
-      this.select(this.selectedIndex, { animate: false, force: true });
-    }
+    // if(this.selectedIndex == 0)
+    // {
+    //   this._selectedIndex = this.items.length - 2;
+    //   this._dispatchEvent("carousel:settle", this.selectedIndex);
+    //   this.select(this.selectedIndex, { animate: false, force: true });
+    // }
+    // else if(this.selectedIndex == this.items.length - 1)
+    // {
+    //   this._selectedIndex = 1;
+    //   this._dispatchEvent("carousel:settle", this.selectedIndex);
+    //   this.select(this.selectedIndex, { animate: false, force: true });
+    // }
   }
   _onMediaSettled(event) {
     const media = event.detail.slide;

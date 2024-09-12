@@ -62,8 +62,8 @@ Supported variables
           
         </line-item-quantity>
 
-<div class="text-sm text-subdued"> Shipping from: <span class="shipped-from">{{ line_item.product.metafields.custom.shipping_country | handle }}</span> <br>
-<span class="text-sm text-subdued" style="font-style: italic;"></span> </div>
+{% comment %}<div class="text-sm text-subdued"> Shipping from: <span class="shipped-from">{{ line_item.product.metafields.custom.shipping_country | handle }}</span> <br>
+<span class="text-sm text-subdued" style="font-style: italic;"></span> </div>{% endcomment %}
 
       {% comment %}
         {% if template contains 'cart' %}

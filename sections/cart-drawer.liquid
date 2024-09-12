@@ -122,13 +122,12 @@
             <span class="text-subdued">-{{ discount_application.total_allocated_amount | money }}</span>
           </div>
         {% endfor %}
-{%- comment -%}
+
         <div class="h-stack gap-4 justify-between">
-          <span class="h5"style="font-size: 1.2rem!important;">{{ 'cart.general.total' | t }}</span>
-          <span class="h5"style="font-size: 1.2rem!important;">{{- cart.total_price | money_with_currency -}}</span>
-        </div>{%- endcomment -%}
+          <span class="text-subdued" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }}: </span>
+          <span class="text-subdued" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{- cart.total_price | money_with_currency -}}</span>
+        </div>
     
-<div class="docapp-cart-with-shipping-summary" style="margin:0!important;"></div>
         {%- if section.settings.show_shipping_text -%}
           {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
             <p class="text-subdued text-sm">{{ 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}</p>

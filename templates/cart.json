@@ -19,25 +19,19 @@
         "checkout_button": {
           "type": "checkout_button",
           "settings": {}
-        },
-        "fb75bd93-c840-45fc-9b9f-9cb52e677c2b": {
-          "type": "accelerated_buttons",
-          "disabled": true,
-          "settings": {}
         }
       },
       "block_order": [
         "1c1d0bb8-18e4-4fb6-8f49-55b04cbccaee",
         "totals",
-        "checkout_button",
-        "fb75bd93-c840-45fc-9b9f-9cb52e677c2b"
+        "checkout_button"
       ],
       "custom_css": [
         ".h2 {font-size: 1.6rem; margin-bottom: 15px;}",
         ".empty-state-cart {margin-block-start: var(--spacing-10); margin-block-end: var(--spacing-10);}",
         ".prose,h4,.h4 {color: #08080d !important; font-size: 16px; margin-bottom: 10px;}",
-        ".button--xl {margin-top: -30px !important; padding: 10px; font-weight: 500; line-height: 1.6; box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;}",
-        ".button--xl:hover {background-color: #65696c; box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;}"
+        ".button--xl {padding: 10px; font-weight: 400; line-height: 1.6; font-size: 0.95rem;}",
+        ".text-subdued {color: #393939; font-family: \"proxima-nova\", ui-sans-serif; font-weight: 400;}"
       ],
       "settings": {
         "show_shipping_estimator": false,
