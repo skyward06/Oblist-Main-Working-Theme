@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "main": {
+      "type": "pick-up-where-you-left",
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "previously_viewed_4CfGNg": {
+      "type": "previously-viewed",
+      "settings": {
+        "full_width": true,
+        "stack_products": true,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "title": "Previously Viewed",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "personalized_collection_W7tRQR": {
+      "type": "personalized-collection",
+      "settings": {}
+    },
+    "1726237991207ea176": {
+      "type": "apps",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_review_integration": true,
+        "review_header_gradient": "linear-gradient(135deg, rgba(255, 194, 102, 1), rgba(255, 163, 26, 1) 100%)",
+        "review_header_text_color": "#000000",
+        "review_button_background": "#000000",
+        "review_button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "previously_viewed_4CfGNg",
+    "personalized_collection_W7tRQR",
+    "1726237991207ea176"
+  ]
+}

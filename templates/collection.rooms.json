@@ -198,7 +198,7 @@
           "type": "collection",
           "disabled": true,
           "settings": {
-            "collection": "smoking-accessories",
+            "collection": "ashtray",
             "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
             "subheading": "",
             "title": "Smoking Accessories",
@@ -341,7 +341,7 @@
         "collection_B8CgyV": {
           "type": "collection",
           "settings": {
-            "collection": "bedroom",
+            "collection": "bedroom-decor-ideas",
             "subheading": "",
             "title": "",
             "url": "",
@@ -355,7 +355,7 @@
         "collection_AyP97a": {
           "type": "collection",
           "settings": {
-            "collection": "bathroom",
+            "collection": "bathroom-decor-ideas",
             "subheading": "",
             "title": "",
             "url": "",

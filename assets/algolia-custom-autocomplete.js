@@ -73,6 +73,12 @@ const recommendClient = algoliarecommend.recommendClient(
    AL_CRED.appId,
    AL_CRED.searchKey
 );
+
+let recommendIndex;
+if(current_locale != 'en')
+  recommendIndex = 'shopify_theoblistproducts_france_fr';
+else 
+  recommendIndex = 'shopify_theoblistproducts';
 const AL_RECS_PRODUCTS_IDX_NAME = algoliaShopify.config.index_prefix + 'products';
 var aisInputSelector = '#header_autocomplete,#header_mbl_autocomplete';
 const containers = Array.from(document.querySelectorAll(aisInputSelector));
@@ -163,7 +169,7 @@ function fetchRecommededProducts() {
     recommendClient.getRecommendations({
       requests: [
         {
-          indexName: indexName,
+          indexName: recommendIndex,
           // objectID: 'objectID',
           model: 'trending-items',
           threshold: threshold,

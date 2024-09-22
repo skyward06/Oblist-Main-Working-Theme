@@ -1,13 +1,13 @@
 <link rel="stylesheet" href="{{ 'image-column.css' | asset_url }}">
 
-<div class="section image_column_container padding_inline_end_for_all_section {% if section.settings.slide == true %} image_column_slide_container {% endif %} padding_inline_end_collection_section" style="padding-top: 35px;">
-  {% comment %} {% if customer %}
+<div class="section image_column_container padding_inline_end_for_all_section {% if section.settings.slide == true %} image_column_slide_container {% endif %} " style="padding-top: 35px;">
+  {% if customer %}
     <div class="personalized_home_options">
-      <a href="/" class="btn_personalized_home_option">Pick Up Where You Left Off</a>
+      <a href="/pages/pick-up-where-you-left" class="btn_personalized_home_option">Pick Up Where You Left Off</a>
       <a href="/" class="btn_personalized_home_option">Explore Inspiring ideas</a>
       <a href="/pages/wishlist-1" class="btn_personalized_home_option">My Wishlist</a>
     </div>
-  {% endif %} {% endcomment %}
+  {% endif %}
   <div class="image_column_block image_column_block_margin {% if section.settings.slide == true %} image_column_slide {% else %} image_column_flex {% endif %}">
     <div class="image_column1">
       <input

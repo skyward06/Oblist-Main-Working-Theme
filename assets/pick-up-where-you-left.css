@@ -1,0 +1,106 @@
+
+/* Previously Viewed Slider */
+.previously-viewed-container{
+  position: relative;
+}
+.previously-viewed-slider {
+  position: relative !important;
+  overflow: hidden!important;
+  width: 90%;
+  margin: auto;
+}
+.previously-viewed-slides::-webkit-scrollbar{
+  display: none;
+}
+.previously-viewed-slides{
+  display: flex!important;
+  transition: 0.5s ease-in-out;
+}
+.previously-viewed-slides .product-card {
+  min-width: 170px !important;
+  max-width: 170px !important;
+}
+
+.previously-viewed-cursor {
+  top: calc(50% - 40px); 
+}
+
+.pick-up-where-you-left-title {
+  margin: 12px 0;
+  font-size: 46px;
+  font-family: Chronicle Display, serif !important;
+}
+
+.personalized-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.shopify-section--personalized-collection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.personzlied-card {
+  width: 20%;
+  padding: 5px;
+  min-width: 130px;
+}
+.personalized-badge-selector-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  height: 50px;
+  border-top: 1px solid #D8D8D8;
+  border-bottom: 1px solid #D8D8D8;
+  color: #9B9999;
+  margin-bottom: 30px;
+}
+.personalized-badge-selector {
+  font-size: 18px;
+  font-family: Chronicle Display;
+}
+.personalized-badge-selector:hover {
+  text-decoration: underline;
+  color: #08080D;
+}
+.personalized-badge-selector:active {
+  text-decoration: underline;
+  color: #08080D;
+}
+.personalized-badge {
+  top: 10px !important;
+  left: 10px !important;
+}
+
+.previously-viewed-cursor.chevron-left {
+  left: 0;
+}
+.previously-viewed-cursor.chevron-right {
+  right: 0;
+}
+
+.shopify-section--pick-up-where-you-left-page
+.product-list {
+  display: flex !important;
+}
+.shopify-section--pick-up-where-you-left-page
+.product-card {
+  min-width: 180px !important;
+}
+@media screen and (max-width: 654px) {
+  .personzlied-card {
+    width: 50% !important;
+  }
+}
+@media screen and (min-width: 655px) and (max-width: 883px) {
+  .personzlied-card {
+    width: 33% !important;
+  }
+}
+@media screen and (min-width: 884px) and (max-width: 1120px) {
+  .personzlied-card {
+    width: 25% !important;
+  }
+}

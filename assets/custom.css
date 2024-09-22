@@ -308,7 +308,7 @@ p.text_cart_jtpl {
 .product_quick_add.cart_sticky_jtpl.is--jtpl-visible {
     visibility: visible;
     display: block;
-    z-index: 333;
+    z-index: 8;
     opacity: 1;
     background: #fff;
 }
@@ -624,6 +624,14 @@ font-weight:normal;
     cursor: pointer;
     height: 24px;
     width: 24px;
+}
+.notification_close {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    cursor: pointer;
+    height: 20px;
+    width: 20px;
 }
 
 .svg-icon {
@@ -1350,4 +1358,94 @@ button.small {
 }
 .recommend-footer-link a {
   color: #0E1Af2;
+}
+
+.no_section-padding {
+  padding-block-start: 0 !important;
+}
+
+.cart-bridge-top-padding {
+  padding-block-start: 30px !important;
+}
+
+.splide__slide img {
+  width: 100% !important;
+  border-radius: 4px !important;
+}
+.splide__track {
+  margin: auto !important;
+  width: 90% !important;
+}
+a.rvp-product-title {
+  font-family: Chronicle Display !important;
+  font-size: 16px !important;
+  text-align: left !important;
+  padding: 10px 0 0 !important;
+  color: #08080d !important;
+  font-weight: 375 !important;
+  transition: opacity .2s ease-in-out !important;
+}
+.rvp-product-price {
+  text-align: left !important;
+  font-family: var(--text-font-family) !important;
+  margin: 0 !important;
+  align-items: baseline !important;
+  gap: var(--spacing-0-5) var(--spacing-2) !important;
+  flex-wrap: wrap !important;
+  display: flex !important;
+  font-size: 1rem !important;
+  -webkit-font-smoothing: antialiased !important;
+  font-weight: 375 !important;
+  color: #838384 !important; 
+  transition: opacity .2s ease-in-out;
+}
+.splide__arrow {
+  transform: translateY(calc(-50% - 30px)) !important;
+}
+.rvp-title-wrap {
+  font-family: Chronicle Display !important;
+  font-size: 28px !important;
+  text-align: left !important;
+  padding: 10px 0 0 !important;
+  color: #08080d !important;
+  font-weight: 375 !important;
+  margin: 20px 0 !important;
+  text-align: left !important;
+}
+
+.vendor-follow-notification {
+  border: 1px solid black;
+  width: 260px;
+  padding: 15px;
+  position: absolute;
+  background-color: #000;
+  color: #fff;
+  right: -260px;
+  top: -20px;
+  z-index: 1;
+}
+.vendor-follow-notification::before{
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 10px solid #000;
+  top: 15px;
+  left: -10px;
+}
+
+.notification-content-title {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: Proxima Nova Light, system-ui, sans-serif!important;
+  color: #fff;
+}
+
+.notification-content-text {
+  margin-block-start: 5px !important;
+  font-size: 14px;
+  font-family: Proxima Nova Light, system-ui, sans-serif !important;
+  color: #979797;
 }

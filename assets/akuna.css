@@ -1289,6 +1289,19 @@ margin-bottom: 16px;
   
 }
 @media only screen and (max-width: 767px) {
+  .personalized-badge-selector-container {
+    justify-content: space-around !important;
+    height: 40px !important;
+  }
+  .personalized-badge-selector {
+    font-size: 14px !important;
+  }
+  .previously-viewed-container {
+    padding: 0 !important;
+  }
+  .previously-viewed-slider {
+    width: 100% !important;
+  }
   .bridge-trending-slider {
     width: 100% !important;
   }
@@ -1541,6 +1554,9 @@ a.inline-block.link-faded.break-all {
 }
 
 @media only screen and (max-width: 699px) {
+    .pick-up-where-you-left-title {
+      font-size: 28px !important;
+    }
     .customer-form {
       margin-block-end: var(--spacing-10);
     }

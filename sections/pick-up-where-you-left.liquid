@@ -1,0 +1,142 @@
+<link rel="stylesheet" href="{{ 'pick-up-where-you-left.css' | asset_url }}">
+
+<a href="#shopify-section--personalized-collection" id="link-personalized-collection" hidden></a>
+<div class="section   section-blends  section-full cart-bridge-top-padding">
+  <div class="pick-up-where-you-left-title">
+    Pick Up Where you Left Off
+  </div>
+</div>
+
+<script>
+
+  const handleTrendingsSlider = async () => {
+    let attached = false;
+    
+    let translateX = 0;
+    let container, slides, nextArrow, prevArrow;
+    container = document.querySelector('.previously-viewed-slider');
+    slides = document.querySelector('.previously-viewed-slides');
+    nextArrow = document.getElementById('previously-viewed_next');
+    prevArrow = document.getElementById('previously-viewed_prev');
+    let cardWidth;
+    const screenWidth = window.innerWidth;
+    const gap = 15; // Gap between cards
+    let max;
+
+    const updateCardWidth = () => {
+      cardWidth = 170; // Update cardWidth based on current screen width
+    }
+
+    const getPerPage = () => {
+      updateCardWidth(); // Update cardWidth before calculating perPage
+      return Math.floor(container.clientWidth / (cardWidth + gap));
+    }
+
+    const calculateMax = () => {
+      const totalWidth = slides.children.length * (cardWidth + gap);
+      const visibleWidth = container.clientWidth;
+      return Math.max(0, totalWidth - visibleWidth);
+    }
+
+    const updateArrowVisibility = () => {
+      // prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
+      // nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
+    }
+
+    const attachArrows = () => {
+      if(attached) return;
+      nextArrow.addEventListener('click', () => {
+        if (translateX > -max) {
+          translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
+          slides.style.transform = `translateX(${translateX}px)`;
+        }
+        updateArrowVisibility();
+      });
+
+      prevArrow.addEventListener('click', () => {
+        if (translateX < 0) {
+          translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
+          slides.style.transform = `translateX(${translateX}px)`;
+        }
+        updateArrowVisibility();
+      });
+      attached = true;
+    }
+
+    const setPerPage = () => {
+      updateCardWidth(); // Ensure card width is up-to-date
+
+      const slideElements = slides.children;
+      [...slideElements].forEach((slide) => {
+        slide.style.minWidth = `${cardWidth}px`;
+        slide.style.marginRight = `${gap}px`;
+      });
+
+      max = calculateMax(); // Recalculate max based on updated values
+    }
+
+    const toggleArrowVisibility = () => {
+      const screenWidth = window.innerWidth;
+      const carousel_previewedBtn = document.getElementById('previously-viewed_btn');
+
+      if (screenWidth < 768) {
+        carousel_previewedBtn.style.display = 'none';
+        slides.style.overflowX = 'scroll';
+      } else {
+        carousel_previewedBtn.style.display = 'flex';
+        slides.style.overflowX = 'visible';
+      }
+      updateArrowVisibility(); // Ensure arrow visibility is updated on resize
+    }
+
+    const initializeSlider = () => {
+      updateCardWidth(); // Initialize card width
+      setPerPage();
+      toggleArrowVisibility();
+      attachArrows();
+      updateArrowVisibility(); // Set initial visibility
+    }
+
+    window.addEventListener('resize', () => {
+      translateX = 0; // Reset translateX on resize to avoid issues
+      slides.style.transform = `translateX(${translateX}px)`; // Reset transform
+      initializeSlider(); // Re-initialize the slider on window resize
+    });
+
+    initializeSlider();
+  };
+
+  const delay = (interval = 200) => {
+    slides = document.querySelector('.previously-viewed-slides');
+    if(slides)
+    {
+      handleTrendingsSlider();
+      var url_string = window.location.protocol + "//" + window.location.host + "/" + window.location.pathname + window.location.search; //window.location.href
+      var url = new URL(url_string);
+      let badge = url.searchParams.get("badge");
+      let page = url.searchParams.get("page");
+      if(badge || page)
+        document.getElementById('link-personalized-collection').click();
+    }
+    else
+      setTimeout(function() {
+        delay();
+      }, interval);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    delay();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Pick Up Where You Left",
+  "class": "shopify-section--pick-up-where-you-left-page",
+  "tag": "section",
+  "presets": [
+    {
+      "name": "Pick Up Where You Left"
+    }
+  ]
+}
+{% endschema %}

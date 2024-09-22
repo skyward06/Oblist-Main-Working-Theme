@@ -266,6 +266,31 @@
         "background_gradient": "",
         "text_color": ""
       }
+    },
+    "1726240878b146e1e9": {
+      "type": "apps",
+      "blocks": {
+        "justviewed_recently_products_app_block_mnaRnK": {
+          "type": "shopify:\/\/apps\/justviewed-recently-products\/blocks\/app-block\/80a91fd8-2907-4af6-b142-fe30fd256c36",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "justviewed_recently_products_app_block_mnaRnK"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_review_integration": true,
+        "review_header_gradient": "linear-gradient(135deg, rgba(255, 194, 102, 1), rgba(255, 163, 26, 1) 100%)",
+        "review_header_text_color": "#000000",
+        "review_button_background": "#000000",
+        "review_button_text_color": "#ffffff"
+      }
     }
   },
   "order": [
@@ -274,6 +299,7 @@
     "product_recommendations_vendors_fn6paw",
     "product-recommendations",
     "cb66fba8-36d2-4629-9ae4-333fe9614220",
-    "rich_text_VRKUhA"
+    "rich_text_VRKUhA",
+    "1726240878b146e1e9"
   ]
 }

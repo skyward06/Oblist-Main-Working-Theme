@@ -11,7 +11,7 @@
             "title": "",
             "subtitle": "",
             "heading_tag": "h1",
-            "link_url": "shopify:\/\/collections\/shop-all",
+            "link_url": "shopify:\/\/collections\/modern-home-decor",
             "link_text": "",
             "mobile_text_position": "place-self-center text-center",
             "desktop_column_span": 2,
@@ -35,7 +35,7 @@
             "title": "The Finest Selection for Singular Interiors",
             "subtitle": "Shop from +3000 Home Decor Pieces from Emerging Artists, Designers and Vintage Curators.",
             "heading_tag": "h1",
-            "link_url": "shopify:\/\/collections\/shop-all",
+            "link_url": "shopify:\/\/collections\/modern-home-decor",
             "link_text": "Explore the curation",
             "mobile_text_position": "place-self-center text-center",
             "desktop_column_span": 4,
@@ -276,7 +276,7 @@
             "image": "shopify:\/\/shop_images\/Bedroom_idea_inspiration.webp",
             "heading": "Bedroom",
             "sub_heading": "",
-            "link": "shopify:\/\/collections\/bedroom"
+            "link": "shopify:\/\/collections\/bedroom-decor-ideas"
           }
         },
         "image_qUDBDK": {
@@ -294,7 +294,7 @@
             "image": "shopify:\/\/shop_images\/Bathroom_Idea_Inspiration.webp",
             "heading": "Bathroom",
             "sub_heading": "",
-            "link": "shopify:\/\/collections\/bathroom"
+            "link": "shopify:\/\/collections\/bathroom-decor-ideas"
           }
         }
       },

@@ -109,8 +109,8 @@
       collection_handle = document.querySelector(".collection_handle").innerHTML;
       // console.log("collection_handle", collection_handle);
     
-      if (collection_handle == "") {
-        collection_handle = "shop-all";
+      if (collection_handle == "shop-all") {
+        collection_handle = "";
       } else if (collection_handle == "Mobiliers") {
         collection_handle = "furniture";
       } else if (collection_handle == "Couverts") {
@@ -410,9 +410,6 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
   instant.$results.innerHTML = "";
 
   // Save scroll position
-  window.addEventListener("unload", function () {
-    sessionStorage.scrollPos = window.scrollY;
-  });
   
   document.addEventListener("DOMContentLoaded", function () {
     const sidebarMenu = document.querySelector(".sidebar-menu-container");
@@ -596,8 +593,6 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
               document.querySelectorAll(".input-group").length !== 1 &&
               valueNowMax > 1
             ) {
-              // Restore scroll position
-              window.scrollTo(0, sessionStorage.scrollPos || 0);
 
               var newNode = document.createElement("div");
               var labelNode = document.createElement("div");
@@ -836,14 +831,21 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
         },
       }),
        
-      instantsearch.widgets.configure({
-        query: !collectionPageEnabled ? customQuery : '',
-        filters: collectionPageEnabled ? `collections: ${collection_handle}` : '',
-        page: statedPage || 0,
-        hitsPerPage: 40,
-        clickAnalytics: true,
-        analyticsTags: [ collectionPageEnabled ? `${collection_handle}` : '' ],
-      }),
+      instantsearch.widgets.configure(
+        collection_handle == "" ? {
+          query: !collectionPageEnabled ? customQuery : '',
+          page: statedPage || 0,
+          hitsPerPage: 40,
+          clickAnalytics: true,
+        } : {
+          query: !collectionPageEnabled ? customQuery : '',
+          filters: collectionPageEnabled ? `collections: ${collection_handle}` : '',
+          page: statedPage || 0,
+          hitsPerPage: 40,
+          clickAnalytics: true,
+          analyticsTags: [ collectionPageEnabled ? `${collection_handle}` : '' ],
+        }
+      ),
     ]);
 
     var sortByElement= document.getElementById('aisSortByDefault');
