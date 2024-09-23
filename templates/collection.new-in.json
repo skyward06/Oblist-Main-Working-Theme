@@ -7,7 +7,7 @@
           "type": "collection",
           "settings": {
             "collection": "vases",
-            "image": "shopify:\/\/shop_images\/Artboard_Copy_54_28a78bfe-b664-4ecd-a4ca-cdafbb0a95f8.jpg",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_66_a7989551-85b8-4376-97af-3344d059fa13.jpg",
             "subheading": "",
             "title": "Vases",
             "url": "",
@@ -22,9 +22,54 @@
           "type": "collection",
           "settings": {
             "collection": "decorative-dishes",
-            "image": "shopify:\/\/shop_images\/Decorative_Dishes.jpg",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_67_be248a94-2726-4eff-8d27-31cea7f18073.jpg",
             "subheading": "",
             "title": "Decorative Dishes",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "35aa3c37-2fa0-4371-a295-7206b5ffcd10": {
+          "type": "collection",
+          "settings": {
+            "collection": "collectibles",
+            "image": "shopify:\/\/shop_images\/Collectibles.jpg",
+            "subheading": "",
+            "title": "Art",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "9e2b97db-7c29-41ad-82e0-dabed96977fb": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_68_f8fc3768-8a1a-42e2-9ec1-d99f3d7a6a7b.jpg",
+            "subheading": "",
+            "title": "Vintage",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "b987edff-8d76-4fa2-8a15-40edd31fe7ba": {
+          "type": "collection",
+          "settings": {
+            "collection": "candles-and-holders",
+            "image": "shopify:\/\/shop_images\/Candle_Holders.jpg",
+            "subheading": "",
+            "title": "Candles Holders",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -55,81 +100,6 @@
             "image": "shopify:\/\/shop_images\/Games.jpg",
             "subheading": "",
             "title": "Games",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "b987edff-8d76-4fa2-8a15-40edd31fe7ba": {
-          "type": "collection",
-          "settings": {
-            "collection": "candles-and-holders",
-            "image": "shopify:\/\/shop_images\/Candle_Holders.jpg",
-            "subheading": "",
-            "title": "Candles Holders",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "35aa3c37-2fa0-4371-a295-7206b5ffcd10": {
-          "type": "collection",
-          "settings": {
-            "collection": "collectibles",
-            "image": "shopify:\/\/shop_images\/Collectibles.jpg",
-            "subheading": "",
-            "title": "Collectibles",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "9e2b97db-7c29-41ad-82e0-dabed96977fb": {
-          "type": "collection",
-          "settings": {
-            "collection": "vintage",
-            "image": "shopify:\/\/shop_images\/Vintage.jpg",
-            "subheading": "",
-            "title": "Vintage",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "f06b9b8c-015a-44e5-aced-20b347ac3c1e": {
-          "type": "collection",
-          "settings": {
-            "collection": "candles-and-holders",
-            "image": "shopify:\/\/shop_images\/Scented_Candles.jpg",
-            "subheading": "",
-            "title": "Scented Candles",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "7ec6257f-7606-4579-8131-c2617fb1287e": {
-          "type": "collection",
-          "settings": {
-            "collection": "rugs",
-            "image": "shopify:\/\/shop_images\/Rugs.jpg",
-            "subheading": "",
-            "title": "Rugs",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -172,13 +142,11 @@
       "block_order": [
         "61925988-bd5b-44e6-bf86-4ee3b8a86af2",
         "78ffbc5c-75fd-421e-86ba-488bc14ebc0f",
-        "cbf9ee6e-06d3-4f28-9c23-49945a8bc547",
-        "2fa47d8e-a118-4728-92d6-730158208548",
-        "b987edff-8d76-4fa2-8a15-40edd31fe7ba",
         "35aa3c37-2fa0-4371-a295-7206b5ffcd10",
         "9e2b97db-7c29-41ad-82e0-dabed96977fb",
-        "f06b9b8c-015a-44e5-aced-20b347ac3c1e",
-        "7ec6257f-7606-4579-8131-c2617fb1287e",
+        "b987edff-8d76-4fa2-8a15-40edd31fe7ba",
+        "cbf9ee6e-06d3-4f28-9c23-49945a8bc547",
+        "2fa47d8e-a118-4728-92d6-730158208548",
         "a9c9e89d-6589-43c1-b8c7-11f966d42af4",
         "65ad1875-b8bf-410e-8b0b-113921741b82"
       ],

@@ -144,7 +144,7 @@
             "collection": "ashtray",
             "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
             "subheading": "",
-            "title": "Smoking Accessories",
+            "title": "{{ block.settings.collection.title }}",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",

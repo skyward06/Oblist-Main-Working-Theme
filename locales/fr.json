@@ -164,7 +164,9 @@
       "rppopup": "Politique de retour",
       "for": "pour",
       "receiveit": "Recevez-le entre le ",
-      "returnwindow2": "Retour et échange acceptés"
+      "returnwindow2": "Retour et échange acceptés",
+      "hasbeenadded": "a été ajouté à votre panier.",
+      "proceedtocheckout": "Passer la commande"
     },
     "gallery": {
       "close": "Fermer la galerie",
@@ -213,7 +215,9 @@
       "no_collections": "Ne contient aucune collection.",
       "continue_shopping": "Explorer nos produits",
       "show_filter": "Afficher le filtre",
-      "hide_filter": "Masquer le filtre"
+      "hide_filter": "Masquer le filtre",
+      "vendorfollow": "Abonnez-vous à ",
+      "vendorfollow2": "pour recevoir leurs nouveautés en avant-première."
     },
     "products_count": {
       "zero": "0 produit",
@@ -504,7 +508,10 @@
         "split_cart_merchandise_quantity_label_standard": "%{quantity} articles",
         "split_cart_merchandise_quantity_label_additional": "+%{quantity} plus",
         "merchandise_quantity_label_inline_primary": "Quantité : %{quantity}",
-        "merchandise_quantity_label_inline": "%{merchandise_title} ×%{quantity}"
+        "merchandise_quantity_label_inline": "%{merchandise_title} ×%{quantity}",
+        "duties_and_taxes_options": {
+          "ddp_title": "Passez votre commande et payez"
+        }
       },
       "redeemable_errors": {
         "gift_card": {
@@ -519,10 +526,16 @@
       },
       "general": {
         "complete_purchase_button_label": "Passer la commande",
-        "pay_now_button_label": "Passer la commande"
+        "pay_now_button_label": "Passer la commande",
+        "continue_to_shipping_method": "Continuer",
+        "continue_to_payment_method": "Continuer"
       },
       "thank_you": {
-        "unfulfilled_items_description": "Le vendeur se prépare actuellement à expédier vos produits."
+        "unfulfilled_items_description": "Le vendeur se prépare actuellement à expédier vos produits.",
+        "page_title": "%{display_name}, vous avez l'œil."
+      },
+      "marketing": {
+        "accept_marketing_checkbox_label": "Suivre ma commande par Email"
       }
     },
     "challenge": {
@@ -532,6 +545,9 @@
   "customer_accounts": {
     "navigation_and_structure": {
       "contact_email_subject": "Coordonnées de {{shopName}}"
+    },
+    "order_details": {
+      "marketing_checkbox_label": "Suivre ma commande par Email"
     }
   }
 }

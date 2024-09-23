@@ -10,10 +10,16 @@
     <p>No collections found for this product.</p>
   {% endif %}
 {% endfor %} {% endcomment %}
-{% for item in cart.items limit:1 %}
+{% comment %} {% for item in cart.items limit:1 %}
   {%- assign product = item -%}
+{% endfor %} {% endcomment %}
+{% assign last_handle = cart.items.last.properties['last_item'] %}
+{% for item in cart.items %}
+  {% if item.product.handle == last_handle %}
+    {% assign product = item %}
+    {% break %}
+  {% endif %}
 {% endfor %}
-
 {%-  assign collection =  product.product.collections.first -%}
 <div class="section   section-blends  section-full cart-bridge-top-padding">
   <div class="cart-bridge-container">
@@ -36,15 +42,15 @@
           <div class="green-back-circle">✔</div>
           Added to cart
         </div>
-        <div class="product-added-to-cart-name">{{ product.title }} has been added to your cart</div>
+        <div class="product-added-to-cart-name">{{ product.title }} {{ 'product.general.hasbeenadded' | t }}</div>
         <a href="{{ routes.cart_url }}"><button type="submt" class="secondary-button hide_desktop" style="width: 100%;">Go to Cart</button></a>
       </div>
     </div>
     <div class="cart-subtotal-container grey-background hide_mobile">
-      <div class="cart-subtotal-price">Cart Subtotal: {{ cart.items_subtotal_price |  money }}</div>
+      <div class="cart-subtotal-price">{{ 'cart.general.subtotal' | t }}: {{ cart.items_subtotal_price |  money }}</div>
       <div class="cart-subtotal-buttons">
         <form action="{{ routes.cart_url }}" method="POST" >
-          <button type="submt" name="checkout" class="proceed-to-checkout">Proceed to checkout ({{ cart.item_count }} item {%- if cart.item_count > 1 -%}s{%- endif -%})</button>
+          <button type="submt" name="checkout" class="proceed-to-checkout">{{ 'product.general.proceedtocheckout' | t }} ({{ cart.item_count }} {{ 'cart.general.item' | t }}{%- if cart.item_count > 1 -%}s{%- endif -%})</button>
         </form>
         <a href="{{ routes.cart_url }}"><button class="secondary-button">Go to Cart</button></a>
       </div>

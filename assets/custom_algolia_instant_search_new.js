@@ -109,9 +109,7 @@
       collection_handle = document.querySelector(".collection_handle").innerHTML;
       // console.log("collection_handle", collection_handle);
     
-      if (collection_handle == "shop-all") {
-        collection_handle = "";
-      } else if (collection_handle == "Mobiliers") {
+    if (collection_handle == "Mobiliers") {
         collection_handle = "furniture";
       } else if (collection_handle == "Couverts") {
         collection_handle = "cutlery";
@@ -144,6 +142,12 @@
         collection_handle = "baskets";
       } else if (collection_handle == "Service de Table") {
         collection_handle = "serveware";
+        } else if (collection_handle == "lampe-a-poser-salon") {
+        collection_handle = "table-lamps-for-living-rooms";
+      } else if (collection_handle == "cendrier-en-verre") {
+        collection_handle = "glass-ashtray";
+         } else if (collection_handle == "applique-murale-design") {
+        collection_handle = "wall-lights";
       } else if (collection_handle == "Jeux") {
         collection_handle = "games";
       }
@@ -408,8 +412,6 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
   // Instantiating the main page
   instant.$results = document.querySelector(".shopify-section--main-collection").querySelector(".container");
   instant.$results.innerHTML = "";
-
-  // Save scroll position
   
   document.addEventListener("DOMContentLoaded", function () {
     const sidebarMenu = document.querySelector(".sidebar-menu-container");

@@ -208,7 +208,8 @@
     }
       
     </style>
- 
+    
+    
     <script>
       // Restore scroll position
       if(window.location.href.includes('/collection') && localStorage.getItem('lasturl').includes('/product'))
@@ -242,10 +243,12 @@
         }
       });
     </script>
+ 
    <script>
     document.addEventListener('DOMContentLoaded', function () {
         var followButton = document.getElementById('follow-button');
         var loginFollowButton = document.getElementById('login-follow-button');
+        var followerNumber = document.getElementById('follower-number');
         var followerNumber = document.getElementById('follower-number');
         var followerCountDiv = document.getElementById('follower-count');
         var followContainer = document.querySelector('.follow-container');
@@ -253,7 +256,7 @@
         if(!localStorage.getItem('shown_follow_note') && followContainer){
           let element = document.createElement('div');
           element.classList.add('vendor-follow-notification');
-          const contnetText = 'Follow Break the mould magasin to get updates on new artworks';
+          const contnetText = '{{ 'collection.general.vendorfollow' | t }} {{collection.title}} {{ 'collection.general.vendorfollow2' | t }}';
           const contentTitle = 'Never miss updates';
           const notification_content = 
           `<div class='notification-content-title'>
@@ -275,7 +278,6 @@
             element.style.display = 'none';
           })
         }
-
         if (loginFollowButton) {
             loginFollowButton.addEventListener('click', function() {
                 window.location.href = '/account/login';
@@ -339,6 +341,11 @@
                     }, 2000);
 
                     var isFollowing = followButton?.textContent === '✔ Following';
+                    var apiUrl = isFollowing
+                        ? 'https://follow-collections.vercel.app/vendors/unfollow'
+                        : 'https://follow-collections.vercel.app/vendors/follow';
+
+                   var isFollowing = followButton?.textContent === '✔ Suivi';
                     var apiUrl = isFollowing
                         ? 'https://follow-collections.vercel.app/vendors/unfollow'
                         : 'https://follow-collections.vercel.app/vendors/follow';
@@ -1479,16 +1486,11 @@ document.addEventListener('DOMContentLoaded', () => {
               alert(`Market ${selectedMarket} is not available now`);
               return false;
             }
-            // let registerForm = document.querySelector('#localization_form_id');
             console.log('current_locale', selectedLocale);
             localStorage.setItem('current_locale', selectedLocale);
             return true;
-            // registerForm.submit();
         })
       })
-      // $(document).on('click', '.popup_content_submit_button', function (e) {
-        
-      // });
     </script>
     <script>
       if(window.location.href.includes('/account/')){
@@ -1500,26 +1502,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if(window.location.href.includes('/fr/products'))
         document.getElementById("learn-more-product-info").href="https://oblist.com/fr/pages/protection-des-acheteurs";
     </script>
+    
     <script>
-      if(!window.location.pathname.includes('/account'))
-    </script>
-     
-     <script>
       const locale = localStorage.getItem('current_locale');
+      console.log('--------------------', locale);
+      
       if (!locale) {
         let c_locale = 'en';
-        if (window.location.href.includes('/fr')) {
+        if (window.location.href.includes('https://oblist.com/fr/') || window.location.href == 'https://oblist.com/fr') {
           c_locale = 'fr';
         }
         localStorage.setItem('current_locale', c_locale);
       } else {
-        if (locale === 'en' && window.location.href.includes('/fr')) {
-          const newUrl = window.location.href.replace('/fr', '');
-          window.location.reload(false);
+        if (locale === 'en' && (window.location.href.includes('https://oblist.com/fr/') || window.location.href == 'https://oblist.com/fr')) {
+          let newUrl = window.location.href.replace('/fr/', '/');
+          if(window.location.href == 'https://oblist.com/fr')
+            newUrl = 'https://oblist.com/';
           window.location.href = newUrl;
-        } else if (locale === 'fr' && !window.location.href.includes('/fr')) {
+        } else if (locale === 'fr' && !(window.location.href.includes('/fr/') || window.location.href == 'https://oblist.com/fr')) {
           const newUrl = window.location.href.replace(window.location.origin, `${window.location.origin}/fr`);
-          window.location.reload(false);
           window.location.href = newUrl;
         }
       }
@@ -1544,17 +1545,9 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           return null;
       }
-      function eraseCookie(name) {
-        console.log('called erasing cookie');
-        const org_cookie = document.cookie;
-        document.cookie = `${name}= ; Max-Age=-99999999;`;
+      function eraseCookie(name) {   
+          document.cookie = name+'=; Max-Age=-99999999;';  
       }
-      // if(localStorage.getItem('cart_erased') == undefined){
-      //   console.log('----------------------------------erasing cart');
-      //   eraseCookie('cart');
-      //   console.log('----------------------------------erased cart');
-      //   localStorage.setItem('cart_erased', 'done');
-      // }
     </script>
   </body>
 </html>

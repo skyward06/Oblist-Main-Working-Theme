@@ -76,6 +76,8 @@
   },
   "product": {
     "general": {
+      "proceedtocheckout": "Proceed to checkout",
+      "hasbeenadded": "has been added to your cart",
       "receiveit": "Receive it between ",
       "rppopup": "Return policy",
       "for": "for",
@@ -203,6 +205,8 @@
   },
   "collection": {
     "general": {
+      "vendorfollow": "Follow",
+      "vendorfollow2": "to get updates on new pieces.",
       "empty_collection": "This collection is empty",
       "all_collections": "All collections",
       "no_collections": "This store does not contain any collection.",
@@ -508,9 +512,9 @@
         "contact_method_title": "Contact information"
       },
       "general": {
-        "pay_now_button_label": "Pay securely",
-        "continue_to_shipping_method": "Continue",
-        "continue_to_payment_method": "Continue",
+        "pay_now_button_label": "Buy now",
+        "continue_to_shipping_method": "Save and Continue",
+        "continue_to_payment_method": "Save and Continue",
         "cart": "Cart",
         "back_to_cart": "Return to Bag"
       },
@@ -527,7 +531,8 @@
         "accept_marketing_checkbox_label": "Email me to track my order"
       },
       "thank_you": {
-        "unfulfilled_items_description": "The Seller is currently preparing to ship these items."
+        "unfulfilled_items_description": "The Seller is currently preparing to ship these items.",
+        "page_title": "%{display_name}, you’ve got an eye."
       }
     }
   },

@@ -21,7 +21,7 @@
         "67e9e53e-b3ba-45b5-a6d3-74390c0e3fc1": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "interior-books",
             "image": "shopify:\/\/shop_images\/Interiors.jpg",
             "subheading": "",
             "title": "Interiors",
@@ -36,7 +36,7 @@
         "560b9b17-6d69-4b22-9dff-375607f1cad7": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "photography-books",
             "image": "shopify:\/\/shop_images\/Photography.jpg",
             "subheading": "",
             "title": "Photography",
@@ -51,7 +51,7 @@
         "653c2a0f-df14-460c-9817-1e27aa67eab0": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "library",
             "image": "shopify:\/\/shop_images\/Travel_Leisure.jpg",
             "subheading": "",
             "title": "Travel & Leisure",

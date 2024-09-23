@@ -108,21 +108,6 @@
             "overlay_opacity": 30
           }
         },
-        "7ec6257f-7606-4579-8131-c2617fb1287e": {
-          "type": "collection",
-          "settings": {
-            "collection": "rugs",
-            "image": "shopify:\/\/shop_images\/Rugs.jpg",
-            "subheading": "",
-            "title": "Rugs",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
         "a9c9e89d-6589-43c1-b8c7-11f966d42af4": {
           "type": "collection",
           "settings": {
@@ -144,7 +129,7 @@
             "collection": "ashtray",
             "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
             "subheading": "",
-            "title": "Smoking Accessories",
+            "title": "Ashtray",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -162,7 +147,6 @@
         "35aa3c37-2fa0-4371-a295-7206b5ffcd10",
         "cbf9ee6e-06d3-4f28-9c23-49945a8bc547",
         "2fa47d8e-a118-4728-92d6-730158208548",
-        "7ec6257f-7606-4579-8131-c2617fb1287e",
         "a9c9e89d-6589-43c1-b8c7-11f966d42af4",
         "65ad1875-b8bf-410e-8b0b-113921741b82"
       ],

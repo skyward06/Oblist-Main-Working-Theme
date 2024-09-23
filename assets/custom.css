@@ -625,14 +625,6 @@ font-weight:normal;
     height: 24px;
     width: 24px;
 }
-.notification_close {
-    position: absolute;
-    top: 0;
-    right: 10px;
-    cursor: pointer;
-    height: 20px;
-    width: 20px;
-}
 
 .svg-icon {
   width: 24px;
@@ -1367,62 +1359,16 @@ button.small {
 .cart-bridge-top-padding {
   padding-block-start: 30px !important;
 }
-
-.splide__slide img {
-  width: 100% !important;
-  border-radius: 4px !important;
-}
-.splide__track {
-  margin: auto !important;
-  width: 90% !important;
-}
-a.rvp-product-title {
-  font-family: Chronicle Display !important;
-  font-size: 16px !important;
-  text-align: left !important;
-  padding: 10px 0 0 !important;
-  color: #08080d !important;
-  font-weight: 375 !important;
-  transition: opacity .2s ease-in-out !important;
-}
-.rvp-product-price {
-  text-align: left !important;
-  font-family: var(--text-font-family) !important;
-  margin: 0 !important;
-  align-items: baseline !important;
-  gap: var(--spacing-0-5) var(--spacing-2) !important;
-  flex-wrap: wrap !important;
-  display: flex !important;
-  font-size: 1rem !important;
-  -webkit-font-smoothing: antialiased !important;
-  font-weight: 375 !important;
-  color: #838384 !important; 
-  transition: opacity .2s ease-in-out;
-}
-.splide__arrow {
-  transform: translateY(calc(-50% - 30px)) !important;
-}
-.rvp-title-wrap {
-  font-family: Chronicle Display !important;
-  font-size: 28px !important;
-  text-align: left !important;
-  padding: 10px 0 0 !important;
-  color: #08080d !important;
-  font-weight: 375 !important;
-  margin: 20px 0 !important;
-  text-align: left !important;
-}
-
 .vendor-follow-notification {
   border: 1px solid black;
-  width: 260px;
-  padding: 15px;
-  position: absolute;
-  background-color: #000;
-  color: #fff;
-  right: -260px;
-  top: -20px;
-  z-index: 1;
+    width: 229px;
+    padding: 15px;
+    position: absolute;
+    background-color: #000;
+    color: #fff;
+    right: -229px;
+    top: -20px;
+    z-index: 1;
 }
 .vendor-follow-notification::before{
   content: "";
@@ -1448,4 +1394,13 @@ a.rvp-product-title {
   font-size: 14px;
   font-family: Proxima Nova Light, system-ui, sans-serif !important;
   color: #979797;
+}
+
+.notification_close {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    cursor: pointer;
+    height: 20px;
+    width: 20px;
 }

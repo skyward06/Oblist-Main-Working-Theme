@@ -14,7 +14,6 @@ Supported variables
 {%- endcomment -%}
 {%- assign vendor = line_item.product.vendor -%}
 {%- assign vendor_handle = vendor | handle -%}
-{%- assign collection_for_vendor = collections[vendor_handle] -%}
 {%- if line_item.variant.inventory_management != blank and line_item.variant.inventory_policy == 'deny' -%}
   {%- assign line_max_quantity = line_item.variant.inventory_quantity -%}
 {%- endif -%}
@@ -119,19 +118,21 @@ Supported variables
     {%- unless line_item.properties == blank -%}
       <ul class="list-disc">
         {%- for property in line_item.properties -%}
-          {%- assign first_character_in_key = property.first | truncate: 1, '' -%}
-
-          {%- if property.last == blank or first_character_in_key == '_' -%}
-            {%- continue -%}
-          {%- endif -%}
-
-          <li class="text-sm text-subdued">
-            {%- if property.last contains '/uploads/' -%}
-              <a href="{{ property.last }}" class="link">{{ property.last | split: '/' | last }}</a>
-            {%- else -%}
-              {{ property.first }}: {{ property.last }}
+          {% unless property.first == 'last_item' %}
+            {%- assign first_character_in_key = property.first | truncate: 1, '' -%}
+  
+            {%- if property.last == blank or first_character_in_key == '_' -%}
+              {%- continue -%}
             {%- endif -%}
-          </li>
+  
+            <li class="text-sm text-subdued">
+              {%- if property.last contains '/uploads/' -%}
+                <a href="{{ property.last }}" class="link">{{ property.last | split: '/' | last }}</a>
+              {%- else -%}
+                {{ property.first }}: {{ property.last }}
+              {%- endif -%}
+            </li>
+          {% endunless %}
         {%- endfor -%}
       </ul>
     {%- endunless -%}

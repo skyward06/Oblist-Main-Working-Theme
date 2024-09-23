@@ -7,7 +7,7 @@
           "type": "collection",
           "settings": {
             "collection": "table-lamps",
-            "image": "shopify:\/\/shop_images\/Table_Lamp.jpg",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_70.webp",
             "subheading": "",
             "title": "Table Lamp",
             "url": "",
@@ -35,7 +35,6 @@
         },
         "0152040b-95f4-4f82-a657-2e0cee37ab0c": {
           "type": "collection",
-          "disabled": true,
           "settings": {
             "collection": "pendant-light",
             "image": "shopify:\/\/shop_images\/Pendant_light.jpg",
@@ -48,12 +47,28 @@
             "overlay_color": "#000000",
             "overlay_opacity": 30
           }
+        },
+        "collection_RXpAjk": {
+          "type": "collection",
+          "settings": {
+            "collection": "floor-lamp",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_69.webp",
+            "subheading": "",
+            "title": "Floor Lamps",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
         }
       },
       "block_order": [
         "9043a1e4-7e88-442c-8947-ddf382eda337",
         "eb597639-54cd-4c92-88f4-003ae8c2f211",
-        "0152040b-95f4-4f82-a657-2e0cee37ab0c"
+        "0152040b-95f4-4f82-a657-2e0cee37ab0c",
+        "collection_RXpAjk"
       ],
       "custom_css": [
         ".collection_slider_details {font-weight: 200;}",

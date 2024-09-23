@@ -78,6 +78,21 @@
             "overlay_opacity": 30
           }
         },
+        "65ad1875-b8bf-410e-8b0b-113921741b82": {
+          "type": "collection",
+          "settings": {
+            "collection": "ashtray",
+            "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
+            "subheading": "",
+            "title": "{{ block.settings.collection.title }}",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
         "cbf9ee6e-06d3-4f28-9c23-49945a8bc547": {
           "type": "collection",
           "settings": {
@@ -137,21 +152,6 @@
             "overlay_color": "#000000",
             "overlay_opacity": 30
           }
-        },
-        "65ad1875-b8bf-410e-8b0b-113921741b82": {
-          "type": "collection",
-          "settings": {
-            "collection": "ashtray",
-            "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
-            "subheading": "",
-            "title": "Smoking Accessories",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
         }
       },
       "block_order": [
@@ -160,11 +160,11 @@
         "9e2b97db-7c29-41ad-82e0-dabed96977fb",
         "35aa3c37-2fa0-4371-a295-7206b5ffcd10",
         "b987edff-8d76-4fa2-8a15-40edd31fe7ba",
+        "65ad1875-b8bf-410e-8b0b-113921741b82",
         "cbf9ee6e-06d3-4f28-9c23-49945a8bc547",
         "2fa47d8e-a118-4728-92d6-730158208548",
         "7ec6257f-7606-4579-8131-c2617fb1287e",
-        "a9c9e89d-6589-43c1-b8c7-11f966d42af4",
-        "65ad1875-b8bf-410e-8b0b-113921741b82"
+        "a9c9e89d-6589-43c1-b8c7-11f966d42af4"
       ],
       "custom_css": [
         ".collection_slider_details {font-weight: 200;}",
@@ -176,7 +176,7 @@
         "stack_collections": false,
         "collections_per_row": 4,
         "show_progress_bar": false,
-        "title": "Discover the Art of Living & Decor",
+        "title": "{{ collection.title }}",
         "link_url": "",
         "link_text": "View all",
         "background": "",

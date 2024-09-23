@@ -390,7 +390,7 @@
       ],
       "custom_css": [
         ".section-header {margin-top: -40px;}",
-        "@media only screen and (max-width: 600px) {.collection-list {--collection-list-grid: auto \/ auto-flow 53vw;}.h2 {font-size:2rem;}}"
+        "@media only screen and (max-width: 600px) {.collection-list {--collection-list-grid: auto \/ auto-flow 53vw; } .h2 {font-size: 2rem; }}"
       ],
       "settings": {
         "full_width": true,
@@ -398,7 +398,7 @@
         "collections_per_row": 3,
         "show_progress_bar": false,
         "subheading": "",
-        "title": "Inspiring Decor Ideas for Every Room",
+        "title": "{{ collection.title }}",
         "content": "<p>Transform your space into a sanctuary where every corner tells a story, every hue ignites emotion, and every piece of furniture echoes your personal style. This month, we're diving deep into the art of living with decor that speaks volumes. <\/p>",
         "link_url": "",
         "link_text": "",
