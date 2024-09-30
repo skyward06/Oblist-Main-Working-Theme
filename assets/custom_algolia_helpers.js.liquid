@@ -31,6 +31,21 @@
   };
 
   algolia.helpers = {
+    getMarketCurrency: (market_region) => {
+      switch (market_region) {
+        case 'US':
+          return '$'
+          break;
+        case 'FR'| "FI" | "U" | "GR" | "MC" | "IE" | "NL" | "DK" | "SE" | "AT" | "GI" | "MT" | "NO" | "PL" | "RO" | "ME" | "MD" | "LT" | "LI" | "HU" | "IS" | "GE" | "BG" | "BE" | "IT" | "ES" | "PT" | "DE" | "AM" | "AD" | "AL" | "AX" | "BY" | "BA" | "HR" | "CY" | "CZ" | "EE" | "FO" | "GP" | "GG" | "IM" | "JE" | "XK" | "LV" | "MK" | "YT" | "RE" | "SM" | "RS" | "SK" | "SI" | "SJ" | "TR" | "UA" | "VA":
+          return '€'
+        default:
+          return '€'
+          break;
+      }
+    },
+    getPriceDisplay: (currency, price) => {
+      return currency == '$' ? `${currency}${Math.round(price)}` : `${Math.round(price)}${currency}`;
+    },
    isMobile: function isMobile() {
     
     let check = false;

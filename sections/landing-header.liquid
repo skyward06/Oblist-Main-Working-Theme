@@ -1,0 +1,110 @@
+<header id="shopify-section-header" class="shopify-section shopify-section--landing-header">
+  <style>
+    :root {
+      --sticky-header-enabled: 0;
+    }
+
+    #shopify-section-header {
+      --header-grid-template: 'logo main-nav secondary-nav' / minmax(0, 1fr) auto minmax(0, 1fr);
+      --header-padding-block: var(--spacing-4-5);
+      --header-background-opacity: 1;
+      --header-background-blur-radius: 0px;
+      --header-transparent-text-color: 255 255 255;
+      --header-logo-width: 100px;
+      --header-logo-height: 13px;
+      position: relative;
+      top: 0;
+      z-index: 10;
+    }
+
+    @media screen and (max-width: 699px) {
+      .navigation-drawer {
+        --drawer-content-max-height: calc(100vh - (var(--spacing-2) * 2));
+      }
+    }
+    @media screen and (min-width: 700px) {
+      #shopify-section-header {
+        --header-logo-width: 300px;
+        --header-logo-height: 39px;
+        --header-padding-block: var(--spacing-8-5);
+      }
+    }
+    .custom_header__wrapper {
+      padding-bottom: 30px;
+      padding-top: 30px;
+    }
+  </style>
+
+  <height-observer variable="header">
+    <store-header class="header">
+      <div class="d_flex custom_header__wrapper justify-center" style="background: #F6F5F3 !important;">
+        <a href="/" class="header__logo"
+          ><span class="sr-only">The Oblist</span
+          ><img
+            src="//oblist.com/cdn/shop/files/THE_OBLIST_LOGO_WEBSITE_OFFICIAL.png?v=1680512369&amp;width=5760"
+            alt="Logo The Oblist black and white version"
+            srcset="//oblist.com/cdn/shop/files/THE_OBLIST_LOGO_WEBSITE_OFFICIAL.png?v=1680512369&amp;width=300 300w, //oblist.com/cdn/shop/files/THE_OBLIST_LOGO_WEBSITE_OFFICIAL.png?v=1680512369&amp;width=600 600w"
+            width="6844"
+            height="882"
+            sizes="300px"
+            class="header__logo-image"
+        ></a>
+      </div>
+    </store-header>
+  </height-observer>
+
+  <script>
+    try {
+      (() => {
+        document.documentElement.style.setProperty(
+          `--header-height`,
+          `${document.getElementById('shopify-section-header').getBoundingClientRect().height.toFixed(1)}px`
+        );
+      })();
+    } catch (error) {
+      console.error(error);
+    }
+
+    window.onscroll = function () {
+      headerFunctionForSticky();
+    };
+    var header = document.getElementById('myHeader');
+    // if(!header){
+    //   return;
+    // }
+    var sticky = 150;
+    function headerFunctionForSticky() {
+      if (window.pageYOffset > sticky) {
+        header?.classList.add('header_scroll');
+        header?.classList.add('visible');
+      } else {
+        header?.classList.remove('visible');
+        header?.classList.remove('header_scroll');
+      }
+    }
+  </script>
+  <script>
+    function mostrarMenu(liElement) {
+      const megaMenu = liElement.querySelector('.mega-menu__nav');
+      if (megaMenu) {
+        megaMenu.style.opacity = '1'; // Mostrar el menú
+        megaMenu.style.position = 'relative';
+
+        // Obtener la posición del elemento li respecto a la pantalla
+        const liPosition = liElement.getBoundingClientRect().left;
+        // Aplicar la posición menos 50 píxeles
+        megaMenu.style.left = liPosition - 50 + 'px';
+      }
+    }
+    try {
+      (() => {
+        document.documentElement.style.setProperty(
+          `--header-height`,
+          `${document.getElementById('shopify-section-header').getBoundingClientRect().height.toFixed(1)}px`
+        );
+      })();
+    } catch (error) {
+      console.error(error);
+    }
+  </script>
+</header>

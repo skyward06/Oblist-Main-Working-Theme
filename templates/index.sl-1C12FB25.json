@@ -108,7 +108,7 @@
         "collection_RQhYNd": {
           "type": "collection",
           "settings": {
-            "collection": "furniture",
+            "collection": "mid-century-modern-furniture",
             "image": "shopify:\/\/shop_images\/Artboard_2ec2deb6-23fe-437c-85aa-0b675e941b91.webp",
             "subheading": "",
             "title": "",
@@ -123,7 +123,7 @@
         "collection_biQHpD": {
           "type": "collection",
           "settings": {
-            "collection": "vintage",
+            "collection": "vintage-home-accessories",
             "subheading": "",
             "title": "",
             "url": "",
@@ -137,7 +137,7 @@
         "collection_f6qxat": {
           "type": "collection",
           "settings": {
-            "collection": "lighting",
+            "collection": "modern-lighting",
             "subheading": "",
             "title": "",
             "url": "",
@@ -252,7 +252,7 @@
             "title": "Zoom on Vintage Curation",
             "heading_tag": "h2",
             "content": "<p>Vintage objects have a rich history and have often lived through many eras before reaching you. Each piece is charged with anecdotes and emotions that add an authentic dimension to any space. As such, they bring an incomparable value to your collection.<br\/><\/p>",
-            "link_url": "shopify:\/\/collections\/vintage",
+            "link_url": "shopify:\/\/collections\/vintage-home-accessories",
             "link_text": "Discover the vintage curation",
             "link_style": "link"
           }
@@ -283,7 +283,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.52.00_Copy_3279fcd2-52d1-496b-89c9-19e1a46ec166.webp",
             "heading": "Lighting",
-            "link": "shopify:\/\/collections\/lighting"
+            "link": "shopify:\/\/collections\/modern-lighting"
           }
         },
         "16c2faad-b231-4907-b7eb-6bfe4ed0365b": {
@@ -315,7 +315,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-02-11_a_17.21.39_a6a0db40-e7e0-4849-b468-bd5fcc49ccd7.webp",
             "heading": "Vintage",
-            "link": "shopify:\/\/collections\/vintage"
+            "link": "shopify:\/\/collections\/vintage-home-accessories"
           }
         },
         "4831410c-4d12-4fce-91d1-1f531a9601af": {

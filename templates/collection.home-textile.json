@@ -21,7 +21,7 @@
         "161f6ffe-7ef4-46cd-86b7-ef802c733f28": {
           "type": "collection",
           "settings": {
-            "collection": "bedding",
+            "collection": "luxury-bed-linen-sets",
             "image": "shopify:\/\/shop_images\/BEDDING.jpg",
             "subheading": "",
             "title": "Bedding",
@@ -36,7 +36,7 @@
         "9bf691b4-e39c-4e45-992d-18bf2a58c49f": {
           "type": "collection",
           "settings": {
-            "collection": "bathroom-textiles",
+            "collection": "towel-designs-for-bathroom",
             "image": "shopify:\/\/shop_images\/Bathroom_Textile.jpg",
             "subheading": "",
             "title": "Bathroom Textile",

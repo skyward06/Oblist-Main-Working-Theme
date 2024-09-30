@@ -17,10 +17,19 @@
 {% comment %} <script src="{{ 'custom_algolia_instant_search.js' | asset_url }}" defer></script> {% endcomment %}
 {% comment %} <script defer src="{{ 'personalized_algolia_instant_search_new.js' | asset_url }}"></script> {% endcomment %}
 <script>
+  
   document.addEventListener('DOMContentLoaded', async () => {
+    const algolia = window.algoliasearch;
+    const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
+    const current_market = algoliaShopify.shopify.market.id;
+    const market_key = `${current_market}_${current_locale}`;
+    const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
+    const market_region = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.regions[0] || 'FR';
+
     const mapHitToRecsProduct = (hit) => {
       let proUrl = Shopify.routes.root + 'products/' + hit.handle + '?queryID=' + recsQueryId;
       return {
+        ...hit,
         price: Math.round(hit.price),
         label: hit.title,
         name: hit.title,
@@ -35,11 +44,7 @@
     const aisShowRecsItems = true;
     let recsQueryId = '';
 
-    
-    const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
-    const current_market = algoliaShopify.shopify.market.id;
-    const market_key = `${current_market}_${current_locale}`;
-    const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
+    const currency = algolia.helpers.getMarketCurrency(market_region);
     const hypen = market_suffix === '' ? '' : '_';
     const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
 
@@ -78,6 +83,7 @@
       facetFilters: filters,
     }).then(({ hits }) => {
       let filteredResults = hits.filter(item => item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
+      filteredResults = filteredResults.map(algolia.helpers.localizeHitData);
       aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
     });
     if(aisRecsItemsArr.length == 0){
@@ -88,13 +94,14 @@
     const bestSellerBadge = badge == 'best-seller' ? `<div class="product-card__badge-list personalized-badge" data-attr=""><sold-out-badge class="badge badge--sold-out">Best-Seller</sold-out-badge></div>` : '';
     const productCard_array = aisRecsItemsArr
       .map((product) => {
+        const priceView = algolia.helpers.getPriceDisplay(currency, product.price);
         return `
               <product-card handle="528336-escapism-108" class="personzlied-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13;">
           <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
               ${bestSellerBadge}
               <a href="${product.url}">
               <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-              </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${product.price} €</sale-price></price-list></div></div>
+              </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
         </product-card>`;
       })
       .join('');

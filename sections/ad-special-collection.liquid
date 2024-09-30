@@ -1,0 +1,93 @@
+<link rel="stylesheet" href="{{ 'pick-up-where-you-left.css' | asset_url }}"> 
+<div id="shopify-section--personalized-collection" class="shopify-section--ad-special-collection section no_section-padding">
+  <div class="h2 text-center">
+    Explore Inspiring Pieces
+  </div>
+  <div class="ad-special-container"></div>
+  <a href="/account/register" class="sign-up-to-continue"><button>Sign Up to Continue</button></a>
+</div>
+{% comment %} <script src="{{ 'custom_algolia_instant_search.js' | asset_url }}" defer></script> {% endcomment %}
+{% comment %} <script defer src="{{ 'personalized_algolia_instant_search_new.js' | asset_url }}"></script> {% endcomment %}
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const mapHitToRecsProduct = (hit) => {
+      let proUrl = Shopify.routes.root + 'account/register'
+      return {
+        ...hit,
+        price: Math.round(hit.price),
+        label: hit.title,
+        name: hit.title,
+        objectID: hit.objectID,
+        img: hit.product_image || 'https://oblist.com/cdn/shop/files/THE_OBLIST_LOGO_WEBSITE_OFFICIAL.png?width=300',
+        url: proUrl || hit.handle,
+      };
+    };
+    var aisRecsItemsArr = [];
+    const aisMaxRecs = 13;
+    const aisThreshold = 10;
+    const aisShowRecsItems = true;
+    let recsQueryId = '';
+
+    
+    const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
+    const current_market = algoliaShopify.shopify.market.id;
+    const market_key = `${current_market}_${current_locale}`;
+    const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
+    const hypen = market_suffix === '' ? '' : '_';
+    var algoliaCollectionName = algoliaShopify.config.index_prefix + 'collections' + hypen + market_suffix;
+    const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
+
+
+    const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
+    let index = client.initIndex(algoliaCollectionName);
+
+    let collection_id = '';
+    
+    let splitted = location.pathname.split('/');
+    let collection_handle =  'ad-landing-collection';
+
+    await index.search(collection_handle).then(({hits}) => {
+      let collection = hits.filter(hit => hit.handle == collection_handle)[0];
+      collection = !collection ? hits[0] : collection;
+      collection_id = collection?.objectID;
+    });
+
+    index = client.initIndex(AL_PRODUCTS_IDX_NAME);
+    await index.search('', {
+      hitsPerPage: 25,
+      filters: `collection_ids: ${collection_id}`
+    }).then(({ hits }) => {
+      let filteredResults = hits.filter(item => item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
+      aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
+    });
+    if(aisRecsItemsArr.length == 0){
+      document.querySelector('.ad-special-container').style.display = 'none';
+      return;
+    }
+
+    const productCard_array = aisRecsItemsArr
+      .map((product) => {
+        return `
+              <product-card handle="528336-escapism-108" class="personzlied-card text-custom" style="--background: 255 255 255; --text-color: 8 8 13;">
+          <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
+              <a href="${product.url}">
+              <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
+              </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${product.price} €</sale-price></price-list></div></div>
+        </product-card>`;
+      })
+      .join('');
+    slides = document.querySelector('.ad-special-container');
+    slides.innerHTML = productCard_array;
+  });
+</script>
+{% schema %}
+{
+  "name": "Ad Special Collection",
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Ad Special Collection"
+    }
+  ]
+}
+{% endschema %}

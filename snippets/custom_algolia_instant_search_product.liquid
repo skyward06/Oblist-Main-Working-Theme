@@ -19,7 +19,17 @@
         const bestSellerOption = hit.meta?.custom?.best_seller_product;
 
         const sizeAndColorOption = sizes && colorOption;
-
+        
+        const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
+        const current_market = algoliaShopify.shopify.market.id;
+        const market_key = `${current_market}_${current_locale}`;
+        const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
+        const market_region = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.regions[0] || 'FR';
+        const currency = algolia.helpers.getMarketCurrency(market_region);
+        // let currency = '€';
+        // if (market_region == 'US') currency = '$';
+        // const priceView = currency == '$' ? `${currency}${Math.round(hit.price)}` : `${Math.round(hit.price)}${currency}`;
+        const priceView = algolia.helpers.getPriceDisplay(currency, hit.price);
         
         function moreOptions() {
           if (sizeAndColorOption) {
@@ -117,7 +127,7 @@
                   <a ${algolia.helpers.isMobile()} href="${algolia.helpers.instantsearchLink(hit)}" class="">${hit.title} </a></span
                 ><price-list class="price-list"
                   ><sale-price class="text-subdued">
-                    <span class="sr-only">Sale price</span>${algolia.helpers.displayPrice(hit, true)}</sale-price
+                    <span class="sr-only">Sale price</span>${priceView}</sale-price
                   ></price-list
                 >
               </div>

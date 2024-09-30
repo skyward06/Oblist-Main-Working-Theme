@@ -21,11 +21,11 @@
         "collection_fkmB9t": {
           "type": "collection",
           "settings": {
-            "collection": "armchair",
+            "collection": "modern-armchair",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_65_7cfff816-09f6-4018-bc67-e30a7abaa68c.jpg",
             "subheading": "",
             "title": "Armchair",
-            "url": "shopify:\/\/collections\/armchair",
+            "url": "shopify:\/\/collections\/modern-armchair",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -51,11 +51,11 @@
         "c1d7538b-d407-4131-a164-a16a760e5016": {
           "type": "collection",
           "settings": {
-            "collection": "tables",
+            "collection": "modern-dining-table",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_67.jpg",
             "subheading": "",
             "title": "Table",
-            "url": "shopify:\/\/collections\/tables",
+            "url": "shopify:\/\/collections\/modern-dining-table",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -66,11 +66,11 @@
         "collection_xrB3W3": {
           "type": "collection",
           "settings": {
-            "collection": "sofa",
+            "collection": "modern-sofa",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_63_e44fb473-d731-4809-bf0f-2bc9fc98e7a3.jpg",
             "subheading": "",
             "title": "Sofa",
-            "url": "shopify:\/\/collections\/sofa",
+            "url": "shopify:\/\/collections\/modern-sofa",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -96,11 +96,11 @@
         "78ffbc5c-75fd-421e-86ba-488bc14ebc0f": {
           "type": "collection",
           "settings": {
-            "collection": "sideboard-cabinet",
+            "collection": "cabinet-design",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_66.jpg",
             "subheading": "",
             "title": "Sideboard\/Cabinet",
-            "url": "shopify:\/\/collections\/sideboard-cabinet",
+            "url": "shopify:\/\/collections\/cabinet-design",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",

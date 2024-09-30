@@ -6,7 +6,7 @@
         "653c2a0f-df14-460c-9817-1e27aa67eab0": {
           "type": "collection",
           "settings": {
-            "collection": "paintings",
+            "collection": "wall-painting-design",
             "image": "shopify:\/\/shop_images\/Painting.jpg",
             "subheading": "",
             "title": "Paintings",
@@ -36,7 +36,7 @@
         "f095319c-579a-4e90-82a0-42c6fd6c739e": {
           "type": "collection",
           "settings": {
-            "collection": "drawings",
+            "collection": "drawing-of-modern-art",
             "image": "shopify:\/\/shop_images\/Drawing.jpg",
             "subheading": "",
             "title": "Drawings",
@@ -83,7 +83,7 @@
         "e0dcd111-9610-4b51-9f7c-1639fb203422": {
           "type": "collection",
           "settings": {
-            "collection": "photography",
+            "collection": "photography-wall-art",
             "image": "shopify:\/\/shop_images\/Photography_bf3ecccd-fb31-4ea2-a500-e0d75104cf08.jpg",
             "subheading": "",
             "title": "Photography",

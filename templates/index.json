@@ -95,7 +95,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/Furniture_The_Oblist.webp",
             "heading": "Furniture",
-            "link": "shopify:\/\/collections\/furniture"
+            "link": "shopify:\/\/collections\/mid-century-modern-furniture"
           }
         },
         "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2": {
@@ -127,7 +127,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/Vintage_Home_Decor.webp",
             "heading": "Vintage",
-            "link": "shopify:\/\/collections\/vintage"
+            "link": "shopify:\/\/collections\/vintage-home-accessories"
           }
         },
         "4831410c-4d12-4fce-91d1-1f531a9601af": {
@@ -135,7 +135,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/Library_Vintage_Book.webp",
             "heading": "Library",
-            "link": "shopify:\/\/collections\/library"
+            "link": "shopify:\/\/collections\/art-book-design"
           }
         },
         "image_PaKdPt": {
@@ -258,7 +258,7 @@
             "image": "shopify:\/\/shop_images\/Living_Room.webp",
             "heading": "Living Room",
             "sub_heading": "",
-            "link": "shopify:\/\/collections\/living-room"
+            "link": "shopify:\/\/collections\/mid-century-modern-living-room"
           }
         },
         "image_H4iiLF": {
@@ -267,7 +267,7 @@
             "image": "shopify:\/\/shop_images\/Dining_Room_Idea_inspiration.png",
             "heading": "Dinning Room",
             "sub_heading": "",
-            "link": "shopify:\/\/collections\/dining-room"
+            "link": "shopify:\/\/collections\/living-dining-room-decor"
           }
         },
         "image_GATVW7": {
@@ -285,7 +285,7 @@
             "image": "shopify:\/\/shop_images\/Home_Office_Idea_Inspiration.webp",
             "heading": "Home Office",
             "sub_heading": "",
-            "link": "shopify:\/\/collections\/home-office"
+            "link": "shopify:\/\/collections\/modern-home-office"
           }
         },
         "image_rAmEzr": {
@@ -294,7 +294,7 @@
             "image": "shopify:\/\/shop_images\/Bathroom_Idea_Inspiration.webp",
             "heading": "Bathroom",
             "sub_heading": "",
-            "link": "shopify:\/\/collections\/bathroom-decor-ideas"
+            "link": "shopify:\/\/collections\/luxury-bathroom-decor"
           }
         }
       },
@@ -312,7 +312,7 @@
         "slide": true,
         "details": "No Room Left Behind",
         "button": "EXPLORE ALL ROOMS",
-        "button_link": "shopify:\/\/collections\/rooms"
+        "button_link": "shopify:\/\/collections\/luxury-living-room-ideas"
       }
     },
     "oblist_works_image_column_m7aW7q": {

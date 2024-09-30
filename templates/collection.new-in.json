@@ -51,7 +51,7 @@
         "9e2b97db-7c29-41ad-82e0-dabed96977fb": {
           "type": "collection",
           "settings": {
-            "collection": "vintage",
+            "collection": "vintage-home-accessories",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_68_f8fc3768-8a1a-42e2-9ec1-d99f3d7a6a7b.jpg",
             "subheading": "",
             "title": "Vintage",
@@ -96,7 +96,7 @@
         "2fa47d8e-a118-4728-92d6-730158208548": {
           "type": "collection",
           "settings": {
-            "collection": "games",
+            "collection": "luxury-board-games",
             "image": "shopify:\/\/shop_images\/Games.jpg",
             "subheading": "",
             "title": "Games",
@@ -111,7 +111,7 @@
         "a9c9e89d-6589-43c1-b8c7-11f966d42af4": {
           "type": "collection",
           "settings": {
-            "collection": "home-textile",
+            "collection": "luxury-home-textiles",
             "image": "shopify:\/\/shop_images\/Home_Textile.jpg",
             "subheading": "",
             "title": "Home Textile",
@@ -126,7 +126,7 @@
         "65ad1875-b8bf-410e-8b0b-113921741b82": {
           "type": "collection",
           "settings": {
-            "collection": "ashtray",
+            "collection": "vintage-and-modern-ashtray",
             "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
             "subheading": "",
             "title": "Smoking Accessories",

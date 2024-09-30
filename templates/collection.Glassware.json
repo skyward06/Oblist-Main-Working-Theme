@@ -6,11 +6,11 @@
         "ef1c0729-f884-4a87-8591-eddf7a51fd6c": {
           "type": "collection",
           "settings": {
-            "collection": "plates",
+            "collection": "modern-plate",
             "image": "shopify:\/\/shop_images\/postre-alhambra-blue.jpg",
             "subheading": "",
             "title": "Plates",
-            "url": "shopify:\/\/collections\/plates",
+            "url": "shopify:\/\/collections\/modern-plate",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -36,11 +36,11 @@
         "17ce6851-9945-4443-a90d-76492edeed16": {
           "type": "collection",
           "settings": {
-            "collection": "cutlery",
+            "collection": "cutlery-modern",
             "image": "shopify:\/\/shop_images\/cutlery.jpg",
             "subheading": "",
             "title": "Cutlery",
-            "url": "shopify:\/\/collections\/cutlery",
+            "url": "shopify:\/\/collections\/cutlery-modern",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -51,11 +51,11 @@
         "5bb593a5-aa73-4694-b26f-252750b7be47": {
           "type": "collection",
           "settings": {
-            "collection": "coffee-tea",
+            "collection": "design-coffee-tea-cup",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_3_3e96e8e2-59e1-4206-ad3d-f9c0f7f8166d.jpg",
             "subheading": "",
             "title": "Coffee & Tea",
-            "url": "shopify:\/\/collections\/coffee-tea",
+            "url": "shopify:\/\/collections\/design-coffee-tea-cup",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",

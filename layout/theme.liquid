@@ -1094,7 +1094,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     {%- if request.page_type != 'password' -%}
       {%- section 'announcement-bar' -%}
-      {%- section 'header' -%}
+      {% if request.path contains 'landing-page' %}
+        {%- section 'landing-header' -%}
+      {% else %}
+        {%- section 'header' -%}
+      {% endif %}
       {%- section 'newsletter-popup' -%}
       {% if template == 'product.pre-order'
         or template == 'collection'
@@ -1135,8 +1139,16 @@ document.addEventListener('DOMContentLoaded', () => {
         {%- section 'footer-bridge' -%}
       {% endif %}
     {% endif %}
+    
+    {% if request.path contains 'landing-page' %}
+      {%- section 'landing-header' -%}
+    {% endif %}
     {%- if request.page_type != 'password' and request.page_type != 'cart' and request.page_type != 'customers/login' and request.page_type != 'customers/register' -%}
-      {%- section 'footer' -%}
+      {% if request.path contains 'landing-page' %}
+        {%- section 'footer-cart' -%}
+      {% else %}
+        {%- section 'footer' -%}
+      {%- endif -%}
     {%- endif -%}
 
     {%- if template.name == 'cart' or request.page_type == 'customers/login' or request.page_type == 'customers/register' -%}

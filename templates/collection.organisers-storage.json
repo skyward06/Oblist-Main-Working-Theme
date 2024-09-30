@@ -21,7 +21,7 @@
         "7a4abc21-2ee3-446f-839c-27ade22c613c": {
           "type": "collection",
           "settings": {
-            "collection": "baskets",
+            "collection": "basket-design",
             "image": "shopify:\/\/shop_images\/Baskets.jpg",
             "subheading": "",
             "title": "Baskets",
@@ -36,7 +36,7 @@
         "a327a1c9-ce6a-49a7-83ab-ed1665124baa": {
           "type": "collection",
           "settings": {
-            "collection": "desk-accessories",
+            "collection": "designer-desk-accessories",
             "image": "shopify:\/\/shop_images\/Desk_Accessories.jpg",
             "subheading": "",
             "title": "Desk Accessories",
@@ -51,7 +51,7 @@
         "d83168e4-6eed-4a16-8027-79f0de1ad51f": {
           "type": "collection",
           "settings": {
-            "collection": "bathroom-accessories",
+            "collection": "luxury-bathroom-accessories",
             "image": "shopify:\/\/shop_images\/Bathroom_Accessories.jpg",
             "subheading": "",
             "title": "Bathroom Accessories",

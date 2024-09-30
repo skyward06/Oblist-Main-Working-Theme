@@ -1,40 +1,10 @@
 <link rel="stylesheet" href="{{ 'cart-bridge.css' | asset_url }}">
-{% comment %} {% for line_item in cart.items %}
-  {% assign product = line_item.product %}
-  {% if product.collections.size > 0 %}
-    {{ product.title }}
-    {% for collection in product.collections %}
-      <p>Collection Name: {{ collection.title }}</p>
-    {% endfor %}
-  {% else %}
-    <p>No collections found for this product.</p>
-  {% endif %}
-{% endfor %} {% endcomment %}
-<!-- {% for item in cart.items limit:1 %}
-  {%- assign product = item -%}
-{% endfor %} -->
-{% assign last_handle = cart.items.last.properties['last_item'] %}
-{% for item in cart.items %}
-  {% if item.product.handle == last_handle %}
-    {% assign product = item %}
-    {% break %}
-  {% endif %}
-{% endfor %}
-{%-  assign collection =  product.product.collections.first -%}
+
 <div class="section   section-blends  section-full cart-bridge-top-padding">
   <div class="cart-bridge-container">
     <div class="product-added-to-cart-container grey-background">
-      <a href="{{ product.url }}">
+      <a href="/" id="just-added-product-url">
         <div class="product-added-to-cart-image">
-          {{-
-            product.image
-            | image_url: width: product.image.width
-            | image_tag:
-              loading: 'lazy',
-              sizes: '(max-width: 740px) 80px, 96px',
-              widths: '80,96,160,192',
-              class: 'line-item__media rounded-xs'
-          -}}
         </div>
       </a>
       <div class="product-added-to-cart-description">
@@ -42,7 +12,7 @@
           <div class="green-back-circle">✔</div>
           Added to cart
         </div>
-        <div class="product-added-to-cart-name">{{ product.title }} {{ 'product.general.hasbeenadded' | t }}</div>
+        <div class="product-added-to-cart-name"> Sample product title{{ 'product.general.hasbeenadded' | t }}</div>
         <a href="{{ routes.cart_url }}"><button type="submt" class="secondary-button hide_desktop" style="width: 100%;">Go to Cart</button></a>
       </div>
     </div>
@@ -64,103 +34,25 @@
 </div>
 
 <script>
-  // document.addEventListener('DOMContentLoaded', function () {
-  const handleRecommendationsSlider = async () => {
-    let translateX = 0;
-    const container = document.querySelector('.bridge-recommend-slider');
-    const slides = document.querySelector('.bridge-recommend-slides');
-    const nextArrow = document.getElementById('bridge_rec_next');
-    const prevArrow = document.getElementById('bridge_rec_prev');
-
-    let cardWidth;
-    const screenWidth = window.innerWidth;
-    const gap = 15; // Gap between cards
-    let max;
-
-    const updateCardWidth = () => {
-      cardWidth = 172; // Update cardWidth based on current screen width
-    }
-
-    const getPerPage = () => {
-      updateCardWidth(); // Update cardWidth before calculating perPage
-      return Math.floor(container.clientWidth / (cardWidth + gap));
-    }
-
-    const calculateMax = () => {
-      const totalWidth = slides.children.length * (cardWidth + gap);
-      const visibleWidth = container.clientWidth;
-      return Math.max(0, totalWidth - visibleWidth);
-    }
-
-    const updateArrowVisibility = () => {
-      // prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
-      // nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
-    }
-
-    const attachArrows = () => {
-      nextArrow.addEventListener('click', () => {
-        if (translateX > -max) {
-          translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
-          slides.style.transform = `translateX(${translateX}px)`;
-        }
-        updateArrowVisibility();
-      });
-
-      prevArrow.addEventListener('click', () => {
-        if (translateX < 0) {
-          translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
-          slides.style.transform = `translateX(${translateX}px)`;
-        }
-        updateArrowVisibility();
-      });
-    }
-
-    const setPerPage = () => {
-      updateCardWidth(); // Ensure card width is up-to-date
-
-      const slideElements = slides.children;
-      [...slideElements].forEach((slide) => {
-        slide.style.minWidth = `${cardWidth}px`;
-        slide.style.marginRight = `${gap}px`;
-      });
-
-      max = calculateMax(); // Recalculate max based on updated values
-    }
-
-    const toggleArrowVisibility = () => {
-      const screenWidth = window.innerWidth;
-      const carouselBtn = document.getElementById('bridge-recommend_btn');
-
-      if (screenWidth < 768) {
-        carouselBtn.style.display = 'none';
-        slides.style.overflowX = 'scroll';
-      } else {
-        carouselBtn.style.display = 'flex';
-        slides.style.overflowX = 'visible';
-      }
-      updateArrowVisibility(); // Ensure arrow visibility is updated on resize
-    }
-
-    const initializeSlider = () => {
-      updateCardWidth(); // Initialize card width
-      setPerPage();
-      toggleArrowVisibility();
-      attachArrows();
-      updateArrowVisibility(); // Set initial visibility
-    }
-
-    window.addEventListener('resize', () => {
-      translateX = 0; // Reset translateX on resize to avoid issues
-      slides.style.transform = `translateX(${translateX}px)`; // Reset transform
-      initializeSlider(); // Re-initialize the slider on window resize
-    });
-
-    initializeSlider();
-  };
-  // });
+  var collection_handle = '';
 
   // window.addEventListener('load', async function () {
   const handleTrendingsSlider = async (aiType = "recs") => {
+    const algolia = window.algoliasearch;
+    
+    const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
+    const current_market = algoliaShopify.shopify.market.id;
+    const market_key = `${current_market}_${current_locale}`;
+    const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
+    const market_region = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.regions[0] || 'FR';
+    let currency = '€';
+    if (market_region == 'US') currency = '$';
+    const hypen = market_suffix === '' ? '' : '_';
+    const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
+
+    const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
+    const index = client.initIndex(AL_PRODUCTS_IDX_NAME);
+
     let attached = false;
     
     let translateX = 0;
@@ -192,9 +84,22 @@
       algoliaRecommend = window['recommendClient'];
 
     const recommendclient = algoliaRecommend.recommendClient('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
+    const gainHit = async (hit) => {
+      if(market_region == 'US'){
+        const searchindex = client.initIndex(AL_PRODUCTS_IDX_NAME);
+        let productHandle = hit.handle;
+        let usdhit = hit;
+        let thisHit = '';
+        await searchindex.search(productHandle).then(({ hits }) => {
+         thisHit = hits.filter(hit => hit.handle == productHandle)[0];
+        });
+        return hit;
+      } 
+    }
     const mapHitToRecsProduct = (hit) => {
       let proUrl = Shopify.routes.root + 'products/' + hit.handle + '?queryID=' + recsQueryId;
       return {
+        ...hit,
         price: Math.round(hit.price),
         label: hit.title,
         name: hit.title,
@@ -209,13 +114,6 @@
     const aisShowRecsItems = true;
     let recsQueryId = '';
 
-    
-    const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
-    const current_market = algoliaShopify.shopify.market.id;
-    const market_key = `${current_market}_${current_locale}`;
-    const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
-    const hypen = market_suffix === '' ? '' : '_';
-    const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
 
     let indexName = AL_PRODUCTS_IDX_NAME;
 
@@ -229,9 +127,7 @@
       else 
         indexName = 'shopify_theoblistproducts';
       
-      const product_handle = {{ product | json }}.handle;
-      const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
-      const index = client.initIndex(AL_PRODUCTS_IDX_NAME);
+      const product_handle = localStorage.getItem('ais_product_handle');
       let objectID;
       await index.search(product_handle).then(({ hits }) => {
         hits.forEach(hit => {
@@ -250,10 +146,16 @@
           },
         ],
       })
-      .then((response) => {
+      .then(async (response) => {
         const results = response.results[0].hits;
         recsQueryId = response.results[0].queryID || '';
-        let filteredResults = results.filter(item => item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
+        let filteredResults = [];
+        await results.forEach(async (result) => {
+          const hit = await gainHit(result);
+          filteredResults.push(hit);
+        });
+        filteredResults = results.filter(item => item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
+        aisRecsItemsArr = filteredResults.map(algolia.helpers.localizeHitData);
         aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
       })
       .catch((err) => {
@@ -266,12 +168,15 @@
 
       const productCard_array = aisRecsItemsArr
         .map((product) => {
+          // const priceView = currency == '$' ? `${currency}${Math.round(product.price)}` : `${Math.round(product.price)}${currency}`;
+        const priceView = algolia.helpers.getPriceDisplay(currency, product.price);
+
           return `
                 <product-card handle="528336-escapism-108" class="bridge-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
             <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
                 <a href="${product.url}">
                 <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-                </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${product.price} €</sale-price></price-list></div></div>
+                </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
           </product-card>`;
         })
         .join('');
@@ -279,18 +184,8 @@
       slides.innerHTML = productCard_array;
     } 
     else if(aiType=='personalization') {
-      if(AL_PRODUCTS_IDX_NAME == 'shopify_theoblistproducts_eu_zone_en')
-        indexName = AL_PRODUCTS_IDX_NAME
-      else if(current_locale != 'en')
-        indexName = 'shopify_theoblistproducts_france_fr';
-      else 
-        indexName = 'shopify_theoblistproducts';
-      
-      const product_handle = {{ product | json }}.handle;
-      const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
-      const index = client.initIndex(indexName);
-      let objectID;
       const userToken = localStorage.getItem('ais_user_id');
+      const index = client.initIndex(AL_PRODUCTS_IDX_NAME);
       await index.search('', {
         userToken : userToken, 
         enablePersonalization: true
@@ -305,12 +200,15 @@
 
       const productCard_array = aisRecsItemsArr
         .map((product) => {
+          // const priceView = currency == '$' ? `${currency}${Math.round(product.price)}` : `${Math.round(product.price)}${currency}`;
+        const priceView = algolia.helpers.getPriceDisplay(currency, product.price);
+
           return `
                 <product-card handle="528336-escapism-108" class="bridge-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
             <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
                 <a href="${product.url}">
                 <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-                </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${product.price} €</sale-price></price-list></div></div>
+                </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
           </product-card>`;
         })
         .join('');
@@ -322,7 +220,7 @@
       else 
         indexName = 'shopify_theoblistproducts';
 
-      const hanlde = {{ collection |  json}}.handle
+      const hanlde = collection_handle
       await recommendClient
       .getRecommendations({
         requests: [
@@ -337,10 +235,16 @@
           },
         ],
       })
-      .then((response) => {
+      .then(async (response) => {
         const results = response.results[0].hits;
         recsQueryId = response.results[0].queryID || '';
-        let filteredResults = results.filter(item => item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
+        let filteredResults = [];
+        await results.forEach(async (result) => {
+          let hit = await gainHit(result);
+          hit = algolia.helpers.localizeHitData(hit);
+          filteredResults.push(hit);
+        });
+        filteredResults = results.filter(item => item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
         aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
       })
       .catch((err) => {
@@ -353,12 +257,15 @@
       }
       const productCard_array = aisRecsItemsArr
       .map((product) => {
+        // const priceView = currency == '$' ? `${currency}${Math.round(product.price)}` : `${Math.round(product.price)}${currency}`;
+        const priceView = algolia.helpers.getPriceDisplay(currency, product.price);
+
         return `
               <product-card handle="528336-escapism-108" class="bridge-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
           <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
               <a href="${product.url}">
               <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-              </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${product.price} €</sale-price></price-list></div></div>
+              </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
         </product-card>`;
       })
       .join('');
@@ -457,9 +364,30 @@
     initializeSlider();
   };
   // });
+
+  const retrieveCurrentProduct = async () => {
+    product_handle = localStorage.getItem('ais_product_handle');
+    const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
+    const index = client.initIndex(AL_PRODUCTS_IDX_NAME);
+    let productHit;
+    await index.search(product_handle).then(({ hits }) => {
+      hits.forEach(hit => {
+        if(hit.handle == product_handle)
+          productHit = hit;
+      })
+    });
+
+    collection_handle = productHit.collections[0];
+    
+    let proUrl = Shopify.routes.root + 'products/' + productHit.handle;
+    document.getElementById("just-added-product-url").href = proUrl;
+    document.querySelector(".product-added-to-cart-name").innerHTML = productHit.title;
+    document.querySelector(".product-added-to-cart-image").innerHTML = `<img src="${productHit.image}" alt="${productHit.title}-image" srcset="${productHit.image};width=80,96,160,192" width="2460" height="3302" loading="lazy" sizes="(max-width: 740px) 80px, 96px" class="line-item__media rounded-xs product-card__image product-card__image--primary object-fill-safe aspect-tall">`;
+  }
   
   window.addEventListener('DOMContentLoaded', async function () {
     // handleRecommendationsSlider();
+    await retrieveCurrentProduct();
     await handleTrendingsSlider();
     await handleTrendingsSlider(aiType='trendings');
     if("{{ customer }}" != '')

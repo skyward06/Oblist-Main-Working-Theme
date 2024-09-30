@@ -55,7 +55,7 @@
           "type": "collection",
           "disabled": true,
           "settings": {
-            "collection": "games",
+            "collection": "luxury-board-games",
             "image": "shopify:\/\/shop_images\/Games.jpg",
             "subheading": "",
             "title": "Games",
@@ -103,7 +103,7 @@
           "type": "collection",
           "disabled": true,
           "settings": {
-            "collection": "vintage",
+            "collection": "vintage-home-accessories",
             "image": "shopify:\/\/shop_images\/Vintage.jpg",
             "subheading": "",
             "title": "Vintage",
@@ -135,7 +135,7 @@
           "type": "collection",
           "disabled": true,
           "settings": {
-            "collection": "home-fragrances",
+            "collection": "home-fragrance-perfume",
             "image": "shopify:\/\/shop_images\/Home_Fragrance.jpg",
             "subheading": "",
             "title": "Home Fragrance",
@@ -167,7 +167,7 @@
           "type": "collection",
           "disabled": true,
           "settings": {
-            "collection": "home-textile",
+            "collection": "luxury-home-textiles",
             "image": "shopify:\/\/shop_images\/Home_Textile.jpg",
             "subheading": "",
             "title": "Home Textile",
@@ -198,7 +198,7 @@
           "type": "collection",
           "disabled": true,
           "settings": {
-            "collection": "ashtray",
+            "collection": "vintage-and-modern-ashtray",
             "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
             "subheading": "",
             "title": "Smoking Accessories",
@@ -313,7 +313,7 @@
         "collection_aXprMB": {
           "type": "collection",
           "settings": {
-            "collection": "living-room",
+            "collection": "mid-century-modern-living-room",
             "subheading": "",
             "title": "",
             "url": "",
@@ -327,7 +327,7 @@
         "collection_L4wVi8": {
           "type": "collection",
           "settings": {
-            "collection": "dining-room",
+            "collection": "living-dining-room-decor",
             "subheading": "",
             "title": "",
             "url": "",
@@ -355,7 +355,7 @@
         "collection_AyP97a": {
           "type": "collection",
           "settings": {
-            "collection": "bathroom-decor-ideas",
+            "collection": "luxury-bathroom-decor",
             "subheading": "",
             "title": "",
             "url": "",
@@ -369,7 +369,7 @@
         "collection_KNG8Ca": {
           "type": "collection",
           "settings": {
-            "collection": "home-office",
+            "collection": "modern-home-office",
             "subheading": "",
             "title": "",
             "url": "",

@@ -1,19 +1,211 @@
 {
   "sections": {
-    "main": {
-      "type": "pick-up-where-you-left",
+    "ad_intro_G7KqQh": {
+      "type": "ad-intro",
       "custom_css": [
-        ".h1 {margin-top: 20px;}"
+        ".section-header {justify-items: inherit;}",
+        ".h1 {font-size: 4.3rem;}"
       ],
+      "settings": {
+        "full_width": true,
+        "products_count": 15,
+        "stack_products": true,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 10,
+        "subheading": "",
+        "title": "Singular Pieces, Curated for You.",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "ad_images_flow_column_MfKaXP": {
+      "type": "ad-images-flow-column",
+      "blocks": {
+        "image_BeLmqC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/52C6A2F2-8465-4F22-9DA0-D3ECBCF8C61B_1_201_a.jpg",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_fPjyTC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/209CE892-9B8E-4BA0-ABBF-F9509DF94C36_1_201_a.jpg",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_Wzmx3D": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/297345AC-7F32-47E8-B191-5D11DD456D8D_1_201_a.jpg",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_MMcdG6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/B557A2B4-E206-4C83-8C38-7A5F788395F8_1_201_a.jpg",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_YKj6Mr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/8D80C375-1032-4076-9A13-00EB911956E8_1_201_a.jpg",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_rzrncK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mc_4kujlyuGI.jpg",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_XieTk4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/77A2520B-9C33-4019-A444-7A6C170DD0C5_1_201_a.jpg",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_EPhPwb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/E38A644C-ABE8-49AB-9BA0-A84C0F9F91CC_1_201_a.jpg",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_n7kaif": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/IMG_4653.png",
+            "heading": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_BeLmqC",
+        "image_fPjyTC",
+        "image_Wzmx3D",
+        "image_MMcdG6",
+        "image_YKj6Mr",
+        "image_rzrncK",
+        "image_XieTk4",
+        "image_EPhPwb",
+        "image_n7kaif"
+      ],
+      "custom_css": [],
+      "settings": {
+        "slide": true
+      }
+    },
+    "ad_special_collection_RdUkWx": {
+      "type": "ad-special-collection",
       "settings": {}
     },
-    "previously_viewed_4CfGNg": {
-      "type": "previously-viewed",
+    "ad_exclusive_curation_ErXyyE": {
+      "type": "ad-exclusive-curation",
       "settings": {}
     },
-    "personalized_collection_W7tRQR": {
-      "type": "personalized-collection",
-      "settings": {}
+    "ad_collections_flow_column_3E8UAp": {
+      "type": "ad-collections-flow-column",
+      "blocks": {
+        "image_rcekf8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/3B4EC5D2-1418-4487-A96B-D92EF6653CAA_1_201_a.jpg",
+            "heading": "abcd",
+            "link": ""
+          }
+        },
+        "image_MAz4Bg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/C9A6EB69-1119-45FC-A121-4F3D216E84B6_1_201_a.jpg",
+            "heading": "bcde",
+            "link": ""
+          }
+        },
+        "image_rrRT9h": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/B557A2B4-E206-4C83-8C38-7A5F788395F8_1_201_a.jpg",
+            "heading": "cdef",
+            "link": ""
+          }
+        },
+        "image_f9dwTD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mc_a8zv0B_LP.jpg",
+            "heading": "efgh",
+            "link": ""
+          }
+        },
+        "image_LHy8LJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/9744FB47-F734-4CEB-AD16-DE091D560537_1_201_a.jpg",
+            "heading": "fghi",
+            "link": ""
+          }
+        },
+        "image_GaMrVF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/E2512AC1-B7C8-49DE-8514-6D10E11157C9_1_201_a.jpg",
+            "heading": "ghij",
+            "link": ""
+          }
+        },
+        "image_mU38Hc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mc_igp3ZVgUN.jpg",
+            "heading": "hijk",
+            "link": ""
+          }
+        },
+        "image_36Fm6w": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/4C5B1CFF-66B4-448B-B11C-4103482C78AC_1_201_a.jpg",
+            "heading": "ijkl",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_rcekf8",
+        "image_MAz4Bg",
+        "image_rrRT9h",
+        "image_f9dwTD",
+        "image_LHy8LJ",
+        "image_GaMrVF",
+        "image_mU38Hc",
+        "image_36Fm6w"
+      ],
+      "settings": {
+        "slide": false
+      }
     },
     "1726237991207ea176": {
       "type": "apps",
@@ -33,9 +225,11 @@
     }
   },
   "order": [
-    "main",
-    "previously_viewed_4CfGNg",
-    "personalized_collection_W7tRQR",
+    "ad_intro_G7KqQh",
+    "ad_images_flow_column_MfKaXP",
+    "ad_special_collection_RdUkWx",
+    "ad_exclusive_curation_ErXyyE",
+    "ad_collections_flow_column_3E8UAp",
     "1726237991207ea176"
   ]
 }

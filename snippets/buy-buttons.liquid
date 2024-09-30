@@ -30,7 +30,6 @@
     name="id"
     value="{{ product.selected_or_first_available_variant.id }}"
   >
-  <input type="hidden" name="properties[last_item]" value={{ product.handle }}>
 
   {%- assign button_disabled = false -%}
   {%- assign button_size = button_size | default: 'xl' -%}
