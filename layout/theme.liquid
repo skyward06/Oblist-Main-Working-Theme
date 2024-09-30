@@ -16,9 +16,98 @@
 	
 	<script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
 
-	
-    
 
+        
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "The Oblist",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.1",
+    "reviewCount": "51"
+  },
+  "url": "https://www.trustpilot.com/review/oblist.com",
+  "sameAs": "https://www.trustpilot.com/review/oblist.com"
+}
+</script>
+
+
+
+{% if template == 'collection.vendorstemplate' %}
+
+  <script type="application/ld+json" id="profileJsonLd">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "{{ collection.title }}", 
+    "description": "{{ collection.description | strip_html | escape }}",
+    "about": {
+      "@type": "Person",
+      "name": "{{ collection.title }}", 
+      "description": "{{ collection.description | strip_html | escape }}",
+      "image": "{{ collection.image.src }}", 
+      "url": "{{ collection.url }}"
+     },
+      "mainEntity": {
+        "@type": "Person",
+        "name": "{{ collection.title }}",
+        "description": "{{ collection.description | strip_html | escape }}",
+        "image": "{{ collection.image.src }}",
+        "url": "{{ collection.url }}"
+      },
+    "dateCreated": "{{ collection.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}",
+    "dateModified": "{{ collection.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' }}"
+  }
+  </script>
+
+{% endif %}
+
+    {% if template == 'page.about-us' %}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "The Oblist",
+  "url": "https://oblist.com",
+  "sameAs": [
+    "https://www.instagram.com/theoblist/",
+    "https://www.facebook.com/TheOblistOfficial/",
+    "https://www.youtube.com/@TheOblistOfficial",
+    "https://www.pinterest.fr/theoblist/"
+  ],
+  "logo": "https://cdn.shopify.com/s/files/1/0671/5290/4457/files/logo_insta_959da381-2a61-4b60-8bcc-548b4a2a962d.jpg",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Customer Service",
+    "email": "customer@oblist.com",
+    "telephone": "+33189718363"
+  },
+  "vatID": "FR33951552256",
+  "iso6523Code": "0060:280385387",
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": ["FR"],
+    "returnPolicyCountry": "FR",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 14,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/FreeReturn",
+    "refundType": "https://schema.org/FullRefund"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "10 Rue de Penthièvre",
+    "addressLocality": "Paris",
+    "postalCode": "75008",
+    "addressCountry": "FR"
+  }
+}
+</script>
+{% endif %}
+
+    
     {%- if settings.favicon -%}
       <link rel="shortcut icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">
       <link rel="apple-touch-icon" type="image/png" href="{{ settings.favicon | image_url: width: 180 }}">

@@ -31,7 +31,7 @@
         "image_BeLmqC": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/52C6A2F2-8465-4F22-9DA0-D3ECBCF8C61B_1_201_a.jpg",
+            "image": "shopify:\/\/shop_images\/mc_dIYhaSgfOw.webp",
             "heading": "",
             "link": ""
           }
@@ -39,7 +39,7 @@
         "image_fPjyTC": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/209CE892-9B8E-4BA0-ABBF-F9509DF94C36_1_201_a.jpg",
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_1afadfde-4b64-4718-94da-e289518b3653.webp",
             "heading": "",
             "link": ""
           }
@@ -47,7 +47,7 @@
         "image_Wzmx3D": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/297345AC-7F32-47E8-B191-5D11DD456D8D_1_201_a.jpg",
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_Copy_4.webp",
             "heading": "",
             "link": ""
           }
@@ -55,7 +55,7 @@
         "image_MMcdG6": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/B557A2B4-E206-4C83-8C38-7A5F788395F8_1_201_a.jpg",
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_Copy_9.webp",
             "heading": "",
             "link": ""
           }
@@ -63,7 +63,7 @@
         "image_YKj6Mr": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/8D80C375-1032-4076-9A13-00EB911956E8_1_201_a.jpg",
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_Copy.webp",
             "heading": "",
             "link": ""
           }
@@ -71,7 +71,7 @@
         "image_rzrncK": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/mc_4kujlyuGI.jpg",
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_Copy_5.webp",
             "heading": "",
             "link": ""
           }
@@ -79,7 +79,7 @@
         "image_XieTk4": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/77A2520B-9C33-4019-A444-7A6C170DD0C5_1_201_a.jpg",
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_Copy_6.webp",
             "heading": "",
             "link": ""
           }
@@ -87,7 +87,7 @@
         "image_EPhPwb": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/E38A644C-ABE8-49AB-9BA0-A84C0F9F91CC_1_201_a.jpg",
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_Copy_7.webp",
             "heading": "",
             "link": ""
           }
@@ -95,7 +95,15 @@
         "image_n7kaif": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/IMG_4653.png",
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_Copy_8.webp",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "image_wUxgy4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mc_mQyPzDGHB_Copy_3.webp",
             "heading": "",
             "link": ""
           }
@@ -110,7 +118,8 @@
         "image_rzrncK",
         "image_XieTk4",
         "image_EPhPwb",
-        "image_n7kaif"
+        "image_n7kaif",
+        "image_wUxgy4"
       ],
       "custom_css": [],
       "settings": {
@@ -119,6 +128,9 @@
     },
     "ad_special_collection_RdUkWx": {
       "type": "ad-special-collection",
+      "custom_css": [
+        ".product-card__info {margin-top: 8px;}"
+      ],
       "settings": {}
     },
     "ad_exclusive_curation_ErXyyE": {
@@ -131,65 +143,65 @@
         "image_rcekf8": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/3B4EC5D2-1418-4487-A96B-D92EF6653CAA_1_201_a.jpg",
-            "heading": "abcd",
-            "link": ""
+            "image": "shopify:\/\/shop_images\/Table_Lamp.png",
+            "heading": "Table Lamps",
+            "link": "\/account\/register"
           }
         },
         "image_MAz4Bg": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/C9A6EB69-1119-45FC-A121-4F3D216E84B6_1_201_a.jpg",
-            "heading": "bcde",
-            "link": ""
+            "image": "shopify:\/\/shop_images\/000336710011.webp",
+            "heading": "Decorative Vases",
+            "link": "\/account\/register"
           }
         },
         "image_rrRT9h": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/B557A2B4-E206-4C83-8C38-7A5F788395F8_1_201_a.jpg",
-            "heading": "cdef",
-            "link": ""
+            "image": "shopify:\/\/shop_images\/Furniture_The_Oblist.webp",
+            "heading": "Furniture",
+            "link": "\/account\/register"
           }
         },
         "image_f9dwTD": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/mc_a8zv0B_LP.jpg",
-            "heading": "efgh",
-            "link": ""
+            "image": "shopify:\/\/shop_images\/Glass.webp",
+            "heading": "Tableware",
+            "link": "\/account\/register"
           }
         },
         "image_LHy8LJ": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/9744FB47-F734-4CEB-AD16-DE091D560537_1_201_a.jpg",
-            "heading": "fghi",
-            "link": ""
+            "image": "shopify:\/\/shop_images\/Candle_Holder.png",
+            "heading": "Home Decor",
+            "link": "\/account\/register"
           }
         },
         "image_GaMrVF": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/E2512AC1-B7C8-49DE-8514-6D10E11157C9_1_201_a.jpg",
-            "heading": "ghij",
-            "link": ""
+            "image": "shopify:\/\/shop_images\/Art_and_Collectible.jpg",
+            "heading": "Art",
+            "link": "\/account\/register"
           }
         },
         "image_mU38Hc": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/mc_igp3ZVgUN.jpg",
-            "heading": "hijk",
-            "link": ""
+            "image": "shopify:\/\/shop_images\/Vintage_Home_Decor.webp",
+            "heading": "Vintage",
+            "link": "\/account\/register"
           }
         },
         "image_36Fm6w": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/4C5B1CFF-66B4-448B-B11C-4103482C78AC_1_201_a.jpg",
-            "heading": "ijkl",
-            "link": ""
+            "image": "shopify:\/\/shop_images\/Library_Vintage_Book.webp",
+            "heading": "Library",
+            "link": "\/account\/register"
           }
         }
       },

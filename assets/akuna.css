@@ -1,3 +1,25 @@
+
+.profile-image-container {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+.profile-image-container img {
+            width: 100%;
+            height: auto;
+        }
+
+
+
+
+
+
 #shopify-section-template--18008322703625__main {
   background: #f6f6f2;
 }
@@ -3639,6 +3661,7 @@ font-weight: 400;
     margin-bottom: 0px;
     line-height: 2rem !important;
     letter-spacing: -1px;
+margin-bottom:10px;
     }
 
     .curator_slider_heading{

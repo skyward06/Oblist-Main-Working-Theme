@@ -34,13 +34,10 @@
     getMarketCurrency: (market_region) => {
       switch (market_region) {
         case 'US':
-          return '$'
-          break;
-        case 'FR'| "FI" | "U" | "GR" | "MC" | "IE" | "NL" | "DK" | "SE" | "AT" | "GI" | "MT" | "NO" | "PL" | "RO" | "ME" | "MD" | "LT" | "LI" | "HU" | "IS" | "GE" | "BG" | "BE" | "IT" | "ES" | "PT" | "DE" | "AM" | "AD" | "AL" | "AX" | "BY" | "BA" | "HR" | "CY" | "CZ" | "EE" | "FO" | "GP" | "GG" | "IM" | "JE" | "XK" | "LV" | "MK" | "YT" | "RE" | "SM" | "RS" | "SK" | "SI" | "SJ" | "TR" | "UA" | "VA":
-          return '€'
+          return '$';
         default:
-          return '€'
-          break;
+          const euroMarkets = ['FR', 'FI', 'U', 'GR', 'MC', 'IE', 'NL', 'DK', 'SE', 'AT', 'GI', 'MT', 'NO', 'PL', 'RO', 'ME', 'MD', 'LT', 'LI', 'HU', 'IS', 'GE', 'BG', 'BE', 'IT', 'ES', 'PT', 'DE', 'AM', 'AD', 'AL', 'AX', 'BY', 'BA', 'HR', 'CY', 'CZ', 'EE', 'FO', 'GP', 'GG', 'IM', 'JE', 'XK', 'LV', 'MK', 'YT', 'RE', 'SM', 'RS', 'SK', 'SI', 'SJ', 'TR', 'UA', 'VA'];
+          return euroMarkets.includes(market_region) ? '€' : '€';
       }
     },
     getPriceDisplay: (currency, price) => {

@@ -26,8 +26,6 @@
         const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
         const market_region = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.regions[0] || 'FR';
         const currency = algolia.helpers.getMarketCurrency(market_region);
-        // let currency = '€';
-        // if (market_region == 'US') currency = '$';
         // const priceView = currency == '$' ? `${currency}${Math.round(hit.price)}` : `${Math.round(hit.price)}${currency}`;
         const priceView = algolia.helpers.getPriceDisplay(currency, hit.price);
         

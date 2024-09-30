@@ -1,4 +1,19 @@
+@media screen and (min-width: 700px){
 
+.ad-register-link {
+    height: 48px;
+    font-size: 18px;
+    width: 19%;
+    border-radius: 40px;
+    font-weight: 400;
+    font-family: Proxima Nova Light, system-ui, sans-serif !important;
+    text-align: center;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #1e1e1e;
+    color: #fff;
+}
+  }
 .shopify-section {
   background-color: #F6F5F3 !important;
 }
@@ -79,19 +94,7 @@
   padding: 5px;
   min-width: 130px;
 }
-.ad-register-link {
-  height: 58px;
-  font-size: 24px;
-  width: 60%;
-  border-radius: 40px;
-  font-weight: 400;
-  font-family: Proxima Nova Light, system-ui, sans-serif!important;
-  text-align: center;
-  align-items: center;
-  padding: 10px 20px;
-  background-color: #1e1e1e;
-  color: #fff;
-}
+
 .ad-exclusive-curation {
   padding: 50px 40px 30px;
   background-color: #000000;
@@ -155,6 +158,19 @@
     font-size: 18px !important;
     flex-direction: column;
   }
+  .ad-register-link {
+  height: 58px;
+  font-size: 24px;
+  width: 60%;
+  border-radius: 40px;
+  font-weight: 400;
+  font-family: Proxima Nova Light, system-ui, sans-serif!important;
+  text-align: center;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #1e1e1e;
+  color: #fff;
+}
   .ad-exclusive-button-group button,
   .sign-up-to-continue {
     height: 40px;

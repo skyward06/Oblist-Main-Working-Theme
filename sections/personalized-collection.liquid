@@ -17,7 +17,6 @@
 {% comment %} <script src="{{ 'custom_algolia_instant_search.js' | asset_url }}" defer></script> {% endcomment %}
 {% comment %} <script defer src="{{ 'personalized_algolia_instant_search_new.js' | asset_url }}"></script> {% endcomment %}
 <script>
-  
   document.addEventListener('DOMContentLoaded', async () => {
     const algolia = window.algoliasearch;
     const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
@@ -45,6 +44,7 @@
     let recsQueryId = '';
 
     const currency = algolia.helpers.getMarketCurrency(market_region);
+    console.log(market_region, currency);
     const hypen = market_suffix === '' ? '' : '_';
     const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
 

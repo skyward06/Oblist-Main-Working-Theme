@@ -19,18 +19,23 @@
         "checkout_button": {
           "type": "checkout_button",
           "settings": {}
+        },
+        "accelerated_buttons_VhbP7F": {
+          "type": "accelerated_buttons",
+          "settings": {}
         }
       },
       "block_order": [
         "1c1d0bb8-18e4-4fb6-8f49-55b04cbccaee",
         "totals",
-        "checkout_button"
+        "checkout_button",
+        "accelerated_buttons_VhbP7F"
       ],
       "custom_css": [
         ".h2 {font-size: 1.6rem; margin-bottom: 15px;}",
         ".empty-state-cart {margin-block-start: var(--spacing-10); margin-block-end: var(--spacing-10);}",
         ".prose,h4,.h4 {color: #08080d !important; font-size: 16px; margin-bottom: 10px;}",
-        ".button--xl {padding: 10px; font-weight: 400; line-height: 1.6; font-size: 0.95rem; border-radius:55px;}",
+        ".button--xl {padding: 10px; font-weight: 400; line-height: 1.6; font-size: 0.95rem; border-radius: 55px;}",
         ".text-subdued {color: #393939; font-family: \"proxima-nova\", ui-sans-serif; font-weight: 400;}"
       ],
       "settings": {
