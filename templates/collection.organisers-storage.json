@@ -141,6 +141,79 @@
         "show_filter_values_count": false,
         "open_first_filter_group": true
       }
+    },
+    "rich_text_NTUVUi": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_39pmDB": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>"
+          }
+        },
+        "heading_rNPeVP": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_G9gVcw": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
+          }
+        },
+        "heading_k6RiUD": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_Gh3qqG": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
+          }
+        },
+        "heading_RpDYVH": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_p9g4yh": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_39pmDB",
+        "heading_rNPeVP",
+        "richtext_G9gVcw",
+        "heading_k6RiUD",
+        "richtext_Gh3qqG",
+        "heading_RpDYVH",
+        "richtext_p9g4yh"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
     }
   },
   "order": [
@@ -148,6 +221,7 @@
     "banner",
     "ba74578d-1ca9-4daa-ae40-9b40d447964f",
     "custom_algolia_collection_YeV3jG",
-    "main"
+    "main",
+    "rich_text_NTUVUi"
   ]
 }

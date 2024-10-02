@@ -81,11 +81,11 @@
         "8227de76-3483-4851-b5f6-c92856ea418d": {
           "type": "collection",
           "settings": {
-            "collection": "bowls",
+            "collection": "fruit-bowl",
             "image": "shopify:\/\/shop_images\/Bowls_The_Oblist.jpg",
             "subheading": "",
             "title": "Bowls",
-            "url": "shopify:\/\/collections\/bowls",
+            "url": "shopify:\/\/collections\/fruit-bowl",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",

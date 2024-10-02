@@ -313,7 +313,7 @@
       "last_name": "Nom",
       "email": "Email",
       "password": "Mot de passe",
-      "accepts_marketing": "S'inscrire à notre newsletter",
+      "accepts_marketing": "S'inscrire à la newsletter ",
       "submit": "Créer le compte",
       "login": "Se connecter"
     },

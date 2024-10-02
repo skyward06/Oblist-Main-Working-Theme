@@ -308,7 +308,7 @@
       "last_name": "Last name",
       "email": "Email Address",
       "password": "Password",
-      "accepts_marketing": "Register to our newsletter",
+      "accepts_marketing": "Register to our Newsletter (no spam, only good design)",
       "submit": "Continue",
       "login": "Login here"
     },
@@ -512,7 +512,7 @@
         "contact_method_title": "Contact information"
       },
       "general": {
-        "pay_now_button_label": "Buy now",
+        "pay_now_button_label": "Pay now",
         "continue_to_shipping_method": "Save and Continue",
         "continue_to_payment_method": "Save and Continue",
         "cart": "Cart",

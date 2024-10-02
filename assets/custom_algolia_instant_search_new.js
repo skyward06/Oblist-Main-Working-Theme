@@ -107,6 +107,7 @@
     algoliaShopify.config.search_api_key)
   const index = client.initIndex(algoliaCollectionName);
   const currency = algolia.helpers.getMarketCurrency(market_region);
+
   
   if(collectionPageEnabled) {
       collection_name = window.location.pathname.match(
@@ -306,7 +307,6 @@ if (window.location.pathname.includes("/fr/collections/")) {
             </span>`;
       
 if(algoliaShopify.config.index_prefix === algoliaIndexName) {
-
     algoliaIndexName += 'products'; 
 }
 
@@ -316,6 +316,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
    var customQuery = url.searchParams.get("q") || '';
    let statedPage = url.searchParams.get("page");
    statedPage = statedPage ? statedPage - 1: 0;
+
 
   // index.setSettings({
   //   distinct: true,
@@ -663,6 +664,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
                     let aisMin = document.getElementById('aisMinPriceLabel');
                     if(aisMin) {
                       //console.log('minPriceNow: '+ mutation.target.getAttribute("aria-valuenow"));
+                      // aisMin.innerHTML = minPriceNow.value + '€';
                       aisMin.innerHTML = algolia.helpers.getPriceDisplay(currency, minPriceNow.value);
                     }
                   } else if (mutation.target.dataset.handleKey === "1") {
@@ -682,6 +684,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
 
                     let aisMaxPriceLabel = document.getElementById('aisMaxPriceLabel');
                     if(aisMaxPriceLabel) {
+                      // aisMaxPriceLabel.innerHTML = maxPriceBox.value + '€';
                       aisMaxPriceLabel.innerHTM = algolia.helpers.getPriceDisplay(currency, maxPriceBox.value);
                     }
                     
@@ -745,9 +748,12 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
     collection_handle =  splitted[splitted.length - 1];
 
     await index.search(collection_handle).then(({hits}) => {
+      console.log('--------------- collection hits: ', hits);
       let collection = hits.filter(hit => hit.handle == collection_handle)[0];
       collection = !collection ? hits[0] : collection;
       collection_id = collection?.objectID;
+
+      console.log(collection_id);
     });
     
     instant.search.addWidgets([

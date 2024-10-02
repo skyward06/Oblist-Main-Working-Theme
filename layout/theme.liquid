@@ -140,7 +140,7 @@
     </title>
 
     <meta name="description" content="{{ page_description | escape }}">
-    {% comment %} <link rel="canonical" href="{{ canonical_url }}"> {% endcomment %}
+    <!-- <link rel="canonical" href="{{ canonical_url }}"> -->
     <link rel="canonical" href="{{ request.origin |  append: request.path }}">
 
     {%- if settings.favicon -%}
@@ -435,12 +435,11 @@
                         spinner.remove();
                     }, 2000);
 
-                    var isFollowing = followButton?.textContent === '✔ Following';
-                    var apiUrl = isFollowing
-                        ? 'https://follow-collections.vercel.app/vendors/unfollow'
-                        : 'https://follow-collections.vercel.app/vendors/follow';
-
-                   var isFollowing = followButton?.textContent === '✔ Suivi';
+                    var isFollowing = false;
+                    if( "{{ localization.language.iso_code }}" == 'en')
+                      isFollowing = followButton?.textContent === '✔ Following';
+                    else
+                      isFollowing = followButton?.textContent === '✔ Suivi';
                     var apiUrl = isFollowing
                         ? 'https://follow-collections.vercel.app/vendors/unfollow'
                         : 'https://follow-collections.vercel.app/vendors/follow';
@@ -1234,7 +1233,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {%- section 'footer-bridge' -%}
       {% endif %}
     {% endif %}
-    
+       
     {% if request.path contains 'landing-page' %}
       {%- section 'landing-header' -%}
     {% endif %}

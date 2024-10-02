@@ -5,13 +5,12 @@
       "blocks": {
         "61925988-bd5b-44e6-bf86-4ee3b8a86af2": {
           "type": "collection",
-          "disabled": true,
           "settings": {
-            "collection": "vases",
-            "image": "shopify:\/\/shop_images\/Vases.jpg",
+            "collection": "mid-century-modern-living-room",
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2024-02-08_a_15.14.35.png",
             "subheading": "",
-            "title": "Vases",
-            "url": "",
+            "title": "Living Room",
+            "url": "shopify:\/\/collections\/mid-century-modern-living-room",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -21,13 +20,11 @@
         },
         "78ffbc5c-75fd-421e-86ba-488bc14ebc0f": {
           "type": "collection",
-          "disabled": true,
           "settings": {
-            "collection": "decorative-dishes",
-            "image": "shopify:\/\/shop_images\/Decorative_Dishes.jpg",
+            "collection": "living-dining-room-decor",
             "subheading": "",
-            "title": "Decorative Dishes",
-            "url": "",
+            "title": "Dining Room",
+            "url": "shopify:\/\/collections\/living-dining-room-decor",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -37,13 +34,11 @@
         },
         "cbf9ee6e-06d3-4f28-9c23-49945a8bc547": {
           "type": "collection",
-          "disabled": true,
           "settings": {
-            "collection": "end-tables",
-            "image": "shopify:\/\/shop_images\/Coffee_Tables.jpg",
+            "collection": "bedroom-decor-ideas",
             "subheading": "",
-            "title": "Coffee Tables",
-            "url": "",
+            "title": "Bedroom",
+            "url": "shopify:\/\/collections\/bedroom-decor-ideas",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -51,15 +46,13 @@
             "overlay_opacity": 30
           }
         },
-        "2fa47d8e-a118-4728-92d6-730158208548": {
+        "collection_t8L7cY": {
           "type": "collection",
-          "disabled": true,
           "settings": {
-            "collection": "luxury-board-games",
-            "image": "shopify:\/\/shop_images\/Games.jpg",
+            "collection": "modern-home-office",
             "subheading": "",
-            "title": "Games",
-            "url": "",
+            "title": "Home Office",
+            "url": "shopify:\/\/collections\/modern-home-office",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -67,142 +60,13 @@
             "overlay_opacity": 30
           }
         },
-        "b987edff-8d76-4fa2-8a15-40edd31fe7ba": {
+        "collection_PbbzPb": {
           "type": "collection",
-          "disabled": true,
           "settings": {
-            "collection": "candles-and-holders",
-            "image": "shopify:\/\/shop_images\/Candle_Holders.jpg",
+            "collection": "luxury-bathroom-decor",
             "subheading": "",
-            "title": "Candles Holders",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "35aa3c37-2fa0-4371-a295-7206b5ffcd10": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "collectibles",
-            "image": "shopify:\/\/shop_images\/Collectibles.jpg",
-            "subheading": "",
-            "title": "Collectibles",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "9e2b97db-7c29-41ad-82e0-dabed96977fb": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "vintage-home-accessories",
-            "image": "shopify:\/\/shop_images\/Vintage.jpg",
-            "subheading": "",
-            "title": "Vintage",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "f06b9b8c-015a-44e5-aced-20b347ac3c1e": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "candles-and-holders",
-            "image": "shopify:\/\/shop_images\/Scented_Candles.jpg",
-            "subheading": "",
-            "title": "Scented Candles",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "d6c3fda1-49cb-4134-b190-28f1df8b4a98": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "home-fragrance-perfume",
-            "image": "shopify:\/\/shop_images\/Home_Fragrance.jpg",
-            "subheading": "",
-            "title": "Home Fragrance",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "7ec6257f-7606-4579-8131-c2617fb1287e": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "rugs",
-            "image": "shopify:\/\/shop_images\/Rugs.jpg",
-            "subheading": "",
-            "title": "Rugs",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "a9c9e89d-6589-43c1-b8c7-11f966d42af4": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "luxury-home-textiles",
-            "image": "shopify:\/\/shop_images\/Home_Textile.jpg",
-            "subheading": "",
-            "title": "Home Textile",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_dzAqEk": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "subheading": "",
-            "title": "",
-            "url": "",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "65ad1875-b8bf-410e-8b0b-113921741b82": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "vintage-and-modern-ashtray",
-            "image": "shopify:\/\/shop_images\/Smoking_accessories.jpg",
-            "subheading": "",
-            "title": "Smoking Accessories",
-            "url": "",
+            "title": "Bathroom",
+            "url": "shopify:\/\/collections\/luxury-bathroom-decor",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -215,16 +79,8 @@
         "61925988-bd5b-44e6-bf86-4ee3b8a86af2",
         "78ffbc5c-75fd-421e-86ba-488bc14ebc0f",
         "cbf9ee6e-06d3-4f28-9c23-49945a8bc547",
-        "2fa47d8e-a118-4728-92d6-730158208548",
-        "b987edff-8d76-4fa2-8a15-40edd31fe7ba",
-        "35aa3c37-2fa0-4371-a295-7206b5ffcd10",
-        "9e2b97db-7c29-41ad-82e0-dabed96977fb",
-        "f06b9b8c-015a-44e5-aced-20b347ac3c1e",
-        "d6c3fda1-49cb-4134-b190-28f1df8b4a98",
-        "7ec6257f-7606-4579-8131-c2617fb1287e",
-        "a9c9e89d-6589-43c1-b8c7-11f966d42af4",
-        "collection_dzAqEk",
-        "65ad1875-b8bf-410e-8b0b-113921741b82"
+        "collection_t8L7cY",
+        "collection_PbbzPb"
       ],
       "custom_css": [
         ".collection_slider_details {font-weight: 200;}",

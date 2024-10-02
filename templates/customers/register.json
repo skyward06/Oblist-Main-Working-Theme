@@ -6,7 +6,7 @@
         "fields": {
           "type": "fields",
           "settings": {
-            "show_email_consent": false,
+            "show_email_consent": true,
             "return_to": ""
           }
         }
