@@ -557,6 +557,12 @@ font-weight: 400;
 
 
 @media only screen and (max-width: 450px) {
+.vendor-logo-mobile img {
+  min-width: 80px !important;
+  min-height: 80px !important;
+  width: 80px !important;
+  height: 80px !important;
+}
 .customer-form {
   display: none;
 }
@@ -1577,6 +1583,18 @@ a.inline-block.link-faded.break-all {
 }
 
 @media only screen and (max-width: 699px) {
+    .vendor-title--follow {
+      flex-direction: column;
+    }
+    .vendor-title--follow h1 {
+      font-size: 28px !important;
+    }
+    .vendor-logo-mobile {
+      display: block !important;
+    }
+    .vendor-logo-desktop {
+      display: none !important;
+    }
     .pick-up-where-you-left-title {
       font-size: 28px !important;
       line-height:2rem;

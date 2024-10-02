@@ -74,9 +74,11 @@
                 </div>
                 
               </div> {% endcomment %}
-              <div class="d_flex" style="align-items: center; gap:10px;">
-                {{- 'product.general.return_policy' | t -}}{%  render 'return-policy' %}
-                </div>
+                {% unless product.metafields.arforproduct.arfp == blank %}
+                  <div class="d_flex" style="align-items: center; gap:10px;">
+                    {{- 'product.general.return_policy' | t -}}{%  render 'return-policy' %}
+                  </div>
+                {% endunless %}
                 
               </div>
             </div>

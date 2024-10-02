@@ -22,15 +22,15 @@
 
           {%- when 'heading' -%}
             {%- if block.settings.text != blank -%}
-          {%- if template contains "collection" %}
-<h1 class="{{ block.settings.heading_tag }} hyphenate" {{ block.shopify_attributes }}>
-                {%- render 'styled-text', content: block.settings.text, text_color: block.settings.text_color, gradient: block.settings.gradient -%}
-</h1>
-            {% else %}
-              <p class="{{ block.settings.heading_tag }} hyphenate" {{ block.shopify_attributes }}>
-                {%- render 'styled-text', content: block.settings.text, text_color: block.settings.text_color, gradient: block.settings.gradient -%}
-              </p>
-            {%- endif -%}  
+              {%- if template contains "collection" %}
+                <h1 class="{{ block.settings.heading_tag }} hyphenate" {{ block.shopify_attributes }}>
+                  {%- render 'styled-text', content: block.settings.text, text_color: block.settings.text_color, gradient: block.settings.gradient -%}
+                </h1>
+              {% else %}
+                <p class="{{ block.settings.heading_tag }} hyphenate" {{ block.shopify_attributes }}>
+                  {%- render 'styled-text', content: block.settings.text, text_color: block.settings.text_color, gradient: block.settings.gradient -%}
+                </p>
+              {%- endif -%}  
             {%- endif -%}
 
           {%- when 'richtext' -%}
@@ -56,38 +56,36 @@
           
          
          {% when 'brand-logo' %}
-
-    <script src="https://cdn.tailwindcss.com">
-  </script>
-      <div id="profile-image-container">
-        {% if block.settings.fallback_image %}
-          <img src="{{ block.settings.fallback_image | img_url: '300x300' }}" alt="Logo de secours">
-        {% else %}
-<div class="w-48 h-48 rounded-full overflow-hidden">
-          <img src="" alt="img"  class="w-full h-full object-cover" id="brandLogo" height="300"  width="300">
-</div>
+          <script src="https://cdn.tailwindcss.com"></script>
+          <div id="profile-image-container">
+            {% if block.settings.fallback_image %}
+            <img src="{{ block.settings.fallback_image | img_url: '300x300' }}" alt="Logo de secours">
+          {% else %}
+            <div class="w-48 h-48 rounded-full overflow-hidden">
+              <img src="" alt="img"  class="w-full h-full object-cover" id="brandLogo" height="300"  width="300">
+            </div>
         <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    var vendorSlug = "{{ collection.handle }}"; // Utilisez cette ligne si le bloc est directement sur une page de collection
-    // Ou, si le handle doit être défini manuellement dans la configuration du bloc, utilisez :
-    // var vendorSlug = "{{ block.settings.vendor_slug }}";
+          document.addEventListener('DOMContentLoaded', function() {
+            var vendorSlug = "{{ collection.handle }}"; // Utilisez cette ligne si le bloc est directement sur une page de collection
+            // Ou, si le handle doit être défini manuellement dans la configuration du bloc, utilisez :
+            // var vendorSlug = "{{ block.settings.vendor_slug }}";
 
-    const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
-    fetch(apiUrl)
-      .then(response => response.json())
-      .then(data => {
-        const brandLogoUrl = data.data.vendor.brandLogo;
-        const brandLogoImage = document.getElementById('brandLogo');
-        if (brandLogoImage) {
-          brandLogoImage.src = brandLogoUrl;
-          brandLogoImage.alt = `Logo de ${data.data.vendor.brandName}`;
-        }
-      })
-      .catch(error => {
-        console.error('Erreur lors de la récupération des données: ', error);
-      });
-  });
-</script>
+            const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
+            fetch(apiUrl)
+              .then(response => response.json())
+              .then(data => {
+                const brandLogoUrl = data.data.vendor.brandLogo;
+                const brandLogoImage = document.getElementById('brandLogo');
+                if (brandLogoImage) {
+                  brandLogoImage.src = brandLogoUrl;
+                  brandLogoImage.alt = `Logo de ${data.data.vendor.brandName}`;
+                }
+              })
+              .catch(error => {
+                console.error('Erreur lors de la récupération des données: ', error);
+              });
+            });
+          </script>
 
         {% endif %}
 

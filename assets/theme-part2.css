@@ -989,6 +989,7 @@ model-media model-viewer, model-media .shopify-model-viewer-ui {
 }
 
 .product-card__info {
+  min-height: 80px;
   gap: var(--spacing-1);
   padding: var(--product-card-info-padding);
   grid-template-columns: minmax(0, 1fr);
@@ -1417,7 +1418,12 @@ model-media model-viewer, model-media .shopify-model-viewer-ui {
 .prose :is(.h5, .h6, h5, h6) + * {
   margin-block-start: var(--spacing-4);
 }
-
+#profile-image-container img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-block: 0;
+}
 .prose :is(p img:not([style*="float"]):only-child, div img:not([style*="float"]):only-child, figure, video) {
   margin-block: var(--spacing-8);
 }

@@ -140,7 +140,8 @@
     </title>
 
     <meta name="description" content="{{ page_description | escape }}">
-    <link rel="canonical" href="{{ canonical_url }}">
+    {% comment %} <link rel="canonical" href="{{ canonical_url }}"> {% endcomment %}
+    <link rel="canonical" href="{{ request.origin |  append: request.path }}">
 
     {%- if settings.favicon -%}
       <link rel="shortcut icon" href="/cdn/shop/files/Artboard_Copy.jpg?v=1674224192&width=96">
@@ -199,6 +200,7 @@
 
     <style>
       .follow-btn {
+          min-width: 140px;
           position: relative;
           overflow: hidden;
           display: inline-flex;
@@ -338,14 +340,13 @@
         var followButton = document.getElementById('follow-button');
         var loginFollowButton = document.getElementById('login-follow-button');
         var followerNumber = document.getElementById('follower-number');
-        var followerNumber = document.getElementById('follower-number');
         var followerCountDiv = document.getElementById('follower-count');
-        var followContainer = document.querySelector('.follow-container');
+        var followContainer = document.querySelector('.follow-container:not([data-id="with-vendor"])');
 
         if(!localStorage.getItem('shown_follow_note') && followContainer){
           let element = document.createElement('div');
           element.classList.add('vendor-follow-notification');
-          const contnetText = '{{ 'collection.general.vendorfollow' | t }} {{collection.title}} {{ 'collection.general.vendorfollow2' | t }}';
+          const contnetText = "{{ 'collection.general.vendorfollow' | t }} {{ collection.title }} {{ 'collection.general.vendorfollow2' | t }}";
           const contentTitle = 'Never miss updates';
           const notification_content = 
           `<div class='notification-content-title'>
@@ -374,7 +375,7 @@
         }
 
         function updateButtonText(isFollowing) {
-          if(followButton?.textContent != undefined)
+          if(!!followButton && followButton?.textContent != undefined)
             followButton.textContent = isFollowing ? '✔ Following' : 'Follow';
         }
 
@@ -384,8 +385,12 @@
               followButton.textContent = 'Error';
         }
 
+        let vendorName = "{{collection.title}}";
+        vendorName = vendorName ? vendorName : localStorage.getItem('vendor_name');
+
+
         function fetchInitialStatus() {
-            fetch('https://follow-collections.vercel.app/vendors/get-status?vendor={{collection.title}}{% if customer %}&customer_email={{customer.email}}{% endif %}')
+            fetch(`https://follow-collections.vercel.app/vendors/get-status?vendor=${vendorName}{% if customer %}&customer_email={{customer.email}}{% endif %}`)
                 .then((response) => {
                     if (!response.ok) {
                         throw new Error('Network response was not ok');
@@ -404,13 +409,14 @@
         }
 
         function updateFollowerCount(count) {
-          if(followerNumber?.textContent != undefined && followerCountDiv != null)
+          if(!!followerNumber && !!followerCountDiv && followerNumber?.textContent != undefined){
             followerNumber.textContent = count;
              if (count > 10) {
                 followerCountDiv.style.display = 'block';
             } else {
                 followerCountDiv.style.display = 'none';
             }
+          }
         }
 
 
@@ -446,7 +452,7 @@
                         },
                         body: JSON.stringify({
                             customer_email: '{{ customer.email }}',
-                            vendor: '{{ collection.title }}',
+                            vendor: vendorName,
                         }),
                     })
                     .then((response) => {
@@ -1492,7 +1498,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {% if collection %}
       <script type="text/javascript">
         klaviyo.track('Viewed Collection', {
-          PageName: '{{ collection.title }}',
+          PageName: "{{ collection.title }}",
         });
       </script>
     {% endif %}

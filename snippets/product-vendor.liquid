@@ -7,7 +7,25 @@
   {%- assign shipping_country = shipping_country | metafield_text -%}
 {% endif %}
 
-<div id="product_vendor">
+<div class="product-vendor">
+  <div id="product_vendor">
+  </div>
+  <div class="follow-container" data-id="with-vendor">
+    {% if customer %}
+      <button id="follow-button" class="secondary-button small">
+        {% if customer.tags contains collection.handle %}
+          Following<span class="dots"></span>
+        {% else %}
+          Follow<span class="dots"></span>
+        {% endif %}
+      </button>
+    {% else %}
+      <button id="login-follow-button" class="secondary-button small">            Follow<span class="dots"></span>        </button>
+    {% endif %}
+    {% comment %} <div id="follower-count" style="font-weight: bold;">
+      👤Followers: <div id="follower-number">0</div>
+    </div> {% endcomment %}
+  </div>
 </div>
 
 <script>
@@ -17,6 +35,7 @@
     const shippingCountry = "{{ shipping_country }}";
     const collectionUrl = "{{ collection_for_vendor.url }}"
     const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
+    localStorage.setItem('vendor_name', vendorName);
     const brandHtml = `
       <div class="brand-country-info">
         <div class="brand-info">
@@ -42,7 +61,7 @@
         console.error('Erreur lors de la récupération des données: ', error);
       })
       .finally(() => {
-        document.getElementById("product_vendor").innerHTML = `<div class="product-vendor">${logoHtml}${brandHtml}</div>`;
+        document.getElementById("product_vendor").innerHTML = `<div class="d_flex">${logoHtml}${brandHtml}</div>`;
         document.getElementById("the-artist-logo").innerHTML = `${logoHtml}`;
         const title = document.getElementById("artist-title").innerHTML;
         document.getElementById("artist-title").innerHTML = `<a href="${collectionUrl}">${title}</a>`;
