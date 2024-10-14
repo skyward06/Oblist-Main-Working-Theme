@@ -193,6 +193,8 @@ if (window.location.pathname.includes("/fr/collections/")) {
             windowTitle({ category, query }) {
               if(!collectionPageEnabled) {
                 const queryTitle = query ? `Results for "${query}"` : 'Search';  
+                console.log('------------------------queryTitle----------------');
+                console.log(queryTitle);
                 if (category) {
                   return `${category} – ${queryTitle}`;
                 }
@@ -824,9 +826,9 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
 
       instantsearch.widgets.hits({
         container: "#ais-hits",
-        transformItems(items, {results}) {
-          return items.filter(item => item.published_at != undefined);
-        },
+        // transformItems(items, {results}) {
+        //   return items.filter(item => item.published_at != undefined);
+        // },
         templates: {
           item(hit, { html, components }) {
             hit = algolia.helpers.localizeHitData(hit);
@@ -905,6 +907,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
                   if (data.hasManyResults) {
                     text += window.translations.search.results_count?.other?.replace('{{ count }}', data.nbHits)
                     .replace('&quot;{{ terms }}&quot;', data.query);
+                    document.title = text;
                   } else if (data.hasOneResult) {
                     text += window.translations.search.results_count?.one?.replace('&quot;{{ terms }}&quot;', data.query);
                   } else {

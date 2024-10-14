@@ -43,8 +43,7 @@
     const aisShowRecsItems = true;
     let recsQueryId = '';
 
-    const currency = algolia.helpers.getMarketCurrency(market_region);
-    console.log(market_region, currency);
+    // const product.currency = algolia.helpers.getMarketproduct.currency(market_region);
     const hypen = market_suffix === '' ? '' : '_';
     const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
 
@@ -82,7 +81,8 @@
       hitsPerPage: 25,
       facetFilters: filters,
     }).then(({ hits }) => {
-      let filteredResults = hits.filter(item => item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
+      // let filteredResults = hits.filter(item => item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
+      let filteredResults = hits;
       filteredResults = filteredResults.map(algolia.helpers.localizeHitData);
       aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
     });
@@ -94,7 +94,7 @@
     const bestSellerBadge = badge == 'best-seller' ? `<div class="product-card__badge-list personalized-badge" data-attr=""><sold-out-badge class="badge badge--sold-out">Best-Seller</sold-out-badge></div>` : '';
     const productCard_array = aisRecsItemsArr
       .map((product) => {
-        const priceView = algolia.helpers.getPriceDisplay(currency, product.price);
+        const priceView = algolia.helpers.getPriceDisplay(product.currency, product.price);
         return `
               <product-card handle="528336-escapism-108" class="personzlied-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13;">
           <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">

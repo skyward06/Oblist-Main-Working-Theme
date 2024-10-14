@@ -1091,3 +1091,25 @@
     localStorage.setItem("ais_product_handle", product_handle);  
   });
 </script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const description = document.querySelector('.contentproduct .des');
+    const buttonCollection = document.querySelector('.button-collection');
+
+    // Function to check if the text is overflowing
+    function checkOverflow() {
+        if (description.scrollHeight > description.clientHeight) {
+            buttonCollection.classList.remove('hide');
+        } else {
+            buttonCollection.classList.add('hide');
+        }
+    }
+
+    // Initial check on page load
+    checkOverflow();
+
+    // Optional: Recheck on window resize if necessary
+    window.addEventListener('resize', checkOverflow);
+});
+</script>

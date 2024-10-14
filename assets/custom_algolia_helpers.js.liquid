@@ -34,14 +34,31 @@
     getMarketCurrency: (market_region) => {
       switch (market_region) {
         case 'US':
-          return '$';
+          return 'usd';
+        case 'GB':
+          return 'gbp';
         default:
           const euroMarkets = ['FR', 'FI', 'U', 'GR', 'MC', 'IE', 'NL', 'DK', 'SE', 'AT', 'GI', 'MT', 'NO', 'PL', 'RO', 'ME', 'MD', 'LT', 'LI', 'HU', 'IS', 'GE', 'BG', 'BE', 'IT', 'ES', 'PT', 'DE', 'AM', 'AD', 'AL', 'AX', 'BY', 'BA', 'HR', 'CY', 'CZ', 'EE', 'FO', 'GP', 'GG', 'IM', 'JE', 'XK', 'LV', 'MK', 'YT', 'RE', 'SM', 'RS', 'SK', 'SI', 'SJ', 'TR', 'UA', 'VA'];
-          return euroMarkets.includes(market_region) ? '€' : '€';
+          return euroMarkets.includes(market_region) ? 'eur' : 'eur';
       }
     },
     getPriceDisplay: (currency, price) => {
-      return currency == '$' ? `${currency}${Math.round(price)}` : `${Math.round(price)}${currency}`;
+      let unit = '€';
+      switch(currency){
+        case 'eur':
+          unit = '€';
+          break;
+        case 'usd':
+          unit = '$';
+          break;
+        case 'gbp':
+          unit = '£';
+          break;
+        default :
+          unit = '€';
+          break;
+      }
+      return unit == '€' ? `${Math.round(price)}${unit}` : `${unit}${Math.round(price)}`;
     },
    isMobile: function isMobile() {
     
@@ -76,7 +93,7 @@
       return Number(val).toLocaleString();
     },
     localizeHitData: hit => {
-
+      if(!hit) return hit;
       if (algolia.helpers.marketsEnabled()) {
         hit.currency = algoliaShopify.config.store_currency.toLowerCase();
       }

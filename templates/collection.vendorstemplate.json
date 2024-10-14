@@ -96,7 +96,7 @@
         "liquid_9F88Wx": {
           "type": "liquid",
           "settings": {
-            "liquid": "<div class=\"boxproduct\">\n<input type=\"checkbox\" name=\"readmore\" id=\"readmore\"> \n<div class=\"contentproduct collectiondescriptionvendor\">\n    <div class=\"des\">\n    {{collection.description}}\n    <\/div>\n    <div class=\"button-collection\">\n                <label for=\"readmore\"\n                    data-more=\"Read More\"\n                    data-less=\"Read Less\"\n                ><\/label>\n            <\/div>\n  <\/div>\n<\/div>\n<\/div>"
+            "liquid": "<div class=\"boxproduct\">\n<input type=\"checkbox\" name=\"readmore\" id=\"readmore\"> \n<div class=\"contentproduct collectiondescriptionvendor\">\n    <div class=\"des\">\n    {{collection.description}}\n    <\/div>\n    <div class=\"button-collection\">\n                <label for=\"readmore\"\n data-more=\"{{- 'general.accessibility.read_more' | t -}}\" data-less=\"{{- 'general.accessibility.read_less' | t -}}\"><\/label>\n            <\/div>\n  <\/div>\n<\/div>\n<\/div>"
           }
         },
         "brand_logo_FG7qLg": {
@@ -138,7 +138,7 @@
         "full_width": true,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false,
-        "liquid": "<div class=\"boxproduct\">\n<input type=\"checkbox\" name=\"readmore\" id=\"readmore\"> \n<div class=\"contentproduct collectiondescriptionvendor\">\n    <div class=\"des\">\n    {{collection.description}}\n    <\/div>\n    <div class=\"button-collection\">\n                <label for=\"readmore\"\n                    data-more=\"Read More\"\n                    data-less=\"Read Less\"\n                ><\/label>\n            <\/div>\n  <\/div>\n<\/div>\n<\/div>",
+        "liquid": "<div class=\"boxproduct\">\n<input type=\"checkbox\" name=\"readmore\" id=\"readmore\"> \n<div class=\"contentproduct collectiondescriptionvendor\">\n    <div class=\"des\">\n    {{collection.description}}\n    <\/div>\n    <div class=\"button-collection\">\n                <label for=\"readmore\"\n data-more=\"{{- 'general.accessibility.read_more' | t -}}\" data-less=\"{{- 'general.accessibility.read_less' | t -}}\"><\/label>\n            <\/div>\n  <\/div>\n<\/div>\n<\/div>",
         "background": "",
         "background_gradient": "",
         "text_color": ""

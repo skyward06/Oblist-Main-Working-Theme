@@ -31,9 +31,9 @@ const is_collection_results_page = Boolean(
 const searchMinChars = 3;
 let AL_SITE_BASE_URL = 'https://www.oblist.com';
 let AIS_SEARCH_PAGE = 'https://www.oblist.com/search?q=';
+let AIS_COLLECTION_PAGE = 'https://www.oblist.com/collections/';
 let AIS_COLLECTION_IDX_NAME = aisIndexName + 'collections' || 'shopify_theoblistcollections'; 
 // const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts_date_asc_france_fr';
-const AL_PRODUCTS_QUERY_SUGGESTIONS_IDX =  aisIndexName + 'products_query_suggestions';
 
 const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
 const current_market = algoliaShopify.shopify.market.id;
@@ -42,6 +42,7 @@ console.log(market_key, algoliaShopify.config.markets_mapping);
 const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
 const hypen = market_suffix === '' ? '' : '_';
 const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
+const AL_PRODUCTS_QUERY_SUGGESTIONS_IDX =  aisIndexName + 'products' + (current_locale == 'en' ? '' : '_france_fr') + '_query_suggestions';
 localStorage.setItem('algolia_Index', AL_PRODUCTS_IDX_NAME);
 var collectionPageEnabled = is_collection_results_page;
 if(collectionPageEnabled) {
@@ -84,6 +85,7 @@ const AL_RECS_PRODUCTS_IDX_NAME = algoliaShopify.config.index_prefix + 'products
 var aisInputSelector = '#header_autocomplete,#header_mbl_autocomplete';
 const containers = Array.from(document.querySelectorAll(aisInputSelector));
   containers.forEach(container => {
+    if(!container) return;
     container.innerHTML = ''
     const containerClasses = container.classList;
     containerClasses.add('aa-MainContainer');
@@ -635,7 +637,8 @@ function CategoryItem({ html, item, components }) {
 			`${item.collections.length - 1}`
 		]
 	);*/
-	return html`<a href="${AIS_SEARCH_PAGE}${item.title}" title="aa-ItemCategoryLink">
+  const collectionUrl = AIS_COLLECTION_PAGE + item.handle;
+	return html`<a href="${collectionUrl}" title="aa-ItemCategoryLink">
   <div className="aa-ItemWrapper aa-CategoryItem">
       <div className="aa-ItemContent">         
         <div className="aa-ItemContentBody">
