@@ -1192,10 +1192,11 @@ margin-bottom: 16px;
 
 
 .tablecart {
-    display: flex !important;
-    padding: 40px ;
-  padding-top:10px!important;
+   display: flex !important;
+    padding: 40px;
+    padding-top: 10px !important;
     flex-direction: column;
+    margin-bottom: 50px;
 }
 
 #shopify-section-template--17918201233673__main {

@@ -2,13 +2,13 @@
   display:none;
 }
 .aa-MainContainer {
-  min-width: min-content;
+  min-width: min-content !important;
 }
 .aa-Form {
-  border: 1px solid #DFDFDF;
-  width: 100%;
-  height: 40px;
-  border-radius: 90px;
+  border: 1px solid #DFDFDF !important;
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: 90px !important;
 }
 .aa-Form .aa-InputWrapper input::placeholder {
   color: #BDBDBD;
@@ -279,9 +279,9 @@ button[title*="Fill query"] {
     padding: 0px 20px 5px 20px;
   }
   .aa-Form{
-    border: 1px solid #DFDFDF;
-    width: 100%;
-    height: 35px;
+    border: 1px solid #DFDFDF !important;
+    width: 100% !important;
+    height: 35px !important;
   }
 svg.aa-SubmitIcon {
     margin-left: 8px!important;

@@ -5,7 +5,6 @@
       "blocks": {
         "616d669d-591c-4321-af15-c4549d9f0444": {
           "type": "collection",
-          "disabled": true,
           "settings": {
             "collection": "",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_63_142057ee-2b63-4a32-ae1a-7361056f3f4c.jpg",
@@ -192,6 +191,58 @@
         "show_filter_values_count": false,
         "open_first_filter_group": true
       }
+    },
+    "accordion_content_q98Eqn": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_FY8CNr": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
+          }
+        },
+        "item_iKyh8Y": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
+          }
+        },
+        "item_bPDgET": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_FY8CNr",
+        "item_iKyh8Y",
+        "item_bPDgET"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
     }
   },
   "order": [
@@ -199,6 +250,7 @@
     "banner",
     "6687e60e-b2fc-4b6f-a3fb-722c509dd101",
     "custom_algolia_collection_bGt6BN",
-    "main"
+    "main",
+    "accordion_content_q98Eqn"
   ]
 }

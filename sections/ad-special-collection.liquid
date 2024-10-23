@@ -4,14 +4,14 @@
     Explore Inspiring Pieces
   </div>
   <div class="ad-special-container"></div>
-  <a href="/account/register" class="sign-up-to-continue"><button>Sign Up to Continue</button></a>
+  <a href="/account/register?utm_source=Facebook&utm_medium=Landing+Page" class="sign-up-to-continue"><button>Sign Up to Continue</button></a>
 </div>
 {% comment %} <script src="{{ 'custom_algolia_instant_search.js' | asset_url }}" defer></script> {% endcomment %}
 {% comment %} <script defer src="{{ 'personalized_algolia_instant_search_new.js' | asset_url }}"></script> {% endcomment %}
 <script>
   document.addEventListener('DOMContentLoaded', async () => {
     const mapHitToRecsProduct = (hit) => {
-      let proUrl = Shopify.routes.root + 'account/register'
+      let proUrl = Shopify.routes.root + 'account/register?utm_source=Facebook&utm_medium=Landing+Page'
       return {
         ...hit,
         price: Math.round(hit.price),

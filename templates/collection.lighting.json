@@ -141,6 +141,58 @@
         "show_filter_values_count": false,
         "open_first_filter_group": true
       }
+    },
+    "accordion_content_ETje63": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_3wxiMW": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
+          }
+        },
+        "item_aQNVC7": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
+          }
+        },
+        "item_wFYULT": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_3wxiMW",
+        "item_aQNVC7",
+        "item_wFYULT"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
     }
   },
   "order": [
@@ -148,6 +200,7 @@
     "banner",
     "2812300c-3658-45b0-aefe-79873ac17b6a",
     "custom_algolia_collection_9iUTfB",
-    "main"
+    "main",
+    "accordion_content_ETje63"
   ]
 }

@@ -516,7 +516,8 @@
         "continue_to_shipping_method": "Save and Continue",
         "continue_to_payment_method": "Save and Continue",
         "cart": "Cart",
-        "back_to_cart": "Return to Bag"
+        "back_to_cart": "Return to Bag",
+        "submit_for_review_button_label": "Submit for Quotation"
       },
       "processing": {
         "continue_to_payment_gateway_button_label": "Continue to Payment"
@@ -533,12 +534,18 @@
       "thank_you": {
         "unfulfilled_items_description": "The Seller is currently preparing to ship these items.",
         "page_title": "%{display_name}, you’ve got an eye."
+      },
+      "payment_gateway": {
+        "draft_order_payment_due_later_no_terms": "Your payment will be due as soon as your order has been processed by our team. For the moment, you have nothing to pay."
       }
     }
   },
   "customer_accounts": {
     "order_details": {
-      "marketing_checkbox_label": "Email me to track my order"
+      "marketing_checkbox_label": "Email me to track my order",
+      "duties_and_taxes_included": "If you are located in a different economic zone, you may be subject to customs duties.",
+      "marketing_section_title": "Email Notification",
+      "marketing_description": "You'll receive notifications by emails. You can unsubscribe at any time."
     }
   }
 }

@@ -193,8 +193,6 @@ if (window.location.pathname.includes("/fr/collections/")) {
             windowTitle({ category, query }) {
               if(!collectionPageEnabled) {
                 const queryTitle = query ? `Results for "${query}"` : 'Search';  
-                console.log('------------------------queryTitle----------------');
-                console.log(queryTitle);
                 if (category) {
                   return `${category} – ${queryTitle}`;
                 }

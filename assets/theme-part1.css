@@ -1876,7 +1876,7 @@ scroll-carousel {
   height: var(--size);
   min-width: min-content;
   border-radius: var(--rounded-full);
-  background: rgb(209 47 47);
+  background: #222222;
   color: rgb(var(--button-text-primary));
   place-items: center;
   padding-inline-start: var(--spacing-1);

@@ -638,7 +638,7 @@ function CategoryItem({ html, item, components }) {
 		]
 	);*/
   const collectionUrl = AIS_COLLECTION_PAGE + item.handle;
-	return html`<a href="${collectionUrl}" title="aa-ItemCategoryLink">
+  return html`<a href="${collectionUrl}" title="aa-ItemCategoryLink">
   <div className="aa-ItemWrapper aa-CategoryItem">
       <div className="aa-ItemContent">         
         <div className="aa-ItemContentBody">

@@ -95,38 +95,56 @@
         "open_first_filter_group": true
       }
     },
-    "blog_posts_tBzEqb": {
-      "type": "blog-posts",
+    "accordion_content_aYPbHY": {
+      "type": "accordion-content",
       "blocks": {
-        "article_fXYhNe": {
-          "type": "article",
+        "item_hG7WFk": {
+          "type": "item",
           "settings": {
-            "article": "news\/the-best-table-lamps-for-bedroom-decor",
-            "background": "#f5f5f5",
-            "text_color": ""
+            "title": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
+          }
+        },
+        "item_6GUNAM": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
+          }
+        },
+        "item_XUiw3q": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
           }
         }
       },
       "block_order": [
-        "article_fXYhNe"
+        "item_hG7WFk",
+        "item_6GUNAM",
+        "item_XUiw3q"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
       ],
       "settings": {
         "full_width": true,
-        "show_excerpt": true,
-        "show_date": false,
-        "show_author": false,
-        "show_comments_count": false,
-        "show_category": false,
         "subheading": "",
         "title": "",
-        "content": "",
-        "link_url": "",
-        "link_text": "",
+        "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
         "background": "",
         "background_gradient": "",
         "text_color": "",
         "heading_color": "",
-        "heading_gradient": ""
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
       }
     }
   },
@@ -136,6 +154,6 @@
     "102892f1-c933-43aa-84c7-5f3e65c735ec",
     "custom_algolia_collection_kkeHFp",
     "main",
-    "blog_posts_tBzEqb"
+    "accordion_content_aYPbHY"
   ]
 }

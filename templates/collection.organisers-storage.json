@@ -142,77 +142,56 @@
         "open_first_filter_group": true
       }
     },
-    "rich_text_NTUVUi": {
-      "type": "rich-text",
+    "accordion_content_tBLLz7": {
+      "type": "accordion-content",
       "blocks": {
-        "richtext_39pmDB": {
-          "type": "richtext",
+        "item_qmiQXG": {
+          "type": "item",
           "settings": {
-            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>"
-          }
-        },
-        "heading_rNPeVP": {
-          "type": "heading",
-          "settings": {
-            "text": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
-            "heading_tag": "h2",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "richtext_G9gVcw": {
-          "type": "richtext",
-          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
             "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
           }
         },
-        "heading_k6RiUD": {
-          "type": "heading",
+        "item_Mhx3tc": {
+          "type": "item",
           "settings": {
-            "text": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
-            "heading_tag": "h2",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "richtext_Gh3qqG": {
-          "type": "richtext",
-          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
             "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
           }
         },
-        "heading_RpDYVH": {
-          "type": "heading",
+        "item_Ccri3k": {
+          "type": "item",
           "settings": {
-            "text": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
-            "heading_tag": "h2",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "richtext_p9g4yh": {
-          "type": "richtext",
-          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
             "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
           }
         }
       },
       "block_order": [
-        "richtext_39pmDB",
-        "heading_rNPeVP",
-        "richtext_G9gVcw",
-        "heading_k6RiUD",
-        "richtext_Gh3qqG",
-        "heading_RpDYVH",
-        "richtext_p9g4yh"
+        "item_qmiQXG",
+        "item_Mhx3tc",
+        "item_Ccri3k"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
       ],
       "settings": {
         "full_width": true,
-        "content_width": "large",
+        "subheading": "",
+        "title": "",
+        "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>",
+        "button_text": "",
+        "button_url": "",
         "text_position": "start",
         "background": "",
         "background_gradient": "",
-        "text_color": ""
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
       }
     }
   },
@@ -222,6 +201,6 @@
     "ba74578d-1ca9-4daa-ae40-9b40d447964f",
     "custom_algolia_collection_YeV3jG",
     "main",
-    "rich_text_NTUVUi"
+    "accordion_content_tBLLz7"
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "2d42aba9-ab52-4747-b162-b160df8be06e": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "forms": {
+      "type": "apps",
+      "blocks": {
+        "12a37601-dfdd-4897-b744-19259617a7f4": {
+          "type": "shopify:\/\/apps\/forms\/blocks\/inline\/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "206302",
+            "text_color": "#202020",
+            "button_background_color": "#202020",
+            "button_label_color": "#FFFFFF",
+            "links_color": "#1878B9",
+            "errors_color": "#E02229",
+            "text_alignment": "center",
+            "form_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_right": 0,
+            "padding_left": 0
+          }
+        }
+      },
+      "block_order": [
+        "12a37601-dfdd-4897-b744-19259617a7f4"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_review_integration": true,
+        "review_header_gradient": "linear-gradient(135deg, #FFC266 0%, #FFA31A 100%)",
+        "review_header_text_color": "#000000",
+        "review_button_background": "#000000",
+        "review_button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "2d42aba9-ab52-4747-b162-b160df8be06e",
+    "forms"
+  ]
+}

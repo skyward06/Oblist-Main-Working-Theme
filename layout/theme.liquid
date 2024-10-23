@@ -25,8 +25,8 @@
   "name": "The Oblist",
   "aggregateRating": {
     "@type": "AggregateRating",
-    "ratingValue": "4.1",
-    "reviewCount": "51"
+    "ratingValue": "4.2",
+    "reviewCount": "53"
   },
   "url": "https://www.trustpilot.com/review/oblist.com",
   "sameAs": "https://www.trustpilot.com/review/oblist.com"
@@ -1654,6 +1654,32 @@ document.addEventListener('DOMContentLoaded', () => {
       function eraseCookie(name) {   
           document.cookie = name+'=; Max-Age=-99999999;';  
       }
+    </script>
+    <script>
+      var ALGOLIA_INSIGHTS_SRC = 'https://cdn.jsdelivr.net/npm/search-insights@2.13.0/dist/search-insights.min.js';
+
+      !(function (e, a, t, n, s, i, c) {
+        (e.AlgoliaAnalyticsObject = s),
+          (e[s] =
+            e[s] ||
+            function () {
+              (e[s].queue = e[s].queue || []).push(arguments);
+            }),
+          (e[s].version = (n.match(/@([^\/]+)\/?/) || [])[1]),
+          (i = a.createElement(t)),
+          (c = a.getElementsByTagName(t)[0]),
+          (i.async = 1),
+          (i.src = n),
+          c.parentNode.insertBefore(i, c);
+      })(window, document, 'script', ALGOLIA_INSIGHTS_SRC, 'aa');
+
+      console.log('algolia Insights loaded---------------------');
+
+      console.log('{{ settings.custom_algolia_search_key }}');
+      aa('init', {
+        appId: '{{ settings.custom_algolia_app_id }}',
+        apiKey: '{{ settings.custom_algolia_search_key }}',
+      })
     </script>
   </body>
 </html>

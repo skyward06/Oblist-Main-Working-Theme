@@ -130,7 +130,7 @@
             {%- endif -%}
           </div>
 
-          <safe-sticky class="cart-order__recap v-stack gap-6 margin-total" style="background-color: #f7f7f7; margin: 15px;margin-bottom: 30px !important;">
+          <safe-sticky class="cart-order__recap v-stack gap-6 margin-total" style=" margin: 15px;margin-bottom: 30px !important;">
 
             <form action="{{ routes.cart_url }}" method="POST" class="cart-form rounded">
 
@@ -167,16 +167,27 @@
                           <span class="text-subdued">-{{ discount_application.total_allocated_amount | money }}</span>
                         </div>
                       {% endfor %}
+{% comment %}<div class="h-stack gap-4 justify-between">
 
+{%- if cart.item_count > 1 -%}
+   
+    <span class="h5" style="font-size: 1.1rem!important;-webkit-font-smoothing: initial;">{{ cart.item_count }} items</span>
+    {% endif %}
+
+  {%- if cart.item_count == 1 -%}
+                         <span class="h5" style="font-size: 1.1rem!important;-webkit-font-smoothing: initial;">{{ cart.item_count }} item</span>                       
+              {% endif %}
+
+</div>{% endcomment %}
                       <div class="h-stack gap-4 justify-between">
 
                         {%- if cart.item_count == 1 -%}
-                         <span class="text-subdued" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }}: </span>
+                         <span class="bold" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }} </span>
                          {% endif %}
                         {%- if cart.item_count > 1 -%}
-                         <span class="text-subdued" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }}: </span>
+                         <span class="bold" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{ 'cart.general.total' | t }} </span>
                         {% endif %}
-                        <span class="text-subdued" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{- cart.total_price | money_with_currency -}}</span>
+                        <span class="bold" style="font-size: 1rem!important;-webkit-font-smoothing: initial;">{{- cart.total_price | money_with_currency -}}</span>
                       </div>
 
                       {%- if block.settings.show_shipping_text -%}
@@ -232,7 +243,7 @@
                    {%- render 'button', type: 'submit', content: checkout_button, size: 'xl', name: 'checkout', stretch: true, block: block -%}
                   {%- endcase -%}
               {%- endfor -%}
-<ul style="display: flex;align-items: center;flex-direction: row-reverse;margin-top:10px;place-content: space-around;justify-content: center;column-gap: 10px;">
+<ul style="display: flex;align-items: center;flex-direction: row-reverse;margin-top:10px;place-content: space-around;justify-content: center;column-gap: 10px;filter: grayscale(100%);">
                {% assign enabled_payment_types = 'american_express,shopify_pay,master,visa,apple_pay,paypal' | remove: ' ' | split: ',' %}
 
 
@@ -240,11 +251,7 @@
        <li style="list-style: none outside none;">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }} </li>
     {%- endfor -%}
 </ul>
-             <!-- TrustBox widget - Micro Star -->
-<div style="margin-top:10px;"class="trustpilot-widget" data-locale="en-GB" data-template-id="5419b732fbfb950b10de65e5" data-businessunit-id="6572e9266f42569ef1a9b649" data-style-height="24px" data-style-width="100%" data-theme="light">
-  <a href="https://uk.trustpilot.com/review/oblist.com" target="_blank" rel="noopener">Trustpilot</a>
-</div>
-<!-- End TrustBox widget -->
+            
             </form>
 
              

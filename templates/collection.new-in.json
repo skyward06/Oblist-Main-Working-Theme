@@ -20,6 +20,7 @@
         },
         "78ffbc5c-75fd-421e-86ba-488bc14ebc0f": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "decorative-dishes",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_67_be248a94-2726-4eff-8d27-31cea7f18073.jpg",

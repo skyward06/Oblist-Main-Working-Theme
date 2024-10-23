@@ -39,19 +39,31 @@
   <div class="section-stack">
     {% assign current_vendor = product.vendor %}
     {% assign has_matching_vendor = false %}
-
+{% comment %} 
     <product-recommendations product="{{ product.id }}" limit="{{ section.settings.recommendations_count }}" intent="related" class="contents">
       {% if recommendations.performed and recommendations.products_count > 0 %}
         {% for recommended_product in recommendations.products %}
           {% if recommended_product.vendor == current_vendor %}
             {% assign has_matching_vendor = true %}
           {% endif %}
-        {% endfor %}
+        {% endfor %} {% endcomment %}
 
-        {% if has_matching_vendor %}
           {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content -%}
-
-          <div class="scrollable-with-controls">
+        <div class="product-vendor-recommend-container">
+          <div class="chevrons" id="product-vendor-rec_btn">
+            <button id="product_rec-vendor_prev" class="chevron-left product-vendor-recommend-cursor">
+              {%- render 'icon' with 'chevron-left' -%}
+            </button>
+            <button id="product_rec-vendor_next" class="chevron-right product-vendor-recommend-cursor">
+              {%- render 'icon' with 'chevron-right' -%}
+            </button>
+          </div>
+          <div class="product-vendor-recommend-slider">
+            <div class="product-vendor-recommend-slides">
+            </div>
+          </div>
+        </div>
+          {% comment %} <div class="scrollable-with-controls">
             {% assign scroll_area_id = 'scroll-area-' | append: section.id -%}
             <scroll-carousel selector="product-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.settings.recommendations_count > section.settings.products_per_row_desktop %}is-scrollable{% endif %}">
               <reveal-items selector=".product-list > *">
@@ -69,18 +81,243 @@
               {% assign default_progress = section.settings.products_per_row_desktop | times: 1.0 | divided_by: section.settings.recommendations_count %}
               {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
             {% endif %}
-          </div>
-        {% endif %}
-      {% else %}
+          </div> {% endcomment %}
+      {% comment %} {% else %}
         
       {% endif %}
-    </product-recommendations>
+    </product-recommendations> {% endcomment %}
   </div>
 </div>
 
+<script>
+  const handleVendorRecommendsSlider = async (aiType) => {
+    const algolia = window.algoliasearch;
+    
+    const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
+    const current_market = algoliaShopify.shopify.market.id;
+    const market_key = `${current_market}_${current_locale}`;
+    const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
+    const market_region = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.regions[0] || 'FR';
+    let currency = '€';
+    if (market_region == 'US') currency = '$';
+    const hypen = market_suffix === '' ? '' : '_';
+    const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
+    var algoliaCollectionName = algoliaShopify.config.index_prefix + 'collections' + hypen + market_suffix;
 
+    let attached = false;
+    
+    let translateX = 0;
+    let container, slides, nextArrow, prevArrow;
 
+    container = document.querySelector('.product-vendor-recommend-slider');
+    slides = document.querySelector('.product-vendor-recommend-slides');
+    nextArrow = document.getElementById('product_rec-vendor_next');
+    prevArrow = document.getElementById('product_rec-vendor_prev');
 
+    let cardWidth;
+    let screenWidth = window.innerWidth;
+    let gap = 15; // Gap between cards
+    let max;
+
+    let algoliaRecommend = window['@algolia/recommend'];
+    if(!algoliaRecommend)
+      algoliaRecommend = window['recommendClient'];
+
+    const recommendclient = algoliaRecommend.recommendClient('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
+    let searchQueryID = ''
+    let objectIDs = []
+    const gainHit = async (hit, indexName) => {
+      if(indexName != AL_PRODUCTS_IDX_NAME){
+        const searchindex = client.initIndex(AL_PRODUCTS_IDX_NAME);
+        let productHandle = hit.handle;
+        let thisHit = '';
+        await searchindex.search(productHandle).then(({ hits }) => {
+        thisHit = hits.filter(hit => hit.handle == productHandle)[0];
+        });
+        hit = thisHit;
+      }
+      return hit;
+    }
+    const mapHitToRecsProduct = (hit) => {
+      let proUrl = Shopify.routes.root + 'products/' + hit.handle + '?queryID=' + recsQueryId;
+      return {
+        ...hit,
+        price: Math.round(hit.price),
+        label: hit.title,
+        name: hit.title,
+        objectID: hit.objectID,
+        img: hit.product_image || 'https://oblist.com/cdn/shop/files/THE_OBLIST_LOGO_WEBSITE_OFFICIAL.png?width=300',
+        url: proUrl || hit.handle,
+      };
+    };
+    var aisRecsItemsArr = [];
+    const aisMaxRecs = 13;
+    const aisThreshold = 10;
+    const aisShowRecsItems = true;
+    let recsQueryId = '';
+
+    const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
+    let index = client.initIndex(algoliaCollectionName);
+
+    let collection_id = '';
+    
+    let splitted = location.pathname.split('/');
+    let collection_handle =  "{{ product.vendor }}";
+
+    await index.search(collection_handle).then(({hits}) => {
+      let collection = hits.filter(hit => hit.handle == collection_handle)[0];
+      collection = !collection ? hits[0] : collection;
+      collection_id = collection?.objectID;
+    });
+
+    index = client.initIndex(AL_PRODUCTS_IDX_NAME);
+    await index.search('', {
+      hitsPerPage: 100,
+      filters: `collection_ids: ${collection_id}`
+    }).then(({ hits, queryID }) => {
+      searchQueryID = queryID;
+      aisRecsItemsArr = hits.map(mapHitToRecsProduct);
+    });
+    if(aisRecsItemsArr.length == 0){
+      document.querySelector('.product-vendor-recommend-container').style.display = 'none';
+      return;
+    }
+
+    const productCard_array = aisRecsItemsArr
+    .map((product) => {
+      objectIDs.push(product.objectID)
+      const priceView = algolia.helpers.getPriceDisplay(product.currency, product.price);
+      let best_seller = product.meta.custom.best_seller_product == 'true' || product.meta.custom.best_seller_product == true;
+      let curators = product.meta.custom.curators_product == 'true' || product.meta.custom.curators_product == true;
+      
+      return `
+            <product-card handle="528336-escapism-108" class="product-vendor-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
+        <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
+            <a href="${product.url}" class="product-rec-vendor-link" data-product-id="${product.objectID}">
+            <div class="jtpl_bestseller_curator_wrapper jtpl_bestseller_curator_mobile">
+              ${best_seller ? `<div class="jtpl_bestseller_wrapper">BEST-SELLER</div>` : ''}
+          </div>
+            <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
+            </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
+      </product-card>`;
+    })
+    .join('');
+
+  slides.innerHTML = productCard_array;
+  // After inserting the HTML, add event listeners to track clicks
+  document.querySelectorAll('.product-rec-vendor-link').forEach((link) => {
+    link.addEventListener('click', function (event) {
+      const productID = this.getAttribute('data-product-id'); // Get the product ID from the data attribute
+
+      // Send click event to Algolia Insights
+      aa('clickedObjectIDs', {
+        eventType: 'view',
+        eventName: 'Hit Clicked',
+        index: AL_PRODUCTS_IDX_NAME,  // Replace with your Algolia index name
+        objectIDs: [productID],  // Pass the clicked product ID
+        userToken: localStorage.getItem('ais_user_id')
+      });
+    });
+  });
+
+    const updateCardWidth = () => {
+      // cardWidth = 170; // Update cardWidth based on current screen width
+      screenWidth = window.innerWidth;
+      gap = screenWidth < 426 ? 10: 20; // Gap between cards
+      cardWidth = screenWidth < 426 ? 137 : 205; // Update cardWidth based on current screen width
+      cardWidth = screenWidth > 1000 ? cardWidth : screenWidth * 0.32; // Update cardWidth based on current screen width
+    }
+
+    const getPerPage = () => {
+      updateCardWidth(); // Update cardWidth before calculating perPage
+      return Math.floor(container.clientWidth / (cardWidth + gap));
+    }
+
+    const calculateMax = () => {
+      const totalWidth = slides.children.length * (cardWidth + gap);
+      const visibleWidth = container.clientWidth;
+      return Math.max(0, totalWidth - visibleWidth);
+    }
+
+    const updateArrowVisibility = () => {
+      // prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
+      // nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
+    }
+
+    const attachArrows = () => {
+      if(attached) return;
+      nextArrow.addEventListener('click', () => {
+        if (translateX > -max) {
+          translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
+          slides.style.transform = `translateX(${translateX}px)`;
+        }
+        updateArrowVisibility();
+      });
+
+      prevArrow.addEventListener('click', () => {
+        if (translateX < 0) {
+          translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
+          slides.style.transform = `translateX(${translateX}px)`;
+        }
+        updateArrowVisibility();
+      });
+      attached = true;
+    }
+
+    const setPerPage = () => {
+      updateCardWidth(); // Ensure card width is up-to-date
+
+      const slideElements = slides.children;
+      [...slideElements].forEach((slide) => {
+        slide.style.minWidth = `${cardWidth}px`;
+        slide.style.marginRight = `${gap}px`;
+      });
+
+      max = calculateMax(); // Recalculate max based on updated values
+    }
+
+    const toggleArrowVisibility = () => {
+      const screenWidth = window.innerWidth;
+      const carousel_recommendBtn = document.getElementById('product-vendor-rec_btn');
+
+      if (screenWidth < 768) {
+        carousel_recommendBtn.style.display = 'none';
+        slides.style.overflowX = 'scroll';
+      } else {
+        carousel_recommendBtn.style.display = 'flex';
+        slides.style.overflowX = 'visible';
+      }
+      updateArrowVisibility(); // Ensure arrow visibility is updated on resize
+    }
+
+    const initializeSlider = () => {
+      updateCardWidth(); // Initialize card width
+      setPerPage();
+      toggleArrowVisibility();
+      attachArrows();
+      updateArrowVisibility(); // Set initial visibility
+    }
+
+    window.addEventListener('resize', () => {
+      translateX = 0; // Reset translateX on resize to avoid issues
+      slides.style.transform = `translateX(${translateX}px)`; // Reset transform
+      initializeSlider(); // Re-initialize the slider on window resize
+    });
+
+    initializeSlider();
+    aa('viewedObjectIDs', {
+      userToken: localStorage.getItem("ais_user_id"),
+      eventType: 'view',
+      eventName: 'Hits Viewed',
+      index: AL_PRODUCTS_IDX_NAME,
+      queryID: searchQueryID,
+      objectIDs: objectIDs.slice(0, 20),
+    });
+  }
+  window.addEventListener('DOMContentLoaded', async function () {
+    await handleVendorRecommendsSlider();
+  });
+</script>
 
 
 {% schema %}

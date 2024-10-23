@@ -315,7 +315,7 @@
           "settings": {
             "collection": "mid-century-modern-living-room",
             "subheading": "",
-            "title": "",
+            "title": "Living Room",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -329,7 +329,7 @@
           "settings": {
             "collection": "living-dining-room-decor",
             "subheading": "",
-            "title": "",
+            "title": "Dinner Room",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -343,7 +343,7 @@
           "settings": {
             "collection": "bedroom-decor-ideas",
             "subheading": "",
-            "title": "",
+            "title": "Bedroom",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -357,7 +357,7 @@
           "settings": {
             "collection": "luxury-bathroom-decor",
             "subheading": "",
-            "title": "",
+            "title": "Bathroom",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -371,7 +371,7 @@
           "settings": {
             "collection": "modern-home-office",
             "subheading": "",
-            "title": "",
+            "title": "Home Office",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",

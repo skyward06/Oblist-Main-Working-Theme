@@ -228,7 +228,8 @@
 
   .section-stack__intro {
     width: var(--section-stack-intro, 50%);
-    
+    display: flex;
+        align-items: center;
   }
 
   .section-stack__main {
@@ -339,13 +340,12 @@
 }
 
 .line-item {
-  --line-item-image-width: 28%;
+  --line-item-image-width: 33%;
     align-items: start;
     gap: var(--spacing-5);
     display: flex;
-    border-bottom: 1px solid #E3E3E3;
-    padding-bottom: 20px;
-    padding-top: 20px;
+    padding-bottom: 0px;
+    padding-top: 0px;
 }
 .order-summary__body tr:last-child td .line-item {
   

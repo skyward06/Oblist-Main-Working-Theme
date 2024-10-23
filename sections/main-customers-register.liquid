@@ -1,3 +1,23 @@
+<script>
+    function getUrlParameters() {
+        var sPageURL = decodeURIComponent(window.location.search.substring(1)),
+            sURLVariables = sPageURL.split('&'),
+            sParameterName,
+            i;
+return sURLVariables;
+ };
+  
+  function placeTags() { 
+    var tags = getUrlParameters();
+    document.getElementById("customer_tags").value = tags;
+  }
+  
+  window.onload = function() {
+    placeTags();
+  };
+</script>
+
+
 <div class="sm:container">
   <div class="account-form-container">
   <div class="customer-form">
@@ -30,6 +50,7 @@
                   <div {{ block.shopify_attributes }}>
                     {%- form 'create_customer', class: 'form' -%}
                       <input type="hidden" name="return_to" value="{{ block.settings.return_to | default: routes.account_url }}">
+<input type="hidden" id="customer_tags" name="customer[tags]"/>
 
                       <div class="fieldset">
                         {%- if form.errors -%}

@@ -57,7 +57,9 @@
       "custom_css": [
         "{display: flex;}",
         ".rich-text {margin-top: -40px;}",
-        "H1 {margin-left: 0; margin-bottom: -15px;}"
+        ".h1 {margin-left: 0; margin-bottom: -15px; font-size: 1.8rem;}",
+        ".boxproduct {margin-top: 10px !important;}",
+        ".d_flex {margin-top: -5px;}"
       ],
       "settings": {
         "full_width": true,

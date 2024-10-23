@@ -124,7 +124,10 @@ LIQUID
         <collection-list class="collection-list">
           {%- for block in section.blocks -%}
             {%- assign collection = block.settings.collection -%}
-            {%- assign collection_url = block.settings.url -%}
+            {%- assign collection_url = collection.url -%}
+            {% unless collection_url contains 'collections' %}
+              {% assign collection_url = block.settings.url  %}
+            {% endunless %}
              {% assign page_url = request.path %}
           {% unless collection_url == page_url %}
             <a {% if collection_url != blank %}href="{{ collection_url }}"{% endif %} class="collection-card {% if block.settings.text_position contains 'place-self-end' %}collection-card--reverse-transition{% endif %} shadow" reveal-js>
