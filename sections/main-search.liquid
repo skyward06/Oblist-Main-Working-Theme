@@ -1,4 +1,6 @@
-<div id="aisStats"></div>
+<div id="aisStats">
+  <div class="layout-place-algolia-aisStats skeleton"></div>
+</div>
 <div class="container">
    <div class="ais-custom-container-top ais-grid-columns">
       <div class="filter_hide_show_container">
@@ -35,7 +37,13 @@
   <div class="sidebar-menu-container"></div>    
 </div>
 <div class="shopify-section--main-collection" id="custom-instant-hits">
-  <div class="container"></div>
+  <div class="container">
+    <div class="layout-place-collection-cards-grid">
+      {% for i in (1..20) %}
+        <div class="layout-place-collection-product-card skeleton"></div>
+      {% endfor %}
+    </div>
+  </div>
   <div class="algolia-pagination-container"></div>  
 </div>
 

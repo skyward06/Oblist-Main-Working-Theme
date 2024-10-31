@@ -988,8 +988,11 @@ model-media model-viewer, model-media .shopify-model-viewer-ui {
   height: var(--spacing-1);
 }
 
+.image__slider-item .product-card__info {
+  min-height: 100px;
+}
 .product-card__info {
-  min-height: 80px;
+  min-height: 50px;
   gap: var(--spacing-1);
   padding: var(--product-card-info-padding);
   grid-template-columns: minmax(0, 1fr);

@@ -60,32 +60,17 @@
           </div>
           <div class="product-vendor-recommend-slider">
             <div class="product-vendor-recommend-slides">
+              <div class="layout-place-product-rec-vendor-cards-list">
+                <div class="layout-place-product-rec-vendor-card skeleton"></div>
+                <div class="layout-place-product-rec-vendor-card skeleton"></div>
+                <div class="layout-place-product-rec-vendor-card skeleton"></div>
+                <div class="layout-place-product-rec-vendor-card skeleton"></div>
+                <div class="layout-place-product-rec-vendor-card skeleton"></div>
+                <div class="layout-place-product-rec-vendor-card skeleton"></div>
+              </div>
             </div>
           </div>
         </div>
-          {% comment %} <div class="scrollable-with-controls">
-            {% assign scroll_area_id = 'scroll-area-' | append: section.id -%}
-            <scroll-carousel selector="product-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.settings.recommendations_count > section.settings.products_per_row_desktop %}is-scrollable{% endif %}">
-              <reveal-items selector=".product-list > *">
-                <product-list class="product-list">
-                  {% for recommended_product in recommendations.products %}
-                    {% if recommended_product.vendor == current_vendor %}
-                      {%- render 'product-card', product: recommended_product, stacked: section.settings.stack_products, background: section.settings.product_card_background, text_color: section.settings.product_card_text_color, show_badges: false -%}
-                    {% endif %}
-                  {% endfor %}
-                </product-list>
-              </reveal-items>
-            </scroll-carousel>
-
-            {% if section.settings.stack_products == false and section.settings.show_progress_bar %}
-              {% assign default_progress = section.settings.products_per_row_desktop | times: 1.0 | divided_by: section.settings.recommendations_count %}
-              {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
-            {% endif %}
-          </div> {% endcomment %}
-      {% comment %} {% else %}
-        
-      {% endif %}
-    </product-recommendations> {% endcomment %}
   </div>
 </div>
 
@@ -120,10 +105,7 @@
     let max;
 
     let algoliaRecommend = window['@algolia/recommend'];
-    if(!algoliaRecommend)
-      algoliaRecommend = window['recommendClient'];
 
-    const recommendclient = algoliaRecommend.recommendClient('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
     let searchQueryID = ''
     let objectIDs = []
     const gainHit = async (hit, indexName) => {
@@ -176,6 +158,7 @@
       filters: `collection_ids: ${collection_id}`
     }).then(({ hits, queryID }) => {
       searchQueryID = queryID;
+      hits = hits.map(algolia.helpers.localizeHitData);
       aisRecsItemsArr = hits.map(mapHitToRecsProduct);
     });
     if(aisRecsItemsArr.length == 0){
@@ -187,8 +170,8 @@
     .map((product) => {
       objectIDs.push(product.objectID)
       const priceView = algolia.helpers.getPriceDisplay(product.currency, product.price);
-      let best_seller = product.meta.custom.best_seller_product == 'true' || product.meta.custom.best_seller_product == true;
-      let curators = product.meta.custom.curators_product == 'true' || product.meta.custom.curators_product == true;
+      let best_seller = product.meta?.custom.best_seller_product == 'true' || product.meta?.custom.best_seller_product == true;
+      let curators = product.meta?.custom.curators_product == 'true' || product.meta?.custom.curators_product == true;
       
       return `
             <product-card handle="528336-escapism-108" class="product-vendor-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
@@ -197,7 +180,7 @@
             <div class="jtpl_bestseller_curator_wrapper jtpl_bestseller_curator_mobile">
               ${best_seller ? `<div class="jtpl_bestseller_wrapper">BEST-SELLER</div>` : ''}
           </div>
-            <img src="${product.img}" alt="A textured white square artwork called ESCAPISM 108 - Mixed media on canvas by CARRARA Studio hangs on a light gray wall. The intricately crumpled and folded surface, crafted as a made-to-order artwork, creates a visually rich pattern of shadows and highlights, giving the piece a dynamic and sculptural appearance." srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
+            <img data-src="${product.img}&width=350"  alt="${product.title}" data-srcset="${product.img};width=350 350w" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="lazyload product-card__image product-card__image--primary object-fill-safe aspect-tall">
             </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
       </product-card>`;
     })
@@ -211,13 +194,23 @@
 
       // Send click event to Algolia Insights
       aa('clickedObjectIDs', {
-        eventType: 'view',
+        eventType: 'click',
         eventName: 'Hit Clicked',
         index: AL_PRODUCTS_IDX_NAME,  // Replace with your Algolia index name
         objectIDs: [productID],  // Pass the clicked product ID
         userToken: localStorage.getItem('ais_user_id')
       });
     });
+  });
+
+  
+  aa('viewedObjectIDs', {
+    userToken: localStorage.getItem("ais_user_id"),
+    eventType: 'view',
+    eventName: 'Hits Viewed',
+    index: AL_PRODUCTS_IDX_NAME,
+    queryID: searchQueryID,
+    objectIDs: objectIDs.slice(0, 20),
   });
 
     const updateCardWidth = () => {
@@ -305,14 +298,6 @@
     });
 
     initializeSlider();
-    aa('viewedObjectIDs', {
-      userToken: localStorage.getItem("ais_user_id"),
-      eventType: 'view',
-      eventName: 'Hits Viewed',
-      index: AL_PRODUCTS_IDX_NAME,
-      queryID: searchQueryID,
-      objectIDs: objectIDs.slice(0, 20),
-    });
   }
   window.addEventListener('DOMContentLoaded', async function () {
     await handleVendorRecommendsSlider();

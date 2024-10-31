@@ -1,3 +1,6 @@
+(async function(algolia) {
+  'use strict';
+
 const { 
 	autocomplete,
 	AutocompletePlugin,
@@ -559,25 +562,14 @@ const categoriesPlugin = {
 		);
 	},
 	onSubmit({ state }) {
-		//setInstantSearchUiState({ query: state.query });
-        window.location.href = `${window.Shopify.routes.root}search?q=${encodeURIComponent(state.query)}`;
+    window.location.href = `${window.Shopify.routes.root}search?q=${encodeURIComponent(state.query)}`;
 	},
-	// onReset() {
-	// 	  setInstantSearchUiState({ query: '' })
-	// },
 	onStateChange({ prevState, state }) {
 		if (prevState.query !== state.query) {
           if (state.query.length < searchMinChars
             && state.query.length > 0) {
             return;
           }
-        }
-
-        // When the last recent search is removed and
-        // the autocomplete menu is empty, we close it.
-        if (state.collections.length === 0 && prevState.collections.length > 0) {
-          //autocompleteSearch.setIsOpen(false);
-          //autocompleteSearch.refresh();
         }
     },
  }
@@ -589,54 +581,10 @@ const aaInputs = containers.map(container => {
     });
 });
 
-function onSelect({ setIsOpen, setQuery, event, query }) {
-  if (isModifierEvent(event)) {
-    return;
-  }
-
-  setQuery(query);
-  setIsOpen(false);
-}
-
-
-function debounceAlg(fn, time) {
-    let timerId = undefined;    
-    return function(...args) {
-        if (timerId) {
-          clearTimeout(timerId);
-        }    
-        timerId = setTimeout(() => fn(...args), time);
-    }
-}
-
-function ReverseHighlight(hit, attribute) {
-  if (!hit || !attribute || attribute.length !== 2) {
-    return null;
-  }
-
-  const attributeName = attribute[0];
-  const index = parseInt(attribute[1]);
-  var category = hit[attributeName][index];
-  var showFullPath = true;
-  if(!showFullPath){
-      return category;
-  }
-  category = hit[attributeName].toString().replace(/,/g, ' > ');
-  return category;
-}
-
 function CategoryItem({ html, item, components }) {
    if(typeof item.title === "undefined") {
 		return;
 	}
-	//console.log(item.collections);
-	/*const categoryIndex = ReverseHighlight(
-		item,
-		[
-			"collections", 
-			`${item.collections.length - 1}`
-		]
-	);*/
   const collectionUrl = AIS_COLLECTION_PAGE + item.handle;
   return html`<a href="${collectionUrl}" title="aa-ItemCategoryLink">
   <div className="aa-ItemWrapper aa-CategoryItem">
@@ -649,21 +597,6 @@ function CategoryItem({ html, item, components }) {
       </div>
 	</div>
   </a>`;
-}
-
-function formatPrice(value, currency = false) {
-    return algoliasearch.formatMoney(Number(value) * 100, currency);
-}
-function displayPrice(item, distinct) {
-      if (distinct) {
-        var min = item.variants_min_price;
-        var max = item.variants_max_price;
-        var currency = item.currency || false;
-        if (min && max && min !== max) {
-          return  algoliasearch.translations.from + ' ' + formatPrice(min, currency);
-        }
-      }
-      return formatPrice(item.price, item.currency);
 }
 
 function isModifierEvent(event) {
@@ -682,10 +615,6 @@ function cx(...classNames) {
   return classNames.filter(Boolean).join(' ');
 }
 
-function formatPrice(value, currency) {
-  return value.toLocaleString('en-US', { style: 'currency', currency });
-}
-
 var btnSub = document.querySelector('#header_autocomplete button.aa-SubmitButton');
 if(btnSub) {
 	if (btnSub.getAttribute('type') === 'submit') {         
@@ -701,11 +630,6 @@ if(btnSub) {
 }
 
 document.addEventListener('click', function(event) {
-	// var inputElements = document.getElementsByClassName('aa-Input');
-	// if (inputElements) {
-	//   for (var i = 0; i < inputElements.length; i++) {
-	// 	var inputElement = inputElements[i];
-	// 	inputElement?.addEventListener('blur', function(event) {
 		  var clickedElement = event.target; // Use relatedTarget for blur event
   
 		  // Function to check if an element has the specified class or if any of its parents have it
@@ -731,3 +655,4 @@ document.addEventListener('click', function(event) {
 	// }
   });
   
+})(window.algoliaShopify);

@@ -119,15 +119,15 @@ Supported variables
         {%- capture main_image_classes -%}product-card__image product-card__image--primary {% if settings.product_image_aspect_ratio contains 'crop' %}object-fill-safe{% endif %} aspect-{{ settings.product_image_aspect_ratio | split: '_' | first }}{%- endcapture -%}
 
         {% if template contains 'collection' %}
-        {{- product.featured_media | image_url: width: product.featured_media.width | image_tag: loading: 'lazy', sizes: sizes, widths: '350', class: main_image_classes -}}
+          {% render 'lazy-image', image: product.featured_media, img_size: product.featured_media.width image_class: main_image_classes sizes: sizes widths: '350'%}
         {% else %}
-        {{- product.featured_media | image_url: width: product.featured_media.width | image_tag: loading: 'lazy', sizes: sizes, widths: '350', class: main_image_classes -}}  
+          {% render 'lazy-image', image: product.featured_media, img_size: product.featured_media.width image_class: main_image_classes sizes: sizes widths: '350'%}
         {% endif %}
     
         {%- if show_secondary_image and product.media.size > 1 -%}
           {%- assign next_media = product.media[product.featured_media.position] | default: product.media[1] -%}
           
-          {{- next_media | image_url: width: next_media.width | image_tag: class: 'product-card__image product-card__image--secondary object-fill', loading: 'lazy', fetchpriority: 'low', sizes: sizes, widths: '350' -}}
+          {% render 'lazy-image', image: next_media, img_size: next_media.width image_class: 'product-card__image product-card__image--secondary object-fill' widths: '350' %}
         {%- endif -%}
       </a>
 

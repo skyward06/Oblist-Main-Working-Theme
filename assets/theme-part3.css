@@ -1695,7 +1695,8 @@
 .header__logo {
   min-width: max-content;
   grid-area: logo;
-  display: block;
+  display: flex;
+  gap: 20px;
   position: relative;
 }
 

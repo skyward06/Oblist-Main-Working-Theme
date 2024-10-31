@@ -71,9 +71,14 @@ LIQUID
             </div>
             <div class="bridge-recommend-slider">
               <div class="bridge-recommend-slides">
-                {% comment %} {%- for product in recommendations.products -%}
-                  {%- render 'product-card', product: product, stacked: section.settings.stack_products, background: section.settings.product_card_background, text_color: section.settings.product_card_text_color, show_badges: false, class: 'bridge-card' -%}
-                {%- endfor -%} {% endcomment %}
+                <div class="layout-place-product-rec-bridge-cards-list">
+                  <div class="layout-place-product-rec-bridge-card skeleton"></div>
+                  <div class="layout-place-product-rec-bridge-card skeleton"></div>
+                  <div class="layout-place-product-rec-bridge-card skeleton"></div>
+                  <div class="layout-place-product-rec-bridge-card skeleton"></div>
+                  <div class="layout-place-product-rec-bridge-card skeleton"></div>
+                  <div class="layout-place-product-rec-bridge-card skeleton"></div>
+                </div>
               </div>
             </div>
           </div>

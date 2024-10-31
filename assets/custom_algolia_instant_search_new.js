@@ -415,7 +415,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
 
   // Instantiating the main page
   instant.$results = document.querySelector(".shopify-section--main-collection").querySelector(".container");
-  instant.$results.innerHTML = "";
+  // instant.$results.innerHTML = "";
   
   document.addEventListener("DOMContentLoaded", async function () {
     const sidebarMenu = document.querySelector(".sidebar-menu-container");
@@ -461,6 +461,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
           </div>
         </div>`
     );
+
 
     instant.search.addWidgets([
       {
@@ -933,6 +934,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
 
     instant.search.on('render', () => {       
       performAfterSearchActivity();      
+      instant.$results.querySelector('.layout-place-collection-cards-grid').style.display = 'none';
     });
 
      
@@ -946,7 +948,6 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
         });
       }
     }
-
     
     // Test user token works
     // console.log("userToken", userToken);

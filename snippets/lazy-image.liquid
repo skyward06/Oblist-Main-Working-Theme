@@ -1,0 +1,36 @@
+{% if widths != blank %}
+  {% capture data_srcset %}
+    {% for width in widths %}
+      {{ image | image_url: width: width }} {{ width }}w, 
+    {% endfor %}
+  {% endcapture %}
+{% else %}
+  {% assign data_srcset = "
+    {{ image | img_url: '180x' }} 180w, 
+    {{ image | img_url: '360x' }} 360w, 
+    {{ image | img_url: '540x' }} 540w, 
+    {{ image | img_url: '720x' }} 720w, 
+    {{ image | img_url: '900x' }} 900w, 
+    {{ image | img_url: '1080x' }} 1080w, 
+    {{ image | img_url: '1296x' }} 1296w, 
+    {{ image | img_url: '1512x' }} 1512w, 
+    {{ image | img_url: '1728x' }} 1728w, 
+    {{ image | img_url: '1944x' }} 1944w, 
+    {{ image | img_url: '2160x' }} 2160w, 
+    {{ image | img_url: '2376x' }} 2376w, 
+    {{ image | img_url: '2592x' }} 2592w, 
+    {{ image | img_url: '2808x' }} 2808w, 
+    {{ image | img_url: '3024x' }} 3024w" %}
+{% endif %}
+
+{% assign data_src = image| image_url: width: img_size, format: 'webp' %}
+<img class="lazyload {{ image_class }}"
+  src="data&colon;image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  data-src="{{ data_src }}"
+  width="{{ img_size }}"
+  height="{{ img_size |  times: 1.2 }}"
+  loading="{{ loading }}"
+  sizes = "{{ sizes }}"
+  data-srcset = "{{ data_srcset }}"
+  alt="{{ image_description }}"
+>

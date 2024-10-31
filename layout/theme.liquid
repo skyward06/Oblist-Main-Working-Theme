@@ -474,313 +474,148 @@
             });
         }
     });
-
-
-    const handleImageslider = () => {
-  let attached = false;
-  let translateX = 0;
-  const container = document.querySelector('.image__slider');
-  if(!container) return;
-  const slides = container.querySelector('.image__slider-slides');
-  const nextArrow = document.getElementById('image_carousel_next');
-  const prevArrow = document.getElementById('image_carousel_prev');
-
-  let cardWidth;
-  let screenWidth = window.innerWidth;
-  let gap = screenWidth < 426 ? 10: 20; // Gap between cards
-  let max;
-
-  const updateCardWidth = () => {
-    screenWidth = window.innerWidth;
-    gap = screenWidth < 426 ? 10: 20; // Gap between cards
-    cardWidth = screenWidth < 426 ? 137 : 205; // Update cardWidth based on current screen width
-    cardWidth = screenWidth > 1000 ? cardWidth : screenWidth * 0.36; // Update cardWidth based on current screen width
-  }
-
-  const getPerPage = () => {
-    updateCardWidth(); // Update cardWidth before calculating perPage
-    return Math.floor(container.clientWidth / (cardWidth + gap));
-  }
-
-  const calculateMax = () => {
-    const totalWidth = slides.children.length * (cardWidth + gap);
-    const visibleWidth = container.clientWidth;
-    return Math.max(0, totalWidth - visibleWidth);
-  }
-
-  const updateArrowVisibility = () => {
-    prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
-    nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
-  }
-
-  const attachArrows = () => {
-    if(attached) return;
-    nextArrow.addEventListener('click', () => {
-      if (translateX > -max) {
-        translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
-        slides.style.transform = `translateX(${translateX}px)`;
+  </script>
+  <script defer>
+    const handleImageCollectionSlider = (collectionType = "column") => {
+      let attached = false;
+      let translateX = 0;
+      let placer, skeleton, container, slides, nextArrow, prevArrow;
+      if(collectionType === 'images'){
+        container = document.querySelector('.image_column__screen1');
+        slides = document.querySelector('.image_column__track1');
+        nextArrow = document.getElementById('image_next');
+        prevArrow = document.getElementById('image_prev');
+      } else if(collectionType === 'curators'){
+        placer = document.querySelector('.curator_image__slider');
+        skeleton = document.querySelector('.layout-place-curator-cards-list');
+        container = document.querySelector('.curator_image__slider');
+        slides = document.querySelector('.curator_image__slider-slides');
+        nextArrow = document.getElementById('curator_next');
+        prevArrow = document.getElementById('curator_prev');
+      } else {
+        placer = document.querySelector('.image__slider');
+        skeleton = document.querySelector('.layout-place-collection-cards-list');
+        container = document.querySelector('.image__slider');
+        slides = document.querySelector('.image__slider-slides');
+        nextArrow = document.getElementById('image_carousel_next');
+        prevArrow = document.getElementById('image_carousel_prev');
       }
-      updateArrowVisibility();
-    });
 
-    prevArrow.addEventListener('click', () => {
-      if (translateX < 0) {
-        translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
-        slides.style.transform = `translateX(${translateX}px)`;
+      if(!container)
+        return;
+      let cardWidth;
+      let screenWidth = window.innerWidth;
+      let gap = screenWidth < 426 ? 10: 20; // Gap between cards
+      let max;
+
+      const updateCardWidth = () => {
+        screenWidth = window.innerWidth;
+        gap = screenWidth < 426 ? 10: 20; // Gap between cards
+        if(collectionType == 'column'){
+          cardWidth = screenWidth < 426 ? 137 : 205; // Update cardWidth based on current screen width
+          cardWidth = screenWidth > 1000 ? cardWidth : screenWidth * 0.36; // Update cardWidth based on current screen width
+        } else if(collectionType == 'curators') {
+          cardWidth = screenWidth < 426 ? 206 : 300; // Update cardWidth based on current screen width
+          cardWidth = screenWidth > 1000 ? cardWidth : screenWidth * 0.6; // Update cardWidth based on current screen width
+        }
+        else {
+          cardWidth = screenWidth < 1000 ? 110 : 145; // Update cardWidth based on current screen width
+        }
       }
-      updateArrowVisibility();
-    });
-    attached = true;
-  }
 
-  const setPerPage = () => {
-    updateCardWidth(); // Ensure card width is up-to-date
-
-    const slideElements = slides.children;
-    [...slideElements].forEach((slide) => {
-      slide.style.minWidth = `${cardWidth}px`;
-      slide.style.marginRight = `${gap}px`;
-    });
-
-    max = calculateMax(); // Recalculate max based on updated values
-  }
-
-  const toggleArrowVisibility = () => {
-    const screenWidth = window.innerWidth;
-    const carouselBtn = document.getElementById('carousel_btn');
-
-    if (screenWidth < 768) {
-      carouselBtn.style.display = 'none';
-      slides.style.overflowX = 'scroll';
-    } else {
-      carouselBtn.style.display = 'flex';
-      slides.style.overflowX = 'visible';
-    }
-    updateArrowVisibility(); // Ensure arrow visibility is updated on resize
-  }
-
-  const initializeSlider = () => {
-    updateCardWidth(); // Initialize card width
-    setPerPage();
-    toggleArrowVisibility();
-    attachArrows();
-    updateArrowVisibility(); // Set initial visibility
-  }
-
-  window.addEventListener('resize', () => {
-    translateX = 0; // Reset translateX on resize to avoid issues
-    slides.style.transform = `translateX(${translateX}px)`; // Reset transform
-    initializeSlider(); // Re-initialize the slider on window resize
-  });
-
-  initializeSlider();
-};
-     
-const handleCuratorImageSlider = () => {
-  let attached = false;
-  let translateX = 0;
-  const container = document.querySelector('.curator_image__slider');
-  if(!container) return;
-  const slides = container.querySelector('.curator_image__slider-slides');
-  const nextArrow = document.getElementById('curator_next');
-  const prevArrow = document.getElementById('curator_prev');
-
-  let cardWidth;
-  let screenWidth = window.innerWidth;
-  let gap = screenWidth < 426 ? 10: 20; // Gap between cards
-  let max;
-
-  const updateCardWidth = () => {
-    screenWidth = window.innerWidth;
-    gap = screenWidth < 426 ? 10: 20; // Gap between cards
-    cardWidth = screenWidth < 426 ? 206 : 300; // Update cardWidth based on current screen width
-    cardWidth = screenWidth > 1000 ? cardWidth : screenWidth * 0.6; // Update cardWidth based on current screen width
-  }
-
-  const getPerPage = () => {
-    updateCardWidth(); // Update cardWidth before calculating perPage
-    return Math.floor(container.clientWidth / (cardWidth + gap));
-  }
-
-  const calculateMax = () => {
-    const totalWidth = slides.children.length * (cardWidth + gap);
-    const visibleWidth = container.clientWidth;
-    return Math.max(0, totalWidth - visibleWidth);
-  }
-
-  const updateArrowVisibility = () => {
-    prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
-    nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
-
-  }
-
-  const attachArrows = () => {
-    if(attached) return;
-    nextArrow.addEventListener('click', () => {
-      if (translateX > -max) {
-        translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
-        slides.style.transform = `translateX(${translateX}px)`;
+      const getPerPage = () => {
+        updateCardWidth(); // Update cardWidth before calculating perPage
+        return Math.floor(container.clientWidth / (cardWidth + gap));
       }
-      updateArrowVisibility();
-    });
 
-    prevArrow.addEventListener('click', () => {
-      if (translateX < 0) {
-        translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
-        slides.style.transform = `translateX(${translateX}px)`;
+      const calculateMax = () => {
+        const totalWidth = slides.children.length * (cardWidth + gap);
+        const visibleWidth = container.clientWidth;
+        return Math.max(0, totalWidth - visibleWidth);
       }
-      updateArrowVisibility();
-    });
-    attached = true;
-  }
 
-  const setPerPage = () => {
-    updateCardWidth(); // Ensure card width is up-to-date
-
-    const slideElements = slides.children;
-    [...slideElements].forEach((slide) => {
-      slide.style.minWidth = `${cardWidth}px`;
-      slide.style.marginRight = `${gap}px`;
-    });
-
-    max = calculateMax(); // Recalculate max based on updated values
-  }
-
-  const toggleArrowVisibility = () => {
-    const screenWidth = window.innerWidth;
-    const carouselBtn = document.getElementById('curator_carousel_btn');
-
-    if (screenWidth < 768) {
-      carouselBtn.style.display = 'none';
-      slides.style.overflowX = 'scroll';
-    } else {
-      carouselBtn.style.display = 'flex';
-      slides.style.overflowX = 'visible';
-    }
-    updateArrowVisibility(); // Ensure arrow visibility is updated on resize
-  }
-
-  const initializeSlider = () => {
-    updateCardWidth(); // Initialize card width
-    setPerPage();
-    toggleArrowVisibility();
-    attachArrows();
-    updateArrowVisibility(); // Set initial visibility
-  }
-
-  window.addEventListener('resize', () => {
-    translateX = 0; // Reset translateX on resize to avoid issues
-    slides.style.transform = `translateX(${translateX}px)`; // Reset transform
-    initializeSlider(); // Re-initialize the slider on window resize
-  });
-
-  initializeSlider();
-};
-     
-const handleImageColumnScreen = () => {
-  let attached = false;
-  let translateX = 0;
-  const container = document.querySelector('.image_column__screen1');
-  if(!container) return;
-  const slides = container.querySelector('.image_column__track1');
-  const nextArrow = document.getElementById('image_next');
-  const prevArrow = document.getElementById('image_prev');
-
-  let cardWidth;
-  const gap = 15; // Gap between cards
-  let max;
-
-  const updateCardWidth = () => {
-    const screenWidth = window.innerWidth;
-    cardWidth = screenWidth < 1000 ? 110 : 145; // Update cardWidth based on current screen width
-  }
-
-  const getPerPage = () => {
-    updateCardWidth(); // Update cardWidth before calculating perPage
-    return Math.floor(container.clientWidth / (cardWidth + gap));
-  }
-
-  const calculateMax = () => {
-    const totalWidth = slides.children.length * (cardWidth + gap);
-    const visibleWidth = container.clientWidth;
-    return Math.max(0, totalWidth - visibleWidth);
-  }
-
-  const updateArrowVisibility = () => {
-    prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
-    nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
-
-  }
-
-  const attachArrows = () => {
-    if(attached) return;
-    nextArrow.addEventListener('click', () => {
-      if (translateX > -max) {
-        translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
-        slides.style.transform = `translateX(${translateX}px)`;
+      const updateArrowVisibility = () => {
+        prevArrow.style.visibility = translateX === 0 ? 'hidden' : 'visible';
+        nextArrow.style.visibility = translateX <= -max ? 'hidden' : 'visible';
       }
-      updateArrowVisibility();
-    });
 
-    prevArrow.addEventListener('click', () => {
-      if (translateX < 0) {
-        translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
-        slides.style.transform = `translateX(${translateX}px)`;
+      const attachArrows = () => {
+        if(attached) return;
+        nextArrow.addEventListener('click', () => {
+          if (translateX > -max) {
+            translateX = Math.max(translateX - (cardWidth + gap) * getPerPage(), -max);
+            slides.style.transform = `translateX(${translateX}px)`;
+          }
+          updateArrowVisibility();
+        });
+
+        prevArrow.addEventListener('click', () => {
+          if (translateX < 0) {
+            translateX = Math.min(translateX + (cardWidth + gap) * getPerPage(), 0);
+            slides.style.transform = `translateX(${translateX}px)`;
+          }
+          updateArrowVisibility();
+        });
+        attached = true;
       }
-      updateArrowVisibility();
+
+      const setPerPage = () => {
+        updateCardWidth(); // Ensure card width is up-to-date
+
+        const slideElements = slides.children;
+        [...slideElements].forEach((slide) => {
+          slide.style.minWidth = `${cardWidth}px`;
+          slide.style.marginRight = `${gap}px`;
+        });
+
+        max = calculateMax(); // Recalculate max based on updated values
+      }
+
+      const toggleArrowVisibility = () => {
+        screenWidth = window.innerWidth;
+        const carousel_columnsBtn = document.getElementById('carousel_btn');
+        const carousel_imagesBtn = document.getElementById('image_carousel_btn');
+        const carousel_curatorBtn = document.getElementById('curator_carousel_btn');
+
+        if (screenWidth < 768) {
+          carousel_imagesBtn.style.display = 'none';
+          carousel_columnsBtn.style.display = 'none';
+          carousel_curatorBtn.style.display = 'none';
+          slides.style.overflowX = 'scroll';
+        } else {
+          carousel_imagesBtn.style.display = 'flex';
+          carousel_columnsBtn.style.display = 'flex';
+          carousel_curatorBtn.style.display = 'flex';
+          slides.style.overflowX = 'visible';
+        }
+        updateArrowVisibility(); // Ensure arrow visibility is updated on resize
+      }
+
+      const initializeSlider = () => {
+        if(placer)
+          placer.style.display = 'block';
+        if(skeleton)
+          skeleton.style.display = 'none';
+        updateCardWidth(); // Initialize card width
+        setPerPage();
+        toggleArrowVisibility();
+        attachArrows();
+        updateArrowVisibility(); // Set initial visibility
+      }
+
+      window.addEventListener('resize', () => {
+        translateX = 0; // Reset translateX on resize to avoid issues
+        slides.style.transform = `translateX(${translateX}px)`; // Reset transform
+        initializeSlider(); // Re-initialize the slider on window resize
+      });
+
+      initializeSlider();
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      handleImageCollectionSlider("column");
+      handleImageCollectionSlider("images");
+      handleImageCollectionSlider("curators");
     });
-    attached = false;
-  }
-
-  const setPerPage = () => {
-    updateCardWidth(); // Ensure card width is up-to-date
-
-    const slideElements = slides.children;
-    [...slideElements].forEach((slide) => {
-      slide.style.minWidth = `${cardWidth}px`;
-      slide.style.marginRight = `${gap}px`;
-    });
-
-    max = calculateMax(); // Recalculate max based on updated values
-  }
-
-  const toggleArrowVisibility = () => {
-    const screenWidth = window.innerWidth;
-    const carouselBtn = document.getElementById('image_carousel_btn');
-
-    if (screenWidth < 768) {
-      carouselBtn.style.display = 'none';
-      slides.style.overflowX = 'scroll';
-    } else {
-      carouselBtn.style.display = 'flex';
-      slides.style.overflowX = 'visible';
-    }
-    updateArrowVisibility(); // Ensure arrow visibility is updated on resize
-  }
-
-  const initializeSlider = () => {
-    updateCardWidth(); // Initialize card width
-    setPerPage();
-    toggleArrowVisibility();
-    attachArrows();
-    updateArrowVisibility(); // Set initial visibility
-  }
-
-  window.addEventListener('resize', () => {
-    translateX = 0; // Reset translateX on resize to avoid issues
-    slides.style.transform = `translateX(${translateX}px)`; // Reset transform
-    initializeSlider(); // Re-initialize the slider on window resize
-  });
-
-  initializeSlider();
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-  handleImageslider();
-  handleCuratorImageSlider();
-  handleImageColumnScreen();
-})
-
 </script>
 <script>
   function isMobile() {
@@ -843,7 +678,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {{ content_for_header }}
       {% endif %}
     {%- else -%}
-      <script>
+      <script defer>
         (function () {
           var scripts = [];
           var styles = [];
@@ -887,7 +722,7 @@ document.addEventListener('DOMContentLoaded', () => {
         Shopify.routes = Shopify.routes || {};
         Shopify.routes.root = '/';
       </script>
-      <script>
+      <script defer>
         !(function (o) {
           function n() {
             var o = [];
@@ -902,6 +737,9 @@ document.addEventListener('DOMContentLoaded', () => {
       </script>
     {% endif %}
 
+    <link rel="preload" as="image" href="//oblist.com/cdn/shop/files/theoblist_1714665619_3359181142639315028_56836568176.webp?v=1723220068&width=1066" />
+    <link rel="preload" as="image" href="//oblist.com/cdn/shop/files/philippephilippe_theoblist_banner-2_full_861efc0e-abc9-4bd3-b46c-250f449cbf20.webp?v=1725479614&width=260" />
+    <link rel="preconnect" href="//oblist.com" crossorigin>
     {{- 'theme-part1.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'theme-part2.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'theme-part3.css' | asset_url | stylesheet_tag: preload: true -}}
@@ -911,7 +749,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {{ 'akuna_r.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'custom.css' | asset_url | stylesheet_tag: preload: true }}
     {{- 'customslider.css' | asset_url | stylesheet_tag: preload: true -}}
-    <script src="{{ 'footer.js' | asset_url }}" defer="defer"></script>
+    {{- 'algolia-custom-recs.css' | asset_url | stylesheet_tag: preload: true -}}
 
     {% comment %}  {% render 'delivery_coder' %}{% endcomment %}
 
@@ -1159,16 +997,14 @@ document.addEventListener('DOMContentLoaded', () => {
   </head>
 
   <body class="template-{{ template.name }} {% if settings.show_page_transition %}page-transition{% endif %} {% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
-    <script defer src="{{ 'custom_algolia_translations.js' | asset_url }}"></script>
+    {% comment %} <script defer src="{{ 'custom_algolia_translations.js' | asset_url }}"></script>
     <script defer src="{{ 'custom_algolia_externals.js' | asset_url }}"></script>
-    <script defer src="{{ 'custom_algolia_helpers.js' | asset_url }}"></script>
+    <script defer src="{{ 'custom_algolia_helpers.js' | asset_url }}"></script> {% endcomment %}
     <script defer src="{{ 'custom_algolia_facets.js' | asset_url }}"></script>
     <script type="text/template" id="template_algolia_instant_search.css">
       {% render 'custom_algolia_instant_search.css' %}
     </script>
     {% render 'custom_algolia_instant_search_product' %}
-
-    <div class="page-transition-load"></div>
 
     {% render 'GTM-BODY' %}
     {% if template == 'cart' %}
@@ -1427,7 +1263,7 @@ document.addEventListener('DOMContentLoaded', () => {
       href="https://cdn.jsdelivr.net/npm/@algolia/autocomplete-theme-classic"
     >
 
-    {{- 'algolia-custom-recs.css' | asset_url | stylesheet_tag: preload: true -}}
+    {% comment %} {{- 'algolia-custom-recs.css' | asset_url | stylesheet_tag: preload: true -}} {% endcomment %}
     <script defer src="https://cdn.jsdelivr.net/npm/@algolia/recommend"></script>
     <script defer src="{{ 'algolia-custom-autocomplete.js' | asset_url }}"></script>
 

@@ -342,23 +342,25 @@
 
       {%- if request.page_type == 'index' -%}
         <span class="header__logo">
-          <a href="{{ routes.root_url }}">{{ logo_content }}</a>
+          <a href="{{ routes.root_url }}" aria-label="Oblist Home Page">{{ logo_content }}</a>
         </span>
       {% else %}
-        <a href="{{ routes.root_url }}" class="header__logo">{{ logo_content }}</a>
+        <a href="{{ routes.root_url }}" class="header__logo" aria-label="Oblist Home Page">{{ logo_content }}</a>
       {% endif %} 
 
       <div class="header__logo top-menu-links hide_mobile ">
         <ul class="contents " role="list">
           {% assign custom_menu = linklists['top-menu-links'] %}
           {% for link in custom_menu.links %}
-            <li class="nav_li"><a href="{{ link.url }}">{{ link.title }}</a></li>
+            <li class="nav_li"><a href="{{ link.url }}" aria-label="{{ link.title }}">{{ link.title }}</a></li>
           {% endfor %}
         </ul>
       </div>
       
       <div class="search-box header__main-nav" id="searchBox">
-        <div id="header_autocomplete"></div>
+        <div id="header_autocomplete">
+          <div class="layout-place-algolia-autocomplete skeleton"></div>
+        </div>
       </div>
       
       {%- comment -%}
@@ -374,7 +376,7 @@
             <ul class="contents">
               {%- for link in section.settings.secondary_menu.links -%}
                 <li>
-                  <a href="{{ link.url }}" class="bold link-faded-reverse">{{ link.title }}</a>
+                  <a href="{{ link.url }}" class="bold link-faded-reverse" aria-label="{{ link.title }}">{{ link.title }}</a>
                 </li>
               {%- endfor -%}
             </ul>
@@ -398,19 +400,19 @@
           </div>
           
           {%- if shop.customer_accounts_enabled and customer -%}
-            <a href="{{ routes.account_url }}" class="lockclass hidden tap-area sm:block hide_mobile_acccount">
+            <a href="{{ routes.account_url }}" class="lockclass hidden tap-area sm:block hide_mobile_acccount" aria-label="Oblist Customer Account">
               <span class="sr-only">{{ 'header.general.open_account' | t }}</span>
               {%- render 'icon' with 'account' -%}
             </a>
 
           {% else %}
-            <a href="{{ routes.account_login_url }}" id="customer_login_link" class="lockclass hidden tap-area sm:block mobile-only-hidden">
+            <a href="{{ routes.account_login_url }}" id="customer_login_link" class="lockclass hidden tap-area sm:block mobile-only-hidden" aria-label="Oblist Login">
               <span class="sr-only">{{ 'header.general.open_account' | t }}</span>
               {%- render 'icon' with 'account' -%}
             </a>
           {%- endif -%}
 
-          <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/wishlist-1" class="swym-wishlist tap-area sm:block ">
+          <a href="{% if localization.language.iso_code == 'fr' %}/fr{% endif %}/pages/wishlist-1" class="swym-wishlist tap-area sm:block " aria-label="Oblist View Wishlist">
             <i aria-hidden="true" focusable="false" role="presentation"></i>
             {%- render 'icon' with 'heart' -%}
           </a>
@@ -432,7 +434,11 @@
         </div>
       </div>
     </div>
-                             <div class="search-box-mobile" id="searchBoxMobile"><div id="header_mbl_autocomplete"></div></div>
+    <div class="search-box-mobile" id="searchBoxMobile">
+      <div id="header_mbl_autocomplete">
+        <div class="layout-place-algolia-autocomplete skeleton"></div>
+      </div>
+    </div>
     <div class="header_nav_below_logo">
       {% capture nav_header %}
  <div class="header__main-nav">
@@ -442,7 +448,7 @@
             {%- render 'icon' with 'hamburger' -%}
           </button>
 
-          <a href="{{ routes.search_url }}" class="header_nav_below_search tap-area sm:hidden" aria-controls="search-drawer">
+          <a href="{{ routes.search_url }}" class="header_nav_below_search tap-area sm:hidden" aria-controls="search-drawer" aria-label="Oblist Search Products">
             <span class="sr-only">{{ 'header.general.open_search' | t }}</span>
             {%- render 'icon' with 'search' -%}
           </a>
@@ -468,7 +474,7 @@
 
                   <li class="nav_li" onmouseover="mostrarMenu(this)">
                     {%- if link.levels == 0 and mega_menu_block == '' -%}
-                      <a href="{{ link.url }}" class="link-faded-reverse" {% if link.current %}aria-current="page"{% endif %}>{{- link.title -}}</a>
+                      <a href="{{ link.url }}" class="link-faded-reverse" {% if link.current %}aria-current="page"{% endif %} aria-label="{{ link.title}}">{{- link.title -}}</a>
                     {%- else -%}
                       {%- if mega_menu_block != '' -%}
                         {%- comment -%}
@@ -505,7 +511,7 @@
                               {%- for sub_link in link.links -%}
                                 <li>
                                   {%- if sub_link.levels == 0 -%}
-                                    <a href="{{ sub_link.url }}" class="dropdown-menu__item group" {% if sub_link.current %}aria-current="page"{% endif %}>
+                                    <a href="{{ sub_link.url }}" class="dropdown-menu__item group" {% if sub_link.current %}aria-current="page"{% endif %} aria-label="{{ sub_link.title }}">
                                       <span><span class="reversed-link">{{ sub_link.title }}</span></span>
                                     </a>
                                   {%- else -%}
@@ -519,7 +525,7 @@
                                         <ul class="contents" role="list">
                                           {%- for sub_sub_link in sub_link.links -%}
                                             <li>
-                                              <a href="{{ sub_sub_link.url }}" class="dropdown-menu__item group" {% if sub_sub_link.current %}aria-current="page"{% endif %}>
+                                              <a href="{{ sub_sub_link.url }}" class="dropdown-menu__item group" {% if sub_sub_link.current %}aria-current="page"{% endif %} aria-label="{{ sub_link.title }}">
                                                 <span><span class="reversed-link">{{ sub_sub_link.title }}</span></span>
                                               </a>
                                             </li>
@@ -551,7 +557,7 @@
       <ul class="menu-mobile-subheader hide_desktop_subheader">
         {% for link in section.settings.menu.links %}
           <li class="menu-link-mobile-subheader">
-            <a href="{{ link.url }}">{{ link.title }}</a>
+            <a href="{{ link.url }}" aria-label="{{ link.title }}">{{ link.title }}</a>
           </li>
         {% endfor %}
       </ul>
@@ -573,7 +579,7 @@
       {%- endif -%}
     {%- endcapture -%}
 
-    <a href="{{ routes.root_url }}" class="header__logo">{{ logo_content }}</a>
+    <a href="{{ routes.root_url }}" class="header__logo" aria-label="Oblist Home Page">{{ logo_content }}</a>
   </div>
   {% endif %}
   
@@ -600,7 +606,7 @@
               <ul class="contents">
                 {%- for link in section.settings.secondary_menu.links -%}
                   <li>
-                    <a href="{{ link.url }}" class="bold link-faded-reverse">{{ link.title }}</a>
+                    <a href="{{ link.url }}" class="bold link-faded-reverse" aria-label="{{ link.title }}">{{ link.title }}</a>
                   </li>
                 {%- endfor -%}
               </ul>
@@ -612,13 +618,14 @@
               href="{{ routes.search_url }}"
               class="lockclass header_scroll_search  hidden tap-area sm:block search_hide_desktop"
               aria-controls="search-drawer"
+              aria-label="Oblist Multiple Language Selection"
             >
               <span class="sr-only">{{ 'header.general.open_search' | t }}</span>
               {%- render 'icon' with 'search' -%}
             </a>
 
             {%- if shop.customer_accounts_enabled and customer -%}
-              <a href="{{ routes.account_url }}" class="lockclass hidden tap-area sm:block hide_mobile_acccount">
+              <a href="{{ routes.account_url }}" class="lockclass hidden tap-area sm:block hide_mobile_acccount" aria-label="Oblist Login/Register">
                 <span class="sr-only">{{ 'header.general.open_account' | t }}</span>
                 {%- render 'icon' with 'account' -%}
               </a>
@@ -629,7 +636,7 @@
               </div>
             {%- endif -%}
 
-            <a href="#swym-wishlist" class="lockclass swym-wishlist tap-area sm:block hide_mobile_acccount">
+            <a href="#swym-wishlist" class="lockclass swym-wishlist tap-area sm:block hide_mobile_acccount" aria-label="View Wishlist">
               <i aria-hidden="true" focusable="false" role="presentation"></i>
               {%- render 'icon' with 'heart' -%}
             </a>
@@ -640,6 +647,7 @@
               {% if settings.cart_type != 'page' and request.page_type != 'cart' %}
                 aria-controls="cart-drawer"
               {% endif %}
+              aria-label="The Oblist Customer Cart"
             >
               <span class="sr-only">{{ 'header.general.open_cart' | t }}</span>
               {%- render 'icon' with 'cart' -%}
@@ -694,7 +702,7 @@
           {%- render 'icon' with 'globe-icon', width: 19, height: 19  -%}
           
         </span>
-        <a href="{{ routes.account_url }}" id="customer_login_link" class="lockclass hidden tap-area sm:block">
+        <a href="{{ routes.account_url }}" id="customer_login_link" class="lockclass hidden tap-area sm:block" aria-label="Oblist Login/Register">
           <span class="sr-only">{{ 'header.general.open_account' | t }}</span>
           {%- render 'icon' with 'account' -%}
         </a>

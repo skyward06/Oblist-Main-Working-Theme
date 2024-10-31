@@ -1071,6 +1071,17 @@ margin-top: 3px;
 }
 
 @media screen and (max-width: 999px) {
+  .layout-place-collection-cards-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .layout-place-curator-card {
+    width: 60% !important;
+    height: 80vw !important;
+  }
+  .layout-place-collection-card {
+    width: 40% !important;
+    height: 50vw !important;
+  }
   .product-gallery__thumbnail-list-wrapper {
     --scroll-shadow-size: 0px;
   }

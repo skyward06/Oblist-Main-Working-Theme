@@ -1,3 +1,105 @@
+.layout-place-algolia-aisStats {
+  width: 100%;
+  height: 130px;
+  border-radius: 4px;
+}
+
+
+.layout-place-curator-cards-list {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+}
+.layout-place-curator-card {
+  width: 25%;
+  height: 380px;
+  border-radius: 4px;
+}
+
+
+.layout-place-collection-cards-list {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+}
+.layout-place-collection-card {
+  width: 16%;
+  height: 300px;
+  border-radius: 4px;
+}
+
+
+.layout-place-product-rec-cards-list {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+}
+.layout-place-product-rec-card {
+  width: 205px;
+  height: 300px;
+  border-radius: 4px;
+}
+
+
+.layout-place-product-rec-vendor-cards-list {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+}
+.layout-place-product-rec-vendor-card {
+  width: 205px;
+  height: 300px;
+  border-radius: 4px;
+}
+
+
+.layout-place-product-rec-bridge-cards-list {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+}
+.layout-place-product-rec-bridge-card {
+  width: 170px;
+  height: 230px;
+  border-radius: 4px;
+}
+
+
+.layout-place-product-trending-bridge-cards-list {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+}
+.layout-place-product-trending-bridge-card {
+  width: 170px;
+  height: 230px;
+  border-radius: 4px;
+}
+
+
+.layout-place-product-personalized-cards-list {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+}
+.layout-place-product-personalized-card {
+  width: 170px;
+  height: 230px;
+  border-radius: 4px;
+}
+
+.layout-place-collection-cards-grid {
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(100px, auto);
+  width: 100%;
+  display: grid;
+  gap: 20px;
+}
+.layout-place-collection-product-card {
+  width: 100%;
+  height: 230px;
+  border-radius: 4px;
+}
 
 .profile-image-container {
             width: 300px;
@@ -1569,6 +1671,17 @@ a.inline-block.link-faded.break-all {
     }
 }
 
+@media only screen and (max-width: 1024px) {
+  .header__logo {
+    transform: translateX(-50%);
+    left: 50%;
+    min-width: max-content;
+    grid-area: logo;
+    display: block;
+    position: absolute;
+  }
+}
+
 @media only screen and (min-width: 767px) {
     #shopify-section-template--17918201954569__7af30ad5-b9d7-44ab-a791-f4a1dcc80815 {
         display: none
@@ -1617,7 +1730,11 @@ a.inline-block.link-faded.break-all {
     }
   
     .header__logo {
-        transform: scale(1.5)
+        transform: translateX(-50%) scale(1.5);
+        min-width: max-content;
+        grid-area: logo;
+        display: block;
+        position: absolute;
     }
         
     .header__logo-image {
@@ -3228,6 +3345,11 @@ font-weight: 400;
 }
 
 
+@media screen and (min-width:   1000px) and (max-width: 1200px) {
+  .layout-place-collection-cards-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
 @media screen and (min-width:   1024px) and (max-width: 1200px) {
     .header__main-nav.search-box{
         width: 24% !important;

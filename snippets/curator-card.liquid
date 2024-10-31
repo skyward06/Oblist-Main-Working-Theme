@@ -56,18 +56,6 @@ Supported variables
   {%- if show_badges and product.media.size > 0 -%}
     {%- render 'product-badges', product: product, class: 'product-card__badge-list' -%}
   {%- endif -%}
-  {% comment %}
-  <!-- Swym Wishlist Plus EPI Button-->
-   <div class="wishlist-oblist">
-  <button is="wishlist-heart" data-with-epi="true" class="wlt-Heart" data-swaction="addToWishlist" data-product-id="{{product.id | json}}" data-variant-id="{{product.variants[0].id}}" data-product-url="{{ shop.url }}{{ product.url }}">
-    <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 28">
-      <path class="path-1" fill-rule="evenodd" clip-rule="evenodd" d="m14.723 4.699-1.277-1.423C10.726.245 6.275.205 3.5 3.187l-.478.514C.248 6.683.205 11.557 2.924 14.589l11.61 12.94 11.814-12.7c2.774-2.982 2.817-7.857.098-10.888L25.96 3.4C23.24.368 18.787.328 16.014 3.31L14.723 4.7Zm-.169 20.653 10.809-11.62c2.219-2.387 2.254-6.286.078-8.712l-.485-.54c-2.176-2.425-5.738-2.457-7.957-.072l-2.296 2.468-2.261-2.52C10.266 1.931 6.704 1.9 4.485 4.285l-.478.513c-2.219 2.386-2.254 6.286-.078 8.711l10.625 11.843Z" fill="#000"></path>
-      <path class="path-2" d="m14.382 5.065.334.372.34-.366 1.292-1.388c2.585-2.78 6.736-2.743 9.272.083l.485.541c2.535 2.826 2.494 7.37-.091 10.15L14.54 26.792 3.265 14.223C.73 11.397.77 6.853 3.356 4.073l.478-.513C6.419.78 10.57.817 13.106 3.643l1.276 1.422Z" fill="#000" stroke="#000"></path>
-    </svg>
-  </button>
-    </div>
-       <!-- Swym Wishlist Plus EPI Button-->
-{% endcomment %}
 
 <!-- Swym Wishlist Plus EPI Button-->
    {%  if template.name == 'index' %}
@@ -116,15 +104,17 @@ Supported variables
         {%- capture main_image_classes -%}product-card__image curator-card_image product-card__image--primary {% if settings.product_image_aspect_ratio contains 'crop' %}object-fill-safe{% endif %} aspect-{{ settings.product_image_aspect_ratio | split: '_' | first }}{%- endcapture -%}
 
         {% if template contains 'collection' %}
-        {{- product.featured_media | image_url: width: product.featured_media.width | image_tag: loading: 'lazy', sizes: sizes, widths: '350', class: main_image_classes -}}
+
+          {% render 'lazy-image', image: product.featured_media, img_size: product.featured_media.width image_class: main_image_classes sizes: sizes widths: '350'%}
         {% else %}
-        {{- product.featured_media | image_url: width: product.featured_media.width | image_tag: loading: 'lazy', sizes: sizes, widths: '350', class: main_image_classes -}}  
+
+          {% render 'lazy-image', image: product.featured_media, img_size: product.featured_media.width image_class: main_image_classes sizes: sizes widths: '350'%}
         {% endif %}
     
         {%- if show_secondary_image and product.media.size > 1 -%}
           {%- assign next_media = product.media[product.featured_media.position] | default: product.media[1] -%}
           
-          {{- next_media | image_url: width: next_media.width | image_tag: class: 'product-card__image curator-card_image product-card__image--secondary object-fill', loading: 'lazy', fetchpriority: 'low', sizes: sizes, widths: '350' -}}
+          {% render 'lazy-image', image: next_media, img_size: next_media.width image_class: 'product-card__image curator-card_image product-card__image--secondary object-fill' sizes: sizes widths: '350'%}
         {%- endif -%}
       </a>
 
@@ -160,7 +150,6 @@ Supported variables
             </div>
 
             <quick-buy-drawer id="{{ quick_buy_id }}" header-bordered open-from="bottom" handle="{{ product.handle }}" role="region" aria-live="polite" class="quick-buy-drawer drawer">
-              {%- comment -%}Quick buy content is filled on demand for performance reasons {%- endcomment -%}
             </quick-buy-drawer>
           {%- endif -%}
         </div>
