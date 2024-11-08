@@ -201,6 +201,16 @@ button[title*="Fill query"] {
     grid-area: secondary-nav;
     display: flex;
 }
+
+.layout-place-algolia-autocomplete {
+  width: 100%;
+  height: 40px;
+  border-radius: 4px;
+  &.skeleton { /* NOTICE THIS*/
+		min-height: 28px;
+		border-radius: 4px;
+	}
+}
 @media screen and (min-width: 1400px) {
   .search-box-mobile {
      display: none;

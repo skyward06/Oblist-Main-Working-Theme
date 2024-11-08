@@ -5679,6 +5679,7 @@ split-lines {
   color: rgb(var(--text-color));
   padding-block-start: var(--footer-padding-block);
   padding-block-end: var(--footer-padding-block);
+  min-height: 480px;
 }
 
 .footer__wrapper {
@@ -5783,6 +5784,7 @@ split-lines {
 
 @media screen and (min-width:   1024px) {
   .footer {
+    min-height: 640px !important;
     --footer-block-list-gap: var(--spacing-10) var(--spacing-24);
   }
 

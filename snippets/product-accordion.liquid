@@ -45,7 +45,13 @@
               {{- 'product.general.moreinfo' | t -}}
             </span>
             <br/>
-            {{- 'product.general.shipping_costs' | t -}}
+
+  {% if product.metafields.custom.shipping_quote_require == true %}
+    <br/>
+            {{- 'product.general.shippingfurniture' | t -}}            
+          {% else %}
+           {{- 'product.general.shipping_costs' | t -}}
+              {% endif %}
 
             {% render 'product_info_content', content: 'location_details' %}
           </div>

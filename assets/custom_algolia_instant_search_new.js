@@ -462,7 +462,6 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
         </div>`
     );
 
-
     instant.search.addWidgets([
       {
         init: function () {
@@ -859,13 +858,13 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
           page: statedPage || 0,
           hitsPerPage: 40,
           clickAnalytics: true,
+          analyticsTags: [ `${customQuery}` ],
         } : {
           query: !collectionPageEnabled ? customQuery : '',
           filters: collectionPageEnabled ? `collection_ids: ${collection_id}` : '',
           page: statedPage || 0,
           hitsPerPage: 40,
           clickAnalytics: true,
-          analyticsTags: [ collectionPageEnabled ? `${collection_handle}` : '' ],
         }
       ),
     ]);
@@ -934,7 +933,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
 
     instant.search.on('render', () => {       
       performAfterSearchActivity();      
-      instant.$results.querySelector('.layout-place-collection-cards-grid').style.display = 'none';
+      // instant.$results.querySelector('.layout-place-collection-cards-grid').style.display = 'none';
     });
 
      
@@ -948,6 +947,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
         });
       }
     }
+
     
     // Test user token works
     // console.log("userToken", userToken);

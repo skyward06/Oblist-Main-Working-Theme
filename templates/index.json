@@ -3,30 +3,6 @@
     "565ed77d-7e5a-4ade-b109-2dbb43cd1228": {
       "type": "media-grid-oblist",
       "blocks": {
-        "c983aa74-2c3f-44f9-b68a-03d09a6402dd": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify:\/\/shop_images\/IMG_4326_IMG_4326_Copy_Mask_7bc59580-318b-4a22-acd7-d33d927993d6.webp",
-            "title": "",
-            "subtitle": "",
-            "heading_tag": "h1",
-            "link_url": "shopify:\/\/collections\/modern-home-decor",
-            "link_text": "",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_column_span": 2,
-            "desktop_row_span": 2,
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "background": "#000000",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#000000",
-            "button_text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
-          }
-        },
         "440f07ed-bf4c-4d20-b99d-3ca31500f6f3": {
           "type": "image",
           "settings": {
@@ -53,7 +29,6 @@
         }
       },
       "block_order": [
-        "c983aa74-2c3f-44f9-b68a-03d09a6402dd",
         "440f07ed-bf4c-4d20-b99d-3ca31500f6f3"
       ],
       "custom_css": [

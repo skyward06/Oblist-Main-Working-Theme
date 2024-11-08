@@ -180,7 +180,7 @@
             <div class="jtpl_bestseller_curator_wrapper jtpl_bestseller_curator_mobile">
               ${best_seller ? `<div class="jtpl_bestseller_wrapper">BEST-SELLER</div>` : ''}
           </div>
-            <img data-src="${product.img}&width=350"  alt="${product.title}" data-srcset="${product.img};width=350 350w" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="lazyload product-card__image product-card__image--primary object-fill-safe aspect-tall">
+            <img data-src="${product.img}&width=350" alt="${product.title}" data-srcset="${product.img};width=350 350w" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="lazyload product-card__image product-card__image--primary object-fill-safe aspect-tall">
             </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
       </product-card>`;
     })
@@ -296,7 +296,6 @@
       slides.style.transform = `translateX(${translateX}px)`; // Reset transform
       initializeSlider(); // Re-initialize the slider on window resize
     });
-
     initializeSlider();
   }
   window.addEventListener('DOMContentLoaded', async function () {

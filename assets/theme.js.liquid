@@ -2686,7 +2686,7 @@ var ProductForm = class extends HTMLFormElement {
     
     const submitButtons = Array.from(this.elements).filter((button) => button.type === "submit");
     submitButtons.forEach((submitButton) => {
-      submitButton.setAttribute("disabled", "disabled");
+      // submitButton.setAttribute("disabled", "disabled");
       submitButton.setAttribute("aria-busy", "true");
     });
     const formData = new FormData(this);

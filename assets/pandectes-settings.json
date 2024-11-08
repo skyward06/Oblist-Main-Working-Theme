@@ -10,7 +10,7 @@
     "checkoutRootDomain": "",
     "storefrontAccessToken": ""
   },
-  "tsPublished": 1726125652,
+  "tsPublished": 1730188688,
   "declaration": {
     "showPurpose": false,
     "showProvider": false,
@@ -580,8 +580,7 @@
         "expires": 1,
         "unit": "declYears",
         "purpose": {
-          "en": "Used in connection with checkout.",
-          "fr": "Utilisé en relation avec le paiement."
+          "en": "Used in connection with checkout."
         }
       },
       {
@@ -657,8 +656,7 @@
         "expires": 1,
         "unit": "declYears",
         "purpose": {
-          "en": "Shopify analytics.",
-          "fr": "Analyses Shopify."
+          "en": "Shopify analytics."
         }
       },
       {
@@ -747,8 +745,7 @@
         "expires": 31,
         "unit": "declMinutes",
         "purpose": {
-          "en": "Shopify analytics.",
-          "fr": "Analyses Shopify."
+          "en": "Shopify analytics."
         }
       }
     ],

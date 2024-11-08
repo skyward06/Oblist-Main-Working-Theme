@@ -25,6 +25,11 @@
   margin-inline-end: max(var(--container-gutter), 50% - var(--container-max-width) / 2);
 }
 
+.shopify-section--main-collection .container {
+  /* min-height: 4400px; */
+  min-height: fit-content;
+}
+
 .container-footer {
   --container-inner-width: min((100vw - var(--scrollbar-width, 0px))  - var(--container-gutter) * 2, var(--container-max-width-footer));
   --container-outer-width: calc(((100vw - var(--scrollbar-width, 0px))  - var(--container-inner-width)) / 2);

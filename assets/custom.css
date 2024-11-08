@@ -165,7 +165,9 @@ letter-spacing: .88px;
   /* .ais-sort-orders-container{
     width: 50% !important;
   } */
-
+#shopify-section-template--22354765119753__vendor_collection_head_NttBAL .d_flex{
+    margin-top: -15px!important;
+}
      .panel-list__wrapper.side_nav_panel.here.hides {
     display: none ;
 }

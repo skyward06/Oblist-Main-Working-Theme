@@ -76,6 +76,7 @@
   },
   "product": {
     "general": {
+      "shippingfurniture": "Please note that shipping costs for this furniture piece will be quoted after purchase. We will contact you with a detailed shipping quote tailored to your location.",
       "proceedtocheckout": "Proceed to checkout",
       "hasbeenadded": "has been added to your cart",
       "receiveit": "Receive it between ",
