@@ -46,7 +46,7 @@
     let splitted = location.pathname.split('/');
     let collection_handle =  'ad-landing-collection';
 
-    await index.search(collection_handle).then(({hits}) => {
+    await index.search(collection_handle, {analytics: false}).then(({hits}) => {
       let collection = hits.filter(hit => hit.handle == collection_handle)[0];
       collection = !collection ? hits[0] : collection;
       collection_id = collection?.objectID;
@@ -54,6 +54,7 @@
 
     index = client.initIndex(AL_PRODUCTS_IDX_NAME);
     await index.search('', {
+      analytics: false,
       hitsPerPage: 25,
       filters: `collection_ids: ${collection_id}`
     }).then(({ hits }) => {

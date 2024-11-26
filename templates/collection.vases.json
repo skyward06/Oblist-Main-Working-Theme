@@ -269,6 +269,7 @@
       "block_order": [
         "article_mCAFfb"
       ],
+      "disabled": true,
       "settings": {
         "full_width": true,
         "show_excerpt": true,

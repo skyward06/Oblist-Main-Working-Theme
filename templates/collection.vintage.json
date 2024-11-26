@@ -136,6 +136,58 @@
     "custom_algolia_collection_xPebfP": {
       "type": "custom-algolia-collection",
       "settings": {}
+    },
+    "accordion_content_bLXQyC": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_kC6nBc": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
+          }
+        },
+        "item_KmJHEp": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
+          }
+        },
+        "item_6DLGW4": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_kC6nBc",
+        "item_KmJHEp",
+        "item_6DLGW4"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
     }
   },
   "order": [
@@ -143,6 +195,7 @@
     "banner",
     "4c1e9ad6-3634-423e-8b34-9504fa4d92b3",
     "main",
-    "custom_algolia_collection_xPebfP"
+    "custom_algolia_collection_xPebfP",
+    "accordion_content_bLXQyC"
   ]
 }

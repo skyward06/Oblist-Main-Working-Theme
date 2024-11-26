@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "rich_text_6FHfdC": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_dGAqWe": {
+          "type": "heading",
+          "settings": {
+            "text": "Art & Collectibles FAQ",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_qfU9HW": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Explore our comprehensive Art & Collectibles FAQ, where we answer your most pressing questions about investing in art, selecting unique collectibles, and caring for valuable pieces. Whether you're a seasoned collector or just beginning your journey, this guide offers insights to help you make informed decisions and find pieces that resonate.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dGAqWe",
+        "richtext_qfU9HW"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_fYTk7J": {
+          "type": "item",
+          "settings": {
+            "title": "What are art collectibles?",
+            "content": "<p>Art collectibles include items like paintings, sculptures, limited-edition prints, and rare objects that are often sought after for their aesthetic and investment value. These pieces are typically created by artists and artisans.<\/p>"
+          }
+        },
+        "item_nTX4bK": {
+          "type": "item",
+          "settings": {
+            "title": "How do I start collecting art?",
+            "content": "<p>Write content to help your customers to better understand your products or policies.<\/p>"
+          }
+        },
+        "item_pHFpgD": {
+          "type": "item",
+          "settings": {
+            "title": "Why invest in art collectibles?",
+            "content": "<p>Art collectibles can increase in value over time, offering both aesthetic enjoyment and financial appreciation. Investing in art also supports artists and adds unique character to your personal space.<\/p>"
+          }
+        },
+        "item_LcjLYP": {
+          "type": "item",
+          "settings": {
+            "title": "What should I consider when buying collectibles?",
+            "content": "<p>When buying collectibles, consider the artist’s reputation, the piece’s rarity, and its condition. It’s essential to buy from trusted sources that provide authenticity and quality assurance.<\/p>"
+          }
+        },
+        "item_qAp7DF": {
+          "type": "item",
+          "settings": {
+            "title": "How do I care for art collectibles?",
+            "content": "<p>Proper care for art collectibles includes keeping them away from direct sunlight, maintaining appropriate humidity levels, and occasionally consulting professionals for conservation and preservation of valuable pieces.<\/p>"
+          }
+        },
+        "item_3zeAKb": {
+          "type": "item",
+          "settings": {
+            "title": "Are limited editions more valuable?",
+            "content": "<p>Limited editions can be more valuable as they are produced in restricted quantities, making them rarer and often more desirable to collectors.<\/p>"
+          }
+        },
+        "item_TBmw9z": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I find authentic art and collectibles?",
+            "content": "<p>Authentic art and collectibles can be found at reputable galleries and specialized online platforms like The Oblist, known for curating unique and valuable pieces from both emerging and established artists.<\/p>"
+          }
+        },
+        "item_ywE7YA": {
+          "type": "item",
+          "settings": {
+            "title": "What types of art are best for investment?",
+            "content": "<p>Investment-grade art often includes works from well-known or emerging artists with a growing reputation. Sculptures, paintings, and limited-edition prints can all be valuable additions to a diverse art collection.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_fYTk7J",
+        "item_nTX4bK",
+        "item_pHFpgD",
+        "item_LcjLYP",
+        "item_qAp7DF",
+        "item_3zeAKb",
+        "item_TBmw9z",
+        "item_ywE7YA"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_6FHfdC",
+    "9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0"
+  ]
+}

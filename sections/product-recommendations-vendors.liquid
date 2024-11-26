@@ -113,7 +113,7 @@
         const searchindex = client.initIndex(AL_PRODUCTS_IDX_NAME);
         let productHandle = hit.handle;
         let thisHit = '';
-        await searchindex.search(productHandle).then(({ hits }) => {
+        await searchindex.search(productHandle, {analytics: false}).then(({ hits }) => {
         thisHit = hits.filter(hit => hit.handle == productHandle)[0];
         });
         hit = thisHit;
@@ -146,7 +146,7 @@
     let splitted = location.pathname.split('/');
     let collection_handle =  "{{ product.vendor }}";
 
-    await index.search(collection_handle).then(({hits}) => {
+    await index.search(collection_handle, {analytics: false}).then(({hits}) => {
       let collection = hits.filter(hit => hit.handle == collection_handle)[0];
       collection = !collection ? hits[0] : collection;
       collection_id = collection?.objectID;
@@ -154,6 +154,7 @@
 
     index = client.initIndex(AL_PRODUCTS_IDX_NAME);
     await index.search('', {
+      analytics: false,
       hitsPerPage: 100,
       filters: `collection_ids: ${collection_id}`
     }).then(({ hits, queryID }) => {
@@ -162,7 +163,7 @@
       aisRecsItemsArr = hits.map(mapHitToRecsProduct);
     });
     if(aisRecsItemsArr.length == 0){
-      document.querySelector('.product-vendor-recommend-container').style.display = 'none';
+      document.querySelector('.section--product-vendor-recommendations').style.display = 'none';
       return;
     }
 
@@ -296,6 +297,7 @@
       slides.style.transform = `translateX(${translateX}px)`; // Reset transform
       initializeSlider(); // Re-initialize the slider on window resize
     });
+
     initializeSlider();
   }
   window.addEventListener('DOMContentLoaded', async function () {
@@ -307,7 +309,7 @@
 {% schema %}
 {
   "name": "Vendor Products",
-  "class": "shopify-section--product-recommendations",
+  "class": "shopify-section--product-recommendations section--product-vendor-recommendations",
   "settings": [
     {
       "type": "range",

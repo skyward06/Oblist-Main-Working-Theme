@@ -127,7 +127,7 @@ LIQUID
         const searchindex = client.initIndex(AL_PRODUCTS_IDX_NAME);
         let productHandle = hit.handle;
         let thisHit = '';
-        await searchindex.search(productHandle).then(({ hits }) => {
+        await searchindex.search(productHandle, {analytics: false}).then(({ hits }) => {
         thisHit = hits.filter(hit => hit.handle == productHandle)[0];
         });
         hit = thisHit;
@@ -165,7 +165,7 @@ LIQUID
     
     const product_handle = localStorage.getItem('ais_product_handle');
     let objectID;
-    await index.search(product_handle).then(({ hits, queryID }) => {
+    await index.search(product_handle, {analytics: false}).then(({ hits, queryID }) => {
       searchQueryID = queryID;
       hits.forEach(hit => {
         if(!objectID)
@@ -198,7 +198,7 @@ LIQUID
         aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
 
         if(aisRecsItemsArr.length == 0){
-          document.querySelector('.section-product-recommendations').style.display = 'none';
+          document.querySelector('.section--product-recommendations').style.display = 'none';
           return;
         }
 
@@ -347,7 +347,7 @@ LIQUID
 {
   "name": "Related products",
   "templates": ["product"],
-  "class": "shopify-section--product-recommendations",
+  "class": "shopify-section--product-recommendations section--product-recommendations",
   "tag": "section",
   "settings": [
     {

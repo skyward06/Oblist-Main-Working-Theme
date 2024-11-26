@@ -329,7 +329,7 @@
           "settings": {
             "collection": "living-dining-room-decor",
             "subheading": "",
-            "title": "Dinner Room",
+            "title": "Dining Room",
             "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -408,6 +408,58 @@
         "heading_color": "",
         "heading_gradient": ""
       }
+    },
+    "accordion_content_j4wABB": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_c3gQaQ": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
+          }
+        },
+        "item_D9f9VP": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
+          }
+        },
+        "item_CFEPTr": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_c3gQaQ",
+        "item_D9f9VP",
+        "item_CFEPTr"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
     }
   },
   "order": [
@@ -416,6 +468,7 @@
     "102892f1-c933-43aa-84c7-5f3e65c735ec",
     "main",
     "3ac7cdce-7f43-4c83-a5e5-818bbf53d43d",
-    "collection_list_nVgqrP"
+    "collection_list_nVgqrP",
+    "accordion_content_j4wABB"
   ]
 }

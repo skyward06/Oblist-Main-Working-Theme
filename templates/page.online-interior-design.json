@@ -1,0 +1,316 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "45f6f957-bc59-4005-bb5e-13060388c3b0": {
+      "type": "rich-text",
+      "blocks": {
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-subheading-1": {
+          "type": "subheading",
+          "settings": {
+            "text": "Transform Your Space with Premium"
+          }
+        },
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-heading-1": {
+          "type": "heading",
+          "settings": {
+            "text": "Online Interior Design",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-richtext-1": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Welcome to the future of home transformation with our luxurious online interior design services, created to fit your vision. Whether you’re refreshing your current home, designing a new build, or revamping a vacation property, our online interior design service offers convenience, expertise, and a fully customized approach. From modern minimalism to timeless elegance, our experienced designers provide personalized solutions, all while delivering the highest quality design—directly to your fingertips.<\/p>"
+          }
+        },
+        "908f2fa0-e10b-4d85-b765-a07d4ba324e5": {
+          "type": "button",
+          "settings": {
+            "style": "fill",
+            "size": "xl",
+            "text": "Get Started",
+            "url": "https:\/\/calendly.com\/manuela-oblist\/curation-service-consultation",
+            "background": "#08080d",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-subheading-1",
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-heading-1",
+        "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-richtext-1",
+        "908f2fa0-e10b-4d85-b765-a07d4ba324e5"
+      ],
+      "custom_css": [
+        ".bold {font-weight: 100; font-style: italic; font-family: Time New Roman; letter-spacing: -1px; font-size: 22px;}",
+        ".h1 {margin-block-start: 0px; font-size: 60px; font-family: New Time Roman, serif; letter-spacing: -3px; text-wrap: balance;}",
+        ".bg-custom {margin-block-end: 0px; padding-block: 90px;}",
+        "@media screen and (max-width: 769px) {.bg-custom {margin-block-end: 0px; padding-block: 50px; } .h1 {margin-block-start: 0px; font-size: 45px; font-family: New Time Roman, serif; letter-spacing: -3px; -webkit-hyphens: none; } .bold {font-size: 18px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "content_width": "medium",
+        "text_position": "center",
+        "background": "#fcf8ee",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "78376631-0d23-489c-9788-333995fa180d": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "@media screen and (max-width: 769px) {.text-custom {padding: 0px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "lg",
+        "image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-3.jpg",
+        "mobile_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-3_4-5.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "0f85267f-c8ec-4c01-8d5f-77eaf54729aa": {
+      "type": "multi-column-new",
+      "blocks": {
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-1": {
+          "type": "item",
+          "settings": {
+            "column_size": "2",
+            "title": "Our Streamlined Approach to Online Interior Design",
+            "heading_tag": "h1",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-2": {
+          "type": "item",
+          "settings": {
+            "column_size": "2",
+            "title": "",
+            "heading_tag": "h3",
+            "content": "<h3>Consultation and Discovery<\/h3><p>We start by understanding your vision, preferences, and lifestyle needs through a one-on-one consultation. During this phase, we explore color palettes, design inspirations, and overall goals to ensure a tailored plan.<\/p><h3>Conceptual Design Presentation<\/h3><p>Our design team develops a unique design concept based on your input, showcasing mood boards, floor plans, and 3D renderings. You’ll be able to envision the transformation of each room and provide feedback to refine the design.<\/p><h3>Curated Shopping List<\/h3><p>Following approval of the design concept, we provide a curated shopping list with exclusive selections. This includes furnishings, decor, and materials sourced from high-end brands, giving you seamless access to items that match your exact specifications.<\/p><h3>Guided Implementation<\/h3><p>We stay with you every step of the way, offering installation guidance and support as you bring your new design to life. Our team ensures every detail is executed to perfection for a truly luxurious finish.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-1",
+        "template--18363344191753__0f85267f-c8ec-4c01-8d5f-77eaf54729aa-item-2"
+      ],
+      "custom_css": [
+        ".snap-start {scroll-snap-align: start; display: flex; align-items: center;}",
+        ".h1 {font-size: 60px;}",
+        ".gap-4 {gap: var(--spacing-4); margin-block-start: 80px; margin-block-end: 80px;}",
+        ".section-boxed {margin-block-end: 0;}",
+        "@media screen and (max-width: 1400px) {:root {--text-h3: 2rem; }}",
+        "@media screen and (max-width: 769px) {.gap-4 {gap: var(--spacing-4); margin-block-start: 46px; margin-block-end: -17px; }}"
+      ],
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": true,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "background": "#fcf8ee",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "multi_column_cDiUR6": {
+      "type": "multi-column",
+      "blocks": {
+        "item_NjnxUR": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Flexible Budget Options",
+            "heading_tag": "h4",
+            "content": "<p>From high-end renovations to subtle updates, our online interior design service adapts to your budget while delivering top-quality results.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "item_L3bdgF": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Professional Guidance, Anytime",
+            "heading_tag": "h4",
+            "content": "<p>Get access to premier designers available for consultation when you need it, providing you with a seamless, flexible experience.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        },
+        "item_apb6zF": {
+          "type": "item",
+          "settings": {
+            "column_size": "3",
+            "title": "Exclusive Access to Designer Resources",
+            "heading_tag": "h4",
+            "content": "<p>Our network of trusted designers and industry partners ensures exclusive access to luxurious furnishings, finishes, and decor that elevate your home’s interior.<\/p>",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "item_NjnxUR",
+        "item_L3bdgF",
+        "item_apb6zF"
+      ],
+      "custom_css": [
+        ".bold {font-weight: 100; font-style: italic; font-family: Time New Roman; letter-spacing: -1px; font-size: 22px;}",
+        ".h2 {font-size: 45px; font-family: New Time Roman, serif; letter-spacing: -3px;}",
+        ".bg-custom {margin-block-end: 0px; padding-block: 90px;}",
+        "@media screen and (max-width: 769px) {.bg-custom {margin-block-end: 0px; padding-block: 50px; } .bold {font-size: 18px; }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": true,
+        "gap": "small",
+        "text_alignment": "center",
+        "subheading": "",
+        "title": "Why Choose Online Interior Design?",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_tqr8YX": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_jBd8KE": {
+          "type": "heading",
+          "settings": {
+            "text": "Ready to Transform Your Home?",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_3URLF4": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Unlock the luxury and convenience of premium <strong>online interior design<\/strong>. Whether you're updating a single room or your entire home, our team is ready to bring your vision to life. <em>Contact us today to schedule your initial consultation and start your design journey.<\/em><\/p>"
+          }
+        },
+        "button_3XnpXJ": {
+          "type": "button",
+          "settings": {
+            "style": "fill",
+            "size": "xl",
+            "text": "Get Started",
+            "url": "https:\/\/calendly.com\/manuela-oblist\/curation-service-consultation",
+            "background": "#08080d",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_jBd8KE",
+        "richtext_3URLF4",
+        "button_3XnpXJ"
+      ],
+      "custom_css": [
+        ".bold {font-weight: 100; font-style: italic; font-family: Time New Roman; letter-spacing: -1px; font-size: 22px;}",
+        ".h2 {font-size: 45px; font-family: New Time Roman, serif; letter-spacing: -3px;}",
+        ".bg-custom {margin-block-end: 0px; padding-block: 90px;}",
+        "@media screen and (max-width: 769px) {.bg-custom {margin-block-end: 0px; padding-block: 50px; } .h1 {margin-block-start: 0px; font-size: 45px; font-family: New Time Roman, serif; letter-spacing: -3px; -webkit-hyphens: none; } .bold {font-size: 18px; }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "#f5f3eb",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "accordion_content_PERMKY": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_FFTkkg": {
+          "type": "item",
+          "settings": {
+            "title": "What is the process of working with an online interior designer?",
+            "content": "<p>Our process begins with a virtual consultation to understand your style, followed by a custom design presentation. You’ll receive a shopping list and full support to implement the design in your space.<\/p>"
+          }
+        },
+        "item_EznBAm": {
+          "type": "item",
+          "settings": {
+            "title": "Can online interior design match the quality of in-person services?",
+            "content": "<p>Absolutely. Our online interior design service combines advanced 3D rendering and highly personalized consultations to deliver the same quality as in-person services.<\/p>"
+          }
+        },
+        "item_9CY7Rg": {
+          "type": "item",
+          "settings": {
+            "title": "Is online interior design suitable for large projects or entire home remodels?",
+            "content": "<p>Yes, we specialize in high-end, large-scale projects and can manage multiple rooms or entire home transformations with ease, providing everything from furniture to finishing touches.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_FFTkkg",
+        "item_EznBAm",
+        "item_9CY7Rg"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "Frequently Asked Questions",
+        "content": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "45f6f957-bc59-4005-bb5e-13060388c3b0",
+    "78376631-0d23-489c-9788-333995fa180d",
+    "0f85267f-c8ec-4c01-8d5f-77eaf54729aa",
+    "multi_column_cDiUR6",
+    "rich_text_tqr8YX",
+    "accordion_content_PERMKY"
+  ]
+}

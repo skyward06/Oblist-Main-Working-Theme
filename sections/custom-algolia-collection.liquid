@@ -5,12 +5,8 @@
 </div>
 <div class="shopify-section--main-collection">
   <div class="container">
-    {% comment %} <div class="layout-place-collection-cards-grid">
-      {% for i in (1..40) %}
-        <div class="layout-place-collection-product-card skeleton"></div>
-      {% endfor %}
-    </div> {% endcomment %}
   </div>
+  {% render 'loading_spinner' %}
   <div class="algolia-pagination-container"></div>
 </div>
 <script src="{{ 'custom_algolia_init.js' | asset_url }}" defer></script>

@@ -5,6 +5,7 @@
   <div class="pick-up-where-you-left-title">
     Pick Up Where you Left Off
   </div>
+  {% render 'loading_spinner' %}
 </div>
 
 <script>
@@ -88,6 +89,15 @@
       }
       updateArrowVisibility(); // Ensure arrow visibility is updated on resize
     }
+    const hideLoadingIndicator = () => {
+      const personaliedContainer = document.querySelector('.personalized-container');
+      if(personaliedContainer && personaliedContainer?.offsetHeight > 100){
+        personaliedContainer.style.minHeight = `${personaliedContainer?.offsetHeight}px`;
+        const loadingIndicator = document.querySelector('.loading-state');
+        if(loadingIndicator)
+          loadingIndicator.style.display = 'none';
+      }
+    }
 
     const initializeSlider = () => {
       updateCardWidth(); // Initialize card width
@@ -95,6 +105,7 @@
       toggleArrowVisibility();
       attachArrows();
       updateArrowVisibility(); // Set initial visibility
+      hideLoadingIndicator();
     }
 
     window.addEventListener('resize', () => {

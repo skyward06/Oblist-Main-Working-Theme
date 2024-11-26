@@ -38,12 +38,8 @@
 </div>
 <div class="shopify-section--main-collection" id="custom-instant-hits">
   <div class="container">
-    {% comment %} <div class="layout-place-collection-cards-grid">
-      {% for i in (1..20) %}
-        <div class="layout-place-collection-product-card skeleton"></div>
-      {% endfor %}
-    </div> {% endcomment %}
   </div>
+  {% render 'loading_spinner' %}
   <div class="algolia-pagination-container"></div>  
 </div>
 

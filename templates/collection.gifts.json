@@ -3,21 +3,6 @@
     "9995bd1d-b5c9-4504-9472-3739cd910103": {
       "type": "collection-list-slider",
       "blocks": {
-        "616d669d-591c-4321-af15-c4549d9f0444": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image": "shopify:\/\/shop_images\/Artboard_Copy_63_142057ee-2b63-4a32-ae1a-7361056f3f4c.jpg",
-            "subheading": "",
-            "title": "Gift Card",
-            "url": "shopify:\/\/products\/the-oblist-gift-card",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
         "6ff552e2-29bc-4f37-b7d0-2bc00e3776f6": {
           "type": "collection",
           "settings": {
@@ -63,6 +48,21 @@
             "overlay_opacity": 30
           }
         },
+        "616d669d-591c-4321-af15-c4549d9f0444": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_63_142057ee-2b63-4a32-ae1a-7361056f3f4c.jpg",
+            "subheading": "",
+            "title": "Gift Card",
+            "url": "shopify:\/\/products\/the-oblist-gift-card",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
         "f8919af6-dea7-4137-b9d9-35f261c08b1c": {
           "type": "collection",
           "settings": {
@@ -77,48 +77,14 @@
             "overlay_color": "#000000",
             "overlay_opacity": 30
           }
-        },
-        "653c2a0f-df14-460c-9817-1e27aa67eab0": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "image": "shopify:\/\/shop_images\/Travel_Leisure.jpg",
-            "subheading": "",
-            "title": "Travel & Leisure",
-            "url": "https:\/\/oblist.com\/collections\/library?filter.p.product_type=Travel+and+Leisure+Books",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "7a25f518-ff46-4b11-802b-1c354521e90d": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "image": "shopify:\/\/shop_images\/Fashion.jpg",
-            "subheading": "",
-            "title": "Fashion",
-            "url": "https:\/\/oblist.com\/collections\/library?filter.p.product_type=Fashion+Books",
-            "heading_tag": "h2",
-            "text_position": "place-self-center text-center",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
         }
       },
       "block_order": [
-        "616d669d-591c-4321-af15-c4549d9f0444",
         "6ff552e2-29bc-4f37-b7d0-2bc00e3776f6",
         "67e9e53e-b3ba-45b5-a6d3-74390c0e3fc1",
         "560b9b17-6d69-4b22-9dff-375607f1cad7",
-        "f8919af6-dea7-4137-b9d9-35f261c08b1c",
-        "653c2a0f-df14-460c-9817-1e27aa67eab0",
-        "7a25f518-ff46-4b11-802b-1c354521e90d"
+        "616d669d-591c-4321-af15-c4549d9f0444",
+        "f8919af6-dea7-4137-b9d9-35f261c08b1c"
       ],
       "custom_css": [
         ".collection_slider_details {font-weight: 200;}",

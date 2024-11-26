@@ -1,0 +1,122 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "rich_text_6FHfdC": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_dGAqWe": {
+          "type": "heading",
+          "settings": {
+            "text": "Unique Designer Furniture FAQ",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_qfU9HW": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Learn what makes designer furniture unique, why it’s worth investing in, and how to select pieces that truly stand out. This FAQ will guide you through the essentials of furnishing your home with exclusive designer creations.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dGAqWe",
+        "richtext_qfU9HW"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0": {
+      "type": "accordion-content",
+      "blocks": {
+        "006cb799-4463-4010-b26b-8f9a13b7d9e8": {
+          "type": "item",
+          "settings": {
+            "title": "What makes designer furniture unique?",
+            "content": "<p>Designer furniture is unique due to its attention to detail, limited editions, and the designer’s creative vision, making each piece a distinct work of art.<\/p>"
+          }
+        },
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-0": {
+          "type": "item",
+          "settings": {
+            "title": "How to choose unique furniture for my home?",
+            "content": "<p>Choose unique furniture by focusing on pieces that resonate with your personal style and complement your decor. Look for quality materials, artisanal craftsmanship, and innovative designs.<\/p>"
+          }
+        },
+        "item_9CtiWc": {
+          "type": "item",
+          "settings": {
+            "title": "Why invest in unique designer furniture?",
+            "content": "<p>Investing in unique designer furniture ensures quality, longevity, and a timeless aesthetic that adds value and character to your home.<\/p>"
+          }
+        },
+        "item_zFtTHk": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I find exclusive designer furniture?",
+            "content": "<p>Exclusive designer furniture can be found at retailers like The Oblist, where collections focus on limited-edition and custom-made pieces, offering something truly unique.<\/p>"
+          }
+        },
+        "item_cMNxEa": {
+          "type": "item",
+          "settings": {
+            "title": "How can designer furniture transform a space?",
+            "content": "<p>Designer furniture adds personality and sophistication, becoming a central feature that reflects style and enhances the entire aesthetic of a room.<\/p>"
+          }
+        },
+        "item_kHg7px": {
+          "type": "item",
+          "settings": {
+            "title": "Is designer furniture environmentally sustainable?",
+            "content": "<p>Many designer pieces are crafted sustainably, often using responsibly sourced materials and artisanal methods, making them both stylish and eco-friendly.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "006cb799-4463-4010-b26b-8f9a13b7d9e8",
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-0",
+        "item_9CtiWc",
+        "item_zFtTHk",
+        "item_cMNxEa",
+        "item_kHg7px"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_6FHfdC",
+    "9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0"
+  ]
+}

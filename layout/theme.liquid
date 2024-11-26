@@ -27,7 +27,7 @@
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.3",
-    "reviewCount": "56"
+    "reviewCount": "64"
   },
   "url": "https://www.trustpilot.com/review/oblist.com",
   "sameAs": "https://www.trustpilot.com/review/oblist.com"
@@ -171,9 +171,6 @@
         media="(max-width: 1000px)"
       >
     {% endif %}
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/instantsearch.js@4" as="script">
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/preact@latest/dist/preact.min.js" as="script">
     {% if template contains 'collection' %}
       <link rel="preload" as="image" href="https:{{ collection.products[0].featured_media | image_url: width:350 }}">
       <link rel="preload" as="image" href="https:{{ collection.products[1].featured_media | image_url: width:350 }}">
@@ -242,6 +239,7 @@
       }
 
       #follower-count {
+          display: none;
           margin-left: 10px;
       }
 
@@ -380,7 +378,12 @@
 
         function updateButtonText(isFollowing) {
           if(!!followButton && followButton?.textContent != undefined)
-            followButton.textContent = isFollowing ? '✔ Following' : 'Follow';
+          {
+            if( "{{ localization.language.iso_code }}" == 'en')
+              followButton.textContent = isFollowing ? '✔ Following' : 'Follow';
+            else
+              followButton.textContent = isFollowing ? '✔ Suivi' : 'Suivi';
+          }
         }
 
         function handleApiError(error) {
@@ -391,6 +394,11 @@
 
         let vendorName = "{{collection.title}}";
         vendorName = vendorName ? vendorName : localStorage.getItem('vendor_name');
+        if(vendorName.includes('?') || vendorName.includes('&')){
+          vendorName = "{{collection.handle}}";
+          vendorName = vendorName ? vendorName : localStorage.getItem('vendor_handle');
+          // If vendorName contains special character that affects the search query, it uses handle instead.
+        }
 
 
         function fetchInitialStatus() {
@@ -745,7 +753,6 @@
     <link rel="preload" as="image" href="//oblist.com/cdn/shop/files/theoblist_1714665619_3359181142639315028_56836568176.webp?v=1723220068&width=1066" />
     <link rel="preload" as="image" href="//oblist.com/cdn/shop/files/philippephilippe_theoblist_banner-2_full_861efc0e-abc9-4bd3-b46c-250f449cbf20.webp?v=1725479614&width=260" />
     <link rel="preconnect" href="//oblist.com" crossorigin>
-    <link crossorigin href="https://4YZ76ZGKZ7-dsn.algolia.net" rel="preconnect" />
     {{- 'theme-part1.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'theme-part2.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'theme-part3.css' | asset_url | stylesheet_tag: preload: true -}}
@@ -772,7 +779,7 @@
     <script src="{{ 'algolia_config.js' | asset_url }}"></script>
 
     <!-- Algolia dependencies -->
-    <script defer src="https://cdn.jsdelivr.net/npm/preact/dist/preact.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/preact/dist/preact.min.js"></script>
 
     <link
       rel="stylesheet"
@@ -975,7 +982,6 @@
       };
     </script>
 
-
     <style>
       /*.lazyload,.lazyloading{opacity:0}.lazyloaded{opacity:1;transition:opacity.3s}*/
     </style>
@@ -991,23 +997,14 @@
     {% comment %} PRODUCT PAGE SLIDER APP CODE END {% endcomment %}
 
     {% render 'gsf-conversion-pixels' %}
-    <script type="text/javascript">
-      window.heapReadyCb=window.heapReadyCb||[],window.heap=window.heap||[],heap.load=function(e,t){window.heap.envId=e,window.heap.clientConfig=t=t||{},window.heap.clientConfig.shouldFetchServerConfig=!1;var a=document.createElement("script");a.type="text/javascript",a.async=!0,a.src="https://cdn.us.heap-api.com/config/"+e+"/heap_config.js";var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(a,r);var n=["init","startTracking","stopTracking","track","resetIdentity","identify","getSessionId","getUserId","getIdentity","addUserProperties","addEventProperties","removeEventProperty","clearEventProperties","addAccountProperties","addAdapter","addTransformer","addTransformerFn","onReady","addPageviewProperties","removePageviewProperty","clearPageviewProperties","trackPageview"],i=function(e){return function(){var t=Array.prototype.slice.call(arguments,0);window.heapReadyCb.push({name:e,fn:function(){heap[e]&&heap[e].apply(heap,t)}})}};for(var p=0;p<n.length;p++)heap[n[p]]=i(n[p])};
-
-      heap.load("1304339316");
-      heap.addUserProperties({"email": "{{customer.email}}", 
-      "First Name":"{{ customer.first_name }}",
-      "Last Name":"{{ customer.last_name }}",
-      "Country":"{{ customer.default_address.country.name }}"});
-      const userToken = localStorage.getItem("ais_user_id");
-      heap.identify(userToken);
-</script>
+   
   </head>
 
   <body class="template-{{ template.name }} {% if settings.show_page_transition %}page-transition{% endif %} {% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
     <!-- <script defer src="{{ 'custom_algolia_translations.js' | asset_url }}"></script>
     <script defer src="{{ 'custom_algolia_externals.js' | asset_url }}"></script>
     <script defer src="{{ 'custom_algolia_helpers.js' | asset_url }}"></script> -->
+    <script defer src="{{ 'custom_algolia_facets.js' | asset_url }}"></script>
     <script type="text/template" id="template_algolia_instant_search.css">
       {% render 'custom_algolia_instant_search.css' %}
     </script>
@@ -1350,21 +1347,21 @@
     <script
       src="https://cdn.jsdelivr.net/npm/algoliasearch@4/dist/algoliasearch-lite.umd.js"
     ></script>
-    <script defer
+    <script
       src="https://cdn.jsdelivr.net/npm/instantsearch.js@4"
     ></script>
 
-    <script defer src="{{ 'custom_algolia_translations.js' | asset_url }}"></script>
-    <script defer src="{{ 'custom_algolia_externals.js' | asset_url }}"></script>
-    <script defer src="{{ 'custom_algolia_helpers.js' | asset_url }}"></script>
+    <script src="{{ 'custom_algolia_translations.js' | asset_url }}"></script>
+    <script src="{{ 'custom_algolia_externals.js' | asset_url }}"></script>
+    <script src="{{ 'custom_algolia_helpers.js' | asset_url }}"></script>
 
     {% if template contains 'collection' or template == 'search' %}
-      <script defer src="{{ 'algolia_sort_orders.js' | asset_url }}"></script>
+      <script src="{{ 'algolia_sort_orders.js' | asset_url }}"></script>
       <script type="text/template" id="template_algolia_instant_search.css">
         {% render 'custom_algolia_instant_search.css' %}
       </script>
       <script src="{{ 'custom_algolia_init.js' | asset_url }}"></script>
-      <script defer src="{{ 'custom_algolia_facets.js' | asset_url }}"></script>
+      <script src="{{ 'custom_algolia_facets.js' | asset_url }}"></script>
       {% render 'custom_algolia_instant_search_product' %}
       <script defer src="{{ 'custom_algolia_instant_search_new.js' | asset_url }}"></script>
       <script type="text/javascript">
@@ -1467,6 +1464,7 @@
       } else {
         if (locale === 'en' && (window.location.href.includes('https://oblist.com/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
           let newUrl = window.location.href.replace('/fr/', '/');
+          newUrl = newUrl.replace('/fr?', '/?');
           if(window.location.href == 'https://oblist.com/fr')
             newUrl = 'https://oblist.com/';
           window.location.href = newUrl;

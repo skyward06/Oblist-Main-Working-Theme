@@ -1071,9 +1071,6 @@ margin-top: 3px;
 }
 
 @media screen and (max-width: 999px) {
-  .layout-place-collection-cards-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
   .layout-place-curator-card {
     width: 60% !important;
     height: 80vw !important;

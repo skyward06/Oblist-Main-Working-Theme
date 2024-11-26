@@ -44,34 +44,6 @@
         "show_payment_icons": false
       }
     },
-    "personalized_recommendations_xNPxaL": {
-      "type": "personalized-recommendations",
-      "settings": {
-        "recommendations_count": 10,
-        "products": [
-          "534644-almost-a-mirror-vase",
-          "982264-amo-bordeaux-storage-table",
-          "627735-amo-burl-wood-and-white-onyx",
-          "483743-amo-noyer-wood-and-honey-onyx",
-          "516254-aquarama-headboard-in-african-mahogany"
-        ],
-        "full_width": true,
-        "stack_products": true,
-        "show_progress_bar": false,
-        "products_per_row_mobile": "1",
-        "products_per_row_desktop": 3,
-        "subheading": "",
-        "title": "Recommended just for you",
-        "content": "",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
-      }
-    },
     "c92fcb9b-151b-470a-95ff-736e6f2a1fc9": {
       "type": "recently-viewed-products",
       "disabled": true,
@@ -100,7 +72,6 @@
   },
   "order": [
     "main",
-    "personalized_recommendations_xNPxaL",
     "c92fcb9b-151b-470a-95ff-736e6f2a1fc9"
   ]
 }

@@ -37,6 +37,7 @@ LIQUID
 {%- endcomment -%}
 
 <recently-viewed-products products-count="{{ section.settings.products_count }}" {% if request.page_type == 'product' %}exclude-id="{{ product.id }}"{% endif %}>
+  <div style="min-height: 400px;">
   {%- if search.performed and search.results_count > 0 -%}
     <div class="section-stack section no_section-padding">
       {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content, heading_class: "h4" -%}
@@ -81,6 +82,7 @@ LIQUID
       </div>
     </div>
   {%- endif -%}
+  </div>
 </recently-viewed-products>
 
 {% schema %}

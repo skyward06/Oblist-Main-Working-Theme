@@ -1,0 +1,122 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "rich_text_6FHfdC": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_dGAqWe": {
+          "type": "heading",
+          "settings": {
+            "text": "Luxury Home Decor FAQ",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_qfU9HW": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Discover answers to all your questions about luxury home decor, from understanding what makes decor luxurious to tips on incorporating exclusive pieces into your home. This guide helps you elevate your interiors with sophistication and style.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dGAqWe",
+        "richtext_qfU9HW"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0": {
+      "type": "accordion-content",
+      "blocks": {
+        "006cb799-4463-4010-b26b-8f9a13b7d9e8": {
+          "type": "item",
+          "settings": {
+            "title": "What defines luxury home decor?",
+            "content": "<p>Luxury home decor combines high-quality materials, exceptional craftsmanship, and unique designs that add elegance and sophistication to any space.<\/p>"
+          }
+        },
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-0": {
+          "type": "item",
+          "settings": {
+            "title": "How can I incorporate luxury decor into my home?",
+            "content": "<p>Incorporate luxury decor by selecting a few statement pieces, such as designer furniture or artisanal accessories, that reflect your style and enhance your living environment.<\/p>"
+          }
+        },
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-1": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I buy authentic luxury decor items?",
+            "content": "<p>Authentic luxury decor items can be found at specialty stores like The Oblist, offering a curated selection of high-end pieces that add character and quality to your home.<\/p>"
+          }
+        },
+        "item_87pRNH": {
+          "type": "item",
+          "settings": {
+            "title": "What are must-have luxury decor items?",
+            "content": "<p>Must-have luxury items include designer lighting, quality upholstery, and custom furnishings that create a timeless and cohesive look in any room.<\/p>"
+          }
+        },
+        "item_geFr86": {
+          "type": "item",
+          "settings": {
+            "title": "How does luxury decor enhance home value?",
+            "content": "<p>Investing in luxury decor adds long-term value to a home by offering durable, high-quality pieces that elevate the overall aesthetic, making the space more appealing and timeless.<\/p>"
+          }
+        },
+        "item_m3tpNL": {
+          "type": "item",
+          "settings": {
+            "title": "What’s the difference between luxury and regular home decor?",
+            "content": "<p>Luxury decor emphasizes unique design, top-grade materials, and artisan craftsmanship, which contribute to a refined, lasting aesthetic not typically found in mass-produced items.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "006cb799-4463-4010-b26b-8f9a13b7d9e8",
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-0",
+        "template--17167910699273__9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0-167421985543f73658-1",
+        "item_87pRNH",
+        "item_geFr86",
+        "item_m3tpNL"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_6FHfdC",
+    "9f54a5b9-866f-4f31-b0b0-f8f27a0f78b0"
+  ]
+}

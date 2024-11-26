@@ -108,7 +108,7 @@
         const searchindex = client.initIndex(AL_PRODUCTS_IDX_NAME);
         let productHandle = hit.handle;
         let thisHit = '';
-        await searchindex.search(productHandle).then(({ hits }) => {
+        await searchindex.search(productHandle, {analytics: false}).then(({ hits }) => {
          thisHit = hits.filter(hit => hit.handle == productHandle)[0];
         });
         hit = thisHit;
@@ -147,7 +147,7 @@
       
       const product_handle = localStorage.getItem('ais_product_handle');
       let objectID;
-      await index.search(product_handle).then(({ hits, queryID }) => {
+      await index.search(product_handle, {analytics: false}).then(({ hits, queryID }) => {
         searchQueryID = queryID
         hits.forEach(hit => {
           if(!objectID)
@@ -211,6 +211,7 @@
       const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
       const index = client.initIndex(AL_PRODUCTS_IDX_NAME);
       await index.search('', {
+        analytics: false,
         userToken : userToken, 
         enablePersonalization: true
       }).then(({ hits, queryID }) => {
@@ -433,7 +434,7 @@
     let indexName = get_products_idx_name();
     const index = client.initIndex(indexName);
     let productHit;
-    await index.search(product_handle).then(({ hits }) => {
+    await index.search(product_handle, {analytics: false}).then(({ hits }) => {
       hits.forEach(hit => {
         if(hit.handle == product_handle)
           productHit = hit;

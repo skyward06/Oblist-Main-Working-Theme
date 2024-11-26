@@ -49,6 +49,22 @@
     "86cd5039-61fc-4fcd-aa6b-f8f734b99885": {
       "type": "image-column",
       "blocks": {
+        "image_iMG7LP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Artboard_c3d1347c-7f8b-4472-a80d-99cd61c101b4.png",
+            "heading": "Holidays Gifts",
+            "link": "shopify:\/\/collections\/gifts"
+          }
+        },
+        "image_rKajzK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Furniture_The_Oblist.webp",
+            "heading": "Furniture",
+            "link": "shopify:\/\/collections\/mid-century-modern-furniture"
+          }
+        },
         "f3c4f386-df39-49e8-b91b-5b1c538ff32c": {
           "type": "image",
           "settings": {
@@ -62,15 +78,15 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/000336710011.webp",
             "heading": "Vases",
-            "link": "shopify:\/\/collections\/decorative-objects"
+            "link": "shopify:\/\/collections\/shop-decorative-vase"
           }
         },
-        "image_rKajzK": {
+        "6a84fd25-b39e-4e41-81f9-506833bc6f23": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Furniture_The_Oblist.webp",
-            "heading": "Furniture",
-            "link": "shopify:\/\/collections\/mid-century-modern-furniture"
+            "image": "shopify:\/\/shop_images\/Art_and_Collectible.jpg",
+            "heading": "Art",
+            "link": "shopify:\/\/collections\/collectibles"
           }
         },
         "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2": {
@@ -89,12 +105,12 @@
             "link": "shopify:\/\/collections\/home-decoration"
           }
         },
-        "6a84fd25-b39e-4e41-81f9-506833bc6f23": {
+        "4831410c-4d12-4fce-91d1-1f531a9601af": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Art_and_Collectible.jpg",
-            "heading": "Art",
-            "link": "shopify:\/\/collections\/collectibles"
+            "image": "shopify:\/\/shop_images\/Library_Vintage_Book.webp",
+            "heading": "Library",
+            "link": "shopify:\/\/collections\/art-book-design"
           }
         },
         "5483807e-ed6b-4b0b-8877-4bf6f1256d3e": {
@@ -103,14 +119,6 @@
             "image": "shopify:\/\/shop_images\/Vintage_Home_Decor.webp",
             "heading": "Vintage",
             "link": "shopify:\/\/collections\/vintage-home-accessories"
-          }
-        },
-        "4831410c-4d12-4fce-91d1-1f531a9601af": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Library_Vintage_Book.webp",
-            "heading": "Library",
-            "link": "shopify:\/\/collections\/art-book-design"
           }
         },
         "image_PaKdPt": {
@@ -123,14 +131,15 @@
         }
       },
       "block_order": [
+        "image_iMG7LP",
+        "image_rKajzK",
         "f3c4f386-df39-49e8-b91b-5b1c538ff32c",
         "16c2faad-b231-4907-b7eb-6bfe4ed0365b",
-        "image_rKajzK",
+        "6a84fd25-b39e-4e41-81f9-506833bc6f23",
         "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2",
         "image_zBNi7A",
-        "6a84fd25-b39e-4e41-81f9-506833bc6f23",
-        "5483807e-ed6b-4b0b-8877-4bf6f1256d3e",
         "4831410c-4d12-4fce-91d1-1f531a9601af",
+        "5483807e-ed6b-4b0b-8877-4bf6f1256d3e",
         "image_PaKdPt"
       ],
       "custom_css": [],
@@ -240,7 +249,7 @@
           "type": "image",
           "settings": {
             "image": "shopify:\/\/shop_images\/Dining_Room_Idea_inspiration.png",
-            "heading": "Dinning Room",
+            "heading": "Dining Room",
             "sub_heading": "",
             "link": "shopify:\/\/collections\/living-dining-room-decor"
           }

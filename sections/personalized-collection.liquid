@@ -75,6 +75,7 @@
       indexName = `${indexName}_published_at_desc`;
     const index = client.initIndex(indexName);
     await index.search('', {
+      analytics: false,
       userToken : userToken, 
       enablePersonalization: true,
       page: statedPage,

@@ -163,7 +163,7 @@
       </div>
     {%- endif -%}
 
-    <div class="rich-text {% if text_position == 'center' %}justify-center{% endif %} {% if blocks_before_divider != blank and blocks_after_divider != blank %}md:hidden{% endif %}">
+    <div class="rich-text {% if text_position == 'center' %}justify-center{% endif %} {% if blocks_before_divider == blank and blocks_after_divider == blank %}md:hidden{% endif %}">
       <div class="rich-text__wrapper">
         <div class="prose {% if text_position == 'center' %}justify-items-center text-center{% else %}justify-items-start{% endif %}">
           {{- blocks_before_divider -}}

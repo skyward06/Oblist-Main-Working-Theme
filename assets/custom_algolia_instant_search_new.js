@@ -313,6 +313,8 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
   
    var url_string = window.location.protocol + "//" + window.location.host + "/" + window.location.pathname + window.location.search; //window.location.href
    var url = new URL(url_string);
+   var collection_meta_enabled = false;
+   var collection_meta_keyword = '';
    var customQuery = url.searchParams.get("q") || '';
    let statedPage = url.searchParams.get("page");
    statedPage = statedPage ? statedPage - 1: 0;
@@ -747,12 +749,28 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
     let splitted = location.pathname.split('/');
     collection_handle =  splitted[splitted.length - 1];
 
-    await index.search(collection_handle).then(({hits}) => {
+    await index.search(collection_handle, {analytics: false}).then(({hits}) => {
       console.log('--------------- collection hits: ', hits);
       let collection = hits.filter(hit => hit.handle == collection_handle)[0];
       collection = !collection ? hits[0] : collection;
       collection_id = collection?.objectID;
-
+      try{
+        const collection_keyword = collection.meta.custom.collection_keyword;
+        if(collection_keyword) {
+          collection_meta_keyword = collection_keyword;
+          collection_meta_enabled = true;
+        }
+        const collection_keyword_fr = collection.meta?.custom?.collection_keyword_fr;
+        
+        if(current_locale == 'fr' && !!collection_keyword_fr)
+        {
+          collection_meta_keyword = collection_keyword_fr;
+        }
+      }
+      catch(e) {
+        console.log(`Error: ${e} with getting collection keyword`);
+      }
+      
       console.log(collection_id);
     });
     
@@ -824,9 +842,12 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
 
       instantsearch.widgets.hits({
         container: "#ais-hits",
-        // transformItems(items, {results}) {
-        //   return items.filter(item => item.published_at != undefined);
-        // },
+        transformItems(items, {results}) {
+          const collection_items_count = document.querySelector('.count_products_slider_collection');
+          if(collection_items_count)
+            collection_items_count.innerHTML = `${results.nbHits || 0} PRODUCTS`;
+          return items;
+        },
         templates: {
           item(hit, { html, components }) {
             hit = algolia.helpers.localizeHitData(hit);
@@ -853,19 +874,26 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
       }),
        
       instantsearch.widgets.configure(
-        collection_handle == "" ? {
+        collection_handle == "search" ? {
           query: !collectionPageEnabled ? customQuery : '',
           page: statedPage || 0,
           hitsPerPage: 40,
           clickAnalytics: true,
           analyticsTags: [ `${customQuery}` ],
-        } : {
-          query: !collectionPageEnabled ? customQuery : '',
-          filters: collectionPageEnabled ? `collection_ids: ${collection_id}` : '',
-          page: statedPage || 0,
-          hitsPerPage: 40,
-          clickAnalytics: true,
-        }
+        } : (
+          collection_meta_enabled ? 
+          {
+            query: collection_meta_keyword,
+            page: statedPage || 0,
+            hitsPerPage: 40,
+            clickAnalytics: true,
+            analyticsTags: [ `${collection_meta_keyword}` ],
+          } : {
+            filters: collectionPageEnabled ? `collection_ids: ${collection_id}` : '',
+            page: statedPage || 0,
+            hitsPerPage: 40,
+            analytics: false,
+          })
       ),
     ]);
 
@@ -933,6 +961,14 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
 
     instant.search.on('render', () => {       
       performAfterSearchActivity();      
+      const collectionDiv = document.querySelector('.shopify-section--main-collection .container');
+      const aisPage = document.querySelector('.ais-page');
+      if(collectionDiv && aisPage?.offsetHeight > 100){
+        collectionDiv.style.minHeight = `${aisPage?.offsetHeight}px`;
+        const loadingIndicator = document.querySelector('.loading-state');
+        if(loadingIndicator)
+          loadingIndicator.style.display = 'none';
+      }
       // instant.$results.querySelector('.layout-place-collection-cards-grid').style.display = 'none';
     });
 

@@ -363,7 +363,7 @@
                 {% comment %}{% render 'icon', icon: "heart-productp" %}{% endcomment %}
                 <div>
                   <custom-text
-                    class="wishlist_count hide_mobile"
+                    class="wishlist_count"
                     style="font-family: proxima-nova, sans-serif!important;font-weight: 500;font-size: 12px;color: #08080d!important;display: flex;align-items: center;margin-top: 20px; margin-bottom: -20px;"
                   ></custom-text>
                   <input type="hidden" class="jtpl_count_wishlist" value="{{ settings.wishlist_text }}">
@@ -1082,7 +1082,7 @@
     const index = client.initIndex(AL_PRODUCTS_IDX_NAME);
     let queryID;
     let firstHit;
-    await index.search(product_handle, clickAnalytics = true).then((response) => {
+    await index.search(product_handle, {analytics: false}).then((response) => {
       console.log(response);
       firstHit = response.hits[0];
       queryID = response.queryID;
