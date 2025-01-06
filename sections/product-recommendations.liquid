@@ -150,8 +150,6 @@ LIQUID
     const searchQueryID = localStorage.getItem('ais_query_id');
     
     const recommendclient = algoliaRecommend.recommendClient('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
-    console.log('**************************************** Recommend Client');
-    console.log(recommendclient);
     await recommendclient.getRecommendations({
       requests: [
         {

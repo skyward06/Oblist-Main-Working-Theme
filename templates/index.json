@@ -8,8 +8,8 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/theoblist_1714665619_3359181142639315028_56836568176.webp",
             "mobile_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-2_full_861efc0e-abc9-4bd3-b46c-250f449cbf20.webp",
-            "title": "The Finest Selection for Singular Interiors",
-            "subtitle": "Shop from +3000 Home Decor Pieces from Emerging Artists, Designers and Vintage Curators.",
+            "title": "The Finest Selection of Furniture and Objects for Singular Interiors",
+            "subtitle": "Shop from 4000+ Home Decor Pieces from Emerging Artists, Designers and Vintage Curators.",
             "heading_tag": "h1",
             "link_url": "shopify:\/\/collections\/modern-home-decor",
             "link_text": "Explore the curation",
@@ -49,14 +49,6 @@
     "86cd5039-61fc-4fcd-aa6b-f8f734b99885": {
       "type": "image-column",
       "blocks": {
-        "image_iMG7LP": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Artboard_c3d1347c-7f8b-4472-a80d-99cd61c101b4.png",
-            "heading": "Holidays Gifts",
-            "link": "shopify:\/\/collections\/gifts"
-          }
-        },
         "image_rKajzK": {
           "type": "image",
           "settings": {
@@ -68,7 +60,7 @@
         "f3c4f386-df39-49e8-b91b-5b1c538ff32c": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Table_Lamp.png",
+            "image": "shopify:\/\/shop_images\/Capture_d_ecran_2023-04-07_a_22.32.18.webp",
             "heading": "Table Lamps",
             "link": "shopify:\/\/collections\/table-lamps"
           }
@@ -76,7 +68,7 @@
         "16c2faad-b231-4907-b7eb-6bfe4ed0365b": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/000336710011.webp",
+            "image": "shopify:\/\/shop_images\/000336710011_ef052a99-19f6-4294-bd32-f7a4647aa91c.webp",
             "heading": "Vases",
             "link": "shopify:\/\/collections\/shop-decorative-vase"
           }
@@ -100,7 +92,7 @@
         "image_zBNi7A": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Candle_Holder.png",
+            "image": "shopify:\/\/shop_images\/invalid_layer_name.jpg",
             "heading": "Home Decor",
             "link": "shopify:\/\/collections\/home-decoration"
           }
@@ -131,7 +123,6 @@
         }
       },
       "block_order": [
-        "image_iMG7LP",
         "image_rKajzK",
         "f3c4f386-df39-49e8-b91b-5b1c538ff32c",
         "16c2faad-b231-4907-b7eb-6bfe4ed0365b",
@@ -166,7 +157,7 @@
     "curator_collection_4HMmRM": {
       "type": "curator-collection",
       "custom_css": [
-        ".collection_slider_container {margin-top: -10px !important;}",
+        ".collection_slider_container {margin-top: -20px !important;}",
         ".jtpl_curators_wrapper {display: none;}"
       ],
       "settings": {

@@ -1607,6 +1607,11 @@ margin-bottom: 16px;
   opacity: 10!important;
 }
 
+.product-card__title:hover{
+  
+  cursor: pointer;
+}
+
 .product-card__title{
    font-family: Chronicle Display !important;
     
