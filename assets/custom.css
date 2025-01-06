@@ -22,13 +22,13 @@
   justify-content: center;
   align-items: center;
 }
-.loading svg{
+.spinner-loading svg{
   transform: scale(.15);
 }
-.loading {
-  animation: loading 3s linear infinite;
+.spinner-loading {
+  animation: spinner_loading 3s linear infinite;
 }
-@keyframes loading {
+@keyframes spinner_loading {
   to {
     transform: rotate(360deg);
   }

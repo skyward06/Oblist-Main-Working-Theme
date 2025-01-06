@@ -1,0 +1,113 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<div class="oblist-plus-section productivity">
+  <div class="oblist-plus-section-wrapper oblist-plus-feature-section-box productivity">
+    {% comment %} Feature Tag {% endcomment %}
+    <div class="oblist-plus-feature-tag">{{ section.settings.tag }}</div>
+    {% comment %} Feature Title {% endcomment %}
+    <div class="oblist-plus-feature-title productivity">{{ section.settings.title }}</div>
+    {% comment %} Autocomplete Search box {% endcomment %}
+    <div class="oblist-plus-search-container">
+      {% assign keywords = section.settings.keywords |  split: ', ' %}
+      <div class="oblist-plus-search-keywords-container">
+        {% for keyword in keywords %}
+          <div class="oblist-plus-search-keyword">{{- keyword -}}</div>
+        {% endfor %}
+      </div>
+      {%  render 'oblist-plus-autocomplete' %}
+    </div>
+    {% comment %} Feature Cards {% endcomment %}
+    <div class="oblist-plus-feature-group">
+      {% comment %} Individual Feature Card {% endcomment %}
+      <div class="oblist-plus-feature-card productivity">
+        <div class="feature-title">
+          <div class="feature-image">
+            <img src="{{ section.settings.feature1.icon |  image_url }}" />
+          </div>
+          {{ section.settings.feature1.title }}
+        </div>
+        <div class="feature-description">{{ section.settings.feature1.description }}</div>
+      </div>
+      <div class="oblist-plus-feature-card productivity">
+        <div class="feature-title">
+          <div class="feature-image">
+            <img src="{{ section.settings.feature2.icon |  image_url }}" />
+          </div>
+          {{ section.settings.feature2.title }}
+        </div>
+        <div class="feature-description">{{ section.settings.feature2.description }}</div>
+      </div>
+      <div class="oblist-plus-feature-card productivity">
+        <div class="feature-title">
+          <div class="feature-image">
+            <img src="{{ section.settings.feature3.icon |  image_url }}" />
+          </div>
+          {{ section.settings.feature3.title }}
+        </div>
+        <div class="feature-description">{{ section.settings.feature3.description }}</div>
+      </div>
+    </div>
+    {% comment %} Login Button. will not be shown if checkbox is not selected {% endcomment %}
+    {% if section.settings.show_login_btn %}
+      <div class="oblist-plus-feature-login-btn">
+        <button>
+          <a href="#">
+            Get Started
+          </a>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Oblist Plus Search",
+  "class": "shopify-section--oblist-plus-search",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "metaobject",
+      "id": "feature1",
+      "metaobject_type": "oblist_plus_productivity",
+      "label": "Productivity Feature 1"
+    },
+    {
+      "type": "metaobject",
+      "id": "feature2",
+      "metaobject_type": "oblist_plus_productivity",
+      "label": "Productivity Feature 2"
+    },
+    {
+      "type": "metaobject",
+      "id": "feature3",
+      "metaobject_type": "oblist_plus_productivity",
+      "label": "Productivity Feature 3"
+    },
+    {
+      "type": "text",
+      "id": "keywords",
+      "label": "Type Keywords splitting by ', '"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Plus Search"
+    }
+  ]
+}
+{% endschema %}

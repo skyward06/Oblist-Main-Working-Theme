@@ -30,6 +30,14 @@
     name="id"
     value="{{ product.selected_or_first_available_variant.id }}"
   >
+  <div>
+    {{ product.vendor }}
+  </div>
+  <input
+    type="hidden"
+    name="properties[seller_name]"
+    value="{{ product.vendor }}"
+  >
 
   {%- assign button_disabled = false -%}
   {%- assign button_size = button_size | default: 'xl' -%}

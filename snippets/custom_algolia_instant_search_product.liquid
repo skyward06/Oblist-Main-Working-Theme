@@ -54,6 +54,7 @@
         }
 
         return html`
+          <a href="${algolia.helpers.instantsearchLink(hit)}">
           <product-card
             handle="${hit.handle}"
             class="product-card product-card--blends product-card--show-secondary-media bg-custom text-custom"
@@ -99,7 +100,6 @@
             </button>
             <!-- Swym Wishlist Plus EPI Button-->
             <div class="product-card__figure ">
-              <a ${algolia.helpers.isMobile()} href="${algolia.helpers.instantsearchLink(hit)}">
                 <img
                   src="${algolia.helpers.grandeImage(hit)}"
                   alt="${hit.title}"
@@ -116,7 +116,7 @@
                   class="product-card__image product-card__image--secondary object-fill"
                   fetchpriority="low"
                   sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 4 - (24px / 4 * 3))"
-              /></a>
+              />
               ${moreOptions()}
             </div>
             <div class="product-card__info">
@@ -131,6 +131,7 @@
               </div>
             </div>
           </product-card>
+          </a>
         `;
       };
   }

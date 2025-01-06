@@ -118,7 +118,7 @@ Supported variables
     {%- unless line_item.properties == blank -%}
       <ul class="list-disc">
         {%- for property in line_item.properties -%}
-          {% unless property.first == 'last_item' %}
+          {% unless property.first == 'seller_name' %}
             {%- assign first_character_in_key = property.first | truncate: 1, '' -%}
   
             {%- if property.last == blank or first_character_in_key == '_' -%}

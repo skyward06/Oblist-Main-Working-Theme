@@ -1,0 +1,76 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<div class="oblist-plus-section home">
+  <div class="oblist-plus-section-wrapper">
+    <div class="oblist-plus-home-image">
+      {{ section.settings.home_image | image_url: width: 1500 | image_tag }}
+      <div class="oblist-plus-home-container">
+        <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/VbAoxQBlRU2kQmACSGo-Bw/group_2_objects.png" />
+        {% comment %} Feature Title {% endcomment %}
+        <div class="oblist-plus-feature-title">{{ section.settings.title }}</div>
+        {% comment %} Feature Description {% endcomment %}
+        <div class="oblist-plus-feature-description">{{ section.settings.description }}</div>
+        
+        {% comment %} Login Button. will not be shown if checkbox is not selected {% endcomment %}
+        {% if section.settings.show_login_btn %}
+          <div class="oblist-plus-feature-login-btn">
+            <button onclick="showLoginModal()">
+              <a href="#">{{ section.settings.oblist_plus_login_txt }}</a>
+            </button>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Oblist Plus Home",
+  "class": "shopify-section--oblist-plus-curation",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "image_picker",
+      "id": "home_image",
+      "label": "Select Home Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_login_btn",
+      "label": "Show Login Button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "oblist_plus_login_txt",
+      "label": "Login Button Text",
+      "default": "Get Started"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Plus Home"
+    }
+  ]
+}
+{% endschema %}

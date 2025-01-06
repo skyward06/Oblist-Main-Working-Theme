@@ -1,0 +1,86 @@
+<style>
+  .oblist-plus-autocomplete-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    overflow: hidden;
+    width: min(700px, 100%);
+  }
+
+  .oblist-plus-autocomplete-container input {
+    flex: 1;
+    padding-left: 24px;
+    border-radius: 7px;
+    outline: none;
+    font-size: 16px;
+    height: 64px;
+  }
+
+  .oblist-plus-autocomplete-container button {
+    position: absolute;
+    background-color: #000;
+    color: white;
+    width: 65px;
+    height: 52px;
+    border-radius: 7px;
+    right: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .oblist-plus-autocomplete-container button:hover {
+    background-color: #333;
+  }
+
+  .oblist-plus-autocomplete-container button:active {
+    background-color: #555;
+  }
+
+  .oblist-plus-autocomplete-container button:focus {
+    outline: none;
+  }
+
+  .oblist-plus-autocomplete-container button svg {
+    fill: white;
+    width: 16px;
+    height: 16px;
+  }
+</style>
+
+<div class="oblist-plus-autocomplete-container">
+  <input type="text" id="oblist-plus-autocomplete-textInput" placeholder="Type something...">
+  <button id="oblist-plus-autocomplete-enterButton" aria-label="Submit">
+    <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/BomkjvQLVESPhxnjX2OJSg/Group.png" />
+  </button>
+</div>
+
+<script>
+  const input = document.getElementById('oblist-plus-autocomplete-textInput');
+  const button = document.getElementById('oblist-plus-autocomplete-enterButton');
+
+  // Handle Enter key press in input
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      submitInput();
+    }
+  });
+
+  // Handle button click
+  button.addEventListener('click', () => {
+    submitInput();
+  });
+
+  // Function to handle the input submission
+  function submitInput() {
+    const value = input.value.trim();
+    if (value) {
+      alert(`You submitted: ${value}`);
+      input.value = ''; // Clear the input
+    } else {
+      alert('Please enter something!');
+    }
+  }
+</script>

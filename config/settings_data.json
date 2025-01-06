@@ -911,6 +911,19 @@
       "footer-bridge": {
         "type": "footer-bridge",
         "settings": {}
+      },
+      "oblist-plus-header": {
+        "type": "oblist-plus-header",
+        "settings": {
+          "oblist_plus_menu": "oblist-plus"
+        }
+      },
+      "oblist-plus-footer": {
+        "type": "oblist-plus-footer",
+        "settings": {
+          "oblist_plus_footer_title": "Unlock Effortless Sourcing for Unique Projects",
+          "oblist_plus_footer_description": "Save Time and Elevate Every Design"
+        }
       }
     },
     "content_for_index": [],

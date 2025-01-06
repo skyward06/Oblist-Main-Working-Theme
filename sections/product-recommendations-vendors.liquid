@@ -108,18 +108,7 @@
 
     let searchQueryID = ''
     let objectIDs = []
-    const gainHit = async (hit, indexName) => {
-      if(indexName != AL_PRODUCTS_IDX_NAME){
-        const searchindex = client.initIndex(AL_PRODUCTS_IDX_NAME);
-        let productHandle = hit.handle;
-        let thisHit = '';
-        await searchindex.search(productHandle, {analytics: false}).then(({ hits }) => {
-        thisHit = hits.filter(hit => hit.handle == productHandle)[0];
-        });
-        hit = thisHit;
-      }
-      return hit;
-    }
+
     const mapHitToRecsProduct = (hit) => {
       let proUrl = Shopify.routes.root + 'products/' + hit.handle + '?queryID=' + recsQueryId;
       return {
@@ -141,16 +130,16 @@
     const client = algoliasearch('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
     let index = client.initIndex(algoliaCollectionName);
 
-    let collection_id = '';
-    
     let splitted = location.pathname.split('/');
     let collection_handle =  "{{ product.vendor }}";
 
-    await index.search(collection_handle, {analytics: false}).then(({hits}) => {
-      let collection = hits.filter(hit => hit.handle == collection_handle)[0];
-      collection = !collection ? hits[0] : collection;
-      collection_id = collection?.objectID;
-    });
+    // await index.search(collection_handle, {analytics: false}).then(({hits}) => {
+    //   let collection = hits.filter(hit => hit.handle == collection_handle)[0];
+    //   collection = !collection ? hits[0] : collection;
+    //   collection_id = collection?.objectID;
+    // });
+
+    const collection_id = localStorage.getItem('ais_collection_id');
 
     index = client.initIndex(AL_PRODUCTS_IDX_NAME);
     await index.search('', {
@@ -300,9 +289,6 @@
 
     initializeSlider();
   }
-  window.addEventListener('DOMContentLoaded', async function () {
-    await handleVendorRecommendsSlider();
-  });
 </script>
 
 

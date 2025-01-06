@@ -607,11 +607,11 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
               labelNode.innerHTML = `
               <div class="input-label">Between 
                 <span class="prefix text-subdued">
-                  <span class="min-price-label" id='aisMinPriceLabel'>${min}${currency}</span>
+                  <span class="min-price-label" id='aisMinPriceLabel'>${algolia.helpers.getPriceDisplay(currency, min)}</span>
                 </span>
                 -
                 <span class="prefix text-subdued">
-                  <span class="max-price-label" id='aisMaxPriceLabel'>${max}${currency}</span>
+                  <span class="max-price-label" id='aisMaxPriceLabel'>${algolia.helpers.getPriceDisplay(currency, max)}</span>
                 </span>
               </div>
               `;
@@ -687,7 +687,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
                     let aisMaxPriceLabel = document.getElementById('aisMaxPriceLabel');
                     if(aisMaxPriceLabel) {
                       // aisMaxPriceLabel.innerHTML = maxPriceBox.value + '€';
-                      aisMaxPriceLabel.innerHTM = algolia.helpers.getPriceDisplay(currency, maxPriceBox.value);
+                      aisMaxPriceLabel.innerHTML = algolia.helpers.getPriceDisplay(currency, maxPriceBox.value);
                     }
                     
                   }

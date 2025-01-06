@@ -1,0 +1,111 @@
+{
+  "sections": {
+    "oblist_plus_home_W98ame": {
+      "type": "oblist-plus-home",
+      "settings": {
+        "tag": "",
+        "title": "Exceptional Sourcing \u2028for Extraordinary Spaces",
+        "description": "Elevate your projects with exclusive access, trade pricing, and streamlined support—everything curated for architects and design professionals.",
+        "home_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-4_full_1.png",
+        "show_login_btn": true,
+        "oblist_plus_login_txt": "Get Started"
+      }
+    },
+    "oblist_plus_curation_JeTjUN": {
+      "type": "oblist-plus-curation",
+      "settings": {
+        "tag": "Curation",
+        "title": "Emerging artists, Vintage & Brands. \u2028All in one place.",
+        "description": "Elevate your projects with exclusive access, trade pricing, and streamlined support—everything curated for architects and design professionals.",
+        "curation_feature1": "access-4000-rare-unique-pieces",
+        "curation_feature2": "streamlined-sourcing-simplified-process",
+        "curation_feature3": "exclusive-trade-pricing"
+      }
+    },
+    "oblist_plus_procurement_pdwY7R": {
+      "type": "oblist-plus-procurement",
+      "settings": {
+        "tag": "Procurement",
+        "title": "Curated Procurement. \u2028Saving hours of research.",
+        "procurement_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-3.jpg",
+        "procurement_feature1": "effortless-discovery-of-unique-finds",
+        "procurement_feature2": "tailored-sourcing-for-design-professionals",
+        "procurement_feature3": "exclusive-collections"
+      }
+    },
+    "oblist_plus_login_mg3kQK": {
+      "type": "oblist-plus-login",
+      "settings": {
+        "title": "Let’s Discuss How We Can \u2028Support Your Vision.",
+        "description": "Connect with us for a personalized introduction to our platform, designed to support your sourcing needs with curated solutions.",
+        "login_info_txt": "By entering your information, you agree to our Privacy Policy & Legal Terms & Conditions. The Oblist is committed to respecting your privacy. The Oblist uses the information you provide to contact you about relevant content, products and services. You may unsubscribe from these communications at any time.",
+        "txt_feature1": "Access Exclusive, Curated Collections",
+        "txt_feature2": "Discover Trade-Only Pricing",
+        "txt_feature3": "Learn more about our Conciergerie",
+        "txt_feature4": "Get Answers to Your Questions",
+        "submit_btn": "Get Early Access"
+      }
+    },
+    "oblist_plus_search_zdpJ7h": {
+      "type": "oblist-plus-search",
+      "settings": {
+        "tag": "PRODUCTIVITY",
+        "title": "AI Optimized Tools for Efficient Sourcing",
+        "feature1": "ai-personalized-recommendation",
+        "feature2": "advanced-search",
+        "feature3": "customizable-wishlists",
+        "keywords": "Lamp in metal 90's, Wooden Low Table, Shell accessories, Abstract Painting"
+      }
+    },
+    "oblist_plus_features_Keigtr": {
+      "type": "oblist-plus-features",
+      "settings": {
+        "tag": "TRADE PRICING (PLUS MEMBERS Only)",
+        "title": "Exclusive Access to Trade-Only Pricing",
+        "show_login_btn": true,
+        "pricing_option_1": "competitive-pricing-no-negotiation-needed",
+        "pricing_option_2": "transparent-and-predictable-costs",
+        "pricing_option_3": "flexible-payment-options-for-your-business",
+        "oblist_plus_login_txt": "Get Started"
+      }
+    },
+    "oblist_plus_features_qrmdyC": {
+      "type": "oblist-plus-features",
+      "settings": {
+        "tag": "SUPPORT",
+        "title": "Dedicated Support \u2028Every Step of the Way",
+        "show_login_btn": false,
+        "pricing_option_1": "trade-concierge-service-by-phone-email-chat",
+        "pricing_option_2": "priority-access-to-new-arrivals-exclusivity",
+        "pricing_option_3": "project-based-support-and-solutions",
+        "oblist_plus_login_txt": "Get Started"
+      }
+    },
+    "1726237991207ea176": {
+      "type": "apps",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_review_integration": true,
+        "review_header_gradient": "linear-gradient(135deg, rgba(255, 194, 102, 1), rgba(255, 163, 26, 1) 100%)",
+        "review_header_text_color": "#000000",
+        "review_button_background": "#000000",
+        "review_button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "oblist_plus_home_W98ame",
+    "oblist_plus_curation_JeTjUN",
+    "oblist_plus_procurement_pdwY7R",
+    "oblist_plus_login_mg3kQK",
+    "oblist_plus_search_zdpJ7h",
+    "oblist_plus_features_Keigtr",
+    "oblist_plus_features_qrmdyC",
+    "1726237991207ea176"
+  ]
+}

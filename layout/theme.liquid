@@ -382,7 +382,7 @@
             if( "{{ localization.language.iso_code }}" == 'en')
               followButton.textContent = isFollowing ? '✔ Following' : 'Follow';
             else
-              followButton.textContent = isFollowing ? '✔ Suivi' : 'Suivi';
+              followButton.textContent = isFollowing ? '✔ Suivre' : 'Suivre';
           }
         }
 
@@ -451,7 +451,7 @@
                     if( "{{ localization.language.iso_code }}" == 'en')
                       isFollowing = followButton?.textContent === '✔ Following';
                     else
-                      isFollowing = followButton?.textContent === '✔ Suivi';
+                      isFollowing = followButton?.textContent === '✔ Suivre';
                     var apiUrl = isFollowing
                         ? 'https://follow-collections.vercel.app/vendors/unfollow'
                         : 'https://follow-collections.vercel.app/vendors/follow';
@@ -1032,6 +1032,8 @@
       {%- section 'announcement-bar' -%}
       {% if request.path contains 'landing-page' %}
         {%- section 'landing-header' -%}
+      {% elsif request.path contains 'oblist-plus' %}
+        {%- section 'oblist-plus-header' -%}
       {% else %}
         {%- section 'header' -%}
       {% endif %}
@@ -1082,6 +1084,8 @@
     {%- if request.page_type != 'password' and request.page_type != 'cart' and request.page_type != 'customers/login' and request.page_type != 'customers/register' -%}
       {% if request.path contains 'landing-page' %}
         {%- section 'footer-cart' -%}
+      {% elsif request.path contains 'oblist-plus' %}
+        {%- section 'oblist-plus-footer' -%}
       {% else %}
         {%- section 'footer' -%}
       {%- endif -%}

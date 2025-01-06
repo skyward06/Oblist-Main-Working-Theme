@@ -103,18 +103,7 @@
     const recommendclient = algoliaRecommend.recommendClient('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
     let searchQueryID = ''
     let objectIDs = []
-    const gainHit = async (hit, indexName) => {
-      if(indexName != AL_PRODUCTS_IDX_NAME){
-        const searchindex = client.initIndex(AL_PRODUCTS_IDX_NAME);
-        let productHandle = hit.handle;
-        let thisHit = '';
-        await searchindex.search(productHandle, {analytics: false}).then(({ hits }) => {
-         thisHit = hits.filter(hit => hit.handle == productHandle)[0];
-        });
-        hit = thisHit;
-      }
-      return hit;
-    }
+
     const mapHitToRecsProduct = (hit) => {
       let proUrl = Shopify.routes.root + 'products/' + hit.handle + '?queryID=' + recsQueryId;
       return {
@@ -138,22 +127,8 @@
     var threshold = aisThreshold;
     var maxRecommendations = aisMaxRecs;
     if(aiType == "recs"){
-      if(AL_PRODUCTS_IDX_NAME == 'shopify_theoblistproducts_eu_zone_en')
-        indexName = AL_PRODUCTS_IDX_NAME
-      else if(current_locale != 'en')
-        indexName = 'shopify_theoblistproducts_france_fr';
-      else 
-        indexName = 'shopify_theoblistproducts';
-      
       const product_handle = localStorage.getItem('ais_product_handle');
-      let objectID;
-      await index.search(product_handle, {analytics: false}).then(({ hits, queryID }) => {
-        searchQueryID = queryID
-        hits.forEach(hit => {
-          if(!objectID)
-            objectID = hit.objectID;
-        })
-      });
+      const objectID = localStorage.getItem('ais_product_id');
       await recommendclient.getRecommendations({
         requests: [
           {
@@ -168,39 +143,33 @@
         const results = response.results[0].hits;
         recsQueryId = response.results[0].queryID || '';
         
-        Promise.all(results.map(async (result) => {
-          let hitResult = await gainHit(result, indexName)
-          hitResult = algolia.helpers.localizeHitData(hitResult);
-          return hitResult;
-        })).then((values) => {
-          let filteredResults = values;
-          filteredResults = filteredResults.filter(item => !!item && item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
-          aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
+        let filteredResults = results.map(algolia.helpers.localizeHitData);
+        filteredResults = filteredResults.filter(item => !!item && item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true")
+        aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
 
-          if(aisRecsItemsArr.length == 0){
-            document.querySelector('.section-bridge-recommendations').style.display = 'none';
-            return;
-          }
+        if(aisRecsItemsArr.length == 0){
+          document.querySelector('.section-bridge-recommendations').style.display = 'none';
+          return;
+        }
 
-          const productCard_array = aisRecsItemsArr
-            .map((product) => {
-              objectIDs.push(product.objectID)
-              const priceView = algolia.helpers.getPriceDisplay(product.currency, product.price);
-              return `
-                    <product-card handle="528336-escapism-108" class="bridge-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
-                <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
-                    <a href="${product.url}" class="product-bridge-link" data-product-id="${product.objectID}">
-                    <img src="${product.img}&width=350"  alt="${product.title}" srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-                    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
-              </product-card>`;
-            })
-            .join('');
+        const productCard_array = aisRecsItemsArr
+          .map((product) => {
+            objectIDs.push(product.objectID)
+            const priceView = algolia.helpers.getPriceDisplay(product.currency, product.price);
+            return `
+                  <product-card handle="528336-escapism-108" class="bridge-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
+              <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
+                  <a href="${product.url}" class="product-bridge-link" data-product-id="${product.objectID}">
+                  <img src="${product.img}&width=350"  alt="${product.title}" srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
+                  </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
+            </product-card>`;
+          })
+          .join('');
 
-          slides.innerHTML = productCard_array;
-          mapHitsViewedEventProducts(AL_PRODUCTS_IDX_NAME, objectIDs, searchQueryID);
-          mapHitClickEventProduct(slides, AL_PRODUCTS_IDX_NAME);
-          initializeSlider();
-        });
+        slides.innerHTML = productCard_array;
+        mapHitsViewedEventProducts(AL_PRODUCTS_IDX_NAME, objectIDs, searchQueryID);
+        mapHitClickEventProduct(slides, AL_PRODUCTS_IDX_NAME);
+        initializeSlider();
       })
       .catch((err) => {
         console.error('Please configure the "Trending items" recommend model on Algolia Dashboard:', err);
@@ -243,10 +212,6 @@
       mapHitsViewedEventProducts(AL_PRODUCTS_IDX_NAME, objectIDs, searchQueryID);
       mapHitClickEventProduct(slides, AL_PRODUCTS_IDX_NAME);
     } else {
-      if(current_locale != 'en')
-        indexName = 'shopify_theoblistproducts_france_fr';
-      else 
-        indexName = 'shopify_theoblistproducts';
 
       const hanlde = collection_handle
       await recommendclient
@@ -268,40 +233,35 @@
         recsQueryId = response.results[0].queryID || '';
         searchQueryID = recsQueryId
         
-        Promise.all(results.map(async (result) => {
-          let hitResult = await gainHit(result, indexName)
-          hitResult = algolia.helpers.localizeHitData(hitResult);
-          return hitResult;
-        })).then((values) => {
-          let filteredResults = values;
-          filteredResults = filteredResults.filter(item => !!item && item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true");
-          aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
+        
+        let filteredResults = results.map(algolia.helpers.localizeHitData);
+        filteredResults = filteredResults.filter(item => !!item && item.published_at != undefined && item.meta.custom.soldout != true && item.meta.custom.soldout != "true");
+        aisRecsItemsArr = filteredResults.map(mapHitToRecsProduct);
 
-          if(aisRecsItemsArr.length == 0){
-            document.querySelector('.section-bridge-trendings').style.display = 'none';
-            return;
-          }
+        if(aisRecsItemsArr.length == 0){
+          document.querySelector('.section-bridge-trendings').style.display = 'none';
+          return;
+        }
 
-          console.log(aisRecsItemsArr);
-          const productCard_array = aisRecsItemsArr
-            .map((product) => {
-              objectIDs.push(product.objectID)
-              const priceView = algolia.helpers.getPriceDisplay(product.currency, product.price);
-              return `
-                    <product-card handle="528336-escapism-108" class="bridge-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
-                <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
-                    <a href="${product.url}" class="product-bridge-link" data-product-id="${product.objectID}">
-                    <img src="${product.img}&width=350" alt="${product.title}" srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
-                    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
-              </product-card>`;
-            })
-            .join('');
+        console.log(aisRecsItemsArr);
+        const productCard_array = aisRecsItemsArr
+          .map((product) => {
+            objectIDs.push(product.objectID)
+            const priceView = algolia.helpers.getPriceDisplay(product.currency, product.price);
+            return `
+                  <product-card handle="528336-escapism-108" class="bridge-card bg-custom text-custom" style="--background: 255 255 255; --text-color: 8 8 13; min-width: 170px; margin-right: 15px;">
+              <!-- Swym Wishlist Plus EPI Button--><div class="product-card__figure">
+                  <a href="${product.url}" class="product-bridge-link" data-product-id="${product.objectID}">
+                  <img src="${product.img}&width=350" alt="${product.title}" srcset="${product.img};width=350 350w" width="2460" height="3302" loading="lazy" sizes="(max-width: 699px) calc(100vw / 1 - 40px), (max-width: 999px) calc(100vw / 3 - 64px), calc(min(100vw - 96px, 1300px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-tall">
+                  </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><h3 class="product-card__title"><a href="${product.url}" class="">${product.name}</a></h3><price-list class="price-list"><sale-price class="text-subdued"><span class="sr-only">Sale price</span>${priceView}</sale-price></price-list></div></div>
+            </product-card>`;
+          })
+          .join('');
 
-          slides.innerHTML = productCard_array;
-          mapHitsViewedEventProducts(AL_PRODUCTS_IDX_NAME, objectIDs, searchQueryID);
-          mapHitClickEventProduct(slides, AL_PRODUCTS_IDX_NAME);
-          initializeSlider();
-        });
+        slides.innerHTML = productCard_array;
+        mapHitsViewedEventProducts(AL_PRODUCTS_IDX_NAME, objectIDs, searchQueryID);
+        mapHitClickEventProduct(slides, AL_PRODUCTS_IDX_NAME);
+        initializeSlider();
       })
       .catch((err) => {
         console.error('Please configure the "Trending items" recommend model on Algolia Dashboard:', err);

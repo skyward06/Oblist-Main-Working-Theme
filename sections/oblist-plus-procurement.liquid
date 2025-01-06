@@ -1,0 +1,83 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<div class="oblist-plus-section">
+  <div class="oblist-plus-section-wrapper">
+    {% comment %} Feature Tag {% endcomment %}
+    <div class="oblist-plus-feature-tag">{{ section.settings.tag }}</div>
+    {% comment %} Feature Title {% endcomment %}
+    <div class="oblist-plus-feature-title">{{ section.settings.title }}</div>
+    {% comment %} Flex Container {% endcomment %}
+    <div class="oblist-plus-procurement-container">
+      {% comment %} Feature Cards {% endcomment %}
+      <div class="oblist-plus-feature-image">{{ section.settings.procurement_image | image_url: width: 1500 | image_tag }}</div>
+      {% comment %} Feature Cards {% endcomment %}
+      <div class="oblist-plus-feature-group procurement">
+        {% comment %} Individual Feature Card {% endcomment %}
+        <div class="oblist-plus-feature-card">
+          <div class="feature-title">{{ section.settings.procurement_feature1.title }}</div>
+          <div class="feature-description">{{ section.settings.procurement_feature1.description }}</div>
+        </div>
+        <div class="oblist-plus-feature-card">
+          <div class="feature-title">{{ section.settings.procurement_feature2.title }}</div>
+          <div class="feature-description">{{ section.settings.procurement_feature2.description }}</div>
+        </div>
+        <div class="oblist-plus-feature-card">
+          <div class="feature-title">{{ section.settings.procurement_feature3.title }}</div>
+          <div class="feature-description">{{ section.settings.procurement_feature3.description }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Oblist Plus Procurement",
+  "class": "shopify-section--oblist-plus-curation",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "procurement_image",
+      "label": "Select Procurement Image"
+    },
+    {
+      "type": "metaobject",
+      "id": "procurement_feature1",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "Procurement Feature 1"
+    },
+    {
+      "type": "metaobject",
+      "id": "procurement_feature2",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "Procurement Feature 2"
+    },
+    {
+      "type": "metaobject",
+      "id": "procurement_feature3",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "Procurement Feature 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Plus Procurement"
+    }
+  ]
+}
+{% endschema %}

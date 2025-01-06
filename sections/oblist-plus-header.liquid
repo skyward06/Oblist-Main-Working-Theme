@@ -1,0 +1,69 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus header with all the menu is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<style>
+#shopify-section-oblist-plus-header {
+  background: #121313 !important;
+}
+.oblist-plus-header-wrapper {
+  padding: 21px 201px;
+}
+body {
+  background: #121313 !important;
+}
+</style>
+<height-observer variable="header">
+  <div class="oblist-plus-header-wrapper oblist-plus-section-wrapper">
+    <div class="flex-sub-wrapper">
+      <div class="oblist-plus-logo">
+        <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/_F4qPOyJVkeNeSztWI00QQ/Group.png" />
+      </div>
+      <div class="oblist-plus-link-group desktop-only">
+        {% for link in section.settings.oblist_plus_menu.links %}
+          <a href="{{ link.url }}"> {{ link.title }}</a>
+        {% endfor %}
+      </div>
+      <div class="oblist-plu-login-btn">
+        <button onclick="showLoginModal()">
+          <a href="#">{{ section.settings.oblist_plus_login_txt }}</a>
+        </button>
+      </div>
+    </div>
+    <div class="oblist-plus-link-group tablet desktop-hide">
+      {% for link in section.settings.oblist_plus_menu.links %}
+        <a href="{{ link.url }}"> {{ link.title }}</a>
+      {% endfor %}
+    </div>
+    <div class="oblist-plus-link-group mobile mobile-only">
+      {% for link in section.settings.oblist_plus_menu.links %}
+        <a href="{{ link.url }}"> {{ link.title }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</height-observer>
+
+{% schema %}
+  {
+    "name": "Oblist Plus Header",
+    "class": "shopify-section--oblist-plus-header",
+    "tag": "header",
+    "settings": [
+        {
+          "type": "link_list",
+          "id": "oblist_plus_menu",
+          "label": "Menu",
+          "info": "Oblist Plus Funtionalities.",
+          "default": "main-menu"
+        },
+        {
+          "type": "text",
+          "id": "oblist_plus_login_txt",
+          "label": "Login Button Text",
+          "default": "Get Started"
+        }
+    ]
+  }
+{% endschema %}

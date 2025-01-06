@@ -1,0 +1,39 @@
+<div class="oblist-plus-footer">
+  <div class="oblist-plus-footer-wrapper">
+    <div class="oblist-plus-footer-title">{{ section.settings.oblist_plus_footer_title }}</div>
+    <div class="oblist-plus-footer-description">{{ section.settings.oblist_plus_footer_description }}</div>
+    <div class="oblist-plus-footer-login-btn">
+      <button onclick="showLoginModal()">
+        <a href="#">{{ section.settings.oblist_plus_login_txt }}</a>
+      </button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "oblist-plus-footer",
+  "class": "oblist-plus-footer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "oblist_plus_footer_title",
+      "label": "Title for Oblist Plus Footer",
+      "default": "Footer"
+    },
+    {
+      "type": "text",
+      "id": "oblist_plus_footer_description",
+      "label": "Description for Oblist Plus Footer",
+      "default": "Footer Description"
+    },
+    {
+      "type": "text",
+      "id": "oblist_plus_login_txt",
+      "label": "Login Button Text",
+      "default": "Get Started"
+    }
+  ]
+}
+{% endschema %}

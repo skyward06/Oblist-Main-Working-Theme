@@ -1,0 +1,150 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features Login section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css">
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js"></script>
+
+<div class="oblist-plus-section">
+  <div class="oblist-plus-section-wrapper ">
+    <div class="oblist-plus-login-close-btn-container">
+      <div class="oblist-plus-login-close-btn">
+        <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/ORtutMF1S0Gc3PCnQjZwwQ/group_2_objects.png" />
+      </div>
+    </div>
+    <div class="oblist-plus-section-login-container">
+      <div class="oblist-plus-section-login-panel">
+        <div class="oblist-plus-logo">
+          <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/_F4qPOyJVkeNeSztWI00QQ/Group.png" />
+        </div>
+        <div class="oblist-plus-section-login-title">
+          {{ section.settings.title }}
+        </div>
+        <div class="oblist-plus-section-login-description">
+          {{ section.settings.description }}
+        </div>
+        <div class="oblist-plus-section-login-feature-group">
+          <div class="oblist-plus-section-login-feature">
+            <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/tWTVgDXF5EuDDTJDEaPGUw/checkmark-big-circle.png" />
+            {{ section.settings.txt_feature1 }}
+          </div>
+          <div class="oblist-plus-section-login-feature">
+            <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/tWTVgDXF5EuDDTJDEaPGUw/checkmark-big-circle.png" />
+            {{ section.settings.txt_feature2 }}
+          </div>
+          <div class="oblist-plus-section-login-feature">
+            <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/tWTVgDXF5EuDDTJDEaPGUw/checkmark-big-circle.png" />
+            {{ section.settings.txt_feature3 }}
+          </div>
+          <div class="oblist-plus-section-login-feature">
+            <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/tWTVgDXF5EuDDTJDEaPGUw/checkmark-big-circle.png" />
+            {{ section.settings.txt_feature4 }}
+          </div>
+        </div>
+      </div>
+      <div class="oblist-plus-section-login-form-card">
+        
+        {%- assign last_name_label = 'customer.register.last_name' | t -%}
+        {%- render 'oblist-plus-login-input', name: 'customer[last_name]', label: last_name_label, autocomplete: 'family-name', required: true -%}
+
+        {%- assign first_name_label = 'customer.register.first_name' | t -%}
+        {%- render 'oblist-plus-login-input', name: 'customer[first_name]', label: first_name_label, autocomplete: 'given-name', required: true -%}
+
+        {%- assign email_label = 'customer.register.email' | t -%}
+        {%- render 'oblist-plus-login-input', type: 'email', name: 'customer[email]', label: email_label, autocomplete: 'email', required: true -%}
+
+        
+        {%- assign company_name_label = 'Company Name' -%}
+        {%- render 'oblist-plus-login-input', type: 'text', name: 'customer[company_name]', label: company_name_label, autocomplete: 'company-name', required: true -%}
+
+        {%- assign phone_number_label = 'Professional Phone Number' -%}
+        {%- render 'oblist-plus-login-input', type: 'tel', name: 'customer[phone]', label: phone_number_label, autocomplete: 'phone-number', required: true -%}
+
+        <div class="oblist-plus-login-submit-btn">
+          <button type="submit">{{ section.settings.submit_btn }}</button>
+        </div>
+        <div class="oblist-plus-login-info">
+          By entering your information, you agree to our <a target="_blank" class="oblist-plus-policy" href="/pages/privacy/" data-analytics-title="privacy policy">{{ 'header.general.label_policy' | t }}</a> & <a target="_blank" class="oblist-plus-policy" href="/pages/terms-conditions" data-analytics-title="Terms of Use">{{ 'header.general.label_term_of_use' | t }}</a> The Oblist is committed to respecting your privacy. The Oblist uses the information you provide to contact you about relevant content, products and services. You may unsubscribe from these communications at any time.
+        </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var input = document.querySelector(".input-tel");
+  window.intlTelInput(input, {
+    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/utils.js",
+  });
+</script>
+
+<script>
+  document.querySelector('.oblist-plus-login-close-btn').addEventListener('click', () => {
+    document.querySelector('.shopify-section--oblist-plus-login').style.setProperty('display', 'none', 'important');
+  });
+  function showLoginModal() {
+    console.log('showloginmodal');
+    document.querySelector('.shopify-section--oblist-plus-login').style.setProperty('display', 'block', 'important');
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Oblist Plus Login",
+  "class": "shopify-section--oblist-plus-login",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "login_info_txt",
+      "label": "Login Info Text"
+    },
+    {
+      "type": "text",
+      "id": "txt_feature1",
+      "label": "Feature #1",
+      "default": "Feature Default Text"
+    },
+    {
+      "type": "text",
+      "id": "txt_feature2",
+      "label": "Feature #2",
+      "default": "Feature Default Text"
+    },
+    {
+      "type": "text",
+      "id": "txt_feature3",
+      "label": "Feature #3",
+      "default": "Feature Default Text"
+    },
+    {
+      "type": "text",
+      "id": "txt_feature4",
+      "label": "Feature #4",
+      "default": "Feature Default Text"
+    },
+    {
+      "type": "text",
+      "id": "submit_btn",
+      "label": "Submit button",
+      "default": "Get Early Access"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Plus Login"
+    }
+  ]
+}
+{% endschema %}

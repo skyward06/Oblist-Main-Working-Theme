@@ -1,0 +1,93 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<div class="oblist-plus-section">
+  <div class="oblist-plus-section-wrapper oblist-plus-feature-section-box">
+    {% comment %} Feature Tag {% endcomment %}
+    <div class="oblist-plus-feature-tag">{{ section.settings.tag }}</div>
+    {% comment %} Feature Title {% endcomment %}
+    <div class="oblist-plus-feature-title">{{ section.settings.title }}</div>
+    {% comment %} Feature Cards {% endcomment %}
+    <div class="oblist-plus-feature-group">
+      {% comment %} Individual Feature Card {% endcomment %}
+      <div class="oblist-plus-feature-card">
+        <div class="feature-title">{{ section.settings.pricing_option_1.title }}</div>
+        <div class="feature-description">{{ section.settings.pricing_option_1.description }}</div>
+      </div>
+      <div class="oblist-plus-feature-card">
+        <div class="feature-title">{{ section.settings.pricing_option_2.title }}</div>
+        <div class="feature-description">{{ section.settings.pricing_option_2.description }}</div>
+      </div>
+      <div class="oblist-plus-feature-card">
+        <div class="feature-title">{{ section.settings.pricing_option_3.title }}</div>
+        <div class="feature-description">{{ section.settings.pricing_option_3.description }}</div>
+      </div>
+    </div>
+    {% comment %} Login Button. will not be shown if checkbox is not selected {% endcomment %}
+    {% if section.settings.show_login_btn %}
+      <div class="oblist-plus-feature-login-btn">
+        <button onclick="showLoginModal()">
+          <a href="#">{{ section.settings.oblist_plus_login_txt }}</a>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Oblist Plus Features",
+  "class": "shopify-section--oblist-plus-features",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_login_btn",
+      "label": "Show Login Button",
+      "default": false
+    },
+    {
+      "type": "metaobject",
+      "id": "pricing_option_1",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "Pricing Option 1"
+    },
+    {
+      "type": "metaobject",
+      "id": "pricing_option_2",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "Pricing Option 2"
+    },
+    {
+      "type": "metaobject",
+      "id": "pricing_option_3",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "Pricing Option 3"
+    },
+    {
+      "type": "text",
+      "id": "oblist_plus_login_txt",
+      "label": "Login Button Text",
+      "default": "Get Started"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Plus Features"
+    }
+  ]
+}
+{% endschema %}
