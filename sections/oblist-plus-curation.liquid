@@ -4,6 +4,14 @@
   extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
   the underlying logic of the menu.
 {%- endcomment -%}
+<style>
+  .oblist-pro-register-option-try-button.curation button {
+    width: 272px;
+    color: #fff;
+    background: #08080d;
+    font-weight: 500;
+  }
+</style>
 <div class="oblist-plus-section">
   <div class="oblist-plus-section-wrapper">
     {% comment %} Feature Tag {% endcomment %}
@@ -31,6 +39,10 @@
         <div class="feature-description">{{ section.settings.curation_feature3.description }}</div>
       </div>
     </div>
+    <div class="oblist-pro-register-option-try-button curation">
+    <button onclick="RegisterCustomer('studio')">
+      Request Early Access to Studio
+    </button>
   </div>
 </div>
 
@@ -54,6 +66,12 @@
       "type": "text",
       "id": "description",
       "label": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_access_btn",
+      "label": "Show Access Button",
+      "default": false
     },
     {
       "type": "metaobject",

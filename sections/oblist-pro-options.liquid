@@ -1,0 +1,232 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features Login section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css">
+<div class="oblist-plus-section pro-options">
+  <div class="oblist-plus-section-wrapper">
+    {% comment %} Feature Tag {% endcomment %}
+    <div class="oblist-plus-feature-tag">{{ section.settings.tag }}</div>
+    {% comment %} Feature Title {% endcomment %}
+    <div class="oblist-plus-feature-title">{{ section.settings.title }}</div>
+    {% comment %} Feature Description {% endcomment %}
+    <div class="oblist-plus-feature-description">{{ section.settings.description }}</div>
+    <div class="oblist-plus-feature-sub-title">{{ section.settings.sub_title }}</div>
+    <div class="oblist-pro-register-options-card-group">
+
+      {% comment %} Freemium Card {% endcomment %}
+      <div class="oblist-pro-register-option-card">
+        <div class="oblist-pro-register-option-card-content">
+          <div class="oblist-pro-register-option-title">
+            {{ section.settings.freemium_title }}
+            </div>
+            <div class="oblist-pro-register-option-price">
+              <span class="price">€{{ section.settings.freemium_price }}</span>/Month
+          </div>
+          <div class="oblist-pro-register-option-try-button">
+          <button onclick="RegisterCustomer('regular')">
+            Try Now
+          </button>
+
+          </div>
+          <div class="oblist-pro-register-option-features-list">
+            {% assign features = section.settings.freemium_features.content |  split: ":" %}
+            {% for item in features %}
+              <div class="oblist-pro-register-option-feature">
+                <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/oZyq9mEg_EqD1ZWrTtH4EQ/Path.png" />
+                {{ item }}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% comment %} Premium Card {% endcomment %}
+      <div class="oblist-pro-register-option-card studio">
+        <div class="oblist-pro-register-option-card-content">
+          <div class="oblist-pro-register-option-title italic">
+            {{ section.settings.premium_title }}
+            </div>
+            <div class="oblist-pro-register-option-price">
+            <span class="price">€{{ section.settings.premium_price }}</span>/Month
+          </div>
+          <div class="oblist-pro-register-option-try-button studio">
+            <button onclick="RegisterCustomer('studio')">
+              Request Early Access to Studio
+            </button>
+            <div>Start saving instantly – No commitment.</div>
+          </div>
+          <div class="oblist-pro-register-option-features-list studio">
+            {% assign features = section.settings.preemium_features.content |  split: ":" %}
+            {% for item in features %}
+              <div class="oblist-pro-register-option-feature">
+                <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/oZyq9mEg_EqD1ZWrTtH4EQ/Path.png" />
+                {% assign texts = item | split: '@' %}
+                <div class="oblist-pro-register-option-feature-content">
+                  {{ texts[0] }}
+                  <sm>{{ texts[1] }}</sm>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div> 
+    <div class="options-featured-in">
+      <div class="options-featured-in-title">Featured In</div>
+      <div class="options-featured-in-description">Recognized by top design and lifestyle publications.</div>
+      <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/sKEAbG3rsEiXrVjhacyNXQ/Group_14.png" />
+    </div>
+  </div>
+</div>
+<script>
+  
+  async function RegisterCustomer(tag) {
+    const addresses = {{ customer.addresses | json }};
+    
+    const first_name = "{{ customer.first_name }}";
+    const last_name = "{{ customer.last_name }}";
+    const email = "{{ customer.email }}";
+    const taxID = "{{ customer.current_location.tax_registration_id }}" || "";
+    const company_location = `${addresses[0]?.addresse1 || ""} ${addresses[0]?.addresse2 || ""}`;
+    const company_name = "{{ customer.current_company.name }}" || "";
+  
+    const myHeaders = new Headers();
+    myHeaders.append("Content-Type", "application/x-www-form-urlencoded");
+  
+    const urlencoded = new URLSearchParams();
+    urlencoded.append("firstName", first_name);
+    urlencoded.append("lastName", last_name);
+    urlencoded.append("email", email);
+    urlencoded.append("address", company_location);
+    urlencoded.append("taxID", taxID);
+    urlencoded.append("tag", tag);
+    console.log(`-${taxID}-`);
+  
+    const requestOptions = {
+      method: "POST",
+      headers: myHeaders,
+      body: urlencoded,
+      redirect: "follow"
+    };
+
+    fetch("https://oblist-b2b.onrender.com/api/customers", requestOptions)
+      .then((response) => response.text())
+      .then((result) => {
+        
+        const res = JSON.parse(result)
+        if(res.message == 'Already Exists')
+        {
+          const puturl = new URLSearchParams();
+          puturl.append("tag", tag);
+
+          const customer_id = res.id;
+        
+          const putOptions = {
+            method: "PUT",
+            headers: myHeaders,
+            body: puturl,
+            redirect: "follow"
+          };
+
+          // Send the PUT request to update the customer
+          fetch(`https://oblist-b2b.onrender.com/api/customers/${customer_id}`, putOptions)
+            .then((response) => response.json())  // Parse the response as JSON
+            .then((result) => console.log(result))
+            .catch((error) => console.error("Error updating customer:", error));
+        }
+            
+        if(tag === 'regular')
+          window.location.href = '/pages/oblist-b2b-regular-registration-thank-you-page'
+        else
+          window.location.href = '/pages/oblist-pro-registration-thank-you-page'
+    })
+    .catch((error) => console.log(error));
+
+  }
+    
+</script>
+
+{% schema %}
+{
+  "name": "Oblist Pro Options",
+  "class": "shopify-section--oblist-plus-register",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "sub_title",
+      "label": "Sub Title"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "freemium_title",
+      "label": "Freemium Title",
+      "default": "Regular Access"
+    },
+    {
+      "type": "text",
+      "id": "freemium_button",
+      "label": "Freemium Button Title",
+      "default": "Try now"
+    },
+    {
+      "type": "number",
+      "id": "freemium_price",
+      "label": "Freemium Price",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "premium_title",
+      "label": "Preemium Title",
+      "default": "Studio"
+    },
+    {
+      "type": "text",
+      "id": "premium_button",
+      "label": "Premium Button Title",
+      "default": "Try now"
+    },
+    {
+      "type": "number",
+      "id": "premium_price",
+      "label": "Premium Price",
+      "default": 50
+    },
+    {
+      "type": "metaobject",
+      "metaobject_type": "oblist_pro_features",
+      "id": "freemium_features",
+      "label": "Freemium Features"
+    },
+    {
+      "type": "metaobject",
+      "metaobject_type": "oblist_pro_features",
+      "id": "preemium_features",
+      "label": "Preemium Features"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Pro Options"
+    }
+  ]
+}
+{% endschema %}

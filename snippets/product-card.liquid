@@ -49,7 +49,6 @@ Supported variables
 {% if class != blank %}
   {% assign card_class = class %}
 {% endif %}
-<a href="{{ product.url }}">
 <product-card handle="{{ product.handle | escape }}" {% if reveal %}reveal-js{% endif %} {% render 'surface', class: card_class, background: card_background, text_color: card_text_color %}>
   {%- comment -%}
   --------------------------------------------------------------------------------------------------------------------
@@ -304,4 +303,3 @@ Supported variables
     {%- endif -%}
   </div>
 </product-card>
-</a>

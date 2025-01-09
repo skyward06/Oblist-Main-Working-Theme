@@ -938,23 +938,8 @@
         "disabled": false,
         "settings": {}
       },
-      "5269207691391943459": {
-        "type": "shopify:\/\/apps\/gropulse-gtm-data-layer\/blocks\/gropulse-gtm\/ec1066b4-8b00-4630-a216-c88f51204a28",
-        "disabled": false,
-        "settings": {}
-      },
-      "13837741438304301716": {
-        "type": "shopify:\/\/apps\/easy-table-of-contents\/blocks\/etoc_generator\/1109862a-ebd8-48e4-8edb-2e51ea2359a0",
-        "disabled": false,
-        "settings": {}
-      },
       "5946647744298494267": {
         "type": "shopify:\/\/apps\/wishlist-plus\/blocks\/wishlist-app-embed\/80c3b1fc-3a8f-407e-8367-ffdeebb8b612",
-        "disabled": false,
-        "settings": {}
-      },
-      "5017882195547572635": {
-        "type": "shopify:\/\/apps\/sc-easy-redirects\/blocks\/app\/be3f8dbd-5d43-46b4-ba43-2d65046054c2",
         "disabled": false,
         "settings": {}
       },

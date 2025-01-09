@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "oblist_pro_thank_you_content_DnMYPj": {
+      "type": "oblist-pro-thank-you-content",
+      "custom_css": [],
+      "settings": {
+        "tag": "Transform Your Sourcing",
+        "title": "Your Request for <i>Studio<\/i> is on the Waitlist",
+        "description": "Thank you for your interest in Studio. This exclusive program is currently in development, and you’re now on the waitlist for early access. Meanwhile, our team is reviewing your account to activate Freemium access."
+      }
+    },
+    "oblist_pro_what_happnes_next_iG8AHt": {
+      "type": "oblist-pro-what-happnes-next",
+      "settings": {
+        "title": "What Happens Next?",
+        "what_next_option_1": "1-your-application-is-under-review",
+        "what_next_option_2": "2-explore-our-curation",
+        "what_next_option_3": "3-need-help",
+        "button_text": "Browse the Catalog"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "oblist_pro_thank_you_content_DnMYPj",
+    "oblist_pro_what_happnes_next_iG8AHt"
+  ]
+}

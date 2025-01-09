@@ -369,13 +369,17 @@
        
       <h1 id="bloggle--article-title" class="text--1693579735661">{{article.title }}</h1>
       <div class="info_header">
-        
+        <p id="bloggle--blog-item-author" >{{author}}<span id="author"> {{ article.author }}</span></p>
         
          
           
            
-        
-        
+        <p id="separator">|</p>
+        {% assign wordCount = article.content | strip_html | split: ' ' | size %}
+               {% if wordCount %}
+                 {% assign timeToReadMin = wordCount | divided_by: 225 %}
+                 <p id="bloggle--blog-item-ttread" >{{ timeToRead }} <span id='time'>{{ timeToReadMin }}</span> min</p>
+               {% endif %}
       </div>
     </div>
   </div>
@@ -400,58 +404,7 @@
       </div>
   </div>
 
-  <div id="bloggle_sideBar"  class="bloggle_sideBar-V2">
-
-        {% assign product = all_products[article.metafields.bloggle.sideproduct] %}
-        {% if product.title != blank or article.tags contains "bloggle-preview" %}
-        <div id="bggle--product-related">
-        {% if productSideBar != "" %}
-            <p id="bggle-product-sideBar" class="bggle--sideBar--title {{titleSideBarClass}}">{{productSideBar}}</p>
-        {% endif %}
-        <a id="bggle--product-related-link" href="{{product.url}}" bggle-product-title="{{ product.title }}" bggle-product-handle="{{ product.handle }}" >
-          <div class="bggle--info-siderBar-product">
-            <img class="bggle--product-item-img lazybloggle" data-src="{{product.images[0] | img_url: '420x420' }}" alt="{{ product.images[0].alt }}">
-            <div class="bggle--product-info">
-                
-                <p id="bggle--product-title" class="bggle--product-title ">{{product.title}}</p>
-                {% assign price = product.selected_or_first_available_variant.price %}
-                {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
-                  {% assign compareAtPrice = product.selected_or_first_available_variant.compare_at_price %}
-                {% endif %}
-                {% if compareAtPrice %}
-                <div class="bggle--product-solde">
-                   <p class="bggle--product-price"><span id="bggle--price">{{price | money }}</span></p>
-                   <p class="bggle--product-compare-price">{{compareAtPrice | money }}</p>
-                </div>
-                {% else %}
-                  <p class="bggle--product-price"><span id="bggle--price">{{price | money }}</span></p>
-                {% endif %}
-            </div>
-          </div>
-          <button class="bloggle--blog-item-button button button--xl">{{ ctaText }}</button>
-        </a>
-        </div>{% endif %}
-
-        <div id="last-articles">
-        {% if lastArticles != "" %}
-            <p id="bggle-latest-articles" class="bggle--sideBar--title {{titleSideBarClass}}">{{lastArticles}}</p>
-        {% endif %}
-
-          <div id="last-articles-container">
-          {% assign count = 0 %}
-          {% for recoArticle in blog.articles limit:4 %}
-            {% unless recoArticle.title == article.title or count >= 3 %}
-              {% assign count = count | plus: 1 %}
-              <a class="bggle-latest-article" href="{{recoArticle.url}}">
-                {% if recoArticle.image %}<img class="bggle-latest-article-img lazybloggle" data-src="{{ recoArticle.image | img_url:'350x350' }}" alt="{{ recoArticle.image.alt }}">{% endif %}
-                <p>{{recoArticle.title}}</p>
-              </a>
-            {% endunless %}
-          {% endfor %}
-          </div>
-        </div>
-
-    </div>
+  
   </div>
 
 
@@ -486,7 +439,8 @@
       .bggle-latest-article{
         margin-bottom:20px
         }
-      
+      #bloggle_article-layout #bloggle_article {
+        width: 100%;}
   
       #bloggle_article-layout {
         width: 1100px !important;

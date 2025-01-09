@@ -1,0 +1,95 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features Login section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css">
+<div class="oblist-plus-section pro-review">
+  <div class="oblist-plus-section-wrapper">
+    <div class="oblist-plus-section-subsection">
+      {% comment %} Feature Title {% endcomment %}
+      <div class="oblist-plus-feature-title">{{ section.settings.title }}</div>
+      {% comment %} Feature Description {% endcomment %}
+      <div class="oblist-plus-feature-description">{{ section.settings.description }}</div>
+    </div>
+    <div class="oblist-plus-section-subsection slider">
+      <div class="oblist-pro-review-slider-controller">
+        <button id="oblist-pro-slider-btn-left">
+          <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/CwWFm1F3U02VAuRkq8K3ag/arrow-up.png" />
+        </button>
+        <span class="page">1/4</span>
+        <button id="oblist-pro-slider-btn-right" onclick="() => {console.log('a')}">
+          <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/0BJ8p_oWbUSEDi92wwwcMQ/arrow-up.png" />
+        </button>
+      </div>
+      <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/f9LVixgLSEa9lbIe6wvrSA/theoblist_1733505192_3517218935286220770_56836568176.png" />
+      <div class="oblist-plus-pro-review-content">{{ section.settings.review1.content }}</div>
+      <div class="oblist-plus-pro-review-author">{{ section.settings.review1.author }}</div>
+    </div>
+</div>
+
+<script>
+  const rightButton = document.getElementById('oblist-pro-slider-btn-right');
+  const leftButton = document.getElementById('oblist-pro-slider-btn-left');
+  rightButton.addEventListener('click', () => {
+    let page = document.querySelector('.oblist-pro-review-slider-controller .page')?.innerText.split('/')[0];
+    page= Number(page)
+    page = page + 1 >=4 ? 4 : page + 1;
+
+    document.querySelector('.oblist-pro-review-slider-controller .page').innerText = `${page}/4`;
+  })
+  leftButton.addEventListener('click', () => {
+    let page = document.querySelector('.oblist-pro-review-slider-controller .page')?.innerText.split('/')[0];
+    page= Number(page)
+    page = page - 1 <= 1 ? 1 : page - 1;
+
+    document.querySelector('.oblist-pro-review-slider-controller .page').innerText = `${page}/4`;
+  })
+  // function leftSlideClick() {
+  //   console.log('leftslideclick');
+  // }
+</script>
+
+{% schema %}
+{
+  "name": "Oblist Pro Review",
+  "class": "shopify-section--oblist-plus-register",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "metaobject",
+      "metaobject_type": "pro_review",
+      "id": "review1",
+      "label": "Review No 1"
+    },
+    {
+      "type": "metaobject",
+      "metaobject_type": "pro_review",
+      "id": "review2",
+      "label": "Review No 2"
+    },
+    {
+      "type": "metaobject",
+      "metaobject_type": "pro_review",
+      "id": "review3",
+      "label": "Review No 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Pro Review"
+    }
+  ]
+}
+{% endschema %}

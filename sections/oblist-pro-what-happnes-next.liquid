@@ -1,0 +1,78 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<div class="oblist-plus-section what-next">
+  <div class="oblist-plus-section-wrapper">
+    {% comment %} Feature Title {% endcomment %}
+    <div class="oblist-plus-feature-title what-next">{{ section.settings.title }}</div>
+    {% comment %} Feature Cards {% endcomment %}
+    <div class="oblist-plus-feature-group what-next">
+      {% comment %} Individual Feature Card {% endcomment %}
+      <div class="oblist-pro-what-next">
+        <div class="feature-title">{{ section.settings.what_next_option_1.title }}</div>
+        <div class="feature-description">{{ section.settings.what_next_option_1.description }}</div>
+      </div>
+      <div class="oblist-pro-what-next">
+        <div class="feature-title">{{ section.settings.what_next_option_2.title }}</div>
+        <div class="feature-description">{{ section.settings.what_next_option_2.description }}</div>
+        {% comment %} Login Button. will not be shown if checkbox is not selected {% endcomment %}
+        <div class="oblist-pro-browse-catalog">
+          <button onclick="showLoginModal()">
+            <a href="#">{{ section.settings.button_text }}</a>
+          </button>
+        </div>
+      </div>
+      <div class="oblist-pro-what-next">
+        <div class="feature-title">{{ section.settings.what_next_option_3.title }}</div>
+        <div class="feature-description">{{ section.settings.what_next_option_3.description }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Oblist Pro What Next",
+  "class": "shopify-section--oblist-pro-what-next",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "metaobject",
+      "id": "what_next_option_1",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "What Happens Next Option 1"
+    },
+    {
+      "type": "metaobject",
+      "id": "what_next_option_2",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "What Happens Next Option 2"
+    },
+    {
+      "type": "metaobject",
+      "id": "what_next_option_3",
+      "metaobject_type": "oblist_plus_feature",
+      "label": "What Happens Next Option 3"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Browse the Catalog"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Pro What Next"
+    }
+  ]
+}
+{% endschema %}

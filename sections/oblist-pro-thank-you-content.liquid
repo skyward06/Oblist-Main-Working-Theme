@@ -1,0 +1,47 @@
+{%- comment -%}
+  IMPLEMENTATION NOTE: Impact Shopify Plus Features section with all the plus member features is an extremely complex piece of code. Due to requirements from design
+  team, we had to cover over hundred of potential combinations. As a consequence, this part (and all the menu snippets) are
+  extremely sensitive code that should (if possible) not be touched unless you have spend enough time to study and understand
+  the underlying logic of the menu.
+{%- endcomment -%}
+<div class="oblist-plus-section oblist-pro-thank-you">
+  <div class="oblist-plus-section-wrapper">
+    {% comment %} Feature Tag {% endcomment %}
+    <div class="oblist-plus-feature-tag">{{ section.settings.tag }}</div>
+    {% comment %} Feature Title {% endcomment %}
+    <div class="oblist-plus-feature-title">{{ section.settings.title }}</div>
+    {% comment %} Feature Cards {% endcomment %}
+    <div class="oblist-plus-feature-description">{{ section.settings.description }}</div>
+    {% comment %} Feature Cards {% endcomment %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Oblist Pro Thanks Content",
+  "class": "shopify-section--oblist-plus-features",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Oblist Pro Thanks Content"
+    }
+  ]
+}
+{% endschema %}

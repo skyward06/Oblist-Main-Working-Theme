@@ -2,7 +2,7 @@
   "store": {
     "id": 67152904457,
     "plan": "plus",
-    "theme": "CLS Improved oblist-algolia-collections\/main",
+    "theme": "Work of Oblist Landing Page Integrated \/main",
     "primaryLocale": "en",
     "adminMode": false,
     "headless": false,
@@ -10,7 +10,7 @@
     "checkoutRootDomain": "",
     "storefrontAccessToken": ""
   },
-  "tsPublished": 1736140929,
+  "tsPublished": 1736421543,
   "declaration": {
     "showPurpose": false,
     "showProvider": false,

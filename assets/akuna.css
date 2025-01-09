@@ -1,4 +1,267 @@
 /* 
+  Thank you Content
+*/
+.oblist-plus-section.oblist-pro-thank-you .oblist-plus-section-wrapper{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.oblist-plus-section.oblist-pro-thank-you {
+  background: #fff;
+  align-items: center;
+}
+.oblist-plus-section.oblist-pro-thank-you .oblist-plus-feature-tag,
+.oblist-plus-section.oblist-pro-thank-you .oblist-plus-feature-title,
+.oblist-plus-section.oblist-pro-thank-you .oblist-plus-feature-description {
+  color: #08080D;
+}
+
+/*
+  What Happens Next? 
+*/
+.oblist-plus-feature-title.what-next {
+  color: #08080D;
+}
+.oblist-plus-feature-group.what-next {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.oblist-pro-what-next {
+  background: #f5f5f5;
+  padding: 25px 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.oblist-pro-browse-catalog button {
+  width: 204px;
+  height: 33px;
+  background: #08080d;
+  border-radius: 25px;
+  font-size: 16px;
+  line-height: 19px;
+  padding: 5px 28px;
+  font-weight: 500;
+  color: #fff;
+  margin-top: 15px;
+}
+.oblist-pro-what-next .feature-title {
+  font-family: 'proxima-nova';
+  font-size: 18px;
+  line-height: 22px;
+}
+.oblist-pro-what-next .feature-description {
+  font-family: 'proxima-nova';
+  font-size: 16px;
+  line-height: 18px;
+}
+.oblist-plus-section.what-next {
+  background: #fff;
+}
+.oblist-plus-section.what-next .oblist-plus-section-wrapper {
+  padding: 40px;
+  width: min(100%, 730px);
+  margin: auto;
+}
+
+/*
+
+  Oblist Pro Register Option
+
+*/
+.oblist-pro-review-slider-controller {
+  top: 30px;
+  position: absolute;
+  width: fit-content;
+  left: 50%;
+  transform: translate(-50%, 0);
+  align-items: center;
+  gap: 22px;
+  display: flex;
+  font-size: 18px;
+  color: #fff;
+}
+.oblist-pro-review-slider-controller img {
+  width: 32px !important;
+  cursor: pointer;
+}
+.oblist-plus-section.pro-review {
+  background: #fff;
+}
+.oblist-plus-pro-review-content {
+  position: absolute;
+  top: 50%;
+  transform: translate(0, -50%);
+  text-align: center;
+  width: 100%;
+  font-size: 28px;
+  font-family: 'Times New Roman', Times, serif;
+  line-height: 38px;
+  font-style: italic;
+  color: #fff;
+  padding: 30px;
+}
+.oblist-plus-pro-review-author {
+  position: absolute;
+  bottom: 30px;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  font-family: 'proxima-nova';
+  line-height: 38px;
+  font-style: italic;
+  color: #fff;
+}
+.oblist-plus-section-subsection {
+  width: 50%;
+}
+.oblist-plus-section-subsection.slider img {
+  width: 100%;
+}
+.oblist-plus-section-subsection.slider {
+  position: relative;
+}
+.oblist-plus-feature-sub-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 36px;
+  letter-spacing: -2.26px;
+  margin-bottom: 12px;
+}
+.oblist-plus-section.pro-review .oblist-plus-section-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.oblist-plus-section.pro-options .oblist-plus-section-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.options-featured-in img{
+  width: 1190px;
+  margin-top: 8px;
+}
+.options-featured-in {
+  margin: 20px 0;
+}
+.options-featured-in-title {
+  font-family: 'proxima-nova';
+  font-size: 14px;
+  text-transform: uppercase;
+}
+.options-featured-in-description {
+  font-family: 'proxima-nova';
+  font-size: 12px;
+}
+.oblist-pro-register-option-price {
+  font-family: 'proxima-nova';
+  font-size: 16px;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.oblist-pro-register-option-price .price {
+  font-family: 'proxima-nova';
+  font-size: 42px;
+  line-height: 58px;
+}
+.oblist-pro-register-option-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 26px;
+}
+.oblist-pro-register-option-title.italic {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 26px;
+  font-style: italic;
+}
+.oblist-pro-register-options-card-group {
+  display: flex;
+  gap: 46px;
+  
+}
+.oblist-pro-register-option-features-list.studio {
+  font-weight: 500;
+}
+.oblist-pro-register-option-card.studio {
+  background: #f5f5f5;
+}
+.oblist-pro-register-option-card {
+  width: max(50%, 480px);
+  padding: 39px;
+  border: 1px solid #E2E2E2;
+  border-radius: 8px;
+  height: fit-content;
+}
+.oblist-pro-register-option-card-content {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+.oblist-pro-register-option-features-list {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+.oblist-pro-register-option-feature img {
+  padding-top: 7px;
+}
+.oblist-pro-register-option-feature-content sm {
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 400;
+}
+.oblist-pro-register-option-feature-content {
+  display: flex;
+  flex-direction: column;
+}
+.oblist-pro-register-option-feature {
+  display: flex;
+  gap: 5px;
+  align-items: start;
+}
+.oblist-plus-section.pro-options {
+  background: none !important;
+}
+.oblist-plus-section.pro-options .oblist-plus-feature-description,
+.oblist-plus-section.pro-options .oblist-plus-feature-tag,
+.oblist-plus-section.pro-options .oblist-plus-feature-title {
+  color: #08080D;
+}
+.oblist-pro-register-option-try-button {
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 400;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+.oblist-pro-register-option-try-button button {
+  width: 100%;
+  border-radius: 25px;
+  height: 43px;
+  border: 1px solid #08080d;
+  text-align: center;
+  font-family: 'proxima-nova';
+  font-size: 18px;
+}
+.oblist-pro-register-option-try-button.studio button {
+  background-color: #08080D;
+  color: #fff;
+  width: 100%;
+  font-weight: 500;
+  border-radius: 25px;
+  height: 43px;
+  border: 1px solid #08080d;
+  text-align: center;
+  font-family: 'proxima-nova';
+  font-size: 18px;
+  line-height: 22px;
+}
+/* 
 
   Oblist Plus Header Area
 
@@ -260,6 +523,9 @@
   top: 0;
   z-index: 100;
 }
+.shopify-section--oblist-plus-login .oblist-plus-section-wrapper::-webkit-scrollbar {
+  display: none;
+}
 .shopify-section--oblist-plus-login .oblist-plus-section-wrapper {
   height: 100vh;
   overflow: scroll;
@@ -490,6 +756,12 @@
     top: 50%;
     transform: translate(-50%, -50%); /* Centers the div horizontally */
   }
+  .oblist-plus-section.pro-review .oblist-plus-section-wrapper {
+    flex-direction: column;
+  }
+  .oblist-plus-section-subsection {
+    width: 100%;
+  }
 }
 @media screen and (max-width: 466px){
   .oblist-plus-footer-description {
@@ -519,6 +791,10 @@
   }
   .oblist-plus-feature-group.curation {
     gap: 26px !important;
+  }
+  .oblist-plus-pro-review-content {
+    font-size: 18px;
+    line-height: 22px;
   }
 }
 
@@ -862,21 +1138,37 @@ font-weight: 400;
 
 @media screen and (max-width: 630px){
   .section_four_buttons_container{
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
 
   .section_four_container{
-  background-color: #F6F6F2!important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  width: auto;
-  height: auto !important;
-  padding: 25px 0px;
-}
+    background-color: #F6F6F2!important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: auto;
+    height: auto !important;
+    padding: 25px 0px;
+  }
+  .oblist-pro-register-options-card-group {
+    flex-direction: column;
+  }
+  .oblist-pro-register-option-card {
+    width: max(100%, 300px);
+  }
+  .oblist-plus-pro-review-content {
+    font-size: 20px;
+    line-height: 24px;
+  }
+  .oblist-plus-pro-review-author {
+    bottom: 10px;
+  }
+  .oblist-pro-review-slider-controller {
+    top: 10px;
+  }
 }
 
 .curator_item{

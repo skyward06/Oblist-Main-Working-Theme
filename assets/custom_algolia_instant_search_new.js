@@ -880,6 +880,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
           hitsPerPage: 40,
           clickAnalytics: true,
           analyticsTags: [ `${customQuery}` ],
+          maxValuesPerFacet: 100,
         } : (
           collection_meta_enabled ? 
           {
@@ -888,11 +889,13 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
             hitsPerPage: 40,
             clickAnalytics: true,
             analyticsTags: [ `${collection_meta_keyword}` ],
+            maxValuesPerFacet: 100,
           } : {
             filters: collectionPageEnabled ? `collection_ids: ${collection_id}` : '',
             page: statedPage || 0,
             hitsPerPage: 40,
             analytics: false,
+            maxValuesPerFacet: 100,
           })
       ),
     ]);
