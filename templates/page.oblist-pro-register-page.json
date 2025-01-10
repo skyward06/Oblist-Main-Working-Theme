@@ -11,14 +11,12 @@
     "oblist_pro_options_UDKAaP": {
       "type": "oblist-pro-options",
       "custom_css": [
-        ".oblist-plus-feature-tag {font-weight: 400; font-size: 14px;}",
-        ".oblist-plus-feature-title {margin: 10px 0 0px; font-family: Times New Roman; font-size: min(54px, 10vw); line-height: min(54px, 9vw); letter-spacing: -3px;}",
-        ".oblist-plus-feature-description {font-size: 14px; margin: 10px 0 0px;}",
-        ".oblist-plus-feature-sub-title {font-family: Times New Roman; font-size: 28px; letter-spacing: -2.26px; margin: 10px 0px;}"
+        "@media screen and (min-width: 430px) {.oblist-plus-section {padding-top: 20px; }}",
+        "@media screen and (max-width: 430px) {.oblist-plus-section {padding-top: 0px; } .oblist-plus-feature-title {text-align: center; font-size: 43px; line-height: 43px; } .oblist-plus-section-wrapper {padding: 21px; padding-top: 10px; \/* Attention : évitez d'utiliser !important ici *\/ } .oblist-pro-register-options-card-group {gap: 20px; margin-top: 10px; } .oblist-pro-register-option-card {padding: 25px; } .oblist-plus-feature-description {text-align: center; }}"
       ],
       "settings": {
         "tag": "Transform Your Sourcing",
-        "sub_title": "Select Your Perfect Access Plan",
+        "sub_title": "Select Your Access Plan",
         "title": "Effortless Sourcing for Inspired Projects",
         "description": "Your account is being reviewed. Meanwhile, choose the plan that will elevate your projects.",
         "freemium_title": "Regular Access",
@@ -34,11 +32,13 @@
     "oblist_plus_curation_cwbnXU": {
       "type": "oblist-plus-curation",
       "custom_css": [
-        ".oblist-plus-section {background: #f5f5f5;}",
+        ".oblist-plus-section {background: #f5f5f5; padding-top: 10px; padding-bottom: 20px;}",
         ".oblist-plus-feature-title {font-size: 36px;}",
         ".oblist-plus-feature-card .feature-title {font-size: 20px;}",
         ".oblist-plus-feature-card .feature-description {font-size: 14px;}",
-        ".oblist-plus-feature-tag,.oblist-plus-feature-title,div.oblist-plus-feature-card,.oblist-plus-feature-description {color: #08080d;}"
+        ".oblist-plus-feature-tag,.oblist-plus-feature-title,div.oblist-plus-feature-card,.oblist-plus-feature-description {color: #08080d;}",
+        ".oblist-plus-feature-description {max-width: 550px;}",
+        "@media screen and (min-width: 1201px) {.oblist-plus-feature-tag {margin-top: 20px; }}"
       ],
       "settings": {
         "tag": "Why Choose Studio?",
@@ -53,15 +53,18 @@
     "oblist_pro_professionals_review_QcLLF4": {
       "type": "oblist-pro-professionals-review",
       "custom_css": [
-        ".oblist-plus-feature-title {color: #08080d; font-size: 36px;}",
-        ".oblist-plus-feature-description {color: #08080d;}"
+        ".oblist-plus-feature-title {color: #08080d; font-size: 36px; margin: 0px 0 0; font-family: Times New Roman; line-height: min(34px, 10vw); max-width: 270px;}",
+        ".oblist-plus-feature-description {color: #08080d;}",
+        ".oblist-plus-pro-review-content {font-size: 20px; line-height: 28px;}",
+        ".oblist-plus-section {padding-top: 40px; padding-bottom: 40px;}",
+        ".oblist-plus-pro-review-author {font-size: 16px;}"
       ],
       "settings": {
-        "title": "What Professionals \u2028Are Saying About us",
+        "title": "What Professionals are Saying About us",
         "description": "Elevate your sourcing process like hundreds of architects and designers worldwide. Here’s why they trust us to streamline their projects.",
-        "review1": "the-oblist-has-completely-transformed-how-i-source-unique-pieces-for-my-projects-the-curated-collections-save-me-hours-of-work",
-        "review2": "the-oblist-has-completely-transformed-how-i-source-unique-pieces-for-my-projects-the-curated-collections-save-me-hours-of-work-1",
-        "review3": ""
+        "review1": "the-oblist-has-completely-transformed-how-i-source-unique-pieces-for-my-projects-the-curated-collections-save-me-hours-of-work-1",
+        "review2": "the-exclusive-access-to-emerging-artists-and-vintage-pieces-gives-my-projects-a-unique-edge",
+        "review3": "the-oblist-has-completely-transformed-how-i-source-unique-pieces-for-my-projects-the-curated-collections-save-me-hours-of-work"
       }
     },
     "accordion_content_g6NyPA": {
@@ -113,8 +116,9 @@
       "custom_css": [
         "div {background: #f5f5f5;}",
         ".section-stack__main {width: 100%;}",
-        "details.accordion {margin: 15px 0; border: 1px solid #979797; border-radius: 8px; padding: 10px 30px;}",
-        "details.accordion:nth-child(odd) {display: none;}"
+        ".details.accordion {margin: 15px 0; border: 1px solid #979797; border-radius: 8px; padding: 10px 30px; max-width: 800px; width: 330px; justify-self: center;}",
+        "details.accordion:nth-child(odd) {display: none;}",
+        ".section-stack__intro {justify-content: center;}"
       ],
       "settings": {
         "full_width": true,

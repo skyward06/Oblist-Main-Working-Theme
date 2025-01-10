@@ -10,6 +10,10 @@
     },
     "oblist_pro_thank_you_content_YUywQp": {
       "type": "oblist-pro-thank-you-content",
+      "custom_css": [
+        ".oblist-plus-feature-description {max-width: 800px; font-size: 16px; line-height: 22px;}",
+        ".oblist-plus-section.oblist-pro-thank-you {padding-top: 10px;}"
+      ],
       "settings": {
         "tag": "Transform Your Sourcing",
         "title": "Thank You for Joining The Oblist",

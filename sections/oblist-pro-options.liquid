@@ -76,7 +76,9 @@
     <div class="options-featured-in">
       <div class="options-featured-in-title">Featured In</div>
       <div class="options-featured-in-description">Recognized by top design and lifestyle publications.</div>
-      <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/sKEAbG3rsEiXrVjhacyNXQ/Group_14.png" />
+      <div class="options-featured-in-logo">
+        <img src="https://cdn.shopify.com/s/files/1/0671/5290/4457/files/Group_14.png?v=1736434475" />
+      </div>
     </div>
   </div>
 </div>
@@ -85,11 +87,13 @@
   async function RegisterCustomer(tag) {
     const addresses = {{ customer.addresses | json }};
     
+    const userToken = localStorage.getItem('ais_user_id');
+    
     const first_name = "{{ customer.first_name }}";
     const last_name = "{{ customer.last_name }}";
     const email = "{{ customer.email }}";
     const taxID = "{{ customer.current_location.tax_registration_id }}" || "";
-    const company_location = `${addresses[0]?.addresse1 || ""} ${addresses[0]?.addresse2 || ""}`;
+    const company_location = addresses ? `${addresses[0]?.addresse1 || ""} ${addresses[0]?.addresse2 || ""}` : "";
     const company_name = "{{ customer.current_company.name }}" || "";
   
     const myHeaders = new Headers();
@@ -102,7 +106,7 @@
     urlencoded.append("address", company_location);
     urlencoded.append("taxID", taxID);
     urlencoded.append("tag", tag);
-    console.log(`-${taxID}-`);
+    urlencoded.append("userToken", userToken);
   
     const requestOptions = {
       method: "POST",
@@ -143,7 +147,6 @@
           window.location.href = '/pages/oblist-pro-registration-thank-you-page'
     })
     .catch((error) => console.log(error));
-
   }
     
 </script>

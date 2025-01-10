@@ -10,10 +10,13 @@
     },
     "oblist_pro_thank_you_content_DnMYPj": {
       "type": "oblist-pro-thank-you-content",
-      "custom_css": [],
+      "custom_css": [
+        ".oblist-plus-feature-description {max-width: 800px; font-size: 16px; line-height: 22px;}",
+        ".oblist-plus-section.oblist-pro-thank-you {padding-top: 10px;}"
+      ],
       "settings": {
         "tag": "Transform Your Sourcing",
-        "title": "Your Request for <i>Studio<\/i> is on the Waitlist",
+        "title": "Your Request for Studio is on the Waitlist",
         "description": "Thank you for your interest in Studio. This exclusive program is currently in development, and you’re now on the waitlist for early access. Meanwhile, our team is reviewing your account to activate Freemium access."
       }
     },

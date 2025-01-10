@@ -18,7 +18,7 @@
         <button id="oblist-pro-slider-btn-left">
           <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/CwWFm1F3U02VAuRkq8K3ag/arrow-up.png" />
         </button>
-        <span class="page">1/4</span>
+        <span class="page">1/3</span>
         <button id="oblist-pro-slider-btn-right" onclick="() => {console.log('a')}">
           <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/0BJ8p_oWbUSEDi92wwwcMQ/arrow-up.png" />
         </button>
@@ -26,6 +26,16 @@
       <img src="https://cdn-eu.icons8.com/LLQK5sDTd0-KxGFt3gMsrA/f9LVixgLSEa9lbIe6wvrSA/theoblist_1733505192_3517218935286220770_56836568176.png" />
       <div class="oblist-plus-pro-review-content">{{ section.settings.review1.content }}</div>
       <div class="oblist-plus-pro-review-author">{{ section.settings.review1.author }}</div>
+      <div style="display: none;">
+        <div id="oblist-plus-pro-review-content1">{{ section.settings.review1.content }}</div>
+        <div id="oblist-plus-pro-review-author1">{{ section.settings.review1.author }}</div>
+        <div id="oblist-plus-pro-review-content2">{{ section.settings.review2.content }}</div>
+        <div id="oblist-plus-pro-review-author2">{{ section.settings.review2.author }}</div>
+        <div id="oblist-plus-pro-review-content3">{{ section.settings.review3.content }}</div>
+        <div id="oblist-plus-pro-review-author3">{{ section.settings.review3.author }}</div>
+        <div id="oblist-plus-pro-review-content4">{{ section.settings.review4.content }}</div>
+        <div id="oblist-plus-pro-review-author4">{{ section.settings.review4.author }}</div>
+      </div>
     </div>
 </div>
 
@@ -33,18 +43,34 @@
   const rightButton = document.getElementById('oblist-pro-slider-btn-right');
   const leftButton = document.getElementById('oblist-pro-slider-btn-left');
   rightButton.addEventListener('click', () => {
+    let max = 3;
     let page = document.querySelector('.oblist-pro-review-slider-controller .page')?.innerText.split('/')[0];
     page= Number(page)
-    page = page + 1 >=4 ? 4 : page + 1;
+    page = page + 1 >=max ? max : page + 1;
 
-    document.querySelector('.oblist-pro-review-slider-controller .page').innerText = `${page}/4`;
+    const content = document.getElementById(`oblist-plus-pro-review-content${page}`).innerHTML;
+    const author = document.getElementById(`oblist-plus-pro-review-author${page}`).innerHTML;
+
+    console.log('&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&');
+    console.log(content, author);
+    document.querySelector('.oblist-pro-review-slider-controller .page').innerText = `${page}/${max}`;
+    document.querySelector('.oblist-plus-pro-review-content').innerHTML = content;
+    document.querySelector('.oblist-plus-pro-review-author').innerHTML = author;
   })
   leftButton.addEventListener('click', () => {
+    let max = 3;
     let page = document.querySelector('.oblist-pro-review-slider-controller .page')?.innerText.split('/')[0];
     page= Number(page)
     page = page - 1 <= 1 ? 1 : page - 1;
 
-    document.querySelector('.oblist-pro-review-slider-controller .page').innerText = `${page}/4`;
+    const content = document.getElementById(`oblist-plus-pro-review-content${page}`).innerHTML;
+    const author = document.getElementById(`oblist-plus-pro-review-author${page}`).innerHTML;
+
+    console.log('&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&');
+    console.log(content, author);
+    document.querySelector('.oblist-pro-review-slider-controller .page').innerText = `${page}/${max}`;
+    document.querySelector('.oblist-plus-pro-review-content').innerHTML = content;
+    document.querySelector('.oblist-plus-pro-review-author').innerHTML = author;
   })
   // function leftSlideClick() {
   //   console.log('leftslideclick');
