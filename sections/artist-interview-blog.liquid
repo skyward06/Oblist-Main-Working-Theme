@@ -1,0 +1,100 @@
+<div class="interview-blog-section">
+    {% comment %} Feature Title {% endcomment %}
+    <div class="interview-blog-title">
+      {% assign tag = section.settings.blog_title_tag %}
+      {% case tag %}
+        {% when 'span' %}
+          <span>{{ section.settings.blog_title | escape }}</span>
+        {% when 'h1' %}
+          <h1>{{ section.settings.blog_title | escape }}</h1>
+        {% when 'h2' %}
+          <h2>{{ section.settings.blog_title | escape }}</h2>
+        {% when 'h3' %}
+          <h3>{{ section.settings.blog_title | escape }}</h3>
+        {% when 'h4' %}
+          <h4>{{ section.settings.blog_title | escape }}</h4>
+        {% else %}
+          <h1>{{ section.settings.blog_title | escape }}</h1>
+      {% endcase %}
+    </div>
+
+    {% comment %} Blog Content {% endcomment %}
+    <div class="interview-blog-content">
+        <p>{{ section.settings.blog_content | escape }}</p>
+        {% comment %} Optionally add structured data for better SEO {% endcomment %}
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "{{ section.settings.blog_title | escape }}",
+          "description": "{{ section.settings.blog_content | strip_html | truncate: 160 }}",
+          "author": {
+            "@type": "Person",
+            "name": "Artist Name"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Your Organization Name",
+            "logo": "URL_to_your_logo_image"
+          },
+          "datePublished": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S%z' }}",
+          "dateModified": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%S%z' }}"
+        }
+        </script>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Artist Interview Blog",
+  "class": "shopify-section--artist-interview-blog",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "blog_title",
+      "label": "Blog Title",
+      "default": "What first drew you to the world of art and design? Was there a defining moment or experience that set you on this path?"
+    },
+    {
+      "type": "select",
+      "id": "blog_title_tag",
+      "options": [
+        {
+          "value": "span",
+          "label": "Span"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        }
+      ],
+      "label": "Blog Title Tag",
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "blog_content",
+      "label": "Blog Content",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce mi quam, cursus in tempor ac, tincidunt laoreet augue. Nulla dignissim convallis ante, tristique fermentum massa sodales nec. Mauris feugiat ligula vitae neque dictum, at efficitur lacus aliquet. Integer sollicitudin enim est, ut scelerisque mi vestibulum dignissim. Nullam hendrerit dolor in diam iaculis tristique. Curabitur et tristique arcu, feugiat pretium mauris. Quisque molestie pulvinar erat, ut consequat mi bibendum nec. Suspendisse mattis ac tortor vel imperdiet. Suspendisse lectus mauris, condimentum ac sem sed, vestibulum cursus elit. Proin nec turpis dolor. Nam malesuada mauris vel porta condimentum. Curabitur risus mauris, convallis non fermentum non, dictum a mi. Sed quis eros varius, molestie felis id, vulputate urna. Integer interdum diam eu massa interdum aliquet. Nulla arcu turpis, imperdiet non neque ut, dictum mattis dui."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Artist Interview Blog"
+    }
+  ]
+}
+{% endschema %}

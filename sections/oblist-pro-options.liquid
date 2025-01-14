@@ -88,6 +88,7 @@
     const addresses = {{ customer.addresses | json }};
     
     const userToken = localStorage.getItem('ais_user_id');
+    console.log(userToken);
     
     const first_name = "{{ customer.first_name }}";
     const last_name = "{{ customer.last_name }}";

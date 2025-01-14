@@ -1,0 +1,88 @@
+<div class="interview-profile-follow-section">
+  <div class="interview-profile-follow-secion-wrapper">
+    {% comment %} Artist Profile Picture {% endcomment %}
+    <div class="interview-profile-follow-profile-image">
+      <img srcset=" 
+        {{ section.settings.prfofile_picture | img_url: '600x' }} 600w, 
+        {{ section.settings.prfofile_picture | img_url: '1200x' }} 1200w, 
+        {{ section.settings.prfofile_picture | img_url: '2000x' }} 2000w" 
+        sizes="(max-width: 600px) 600px, (max-width: 1200px) 1200px, 2000px" 
+        src="{{ section.settings.prfofile_picture | img_url: '1200x' }}" 
+        alt="{{ section.settings.legend | escape }} - Profile Picture" 
+        title="{{ section.settings.legend | escape }} - Artist Profile Picture" />
+    </div>
+
+    <div class="interview-profile-follow-content-area">
+      <h1 class="interview-profile-follow-title">{{ section.settings.title | escape }}</h1>
+      <div class="interview-profile-follow-content">
+        <p>Stay connected with {{ section.settings.display_artist_name }} and be the first to discover their latest creations.</p>
+        <p><strong>Follow now</strong> to unlock exclusive updates and elevate your collection.</p>
+      </div>
+      <div class="interview-profile-follow-button">
+        {% if customer %}
+          <button id="follow-button" class="follow-btn">
+            {% if customer.tags contains collection.handle %}
+              Following<span class="dots"></span>
+            {% else %}
+              Follow<span class="dots"></span>
+            {% endif %}
+          </button>
+        {% else %}
+          <button id="login-follow-button" class="follow-btn">
+            Follow<span class="dots"></span>
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const vendorName = "{{ section.settings.display_artist_name }}";
+  const vendorSlug = "{{ section.settings.artist_slug }}";
+  localStorage.setItem('vendor_name', vendorName);
+  localStorage.setItem('vendor_slug', vendorSlug);
+</script>
+
+{% schema %}
+{
+  "name": "Interview Profile Follow",
+  "class": "shopify-section--interview-follow-profile",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "prfofile_picture",
+      "label": "Select Profile Picture"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Profile Follow Title"
+    },
+    {
+      "type": "text",
+      "id": "artist_name",
+      "label": "Artist Name",
+      "default": "Lorem Fake Artist Name"
+    },
+    {
+      "type": "text",
+      "id": "display_artist_name",
+      "label": "Display Artist Name",
+      "default": "Lorem Fake Display Artist Name"
+    },
+    {
+      "type": "text",
+      "id": "artist_slug",
+      "label": "Vendor Slug (Optional)",
+      "default": "vendor_slug"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Interview Profile Follow"
+    }
+  ]
+}
+{% endschema %}

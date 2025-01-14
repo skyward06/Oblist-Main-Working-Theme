@@ -1,4 +1,189 @@
 /*
+  Interview Profilw Follow
+*/
+.interview-profile-follow-section {
+  margin: auto;
+  width: min(90%, 800px);
+  padding-bottom: 40px;
+}
+.interview-profile-follow-secion-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+.interview-profile-follow-profile-image img {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+}
+.interview-profile-follow-profile-image {
+  width: 118px;
+  height: 118px;
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  transform: translate(-50%, 0);
+}
+.interview-profile-follow-title {
+  margin-top: 20px;
+  font-family: proxima-nova;
+  font-size: 23px;
+  line-height: 23px;
+  font-weight: 700;
+}
+.interview-profile-follow-content {
+  font-size: 16px;
+  line-height: 18px;
+}
+.interview-profile-follow-button {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.interview-profile-follow-button button {
+  border-radius: 32px;
+  background: #08080d;
+  color: #fff;
+  width: 204px;
+  height: 40px;
+  text-align: center;
+  font-size: 16px;
+  font-family: proxima-nova;
+  line-height: 19px;
+  font-weight: 700;
+}
+.interview-profile-follow-content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 60px;
+  background: #f8f8f8;
+  border-radius: 4px;
+  width: 100%;
+  padding: 60px 114px 30px;
+}
+/*
+  Interview Artist Product Slider
+*/
+.interview-artist-product-slider-section .layout-place-product-rec-vendor-card{
+  flex-grow: 1;
+}
+.interview-artist-product-slider-section {
+  margin: auto;
+  width: min(90%, 800px);
+  padding-bottom: 40px;
+}
+/*
+  Interview Artist Profile Section
+*/
+.interview-artist-section {
+  padding: 40px 0 0;
+  width: min(90%, 1200px);
+  margin: auto;
+}
+.interview-artist-secion-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.interview-artist-profile-image {
+  width: 100%;
+  flex-grow: 1;
+}
+.interview-artist-profile-image img {
+  
+  width: 100%;
+}
+.interview-artist-conversation {
+  width: 100%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.interview-artist-conversation-tag {
+  font-family: 'Chronicle Display';
+  text-transform: uppercase;
+  font-size: 24px;
+  line-height: 29px;
+  letter-spacing: -1.7px;
+}
+.interview-artist-conversation-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 70px;
+  line-height: 63px;
+  letter-spacing: -4.4px;
+}
+.interview-artist-conversation-content {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 16px;
+  line-height: 18px;
+}
+.interview-artist-conversation-date-author-mobile {
+  display: none;
+  text-align: center;
+}
+.interview-artist-conversation-date-author-mobile,
+.interview-artist-conversation-date-author {
+  font-family: 'proxima-nova';
+  font-size: 14px;
+  line-height: 16px;
+}
+  /*
+  Interview Simple Picture Section
+*/
+.interview-simple-picture-section {
+  padding: 40px 0;
+  width: min(90%, 1200px);
+  margin: auto;
+}
+.interview-simple-picture-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin: auto;
+}
+.interview-simple-picture-image {
+  width: 100%;
+  flex-grow: 1;
+  max-width: 800px;
+}
+.interview-simple-picture-image img {
+  width: 100%;
+}
+.interview-simple-picture-legend {
+  margin-top: 12px;
+  font-style: italic;
+  font-size: 16px;
+  font-family: 'Times New Roman', Times, serif;
+}
+/*
+  Interview Blog Section
+*/
+.interview-blog-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: auto;
+  padding: 20px 0;
+  width: min(80%, 800px);
+}
+.interview-blog-title {
+  font-size: 22px;
+  font-weight: 600;
+  font-family: Times New Roman, Times, serif;
+}
+.interview-blog-content {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 18px;
+  line-height: 25px;
+  letter-spacing: 0.2px;
+}
+/*
   Thank you Content
 */
 .options-featured-in-logo {
@@ -793,6 +978,21 @@ font-weight: 400;
   .oblist-plus-section-subsection {
     width: 100%;
   }
+  .interview-simple-picture-wrapper {
+    flex-wrap: wrap;
+  }
+  .interview-blog-section,
+  .interview-simple-picture-section,
+  .interview-artist-section,
+  .interview-artist-product-slider-section {
+    padding: 10px 20px;
+    width: 100%;
+  }
+  .interview-artist-conversation-title {
+    font-size: max(28px, 5vw);
+    line-height: max(26px, 5vw);
+    letter-spacing: -1.4px;
+  }
 }
 @media screen and (max-width: 466px){
   .oblist-plus-footer-description {
@@ -841,6 +1041,7 @@ font-weight: 400;
   width: 100%;
   display: flex;
   gap: 20px;
+  justify-content: space-around;
 }
 .layout-place-curator-card {
   width: 25%;
@@ -1199,6 +1400,38 @@ font-weight: 400;
   }
   .oblist-pro-review-slider-controller {
     top: 10px;
+  }
+  .interview-artist-secion-wrapper {
+    flex-direction: column;
+    gap: 0;
+  }
+  .interview-profile-follow-content-area {
+    padding: 60px 14px 30px;
+  }
+  .interview-simple-picture-legend {
+    padding: 0 20px 20px;
+  }
+  .interview-artist-conversation {
+    padding: 0 20px;
+  }
+  .interview-artist-section {
+    width: 100%;
+    padding: 20px 0 0 0 ;
+  }
+  .interview-artist-conversation-date-author {
+    display: none;
+  }
+  .interview-artist-conversation-date-author-mobile {
+    display: block;
+  }
+  .interview-artist-conversation-title,
+  .interview-artist-conversation-tag {
+    text-align: center;
+  }
+  .interview-artist-conversation-title {
+    font-size: 57px !important;
+    line-height: 50px !important;
+    letter-spacing: -4.4px;
   }
 }
 

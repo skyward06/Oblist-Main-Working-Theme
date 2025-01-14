@@ -1,0 +1,74 @@
+<div class="interview-simple-picture-section">
+  <div class="interview-simple-picture-wrapper">
+    {% comment %} First Picture {% endcomment %}
+    {% if section.settings.simple_picture %}
+      <div class="interview-simple-picture-image">
+        <img srcset=" 
+          {{ section.settings.simple_picture | img_url: '600x' }} 600w,
+          {{ section.settings.simple_picture | img_url: '1200x' }} 1200w,
+          {{ section.settings.simple_picture | img_url: '2000x' }} 2000w"
+          sizes="(max-width: 600px) 600px, (max-width: 1200px) 1200px, 2000px"
+          src="{{ section.settings.simple_picture | img_url: '1200x' }}" 
+          alt="{{ section.settings.legend | escape }}" 
+          title="{{ section.settings.legend | escape }}" />
+        {% comment %} Picture Legend {% endcomment %}
+        {% if section.settings.legend %}
+          <div class="interview-simple-picture-legend">{{ section.settings.legend }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% comment %} Second Picture {% endcomment %}
+    {% if section.settings.second_simple_picture %}
+      <div class="interview-simple-picture-image">
+        <img srcset=" 
+          {{ section.settings.second_simple_picture | img_url: '600x' }} 600w,
+          {{ section.settings.second_simple_picture | img_url: '1200x' }} 1200w,
+          {{ section.settings.second_simple_picture | img_url: '2000x' }} 2000w"
+          sizes="(max-width: 600px) 600px, (max-width: 1200px) 1200px, 2000px"
+          src="{{ section.settings.second_simple_picture | img_url: '1200x' }}" 
+          alt="{{ section.settings.second_legend | escape }}" 
+          title="{{ section.settings.second_legend | escape }}" />
+        {% comment %} Second Picture Legend {% endcomment %}
+        {% if section.settings.second_legend %}
+          <div class="interview-simple-picture-legend">{{ section.settings.second_legend }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Simple Picture",
+  "class": "shopify-section--oblist-interview-artists",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "legend",
+      "label": "Image Legend Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "simple_picture",
+      "label": "Select A Picture"
+    },
+    {
+      "type": "text",
+      "id": "second_legend",
+      "label": "Second Image Legend Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "second_simple_picture",
+      "label": "Select Second Picture"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Simple Picture"
+    }
+  ]
+}
+{% endschema %}

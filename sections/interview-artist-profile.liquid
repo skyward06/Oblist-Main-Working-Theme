@@ -1,0 +1,179 @@
+<div class="interview-artist-section">
+  <div class="interview-artist-secion-wrapper">
+    {% comment %} Artist Profile Picture {% endcomment %}
+    <div class="interview-artist-profile-image">
+      <img srcset="
+        {{ section.settings.prfofile_picture | img_url: '600x' }} 600w,
+        {{ section.settings.prfofile_picture | img_url: '1200x' }} 1200w,
+        {{ section.settings.prfofile_picture | img_url: '2000x' }} 2000w"
+        sizes="(max-width: 600px) 600px, (max-width: 1200px) 1200px, 2000px"
+        src="{{ section.settings.prfofile_picture | img_url: '1200x' }}" 
+        alt="{{ section.settings.legend | escape }}" />
+      {% comment %} Profile Legend Text {% endcomment %}
+      <div class="interview-simple-picture-legend">{{ section.settings.legend | escape }}</div>
+    </div>
+
+    {% comment %} Artist Conversation Section {% endcomment %}
+    <div class="interview-artist-conversation">
+      <div class="interview-artist-conversation-tag">{{ section.settings.tag | escape }}</div>
+      <h1 class="interview-artist-conversation-title">{{ section.settings.conversation_title | escape }}</h1>
+      <div class="interview-artist-conversation-date-author-mobile">
+        {{ section.settings.date_month }}
+        {{ section.settings.date_day | prepend: '00' | slice: -2, 2 }}
+        {{ section.settings.date_year }}
+         | by {{ section.settings.author }}
+      </div>
+      <div class="interview-artist-conversation-content">
+        {{ section.settings.conversation_content | escape }}
+      </div>
+      <div class="interview-artist-conversation-date-author">
+        {{ section.settings.date_month }}
+        {{ section.settings.date_day | prepend: '00' | slice: -2, 2 }}
+        {{ section.settings.date_year }}
+         | by {{ section.settings.author }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% comment %} Structured Data for Artist Profile {% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ section.settings.conversation_title | escape }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ section.settings.date_author | split: '|' | last | strip }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Oblist",
+    "logo": "URL_to_your_logo_image"
+  },
+  "datePublished": "2025-01-08",
+  "dateModified": "2025-01-08",
+  "image": "{{ section.settings.prfofile_picture | img_url: '1200x' }}",
+  "description": "{{ section.settings.conversation_content | strip_html | truncate: 160 }}"
+}
+</script>
+
+{% schema %}
+{
+  "name": "Interview Artist Profile",
+  "class": "shopify-section--oblist-interview-artists",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "prfofile_picture",
+      "label": "Select Profile Picture"
+    },
+    {
+      "type": "text",
+      "id": "legend",
+      "label": "Profile Legend Text"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Artist Conversation Tag"
+    },
+    {
+      "type": "text",
+      "id": "conversation_title",
+      "label": "Conversation Title",
+      "default": "Mattias Storm: The Secret to Capturing Fleeting Moments"
+    },
+    {
+      "type": "text",
+      "id": "conversation_content",
+      "label": "Conversation Content",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse ex nulla, mattis nec eros non, hendrerit rhoncus purus. Duis porta tempor vulputate. Donec ipsum eros, luctus quis bibendum at, elementum quis neque. Suspendisse sodales augue et vulputate viverra."
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "Author",
+      "default": "THE OBLIST"
+    },
+    {
+      "type": "range",
+      "id": "date_year",
+      "label": "Year",
+      "min": 2000,
+      "max": 2100,
+      "default": 2025
+    },
+    {
+      "type": "select",
+      "id": "date_month",
+      "label": "Month",
+      "options": [
+        {
+          "value": "JANUARY",
+          "label": "Jan"
+        },
+        {
+          "value": "FEBRUARY",
+          "label": "Feb"
+        },
+        {
+          "value": "MARCH",
+          "label": "Mar"
+        },
+        {
+          "value": "APRIL",
+          "label": "Apr"
+        },
+        {
+          "value": "MAY",
+          "label": "May"
+        },
+        {
+          "value": "JUNE",
+          "label": "Jun"
+        },
+        {
+          "value": "JULY",
+          "label": "Jul"
+        },
+        {
+          "value": "AUGUST",
+          "label": "Aug"
+        },
+        {
+          "value": "SEPTEMBER",
+          "label": "Sep"
+        },
+        {
+          "value": "OCTOBER",
+          "label": "Oct"
+        },
+        {
+          "value": "NOVEMBER",
+          "label": "Nov"
+        },
+        {
+          "value": "DECEMBER",
+          "label": "Dec"
+        },
+      ],
+      "default": "JANUARY"
+    },
+    {
+      "type": "range",
+      "id": "date_day",
+      "label": "Day",
+      "min": 1,
+      "max": 31,
+      "default": 1
+    },
+  ],
+  "presets": [
+    {
+      "name": "Interview Artist Profile"
+    }
+  ]
+}
+{% endschema %}
