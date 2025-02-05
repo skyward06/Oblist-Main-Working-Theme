@@ -170,8 +170,8 @@
       "error": "Image cannot be loaded"
     },
     "price": {
-      "regular_price": "Regular price",
-      "sale_price": "Sale price",
+      "regular_price": "Public price:",
+      "sale_price": "Trade price:",
       "from_price_html": "From {{ price_min }}"
     },
     "quantity": {

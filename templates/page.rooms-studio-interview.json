@@ -1,0 +1,210 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "interview_artist_profile_3xAt3E": {
+      "type": "interview-artist-profile",
+      "custom_css": [
+        ".interview-artist-conversation-content {line-height: 25px; margin-bottom: 10px; font-size: 16px;}",
+        ".interview-artist-conversation-date-author-mobile {font-size: 12px;}",
+        ".interview-artist-conversation-tag {font-size: 20px; letter-spacing: -1.6px;}"
+      ],
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/Nata_and_Keti_photo_by_Ana_kras.jpg",
+        "legend": "Nata and Keti photo by Ana kras",
+        "tag": "Artist Conversations",
+        "conversation_title": "Rooms Studio: Emotional Design in Every Detail",
+        "conversation_content": "Rooms Studio, founded by designers Nata Janberidze and Keti Toloraia, blends natural materials, personal expression, and collaborative craftsmanship to create designs that evoke a deep connection with their surroundings. Discover their journey, inspirations, and future in this insightful interview.",
+        "author": "THE OBLIST",
+        "date_year": 2025,
+        "date_month": "JANUARY",
+        "date_day": 16
+      }
+    },
+    "artist_interview_blog_MhqyGW": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 16px; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What first drew you to the world of art and design? Was there a defining moment or experience that set you on this path?",
+        "blog_title_tag": "h2",
+        "blog_content": "Our interest in art began in childhood, shaped by the influence of our families and surroundings. Nata’s family, for example, is filled with architectural historians and architects. Over time, our broad interest in the arts gradually narrowed to design. For me, a defining moment was the realization (and joy) that design could be a profession I could actually pursue."
+      }
+    },
+    "artist_interview_blog_yRgC6N": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Can you tell us about your creative process? How do ideas come to life for you, from the first spark to the finished piece?",
+        "blog_title_tag": "h2",
+        "blog_content": "Our creative process is an ongoing exchange between the two of us, and it unfolds differently every time. An idea might emerge from a random moment while walking or during a conversation as we sit and talk. These moments of inspiration spark the foundation for what follows.From there, we move on to the practical side of the concept—if it’s an interior design project, our thinking process starts with exploring the space and its surroundings. For our furniture collection pieces, we collaborate closely with local artisans. Even during production, things often shift and evolve. Sometimes, the final piece ends up entirely different from where we started—but we trust this process and its unpredictability."
+      }
+    },
+    "interview_simple_picture_nmUEzP": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/Capture_d_ecran_2025-01-14_a_11.56.29.png",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_cQzRbC": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Materials often tell their own stories. How do you choose your materials, and what kind of dialogue do they create within your work?",
+        "blog_title_tag": "h2",
+        "blog_content": "We’re instinctively drawn to natural materials like wood, stone, and metal. These materials are also readily available in Georgia, where our practice is based. They create an interplay—a conversation that seeks balance within our work."
+      }
+    },
+    "interview_simple_picture_XLEriQ": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/Capture_d_ecran_2025-01-14_a_11.56.46.png",
+        "second_legend": "Iron Chandelier and floor lamp photo by Guram Kapanadze",
+        "second_simple_picture": "shopify:\/\/shop_images\/Iron_Chandelier_and_floor_lamp_photo_by_Guram_Kapanadze.jpg"
+      }
+    },
+    "artist_interview_blog_jKBDgK": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "How has your style or approach evolved over the years? Were there pivotal moments that shaped your evolution as an artist\/designer?",
+        "blog_title_tag": "h2",
+        "blog_content": "I guess the Wild Minimalism collection was a pivotal moment for us, as it defined our visual language. Before that, we were in a period of exploration, searching for our identity as artists. Over the years, our approach to design has evolved greatly, and it remains an ongoing, ever-evolving process."
+      }
+    },
+    "artist_interview_blog_dNLFHM": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Your work often balances personal expression and external expectations. How do you navigate that?",
+        "blog_title_tag": "h2",
+        "blog_content": "For us, what we do is deeply personal; our entire practice is rooted in expressing our internal worlds. We focus on materializing personal emotions, and while we are aware of external expectations, our approach remains true to our own vision."
+      }
+    },
+    "artist_interview_blog_EKpxzF": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        ".interview-blog-title {font-style: italic; font-weight: normal; font-size: 36px; line-height: 41px;}"
+      ],
+      "settings": {
+        "blog_title": "“Design, for us, is a language—a way to translate fragments of everyday life, natural materials, and personal emotions into something tangible and meaningful.”",
+        "blog_title_tag": "span",
+        "blog_content": ""
+      }
+    },
+    "artist_interview_blog_pK4xdi": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What role does art and design play in today’s rapidly changing world? Do you feel it has a responsibility or specific function in addressing contemporary issues?",
+        "blog_title_tag": "h2",
+        "blog_content": "Of course, art and design are directly connected to the world we live in. And yes, it certainly carries a responsibility, and we feel it's important to be aware and reactive to the processes that are happening around us."
+      }
+    },
+    "interview_simple_picture_WMQ9M3": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/mc_80VD3dYxo.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_NRcNEz": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Where do you turn for inspiration? Are there rituals, places, or people that continually spark your creativity?",
+        "blog_title_tag": "h2",
+        "blog_content": "Random places, fragments of everyday life, fleeting observations—all met with an inner urgency to respond, to translate what’s seen into something felt."
+      }
+    },
+    "artist_interview_blog_RmBTa4": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What excites you most about the future? Are there new ideas, collaborations, or mediums you’re eager to explore?",
+        "blog_title_tag": "h2",
+        "blog_content": "We’re really excited about opening a new Rooms Studio space in London and can’t wait to see it come to life."
+      }
+    },
+    "interview_artist_product_slider_EiH7bc": {
+      "type": "interview-artist-product-slider",
+      "custom_css": [],
+      "settings": {
+        "artist_slug": "studio-rooms",
+        "products_count": 10,
+        "full_width": true,
+        "stack_products": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "content": "",
+        "heading_color": "",
+        "text_color": "",
+        "background": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "interview_profile_follow_Vnd6if": {
+      "type": "interview-profile-follow",
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-4_full_4-5_copy_2.jpg",
+        "title": "Never Miss a Masterpiece",
+        "artist_name": "Rooms Studio",
+        "display_artist_name": "Rooms Studio",
+        "artist_slug": "studio-rooms"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "interview_artist_profile_3xAt3E",
+    "artist_interview_blog_MhqyGW",
+    "artist_interview_blog_yRgC6N",
+    "interview_simple_picture_nmUEzP",
+    "artist_interview_blog_cQzRbC",
+    "interview_simple_picture_XLEriQ",
+    "artist_interview_blog_jKBDgK",
+    "artist_interview_blog_dNLFHM",
+    "artist_interview_blog_EKpxzF",
+    "artist_interview_blog_pK4xdi",
+    "interview_simple_picture_WMQ9M3",
+    "artist_interview_blog_NRcNEz",
+    "artist_interview_blog_RmBTa4",
+    "interview_artist_product_slider_EiH7bc",
+    "interview_profile_follow_Vnd6if"
+  ]
+}

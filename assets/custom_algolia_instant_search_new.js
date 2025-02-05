@@ -749,29 +749,10 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
     let splitted = location.pathname.split('/');
     collection_handle =  splitted[splitted.length - 1];
 
-    await index.search(collection_handle, {filters: `handle:${collection_handle}`, analytics: false}).then(({hits}) => {
-      let collection = hits.filter(hit => hit.handle == collection_handle)[0];
-      collection = !collection ? hits[0] : collection;
-      collection_id = collection?.objectID;
-      try{
-        const collection_keyword = collection.meta.custom.collection_keyword;
-        if(collection_keyword) {
-          collection_meta_keyword = collection_keyword;
-          collection_meta_enabled = true;
-        }
-        const collection_keyword_fr = collection.meta?.custom?.collection_keyword_fr;
-        
-        if(current_locale == 'fr' && !!collection_keyword_fr)
-        {
-          collection_meta_keyword = collection_keyword_fr;
-        }
-      }
-      catch(e) {
-        console.log(`Error: ${e} with getting collection keyword`);
-      }
-    });
-    if (!collection_id) {
-      await index.search(collection_handle, {analytics: false}).then(({hits}) => {
+    
+    if(collection_handle != 'search')
+    {
+      await index.search(collection_handle, {filters: `handle:${collection_handle}`, analytics: false}).then(({hits}) => {
         let collection = hits.filter(hit => hit.handle == collection_handle)[0];
         collection = !collection ? hits[0] : collection;
         collection_id = collection?.objectID;
@@ -792,6 +773,29 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
           console.log(`Error: ${e} with getting collection keyword`);
         }
       });
+      if (!collection_id) {
+        await index.search(collection_handle, {analytics: false}).then(({hits}) => {
+          let collection = hits.filter(hit => hit.handle == collection_handle)[0];
+          collection = !collection ? hits[0] : collection;
+          collection_id = collection?.objectID;
+          try{
+            const collection_keyword = collection.meta.custom.collection_keyword;
+            if(collection_keyword) {
+              collection_meta_keyword = collection_keyword;
+              collection_meta_enabled = true;
+            }
+            const collection_keyword_fr = collection.meta?.custom?.collection_keyword_fr;
+            
+            if(current_locale == 'fr' && !!collection_keyword_fr)
+            {
+              collection_meta_keyword = collection_keyword_fr;
+            }
+          }
+          catch(e) {
+            console.log(`Error: ${e} with getting collection keyword`);
+          }
+        });
+      }
     }
     
     instant.search.addWidgets([

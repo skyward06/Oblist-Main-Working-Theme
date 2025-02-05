@@ -14,13 +14,13 @@
         "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-subheading-1": {
           "type": "subheading",
           "settings": {
-            "text": "Introducing our"
+            "text": "Interior Design Service"
           }
         },
         "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-heading-1": {
           "type": "heading",
           "settings": {
-            "text": "Exclusive Curation Service",
+            "text": "We Help You Create Inspiring Spaces.",
             "heading_tag": "h1",
             "text_color": "",
             "gradient": ""
@@ -29,7 +29,7 @@
         "template--18363344191753__45f6f957-bc59-4005-bb5e-13060388c3b0-richtext-1": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Curation Service by The Oblist offers a bespoke approach to interior design, crafted for clients who seek the extraordinary. We provide an unparalleled experience, where every detail is meticulously curated to reflect your unique vision and taste. From selecting the finest art pieces to handpicking vintage treasures, our experts ensure that your space not only meets but exceeds your expectations.<\/p>"
+            "content": "<p>You have ideas, you want a space that inspires—but where do you start? <br\/>That’s where we come in. We take the stress out of creating a home that feels effortlessly curated.<\/p>"
           }
         },
         "908f2fa0-e10b-4d85-b765-a07d4ba324e5": {
@@ -37,7 +37,7 @@
           "settings": {
             "style": "fill",
             "size": "xl",
-            "text": "Book a Free Consultation",
+            "text": "Book a Free 30-Minute Consultation",
             "url": "https:\/\/calendly.com\/manuela-oblist\/curation-service-consultation",
             "background": "#08080d",
             "text_color": ""
@@ -60,7 +60,7 @@
         "full_width": false,
         "content_width": "medium",
         "text_position": "center",
-        "background": "#fcf8ee",
+        "background": "#ffffff",
         "background_gradient": "",
         "text_color": ""
       }
@@ -74,7 +74,7 @@
         "full_width": false,
         "allow_transparent_header": false,
         "enable_parallax": false,
-        "image_size": "lg",
+        "image_size": "auto",
         "image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-3.jpg",
         "mobile_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-3_4-5.jpg",
         "mobile_text_position": "place-self-center text-center",
@@ -143,7 +143,7 @@
         "heading_jBd8KE": {
           "type": "heading",
           "settings": {
-            "text": "Schedule your personalized consultation",
+            "text": "Schedule Your Free Consultation",
             "heading_tag": "h2",
             "text_color": "",
             "gradient": ""
@@ -160,7 +160,7 @@
           "settings": {
             "style": "fill",
             "size": "xl",
-            "text": "Book a Free Consultation",
+            "text": "Book a Free 30-Minute Consultation",
             "url": "https:\/\/calendly.com\/manuela-oblist\/curation-service-consultation",
             "background": "#08080d",
             "text_color": ""

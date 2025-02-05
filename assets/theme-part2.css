@@ -1115,12 +1115,15 @@ model-media model-viewer, model-media .shopify-model-viewer-ui {
   color: rgb(var(--text-primary) / .55);
 }
 
+.product-card__info .price-list {
+  font-size: 14px;
+}
 .price-list {
   align-items: baseline;
-  gap: var(--spacing-0-5) var(--spacing-2);
-  flex-wrap: wrap;
+  gap: var(--spacing-0-5) var(--spacing-5);
+  /* flex-wrap: wrap; */
   display: flex;
-    font-size: 1rem!important;
+    font-size: 1.05rem;
     font-family: 'Chronicle Display', sans-serif;
     -webkit-font-smoothing: antialiased;
     

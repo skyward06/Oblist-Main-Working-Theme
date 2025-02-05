@@ -369,9 +369,9 @@
        
       <h1 id="bloggle--article-title" class="text--1693579735661">{{article.title }}</h1>
       <div class="info_header">
-        <p id="bloggle--blog-item-author" >{{author}}<span id="author"> {{ article.author }}</span></p>
         
-         
+        
+         <p id="bloggle--blog-item-author" >{{datePublished}} <span>{{ article.published_at | time_tag: format: 'date'}}</span></p>
           
            
         <p id="separator">|</p>
@@ -429,7 +429,7 @@
      }
       .bloggle--blog-item-img {
         width: 100%;
-         height: 400px;
+         height: 600px;
         object-fit: cover;
         transition: all 0.3s ease;
       }

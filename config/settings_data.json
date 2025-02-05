@@ -463,7 +463,7 @@
           "87c8e384-86a5-49de-9202-02b8c86b9a02": {
             "type": "mega_menu",
             "settings": {
-              "menu_item": "gifts",
+              "menu_item": "Gifts",
               "layout": "horizontal",
               "submenu_style": "bold_text",
               "image_heading_1": "",
@@ -956,6 +956,21 @@
       "11735689235857492391": {
         "type": "shopify:\/\/apps\/algolia-search-and-discovery\/blocks\/autocomplete\/57bb7f86-d5fe-4d43-96ca-3953324494cf",
         "disabled": false,
+        "settings": {}
+      },
+      "9406684631269829877": {
+        "type": "shopify:\/\/apps\/storelock-copyright-protection\/blocks\/app-embed\/d3079a50-105f-485a-a218-38c1830e735c",
+        "disabled": false,
+        "settings": {}
+      },
+      "6146500278089136509": {
+        "type": "shopify:\/\/apps\/bm-country-blocker-ip-blocker\/blocks\/boostmark-blocker\/bf9db4b9-be4b-45e1-8127-bbcc07d93e7e",
+        "disabled": false,
+        "settings": {}
+      },
+      "13987313001505098986": {
+        "type": "shopify:\/\/apps\/cozy-antitheft\/blocks\/Cozy_Antitheft_Script_1.0.0\/a34a1874-f183-4394-8a9a-1e3f3275f1a7",
+        "disabled": true,
         "settings": {}
       }
     }

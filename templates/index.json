@@ -8,7 +8,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/theoblist_1714665619_3359181142639315028_56836568176.webp",
             "mobile_image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-2_full_861efc0e-abc9-4bd3-b46c-250f449cbf20.webp",
-            "title": "The Finest Selection of Furniture and Objects for Singular Interiors",
+            "title": "The Finest Selection of Furniture and Objects",
             "subtitle": "Shop from 4000+ Home Decor Pieces from Emerging Artists, Designers and Vintage Curators.",
             "heading_tag": "h1",
             "link_url": "shopify:\/\/collections\/modern-home-decor",
@@ -191,9 +191,9 @@
           "type": "image",
           "settings": {
             "image": "shopify:\/\/shop_images\/Interior_Design_1d3a3bbc-8215-401d-96b4-7a96c189a31d.webp",
-            "heading": "Timeless Selection",
-            "sub_heading": "A curated collection of pieces that embody enduring elegance and classic style. These items are carefully chosen for their ability to transcend trends, offering a touch of sophistication that will never go out of fashion.",
-            "link": "shopify:\/\/collections\/objects-that-stand-the-test-of-time"
+            "heading": "Interior Design Service",
+            "sub_heading": "You have ideas, you want a space that inspires—but where do you start? That’s where we come in. We take the stress out of creating a home that feels effortlessly curated.",
+            "link": "shopify:\/\/pages\/curation-service"
           }
         },
         "image_LiAKCd": {

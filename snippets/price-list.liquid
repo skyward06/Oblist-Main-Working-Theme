@@ -23,19 +23,19 @@ Supported variables
   {%- when 'lg' -%}
     {%- assign regular_price_classes = 'text-lg' -%}
     {%- assign on_sale_price_classes = 'text-lg text-on-sale' -%}
-    {%- assign compare_at_price_classes = 'text-subdued line-through' -%}
+    {%- assign compare_at_price_classes = 'text-subdued' -%}
     {%- assign unit_price_classes = 'text-subdued' -%}
 
   {%- when '24' -%}
     {%- assign regular_price_classes = 'text-24' -%}
     {%- assign on_sale_price_classes = 'text-24 text-on-sale' -%}
-    {%- assign compare_at_price_classes = 'text-subdued line-through' -%}
+    {%- assign compare_at_price_classes = 'text-subdued' -%}
     {%- assign unit_price_classes = 'text-subdued' -%}
 
   {%- else -%}
     {%- assign regular_price_classes = 'text-subdued' -%}
     {%- assign on_sale_price_classes = 'text-on-sale' -%}
-    {%- assign compare_at_price_classes = 'text-subdued line-through' -%}
+    {%- assign compare_at_price_classes = 'text-subdued' -%}
     {%- assign unit_price_classes = 'text-subdued text-sm' -%}
 {%- endcase -%}
 
@@ -47,12 +47,14 @@ Supported variables
     --------------------------------------------------------------------------------------------------------------------
     {%- endcomment -%}
     <sale-price {% if form_id %}form="{{ form_id }}"{% endif %} class="{% if variant.compare_at_price > variant.price %}{{ on_sale_price_classes }}{% else %}{{ regular_price_classes }}{% endif %}">
-      <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
+      {% if variant.compare_at_price > variant.price %}
+        <span class="">{{ 'product.price.sale_price' | t }}</span>
+      {% endif %}
 
       {%- if settings.currency_code_enabled -%}
-        {{- variant.price | money_with_currency -}}
+        <nobr> {{- variant.price | money_with_currency -}} </nobr>
       {%- else -%}
-        {{- variant.price | money -}} 
+        <nobr> {{- variant.price | money -}}  </nobr>
         {% comment %} {{- variant.price | money_without_currency -}} <span class="currency_symbol">EUR</span> {% endcomment %}
       {%- endif -%}
 
@@ -60,12 +62,12 @@ Supported variables
     </sale-price>
 
     <compare-at-price {% if form_id %}form="{{ form_id }}"{% endif %} {% unless variant.compare_at_price > variant.price %}hidden{% endunless %} class="{{ compare_at_price_classes }}">
-      <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
+      <span class="">{{ 'product.price.regular_price' | t }}</span>
 
       {%- if settings.currency_code_enabled -%}
-        {{- variant.compare_at_price | money_with_currency -}}
+        <nobr> {{- variant.compare_at_price | money_with_currency -}} </nobr>
       {%- else -%}
-        {{- variant.compare_at_price | money -}}
+        <nobr> {{- variant.compare_at_price | money -}} </nobr>
       {%- endif -%}
     </compare-at-price>
   {%- elsif line_item != blank -%}
@@ -78,20 +80,20 @@ Supported variables
       <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
 
       {%- if settings.currency_code_enabled -%}
-        {{- line_item.final_line_price | money_with_currency -}}
+        <nobr> {{- line_item.final_line_price | money_with_currency -}} </nobr>
       {%- else -%}
-        {{- line_item.final_line_price | money -}}
+        <nobr> {{- line_item.final_line_price | money -}} </nobr>
       {%- endif -%}
     </sale-price>
 
     {%- if line_item.original_line_price > line_item.final_line_price -%}
-      <compare-at-price class="{{ compare_at_price_classes }}">
+      <compare-at-price class="{{ compare_at_price_classes }} line-through">
         <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
 
         {%- if settings.currency_code_enabled -%}
-          {{- line_item.original_line_price | money_with_currency -}}
+          <nobr> {{- line_item.original_line_price | money_with_currency -}} </nobr>
         {%- else -%}
-          {{- line_item.original_line_price | money -}}
+          <nobr> {{- line_item.original_line_price | money -}} </nobr>
         {%- endif -%}
       </compare-at-price>
     {%- endif -%}
@@ -118,7 +120,7 @@ Supported variables
           {{- 'product.price.from_price_html' | t: price_min: price_min -}}
         </sale-price>
 
-        <compare-at-price class="{{ compare_at_price_classes }}">
+        <compare-at-price class="{{ compare_at_price_classes }} line-through">
           <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
 
           {%- if settings.currency_code_enabled -%}
@@ -144,7 +146,7 @@ Supported variables
         {%- endif -%}
       </sale-price>
 
-      <compare-at-price class="{{ compare_at_price_classes }}">
+      <compare-at-price class="{{ compare_at_price_classes }} line-through">
         <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
 
         {%- if settings.currency_code_enabled -%}

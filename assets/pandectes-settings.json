@@ -2,7 +2,7 @@
   "store": {
     "id": 67152904457,
     "plan": "plus",
-    "theme": "Work Interview Page Integrated \/main",
+    "theme": "Interview Page Integrated \/main",
     "primaryLocale": "en",
     "adminMode": false,
     "headless": false,
@@ -10,7 +10,7 @@
     "checkoutRootDomain": "",
     "storefrontAccessToken": ""
   },
-  "tsPublished": 1736749286,
+  "tsPublished": 1736795271,
   "declaration": {
     "showPurpose": false,
     "showProvider": false,

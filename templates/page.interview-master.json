@@ -1,0 +1,111 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "rich_text_MTyTBK": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_FrBYtq": {
+          "type": "subheading",
+          "settings": {
+            "text": "Artist interviews"
+          }
+        },
+        "heading_Ye3RNC": {
+          "type": "heading",
+          "settings": {
+            "text": "Meet The Oblist Artists: Exclusive Interviews and Creative Journeys",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_U7L69J": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Behind every masterpiece on The Oblist lies a captivating story. From the inspirations that spark their creativity to the hands-on processes that bring their visions to life, our artists share their unique journeys. Explore these exclusive interviews to uncover the passion, dedication, and artistry that define The Oblist.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_FrBYtq",
+        "heading_Ye3RNC",
+        "richtext_U7L69J"
+      ],
+      "settings": {
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "collection_list_BninHq": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_fbULkC": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-4_full_4-5_copy.jpg",
+            "subheading": "PAINTER",
+            "title": "Mattias Storm: Merging Nature’s Serenity and Motion",
+            "url": "shopify:\/\/pages\/mattias-storm",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_bG6CfP": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Nata_and_Keti_photo_by_Ana_kras.jpg",
+            "subheading": "DESIGN",
+            "title": "Rooms Studio: Emotional Design in Every Detail",
+            "url": "shopify:\/\/pages\/rooms-studio-emotional-design-in-every-detail",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_fbULkC",
+        "collection_bG6CfP"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": true,
+        "collections_per_row": 3,
+        "show_progress_bar": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_MTyTBK",
+    "collection_list_BninHq"
+  ]
+}

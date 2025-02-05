@@ -1,0 +1,188 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "interview_artist_profile_3xAt3E": {
+      "type": "interview-artist-profile",
+      "custom_css": [
+        ".interview-artist-conversation-content {line-height: 25px; margin-bottom: 10px; font-size: 16px;}",
+        ".interview-artist-conversation-date-author-mobile {font-size: 12px;}",
+        ".interview-artist-conversation-tag {font-size: 20px; letter-spacing: -1.6px;}"
+      ],
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-4_full_4-5_copy.jpg",
+        "legend": "",
+        "tag": "Artist Conversations",
+        "conversation_title": "Mattias Storm: Merging Nature’s Serenity and Motion",
+        "conversation_content": "Mattias Storm’s art captures the delicate interplay of stillness and movement inspired by the natural world. Through his unique creative process, he translates fleeting moments of beauty into powerful, abstract expressions. Discover how his journey, materials, and inspirations shape his evocative work.",
+        "author": "THE OBLIST",
+        "date_year": 2025,
+        "date_month": "JANUARY",
+        "date_day": 13
+      }
+    },
+    "artist_interview_blog_MhqyGW": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 16px; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What first drew you to the world of art and design? Was there a defining moment or experience that set you on this path?",
+        "blog_title_tag": "h2",
+        "blog_content": "I’ve always been drawn to the tension between stillness and motion, especially in nature. Growing up, my father would take my brother and me outdoors every weekend—ice skating in the archipelago, skiing in the hills, or surfing on the coast. He was passionate about birds, and through him, we learned to see beauty in the smallest, most fleeting moments. One defining experience was being in the water, feeling the calm beneath the surface as waves rolled overhead. That mix of serenity and power left a deep impression on me, and art became my way of expressing it."
+      }
+    },
+    "artist_interview_blog_yRgC6N": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Can you tell us about your creative process? How do ideas come to life for you, from the first spark to the finished piece?",
+        "blog_title_tag": "h2",
+        "blog_content": "My process begins with a moment or memory that captures the essence of stillness in motion. It might be the light moving across water, the feeling of diving under a wave, or the simple joy of observing nature. I take that inspiration to the canvas, working with paint and palette knives in a way that feels fluid yet deliberate. It’s a process of adding, removing, and refining until the piece resonates with the balance I’m seeking."
+      }
+    },
+    "interview_simple_picture_nmUEzP": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/IMG_9979_1_a5a1e26e-4983-46dd-81d3-421a8b5c886f.png",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_cQzRbC": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Materials often tell their own stories. How do you choose your materials, and what kind of dialogue do they create within your work?",
+        "blog_title_tag": "h2",
+        "blog_content": "I use acrylics for their immediacy and adaptability. They allow me to respond to the work in the moment, much like being out in nature where everything is in flux. My palette knives help me create movement and direction, echoing the flow of natural forces that inspire me. Together, these materials help bring the themes of motion and stillness to life."
+      }
+    },
+    "interview_simple_picture_XLEriQ": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/IMG_7166_1_81169a0c-260e-4e72-8826-332f587d3591.png",
+        "second_legend": "",
+        "second_simple_picture": "shopify:\/\/shop_images\/mc_ZleGCG-R2.jpg"
+      }
+    },
+    "artist_interview_blog_jKBDgK": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "How has your style or approach evolved over the years? Were there pivotal moments that shaped your evolution as an artist\/designer?",
+        "blog_title_tag": "h2",
+        "blog_content": "Early on, I painted more representationally—figures and objects. Over time, I realized I wanted to capture the intangible: the feeling of stillness within motion. This shift toward abstraction gave me the freedom to explore that duality, both in landscapes and in purely abstract works. A pivotal moment was when I recognized that simplicity—stripping a piece down to its essence—could speak louder than complexity."
+      }
+    },
+    "artist_interview_blog_dNLFHM": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Your work often balances personal expression and external expectations. How do you navigate that?",
+        "blog_title_tag": "h2",
+        "blog_content": "I stay grounded in my own experiences—whether it’s the feeling of being in the water or the lessons in observation my father instilled in me. But I also think about how a piece might resonate with others. My goal is to create works that are deeply personal yet open enough to invite viewers to find their own stories within them."
+      }
+    },
+    "artist_interview_blog_EKpxzF": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        ".interview-blog-title {font-style: italic; font-weight: normal; font-size: 36px; line-height: 41px;}"
+      ],
+      "settings": {
+        "blog_title": "“Art, for me, is about capturing the fleeting balance between serenity and motion—a dialogue between nature and emotion that resonates universally.”",
+        "blog_title_tag": "span",
+        "blog_content": ""
+      }
+    },
+    "artist_interview_blog_pK4xdi": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What role does art and design play in today’s rapidly changing world? Do you feel it has a responsibility or specific function in addressing contemporary issues?",
+        "blog_title_tag": "h2",
+        "blog_content": "Art offers something timeless: a chance to pause and reflect. In a world that feels increasingly fast-paced, art creates space for connection—whether it’s with ourselves, each other, or the natural world. I don’t think art needs to address issues explicitly to be meaningful; simply creating moments of stillness and beauty can have a profound impact."
+      }
+    },
+    "artist_interview_blog_NRcNEz": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Where do you turn for inspiration? Are there rituals, places, or people that continually spark your creativity?",
+        "blog_title_tag": "h2",
+        "blog_content": "Nature is my greatest inspiration. I often think back to those weekends with my father—ice skating, skiing, surfing—and how they trained me to see beauty everywhere. Today, quiet walks, time in my atelier, and conversations with my wife Carolina—whose eye for design constantly challenges and inspires me—keep my perspective fresh. I also find creativity in the unplanned: letting a day or a canvas evolve without a strict agenda often leads to the most surprising results."
+      }
+    },
+    "interview_artist_product_slider_EiH7bc": {
+      "type": "interview-artist-product-slider",
+      "custom_css": [],
+      "settings": {
+        "artist_slug": "mattias-storm",
+        "products_count": 10,
+        "full_width": true,
+        "stack_products": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "content": "",
+        "heading_color": "",
+        "text_color": "",
+        "background": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "interview_profile_follow_Vnd6if": {
+      "type": "interview-profile-follow",
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-4_full_4-5_copy_1_b22743e3-e40f-4cdf-9830-a0244ec520bb.png",
+        "title": "Never Miss a Masterpiece",
+        "artist_name": "Mattias Storm",
+        "display_artist_name": "Mattias Storm",
+        "artist_slug": "mattias-storm"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "interview_artist_profile_3xAt3E",
+    "artist_interview_blog_MhqyGW",
+    "artist_interview_blog_yRgC6N",
+    "interview_simple_picture_nmUEzP",
+    "artist_interview_blog_cQzRbC",
+    "interview_simple_picture_XLEriQ",
+    "artist_interview_blog_jKBDgK",
+    "artist_interview_blog_dNLFHM",
+    "artist_interview_blog_EKpxzF",
+    "artist_interview_blog_pK4xdi",
+    "artist_interview_blog_NRcNEz",
+    "interview_artist_product_slider_EiH7bc",
+    "interview_profile_follow_Vnd6if"
+  ]
+}

@@ -476,7 +476,7 @@
                     {%- if link.levels == 0 and mega_menu_block == '' -%}
                       <a href="{{ link.url }}" class="link-faded-reverse" {% if link.current %}aria-current="page"{% endif %} aria-label="{{ link.title}}">{{- link.title -}}</a>
                     {%- else -%}
-                      {%- if mega_menu_block != '' -%}
+                      {%- if mega_menu_block != 'mega_menu_block_mega_menu_block' -%}
                         {%- comment -%}
                         Implementation note: the designers had the desire to show a lot of different kind of menus in Impact: one standard
                         mega menu but also a kind of "sidebar" mode when the mega-menu appears in a drawer. Unfortunately, this comes with

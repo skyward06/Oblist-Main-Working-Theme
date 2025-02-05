@@ -270,7 +270,7 @@
     'original'
   ].forEach(function(size) {
     algolia.helpers[size + 'Image'] = function(item) {
-        var image = item.distinct ? item.product_image : item.image;
+        var image = item.product_image;
 
         if (!image) {
           return 'http://cdn.shopify.com/s/images/admin/no-image-compact.gif';

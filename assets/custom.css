@@ -339,7 +339,7 @@ font-weight:500!important;
     padding-right: 25px;
 }
 .add_to_popup_cart_jtpl price-list.price-list {
-    font-size: 23.4px !important;
+    font-size: 20.4px !important;
     color: #000 !important;
 }
 p.text_cart_jtpl {
@@ -425,9 +425,13 @@ font-size: 0.9rem;
         font-weight: 400;
 }
  .add_to_popup_cart_jtpl price-list.price-list .text-subdued {
-    color: #000;
+    /* color: #000; */
     height: 30px;
     line-height: 30px;
+    font-size: inherit;
+}
+sale-price, compare-at-price {
+  font-size: 14px !important;
 }
 .cart_sticky_jtpl.is-visible {
     display: block;
@@ -696,14 +700,31 @@ font-weight:normal;
   stroke-width: 1;
 }
 
+sale-price span {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
 sale-price {
   display: flex;
-  gap: 10px;
-  align-items: center;
+  flex-direction: column;
+  gap: 2px;
+  /* align-items: center; */
   font-weight: 400;
-  font-size:0.85rem;
+  color: #000 !important;
   
-  /* line-height: 1 !important; */
+  line-height: 1 !important;
+}
+
+compare-at-price span {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+compare-at-price {
+  line-height: 1 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: inherit;
 }
 
 .product-page-breadcrumb-container {
