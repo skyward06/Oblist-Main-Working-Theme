@@ -37,6 +37,10 @@
           return 'usd';
         case 'GB':
           return 'gbp';
+        case 'IL':
+          return 'ils';
+        case 'RU':
+          return 'rub';
         default:
           const euroMarkets = ['FR', 'FI', 'U', 'GR', 'MC', 'IE', 'NL', 'DK', 'SE', 'AT', 'GI', 'MT', 'NO', 'PL', 'RO', 'ME', 'MD', 'LT', 'LI', 'HU', 'IS', 'GE', 'BG', 'BE', 'IT', 'ES', 'PT', 'DE', 'AM', 'AD', 'AL', 'AX', 'BY', 'BA', 'HR', 'CY', 'CZ', 'EE', 'FO', 'GP', 'GG', 'IM', 'JE', 'XK', 'LV', 'MK', 'YT', 'RE', 'SM', 'RS', 'SK', 'SI', 'SJ', 'TR', 'UA', 'VA'];
           return euroMarkets.includes(market_region) ? 'eur' : 'eur';
@@ -44,7 +48,7 @@
     },
     getPriceDisplay: (currency, price) => {
       let unit = '€';
-      switch(currency){
+      switch(currency.toLowerCase()){
         case 'eur':
           unit = '€';
           break;
@@ -54,11 +58,17 @@
         case 'gbp':
           unit = '£';
           break;
+        case 'ils':
+          unit = '₪';
+          break;
+        case 'rub':
+          unit = '₽';
+          break;
         default :
           unit = '€';
           break;
       }
-      return unit == '€' ? `${Math.round(price)}${unit}` : `${unit}${Math.round(price)}`;
+      return unit == '€' ? `${price.toFixed(2)}${unit}` : `${unit}${price.toFixed(2)}`;
     },
    isMobile: function isMobile() {
     

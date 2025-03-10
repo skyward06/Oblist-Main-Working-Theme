@@ -52,9 +52,9 @@ Supported variables
       {% endif %}
 
       {%- if settings.currency_code_enabled -%}
-        <nobr> {{- variant.price | money_with_currency -}} </nobr>
+         {{- variant.price | money_with_currency -}} 
       {%- else -%}
-        <nobr> {{- variant.price | money -}}  </nobr>
+         {{- variant.price | money -}}  
         {% comment %} {{- variant.price | money_without_currency -}} <span class="currency_symbol">EUR</span> {% endcomment %}
       {%- endif -%}
 
@@ -65,9 +65,9 @@ Supported variables
       <span class="">{{ 'product.price.regular_price' | t }}</span>
 
       {%- if settings.currency_code_enabled -%}
-        <nobr> {{- variant.compare_at_price | money_with_currency -}} </nobr>
+         {{- variant.compare_at_price | money_with_currency -}} 
       {%- else -%}
-        <nobr> {{- variant.compare_at_price | money -}} </nobr>
+         {{- variant.compare_at_price | money -}} 
       {%- endif -%}
     </compare-at-price>
   {%- elsif line_item != blank -%}
@@ -80,9 +80,9 @@ Supported variables
       <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
 
       {%- if settings.currency_code_enabled -%}
-        <nobr> {{- line_item.final_line_price | money_with_currency -}} </nobr>
+         {{- line_item.final_line_price | money_with_currency -}} 
       {%- else -%}
-        <nobr> {{- line_item.final_line_price | money -}} </nobr>
+         {{- line_item.final_line_price | money -}} 
       {%- endif -%}
     </sale-price>
 
@@ -91,9 +91,9 @@ Supported variables
         <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
 
         {%- if settings.currency_code_enabled -%}
-          <nobr> {{- line_item.original_line_price | money_with_currency -}} </nobr>
+           {{- line_item.original_line_price | money_with_currency -}} 
         {%- else -%}
-          <nobr> {{- line_item.original_line_price | money -}} </nobr>
+           {{- line_item.original_line_price | money -}} 
         {%- endif -%}
       </compare-at-price>
     {%- endif -%}

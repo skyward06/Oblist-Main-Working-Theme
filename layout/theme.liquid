@@ -11,6 +11,47 @@
 
 <html class="js remove_padding" id="theoblist" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
+      <!-- Canonical Link (prevents duplicate content issues) -->
+      <link rel="canonical" href="{{ canonical_url }}">
+      {% unless localization.market.metafields.custom.market_iso_code == 'ch' %}
+        {% if request.locale.iso_code == 'en' %}
+          <link rel="alternate" hreflang="en-ch" href="{{ canonical_url | replace: 'oblist.com/', 'oblist.com/en-ch/' }}" />
+          <link rel="alternate" hreflang="fr-ch" href="{{ canonical_url | replace: 'oblist.com/', 'oblist.com/fr-ch/' }}" />
+        {%  else %}
+          <link rel="alternate" hreflang="en-ch" href="{{ canonical_url | replace: 'oblist.com/fr/', 'oblist.com/en-ch/' }}" />
+          <link rel="alternate" hreflang="fr-ch" href="{{ canonical_url | replace: 'oblist.com/fr/', 'oblist.com/fr-ch/' }}" />
+        {% endif %}
+      {%  else %}
+      {% endunless %}
+      
+      {% if request.locale.iso_code == 'en' %}
+        <link rel="alternate" hreflang="en" href="{{ canonical_url | replace: 'oblist.com/en-ch/', 'oblist.com/' }}" />
+      {%  else %}
+        <link rel="alternate" hreflang="en" href="{{ canonical_url | replace: 'oblist.com/fr-ch/', 'oblist.com/' }}" />
+      {% endif %}
+      {% comment %} {% assign market_iso_codes = "" %} {% endcomment %}
+{% comment %} 
+      {% for country in localization.available_countries %}
+        {% if country.market.metafields.custom.market_iso_code != blank %}
+          {% unless market_iso_codes contains country.market.metafields.custom.market_iso_code %}
+            {% assign market_iso_codes = market_iso_codes | append: country.market.metafields.custom.market_iso_code | append: "," %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+
+      {%- assign unique_market_iso_codes_array = market_iso_codes | split: "," -%}
+
+      <!-- Alternate Language Versions (hreflang tags) -->
+       {% for locale in shop.enabled_locales %}
+        {% for region in unique_market_iso_codes_array %}
+          {% assign hreflang = locale.iso_code | append: '-' | append: region %}
+          {% assign orglang = request.locale.iso_code | append: '-' | append: localization.market.metafields.custom.market_iso_code %}
+          {% unless hreflang == orglang %}
+            <link rel="alternate" hreflang="{{ hreflang }}" href="{{ canonical_url | replace: orglang, hreflang }}">
+          {% endunless %}
+        {% endfor %}      
+      {% endfor %} {% endcomment %}
+      <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
 	{% render 'pandectes-rules' %}
 	
 	
@@ -1304,6 +1345,21 @@
                     original_total_price: data.original_total_price / 100,
                     items: data.items,
                   };
+                  const b2b_customer = "{{ customer.tags }}"
+                  if(b2b_customer.includes("B2B")) {
+                    console.log("this is b2b customer")
+                    let discount_applied = true;
+                    cart.items?.forEach(item => {
+                      if(parseInt(item.properties.discount_value) != 0 && item.total_discount == 0){
+                        discount_applied = false;
+                        return;
+                      }
+                    });
+                    if(discount_applied == false)
+                    {
+                      console.log("Discount not applied")
+                    }
+                  }
                   if (item !== 'undefined') {
                     cart = Object.assign(cart, item);
                   }
@@ -1464,27 +1520,27 @@
     </script>
     
     <script>
-      const locale = localStorage.getItem('current_locale');
-      console.log('--------------------', locale);
+      // const locale = localStorage.getItem('current_locale');
+      // console.log('--------------------', locale);
       
-      if (!locale) {
-        let c_locale = 'en';
-        if (window.location.href.includes('https://oblist.com/fr/') || window.location.href == 'https://oblist.com/fr') {
-          c_locale = 'fr';
-        }
-        localStorage.setItem('current_locale', c_locale);
-      } else {
-        if (locale === 'en' && (window.location.href.includes('https://oblist.com/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
-          let newUrl = window.location.href.replace('/fr/', '/');
-          newUrl = newUrl.replace('/fr?', '/?');
-          if(window.location.href == 'https://oblist.com/fr')
-            newUrl = 'https://oblist.com/';
-          window.location.href = newUrl;
-        } else if (locale === 'fr' && !(window.location.href.includes('/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
-          const newUrl = window.location.href.replace(window.location.origin, `${window.location.origin}/fr`);
-          window.location.href = newUrl;
-        }
-      }
+      // if (!locale) {
+      //   let c_locale = 'en';
+      //   if (window.location.href.includes('https://oblist.com/fr/') || window.location.href == 'https://oblist.com/fr') {
+      //     c_locale = 'fr';
+      //   }
+      //   localStorage.setItem('current_locale', c_locale);
+      // } else {
+      //   if (locale === 'en' && (window.location.href.includes('https://oblist.com/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
+      //     let newUrl = window.location.href.replace('/fr/', '/');
+      //     newUrl = newUrl.replace('/fr?', '/?');
+      //     if(window.location.href == 'https://oblist.com/fr')
+      //       newUrl = 'https://oblist.com/';
+      //     window.location.href = newUrl;
+      //   } else if (locale === 'fr' && !(window.location.href.includes('/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
+      //     const newUrl = window.location.href.replace(window.location.origin, `${window.location.origin}/fr`);
+      //     window.location.href = newUrl;
+      //   }
+      // }
     </script>
     <script>
       function setCookie(name,value,days) {

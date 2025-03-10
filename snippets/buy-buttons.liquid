@@ -35,6 +35,14 @@
     name="properties[seller_name]"
     value="{{ product.vendor }}"
   >
+  {% comment %} {% if customer.tags contains "B2B" %}
+    <input
+      type="hidden"
+      name="properties[discount_value]"
+      value="{{ discount_value | default: 0 }}"
+      id="discount_amount"
+    >
+  {% endif %} {% endcomment %}
 
   {%- assign button_disabled = false -%}
   {%- assign button_size = button_size | default: 'xl' -%}
