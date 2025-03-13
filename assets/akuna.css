@@ -3561,6 +3561,18 @@ a.inline-block.link-faded.break-all {
     display: none !important
 }
 
+.product_wishlist--reverse {
+  text-decoration: underline;
+  text-transform: uppercase;
+  border: none;
+  background: none;
+}
+
+.wishlist-text {
+  display: none;
+  align-items: center;
+}
+
 .product_wishlist {
     display: block !important
 }

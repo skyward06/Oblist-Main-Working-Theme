@@ -134,6 +134,6 @@ Supported variables
   </variant-picker>
 {%- else -%}
   <noscript>
-    <input type="hidden" name="id" form="{{ form_id }}" value="{{ product.selected_or_first_available_variant.id }}">
+    <input type="hidden" name="id" form="{{ form_id }}" value="{{ product.selected_or_first_available_variant.id }}" class="latest-variant-id">
   </noscript>
 {%- endunless -%}

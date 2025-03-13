@@ -1097,12 +1097,14 @@
           const current_trade_price = parseFloat(custom_price.price); // Convert to number
           const compare_at_price = parseFloat(custom_price.compare_at_price); // Convert to number
           const discount = ((compare_at_price - current_trade_price) / compare_at_price) * 100;
-          if(discount == 0)
+          if(discount == 0){
+            localStorage.setItem('discount', 0);
             return;
+          }
       
           const trade_price = product_price * (100 - discount) / 100;
       
-          console.log(`Discount: ${discount.toFixed(2)}%, ${(100 - discount) / 100} ${trade_price}, ${product_price}`); // Display discount percentage
+          console.log(`Discount: ${discount.toFixed(0)}%, ${(100 - discount) / 100} ${trade_price}, ${product_price}`); // Display discount percentage
           document.querySelectorAll('sale-price').forEach(element => {
             // Check if the node is a direct text node and not inside a <span> or other tag
             element.innerHTML = `<span class="">Trade price:</span>${algolia.helpers.getPriceDisplay(product_currency, trade_price  )}`; // Replace text with formatted price
@@ -1118,10 +1120,11 @@
           const form = document.getElementById('product-form');
           const discountAmountInput = document.getElementById('discount_amount');
           
-          const discountAmount = ((product_price * discount) / 100).toFixed(2);
+          const discountAmount = discount.toFixed(0);
 
+          localStorage.setItem('discount', discountAmount);
           // Set the discount value in the hidden input field
-          discountAmountInput.value = discountAmount;
+          discountAmountInput.value = discountAmount+'%';
       
         } catch (error) {
             console.error("Error processing discount calculation:", error);

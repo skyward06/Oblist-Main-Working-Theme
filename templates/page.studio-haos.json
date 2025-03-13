@@ -1,0 +1,228 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "interview_artist_profile_3xAt3E": {
+      "type": "interview-artist-profile",
+      "custom_css": [
+        ".interview-artist-conversation-content {line-height: 25px; margin-bottom: 10px; font-size: 16px;}",
+        ".interview-artist-conversation-date-author-mobile {font-size: 12px;}",
+        ".interview-artist-conversation-tag {font-size: 20px; letter-spacing: -1.6px;}"
+      ],
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/FEATURE_IMG_000381870036_7d9dd94b-f4c6-46d6-8d7d-7240e7ce49c9.jpg",
+        "legend": "Sophie Gelinet & Cédric Gepner",
+        "tag": "Artist Conversations",
+        "conversation_title": "Studio HAOS: The Raw Elegance of Contemporary Design",
+        "conversation_content": "Founded by Sophie Gelinet and Cédric Gepner, Studio HAOS embraces a minimalist yet expressive approach to design. Their work is defined by an ongoing exploration of materials, a resistance to excess, and a commitment to simplicity. By prioritizing form over opulence, they carve a path between mass production and artisanal luxury. In this interview, they share their journey, creative philosophy, and inspirations that fuel their evolving design language.",
+        "author": "THE OBLIST",
+        "date_year": 2025,
+        "date_month": "FEBRUARY",
+        "date_day": 21
+      }
+    },
+    "artist_interview_blog_MhqyGW": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 16px; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What first drew you to the world of art and design? Was there a defining moment or experience that set you on this path?",
+        "blog_title_tag": "h2",
+        "blog_content": "Sophie and I were pursuing various creative interests alongside our daily jobs. As a couple, we had the desire to start a project together. Initially, we spent a year or two experimenting with photography, leading us to personal projects across France and northern India. Sophie later began prototyping a ceramic and brass lamp, which caught my attention. What started as a single lamp evolved into a collection. We reached out to the press, got a few publications, received some orders—and step by step, we reached a point where we could fully dedicate ourselves to the studio. Studio HAOS was officially founded in 2017."
+      }
+    },
+    "artist_interview_blog_yRgC6N": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Can you tell us about your creative process? How do ideas come to life for you, from the first spark to the finished piece?",
+        "blog_title_tag": "h2",
+        "blog_content": "At the beginning, we had no formal design experience and were quite self-conscious. We would spend endless hours refining each object, assuming that extra time would always improve it—when in reality, it often did the opposite. Every project starts differently; we never know where it will lead. There is no set formula. Often, what truly drives us is the urgency of an upcoming exhibition—deadlines force us to make decisions quickly and push ideas forward. Sophie is more spontaneous and instinctive, while I am more analytical and methodical. This contrast sometimes creates friction, but when our approaches align, the results are always interesting."
+      }
+    },
+    "interview_simple_picture_nmUEzP": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/3_000381850032.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_cQzRbC": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Materials often tell their own stories. How do you choose your materials, and what kind of dialogue do they create within your work?",
+        "blog_title_tag": "h2",
+        "blog_content": "The choice of material in one body of work is often a response to the previous one. For example, in 2023, we worked with raw aluminum tubes because we wanted to create imposing, sculptural, and raw pieces. Immediately afterward, we sought the opposite—lightness and fragility—which led us to Japanese paper and fiberglass. There’s always a sense of unease, of never being fully satisfied, that pushes us to explore new materials and techniques. In a way, this dissatisfaction is necessary to keep evolving, while our guiding principles—exploration, honesty, and simplicity—remain unchanged."
+      }
+    },
+    "interview_simple_picture_XLEriQ": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/DSCF7996.jpg",
+        "second_legend": "",
+        "second_simple_picture": "shopify:\/\/shop_images\/DSCF8198.jpg"
+      }
+    },
+    "artist_interview_blog_jKBDgK": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "How has your style or approach evolved over the years? Were there pivotal moments that shaped your evolution as an artist\/designer?",
+        "blog_title_tag": "h2",
+        "blog_content": "When we moved to Lisbon, we opened a large-scale workshop where we could handle design, prototyping, and manufacturing ourselves. Having our own workshop allows us to practice what we believe—that there is a particular, and perhaps higher, form of elegance in making things yourself. It lies in the ability to evoke emotions with restraint and purposefully limited means. This shift also distanced us from the trend of relying on expensive materials and overly elaborate craftsmanship."
+      }
+    },
+    "artist_interview_blog_dNLFHM": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Your work often balances personal expression and external expectations. How do you navigate that?",
+        "blog_title_tag": "h2",
+        "blog_content": "Every time we start something new, we feel incredibly excited, convinced that what we’ve made is groundbreaking. Then, the next day, we look at it again—it’s terrible, we’re devastated, the world crumbles. We repeat this process a hundred times, and eventually, a new series of objects emerges from the workshop."
+      }
+    },
+    "artist_interview_blog_EKpxzF": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        ".interview-blog-title {font-style: italic; font-weight: normal; font-size: 36px; line-height: 41px;}"
+      ],
+      "settings": {
+        "blog_title": "“There is a particular kind of elegance in making things yourself—the ability to evoke emotions with restraint and purposefully limited means.”",
+        "blog_title_tag": "span",
+        "blog_content": "— Studio HAOS"
+      }
+    },
+    "artist_interview_blog_pK4xdi": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What role does art and design play in today’s rapidly changing world? Do you feel it has a responsibility or specific function in addressing contemporary issues?",
+        "blog_title_tag": "h2",
+        "blog_content": "Sometimes, we question the purpose of our work—especially compared to, say, a heart surgeon. But when these doubts arise, we turn to a collection of interviews with the French sculptor Auguste Rodin (L’Art). Although we would never presume to call ourselves artists, we do see our practice as an artistic endeavor. In the book, Rodin beautifully explains the role artists play in society—how they offer insights into the human condition, challenge norms, and foster a deeper appreciation for life and emotion. We strongly believe that objects made from simple or even ready-made materials can evoke deep emotional responses and shift perspectives. This has been demonstrated by many designers and artists throughout history—think of Gerrit Rietveld’s crate chair or the minimalist works of Donald Judd and Charlotte Posenenske. Today, this philosophy feels more relevant than ever. That’s why we prioritize shape and form over expensive materials or rare craftsmanship. By doing so, we hope to address concerns of our era, carving out a space between mechanized mass production and excessive luxury."
+      }
+    },
+    "interview_simple_picture_WMQ9M3": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/Studio_HAOS_-_Alcova_Miami-14.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_a99D7n": {
+      "type": "artist-interview-blog",
+      "settings": {
+        "blog_title": "Is there a particular piece, collection, or project that holds a special place in your heart? What makes it so significant to you?",
+        "blog_title_tag": "h1",
+        "blog_content": "It’s always our most recent work that excites us the most—paired with the anticipation that the next project will bring even greater satisfaction. Of course, we are constantly striving for something that still feels just out of reach. Maybe that’s just an excuse to keep creating, but this feeling of looking ahead is what drives us forward."
+      }
+    },
+    "artist_interview_blog_NRcNEz": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Where do you turn for inspiration? Are there rituals, places, or people that continually spark your creativity?",
+        "blog_title_tag": "h2",
+        "blog_content": "Finding inspiration isn’t the issue—we’re bombarded with influences. The real challenge is filtering through the noise, identifying what is truly exceptional, and developing a unique, contemporary point of view. The difficulty lies in learning from powerful visual and conceptual works while maintaining originality. More than images, we are inspired by the lives of artist-designers. If I had to name one, I’d say Mariano Fortuny, the Spanish inventor and fashion designer, because he mastered multiple creative disciplines with style and poetry. We also admire figures like Franz West, John Chamberlain, Hans van der Laan, Enzo Mari, Donald Judd, and Gerrit Rietveld. Their work and research were always deeply connected to their lives."
+      }
+    },
+    "interview_simple_picture_cEdpUc": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/000381850036.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_RmBTa4": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What excites you most about the future? Are there new ideas, collaborations, or mediums you’re eager to explore?",
+        "blog_title_tag": "h2",
+        "blog_content": "We are about to start renovating our workshop, which was previously a car repair shop, transforming it into a hybrid space—half home, half workspace. It’s our first architecture project, and quite a significant one. The most likely outcome? We go bankrupt, spend a few years in jail for financial mismanagement, and then struggle to regain custody of our son, who won’t recognize us by then. But if it all works out, we’ll have a great office."
+      }
+    },
+    "interview_artist_product_slider_EiH7bc": {
+      "type": "interview-artist-product-slider",
+      "custom_css": [],
+      "settings": {
+        "artist_slug": "studio-haos",
+        "products_count": 10,
+        "full_width": true,
+        "stack_products": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "content": "",
+        "heading_color": "",
+        "text_color": "",
+        "background": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "interview_profile_follow_Vnd6if": {
+      "type": "interview-profile-follow",
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/FEATURE_IMG_000381870036.jpg",
+        "title": "Never Miss a Masterpiece",
+        "artist_name": "Studio Haos",
+        "display_artist_name": "Studio Haos",
+        "artist_slug": "studio-haos"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "interview_artist_profile_3xAt3E",
+    "artist_interview_blog_MhqyGW",
+    "artist_interview_blog_yRgC6N",
+    "interview_simple_picture_nmUEzP",
+    "artist_interview_blog_cQzRbC",
+    "interview_simple_picture_XLEriQ",
+    "artist_interview_blog_jKBDgK",
+    "artist_interview_blog_dNLFHM",
+    "artist_interview_blog_EKpxzF",
+    "artist_interview_blog_pK4xdi",
+    "interview_simple_picture_WMQ9M3",
+    "artist_interview_blog_a99D7n",
+    "artist_interview_blog_NRcNEz",
+    "interview_simple_picture_cEdpUc",
+    "artist_interview_blog_RmBTa4",
+    "interview_artist_product_slider_EiH7bc",
+    "interview_profile_follow_Vnd6if"
+  ]
+}

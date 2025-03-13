@@ -314,10 +314,11 @@ font-weight:500!important;
 }
   .selet_opt_jtpl {
     position: relative;
-    width: 50%;
+    width: 100%;
 }
   .btn_drpdwn_jtpl2 {
     display: flex;
+    margin-top: 12px;
     gap: 15px;
 }
   .jtpl_popup_cart_sect .v-stack.gap-0\.5 {
@@ -1058,9 +1059,9 @@ select {
 
 .product-info__buy-buttons .buy-buttons > button,
 .product-info__buy-buttons .buy-buttons > .button--xl {
-  height: 40px;
+  height: 48px;
   width: 100%;
-  border-radius: 20px;
+  border-radius: 24px;
   box-shadow: none !important;
   padding: 6px;
 }

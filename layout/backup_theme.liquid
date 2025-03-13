@@ -661,8 +661,8 @@
         // Define success callback
         let onSuccess = function (data) {
           if (thresholdcount <= data.data.count) {
-            $('.wishlist_count').append(`{% render 'icon', icon: "heart-productp" %}`);
-            $('.wishlist_count').append(data.data.count + ' PEOPLE HAVE ADDED TO THEIR WISHLIST');
+            $('.wishlist_count div').append(`{% render 'icon', icon: "heart-productp" %}`);
+            $('.wishlist_count div').append(data.data.count + ' PEOPLE HAVE ADDED TO THEIR WISHLIST');
           }
 
           // console.log(data.data.count);

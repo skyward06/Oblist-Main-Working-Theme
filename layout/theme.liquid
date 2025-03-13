@@ -11,151 +11,189 @@
 
 <html class="js remove_padding" id="theoblist" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-      <!-- Canonical Link (prevents duplicate content issues) -->
-      <link rel="canonical" href="{{ canonical_url }}">
-      {% unless localization.market.metafields.custom.market_iso_code == 'ch' %}
-        {% if request.locale.iso_code == 'en' %}
-          <link rel="alternate" hreflang="en-ch" href="{{ canonical_url | replace: 'oblist.com/', 'oblist.com/en-ch/' }}" />
-          <link rel="alternate" hreflang="fr-ch" href="{{ canonical_url | replace: 'oblist.com/', 'oblist.com/fr-ch/' }}" />
-        {%  else %}
-          <link rel="alternate" hreflang="en-ch" href="{{ canonical_url | replace: 'oblist.com/fr/', 'oblist.com/en-ch/' }}" />
-          <link rel="alternate" hreflang="fr-ch" href="{{ canonical_url | replace: 'oblist.com/fr/', 'oblist.com/fr-ch/' }}" />
-        {% endif %}
-      {%  else %}
-      {% endunless %}
-      
-      {% if request.locale.iso_code == 'en' %}
-        <link rel="alternate" hreflang="en" href="{{ canonical_url | replace: 'oblist.com/en-ch/', 'oblist.com/' }}" />
-      {%  else %}
-        <link rel="alternate" hreflang="en" href="{{ canonical_url | replace: 'oblist.com/fr-ch/', 'oblist.com/' }}" />
-      {% endif %}
-      {% comment %} {% assign market_iso_codes = "" %} {% endcomment %}
-{% comment %} 
-      {% for country in localization.available_countries %}
-        {% if country.market.metafields.custom.market_iso_code != blank %}
-          {% unless market_iso_codes contains country.market.metafields.custom.market_iso_code %}
-            {% assign market_iso_codes = market_iso_codes | append: country.market.metafields.custom.market_iso_code | append: "," %}
-          {% endunless %}
-        {% endif %}
-      {% endfor %}
-
-      {%- assign unique_market_iso_codes_array = market_iso_codes | split: "," -%}
-
-      <!-- Alternate Language Versions (hreflang tags) -->
-       {% for locale in shop.enabled_locales %}
-        {% for region in unique_market_iso_codes_array %}
-          {% assign hreflang = locale.iso_code | append: '-' | append: region %}
-          {% assign orglang = request.locale.iso_code | append: '-' | append: localization.market.metafields.custom.market_iso_code %}
-          {% unless hreflang == orglang %}
-            <link rel="alternate" hreflang="{{ hreflang }}" href="{{ canonical_url | replace: orglang, hreflang }}">
-          {% endunless %}
-        {% endfor %}      
-      {% endfor %} {% endcomment %}
-      <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
 	{% render 'pandectes-rules' %}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	<script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+      
+{% if template contains 'product' or template contains 'cart' or template contains 'checkout' or template contains 'order' %}
+ 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "The Oblist",
+    "url": "https://www.oblist.com",
+    "logo": "https://cdn.shopify.com/s/files/1/0671/5290/4457/files/logo_insta_959da381-2a61-4b60-8bcc-548b4a2a962d.jpg",
+    "description": "The Oblist is a curated design platform showcasing unique furniture, home decor, and collectible pieces by emerging and established designers.",
+    "sameAs": [
+      "https://www.instagram.com/theoblist/",
+      "https://www.linkedin.com/company/the-oblist/",
+      "https://www.pinterest.com/theoblist/",
+      "https://www.trustpilot.com/review/oblist.com"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+33 1 23 45 67 89",
+      "contactType": "customer service",
+      "areaServed": "Worldwide",
+      "availableLanguage": ["English", "French"]
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.2",
+      "reviewCount": "93",
+      "bestRating": "5",
+      "worstRating": "1",
+      "ratingCount": "93"
+    }
+  }
+  </script>
 
+{% if product.metafields.custom.curators_product == true %}
 
-        
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "The Oblist",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.3",
-    "reviewCount": "64"
+  "@type": "ClaimReview",
+  "url": "{{ shop.url }}{{ product.url }}",
+  "claimReviewed": "{{ product.title }} by {{ product.vendor }} is an exceptional, curated piece recommended by The Oblist curators for its unique design, craftsmanship, and collectibility.",
+  "itemReviewed": {
+    "@type": "CreativeWork",
+    "author": {
+      "@type": "Person",
+      "name": "{{ product.vendor }}"
+    },
+    "name": "{{ product.title }}",
+    "datePublished": "{{ product.published_at | date: '%Y-%m-%d' }}"
   },
-  "url": "https://www.trustpilot.com/review/oblist.com",
-  "sameAs": "https://www.trustpilot.com/review/oblist.com"
+  "reviewRating": {
+    "@type": "Rating",
+    "ratingValue": "5",
+    "bestRating": "5",
+    "worstRating": "1",
+    "alternateName": "Curator's Choice"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "The Oblist Curators Team",
+    "sameAs": "https://oblist.com"
+  },
+   "datePublished": "{{ product.published_at | date: "%Y-%m-%d" }}"
 }
 </script>
 
+{% endif %}
 
+
+
+  
+{% elsif template != 'page.about-us' and template != 'collection.vendorstemplate' %}
+ 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "The Oblist",
+    "url": "https://www.oblist.com",
+    "logo": "https://cdn.shopify.com/s/files/1/0671/5290/4457/files/logo_insta_959da381-2a61-4b60-8bcc-548b4a2a962d.jpg",
+    "description": "The Oblist is a curated design platform showcasing unique furniture, home decor, and collectible pieces by emerging and established designers.",
+    "sameAs": [
+      "https://www.instagram.com/theoblist/",
+      "https://www.linkedin.com/company/the-oblist/",
+      "https://www.pinterest.com/theoblist/",
+      "https://www.trustpilot.com/review/oblist.com"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+33 1 23 45 67 89",
+      "contactType": "customer service",
+      "areaServed": "Worldwide",
+      "availableLanguage": ["English", "French"]
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.2",
+      "reviewCount": "93",
+      "bestRating": "5",
+      "worstRating": "1",
+      "ratingCount": "93"
+    },
+    "brand": {
+      "@type": "Brand",
+      "name": "The Oblist"
+    }
+  }
+  </script>
+{% endif %}
 
 {% if template == 'collection.vendorstemplate' %}
-
   <script type="application/ld+json" id="profileJsonLd">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "name": "{{ collection.title }}", 
     "description": "{{ collection.description | strip_html | escape }}",
-    "about": {
+    "mainEntity": {
       "@type": "Person",
-      "name": "{{ collection.title }}", 
+      "name": "{{ collection.title }}",
       "description": "{{ collection.description | strip_html | escape }}",
-      "image": "{{ collection.image.src }}", 
+      "image": "{% if collection.image %}{{ collection.image | image_url }}{% else %}https://cdn.shopify.com/s/files/1/0671/5290/4457/files/logo_insta_959da381-2a61-4b60-8bcc-548b4a2a962d.jpg{% endif %}",
       "url": "{{ collection.url }}"
-     },
-      "mainEntity": {
-        "@type": "Person",
-        "name": "{{ collection.title }}",
-        "description": "{{ collection.description | strip_html | escape }}",
-        "image": "{{ collection.image.src }}",
-        "url": "{{ collection.url }}"
-      },
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "The Oblist",
+      "url": "https://www.oblist.com"
+    },
     "dateCreated": "{{ collection.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}",
     "dateModified": "{{ collection.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' }}"
   }
   </script>
-
 {% endif %}
 
-    {% if template == 'page.about-us' %}
+    {% if template contains 'about' %}
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "OnlineStore",
-  "name": "The Oblist",
-  "url": "https://oblist.com",
-  "sameAs": [
-    "https://www.instagram.com/theoblist/",
-    "https://www.facebook.com/TheOblistOfficial/",
-    "https://www.youtube.com/@TheOblistOfficial",
-    "https://www.pinterest.fr/theoblist/"
-  ],
-  "logo": "https://cdn.shopify.com/s/files/1/0671/5290/4457/files/logo_insta_959da381-2a61-4b60-8bcc-548b4a2a962d.jpg",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "Customer Service",
-    "email": "customer@oblist.com",
-    "telephone": "+33189718363"
-  },
-  "vatID": "FR33951552256",
-  "iso6523Code": "0060:280385387",
-  "hasMerchantReturnPolicy": {
-    "@type": "MerchantReturnPolicy",
-    "applicableCountry": ["FR"],
-    "returnPolicyCountry": "FR",
-    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-    "merchantReturnDays": 14,
-    "returnMethod": "https://schema.org/ReturnByMail",
-    "returnFees": "https://schema.org/FreeReturn",
-    "refundType": "https://schema.org/FullRefund"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "10 Rue de Penthièvre",
-    "addressLocality": "Paris",
-    "postalCode": "75008",
-    "addressCountry": "FR"
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "The Oblist",
+    "url": "https://www.oblist.com",
+    "logo": "https://cdn.shopify.com/s/files/1/0671/5290/4457/files/logo_insta_959da381-2a61-4b60-8bcc-548b4a2a962d.jpg",
+    "description": "The Oblist is a curated design platform showcasing unique furniture, home decor, and collectible pieces by emerging and established designers.",
+    "sameAs": [
+      "https://www.instagram.com/theoblist/",
+      "https://www.linkedin.com/company/the-oblist/",
+      "https://www.pinterest.fr/theoblist/",
+      "https://www.trustpilot.com/review/oblist.com"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "Customer Service",
+      "email": "customer@oblist.com",
+      "telephone": "+33189718363"
+    },
+    "vatID": "FR33951552256",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": ["FR"],
+      "returnPolicyCountry": "FR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 14,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn",
+      "refundType": "https://schema.org/FullRefund"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "10 Rue de Penthièvre",
+      "addressLocality": "Paris",
+      "postalCode": "75008",
+      "addressCountry": "FR"
+    }
   }
-}
-</script>
+  </script>
 {% endif %}
+
 
     
     {%- if settings.favicon -%}
@@ -180,14 +218,55 @@
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     {% endif %}
 
-    <title>
-      {% if page_title == blank -%}
-        {{- shop.name -}}
-      {%- else -%}
-        {{- page_title -}}
-        {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
-      {%- endif %}
-    </title>
+   {% assign lang_iso = request.locale.iso_code %}
+{% if lang_iso == 'fr' %}
+  {% assign by_translation = " par " %}
+{% else %}
+  {% assign lang_iso = 'en' %}
+  {% assign by_translation = " by " %}
+{% endif %}
+
+{% if product %}
+  {% assign custom_seo_title = product.metafields.global.title_tag %}
+  {% if custom_seo_title != blank and custom_seo_title != product.title %}
+    {% assign meta_title = custom_seo_title %}
+  {% else %}
+    {% assign product_title = product.title | strip %}
+    {% assign product_title_length = product_title | size %}
+    {% assign suffix_threshold = 40 %}
+    {% assign max_total = 62 %}
+    {% assign fixed_part_length = 17 %}
+    {% assign vendor_name = product.vendor | strip %}
+    {% if product_title_length <= suffix_threshold %}
+      {% assign allowed_vendor_length = max_total | minus: product_title_length | minus: fixed_part_length %}
+      {% assign vendor_name_length = vendor_name | size %}
+      {% if vendor_name_length > allowed_vendor_length %}
+        {% assign vendor_name = vendor_name | truncate: allowed_vendor_length, "" %}
+      {% endif %}
+
+      {% if lang_iso == 'fr' %}
+        {% assign meta_title = product_title | append: " par " | append: vendor_name | append: " | The Oblist" %}
+      {% else %}
+        {% assign meta_title = product_title | append: " by " | append: vendor_name | append: " | The Oblist" %}
+      {% endif %}
+
+    {% else %}
+      {% assign meta_title = product_title %}
+    {% endif %}
+  {% endif %}
+{% else %}
+  {% if page_title == blank %}
+    {% assign meta_title = shop.name %}
+  {% else %}
+    {% assign meta_title = page_title %}
+    {% if current_page != 1 %}
+      {% assign meta_title = meta_title | append: " &ndash; " | append: ('general.page' | t: page: current_page) %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+<title>{{ meta_title | strip_newlines | strip | escape }}</title>
+<meta property="og:title" content="{{ meta_title | strip_newlines | strip | escape }}">
 
     <meta name="description" content="{{ page_description | escape }}">
     <!-- <link rel="canonical" href="{{ canonical_url }}"> -->
@@ -1257,8 +1336,9 @@
         // Define success callback
         let onSuccess = function (data) {
           if (thresholdcount <= data.data.count) {
-            $('.wishlist_count').append(`{% render 'icon', icon: "heart-productp" %}`);
-            $('.wishlist_count').append(data.data.count + ' {{ 'product.general.wishlistinfo' | t }}');
+            $('.wishlist_count div').append(`{% render 'icon', icon: "heart-productp" %}`);
+            $('.wishlist_count div').append(data.data.count + ' {{ 'product.general.wishlistinfo' | t }}');
+            $('.wishlist_count div').css("display", "flex");
           }
 
           // console.log(data.data.count);
@@ -1345,21 +1425,6 @@
                     original_total_price: data.original_total_price / 100,
                     items: data.items,
                   };
-                  const b2b_customer = "{{ customer.tags }}"
-                  if(b2b_customer.includes("B2B")) {
-                    console.log("this is b2b customer")
-                    let discount_applied = true;
-                    cart.items?.forEach(item => {
-                      if(parseInt(item.properties.discount_value) != 0 && item.total_discount == 0){
-                        discount_applied = false;
-                        return;
-                      }
-                    });
-                    if(discount_applied == false)
-                    {
-                      console.log("Discount not applied")
-                    }
-                  }
                   if (item !== 'undefined') {
                     cart = Object.assign(cart, item);
                   }
@@ -1520,27 +1585,27 @@
     </script>
     
     <script>
-      // const locale = localStorage.getItem('current_locale');
-      // console.log('--------------------', locale);
+      const locale = localStorage.getItem('current_locale');
+      console.log('--------------------', locale);
       
-      // if (!locale) {
-      //   let c_locale = 'en';
-      //   if (window.location.href.includes('https://oblist.com/fr/') || window.location.href == 'https://oblist.com/fr') {
-      //     c_locale = 'fr';
-      //   }
-      //   localStorage.setItem('current_locale', c_locale);
-      // } else {
-      //   if (locale === 'en' && (window.location.href.includes('https://oblist.com/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
-      //     let newUrl = window.location.href.replace('/fr/', '/');
-      //     newUrl = newUrl.replace('/fr?', '/?');
-      //     if(window.location.href == 'https://oblist.com/fr')
-      //       newUrl = 'https://oblist.com/';
-      //     window.location.href = newUrl;
-      //   } else if (locale === 'fr' && !(window.location.href.includes('/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
-      //     const newUrl = window.location.href.replace(window.location.origin, `${window.location.origin}/fr`);
-      //     window.location.href = newUrl;
-      //   }
-      // }
+      if (!locale) {
+        let c_locale = 'en';
+        if (window.location.href.includes('https://oblist.com/fr/') || window.location.href == 'https://oblist.com/fr') {
+          c_locale = 'fr';
+        }
+        localStorage.setItem('current_locale', c_locale);
+      } else {
+        if (locale === 'en' && (window.location.href.includes('https://oblist.com/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
+          let newUrl = window.location.href.replace('/fr/', '/');
+          newUrl = newUrl.replace('/fr?', '/?');
+          if(window.location.href == 'https://oblist.com/fr')
+            newUrl = 'https://oblist.com/';
+          window.location.href = newUrl;
+        } else if (locale === 'fr' && !(window.location.href.includes('/fr/') || window.location.href.includes('fr?') || window.location.href == 'https://oblist.com/fr')) {
+          const newUrl = window.location.href.replace(window.location.origin, `${window.location.origin}/fr`);
+          window.location.href = newUrl;
+        }
+      }
     </script>
     <script>
       function setCookie(name,value,days) {
@@ -1592,8 +1657,52 @@
         apiKey: '{{ settings.custom_algolia_search_key }}',
       })
     </script>
-  <!-- wds start -->
-              {% include 'wds_cart_checkout' %}
-               <!-- wds end -->
+    <script>
+      const buyNowItem = async () => {
+        const variantId = document.querySelector('.latest-variant-id').value;
+        let discount = localStorage.getItem('discount');
+        console.log("discount applied: ", discount);
+        let formData = discount != '0' && discount != undefined ? {
+          'items': [{
+            'id': variantId,
+            'quantity': 1,
+            'properties': {
+              'discount': discount+'%'
+            },
+          }]
+        }: {
+          'items': [{
+            'id': variantId,
+            'quantity': 1,
+          }]
+        };
+
+        await fetch(window.Shopify.routes.root + 'cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        })
+        .then(response => {
+          return response.json();
+        })
+        .catch((error) => {
+          console.error('Error:', error);
+        });
+        // Redirect to checkout after successful addition
+        window.location.href = window.Shopify.routes.root + 'checkout';
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('buy-now-form-id')?.addEventListener('submit', async (e) => {
+          e.preventDefault(); // Prevent default form submission
+          await buyNowItem();
+        });
+        document.getElementById('sticky-buy-now-form-id')?.addEventListener('submit', async (e) => {
+          e.preventDefault(); // Prevent default form submission
+          await buyNowItem();
+        });
+      });
+    </script>
   </body>
 </html>

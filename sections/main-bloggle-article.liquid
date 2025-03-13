@@ -366,7 +366,11 @@
       {% endif %}
     <div id="article-header" class="text__center">
       
-       
+       <div class="tags">
+        {% for tag in article.tags %}
+<a href="{{ blog.url }}/tagged/{{ tag | handle }}" id='bloggle--blog-item-tags'>{{ tag }}</a>
+ {% endfor %}
+</div>
       <h1 id="bloggle--article-title" class="text--1693579735661">{{article.title }}</h1>
       <div class="info_header">
         
@@ -385,7 +389,9 @@
   </div>
     <div class="bloggle_rte rte" id="bloggle_rte">
       {{ article.content }}
-    
+    <div id="bloggle--blog-item-goback" class="bloggle--goback-bottom">
+         <a href="{{blog.url}}">&#8592 {{goback}}</a>
+      </div>
     </div>
 
           <div id="share-buttons" class="share-buttons" >

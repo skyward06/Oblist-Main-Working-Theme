@@ -81,6 +81,10 @@ Supported variables
   {%- if border_radius != blank -%}
     border-radius: {{ border_radius }};
   {%- endif -%}
+
+  {%- if border != blank -%}
+    border: {{ border }};
+  {%- endif -%}
 {%- endcapture -%}
 
 {%- capture attributes -%}

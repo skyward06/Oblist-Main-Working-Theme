@@ -68,7 +68,7 @@
           unit = '€';
           break;
       }
-      return unit == '€' ? `${price.toFixed(2)}${unit}` : `${unit}${price.toFixed(2)}`;
+      return unit == '€' ? `${price.toFixed(0)}${unit}` : `${unit}${price.toFixed(0)}`;
     },
    isMobile: function isMobile() {
     

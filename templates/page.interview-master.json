@@ -79,11 +79,43 @@
             "overlay_color": "#000000",
             "overlay_opacity": 30
           }
+        },
+        "collection_8T8ybU": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Artboard_a98ed261-8bf8-421f-9dc8-93461dc855a4.webp",
+            "subheading": "DESIGN",
+            "title": "Lemon: Crafting Timeless Simplicity",
+            "url": "shopify:\/\/pages\/lemon-furniture-timeless-design-craftsmanship",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_mqPHgN": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/FEATURE_IMG_000381870036_7d9dd94b-f4c6-46d6-8d7d-7240e7ce49c9.jpg",
+            "subheading": "DESIGN",
+            "title": "Studio HAOS: The Raw Elegance of Contemporary Design",
+            "url": "shopify:\/\/pages\/studio-haos-contemporary-design-raw-elegance",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
         }
       },
       "block_order": [
         "collection_fbULkC",
-        "collection_bG6CfP"
+        "collection_bG6CfP",
+        "collection_8T8ybU",
+        "collection_mqPHgN"
       ],
       "settings": {
         "full_width": true,

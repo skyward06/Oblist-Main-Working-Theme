@@ -187,13 +187,13 @@
     "fifth_section_image_column_CPkFdz": {
       "type": "fifth-section-image-column",
       "blocks": {
-        "image_Kbz3te": {
+        "image_HRk3my": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Interior_Design_1d3a3bbc-8215-401d-96b4-7a96c189a31d.webp",
-            "heading": "Interior Design Service",
-            "sub_heading": "You have ideas, you want a space that inspires—but where do you start? That’s where we come in. We take the stress out of creating a home that feels effortlessly curated.",
-            "link": "shopify:\/\/pages\/curation-service"
+            "image": "shopify:\/\/shop_images\/Trend_Home_Design.webp",
+            "heading": "Most Wanted Pieces",
+            "sub_heading": "Explore the Most Wanted Pieces collection, where the most coveted designs meet timeless elegance. Curated for collectors and trendsetters alike, these highly sought-after items are the epitome of style and sophistication.",
+            "link": "shopify:\/\/collections\/most-wanted-pieces"
           }
         },
         "image_LiAKCd": {
@@ -205,20 +205,20 @@
             "link": "shopify:\/\/collections\/exclusive-the-oblist"
           }
         },
-        "image_HRk3my": {
+        "image_Kbz3te": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Trend_Home_Design.webp",
-            "heading": "Most Wanted Pieces",
-            "sub_heading": "Explore the Most Wanted Pieces collection, where the most coveted designs meet timeless elegance. Curated for collectors and trendsetters alike, these highly sought-after items are the epitome of style and sophistication.",
-            "link": "shopify:\/\/collections\/most-wanted-pieces"
+            "image": "shopify:\/\/shop_images\/Interior_Design_1d3a3bbc-8215-401d-96b4-7a96c189a31d.webp",
+            "heading": "Interior Design Service",
+            "sub_heading": "You have ideas, you want a space that inspires—but where do you start? That’s where we come in. We take the stress out of creating a home that feels effortlessly curated.",
+            "link": "shopify:\/\/pages\/curation-service"
           }
         }
       },
       "block_order": [
-        "image_Kbz3te",
+        "image_HRk3my",
         "image_LiAKCd",
-        "image_HRk3my"
+        "image_Kbz3te"
       ],
       "settings": {
         "slide": true

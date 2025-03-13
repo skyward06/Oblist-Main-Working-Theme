@@ -1,0 +1,210 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "interview_artist_profile_3xAt3E": {
+      "type": "interview-artist-profile",
+      "custom_css": [
+        ".interview-artist-conversation-content {line-height: 25px; margin-bottom: 10px; font-size: 16px;}",
+        ".interview-artist-conversation-date-author-mobile {font-size: 12px;}",
+        ".interview-artist-conversation-tag {font-size: 20px; letter-spacing: -1.6px;}"
+      ],
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/Artboard_a98ed261-8bf8-421f-9dc8-93461dc855a4.webp",
+        "legend": "",
+        "tag": "Artist Conversations",
+        "conversation_title": "Lemon: Crafting Timeless Simplicity",
+        "conversation_content": "Founded by Kevin Frankental, Lemon Furniture is built on a deep appreciation for craftsmanship, history, and materiality. Inspired by design traditions, art, and cinema, Kevin collaborates with artisans and designers to create elegant, functional pieces that evoke both nostalgia and modernity. In this interview, he shares insights into his creative process and philosophy.",
+        "author": "THE OBLIST",
+        "date_year": 2025,
+        "date_month": "FEBRUARY",
+        "date_day": 21
+      }
+    },
+    "artist_interview_blog_MhqyGW": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 16px; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What first drew you to the world of art and design? Was there a defining moment or experience that set you on this path?",
+        "blog_title_tag": "h2",
+        "blog_content": "A defining moment for me was spending time in my friends’ steel and timber workshop. At the time, I knew very little about how furniture was made. Watching the artisans at work and seeing the pride they took in their craft was incredibly inspiring. It shaped my understanding of materiality, the value of working with your hands, and the beauty of simplicity in design."
+      }
+    },
+    "artist_interview_blog_yRgC6N": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Can you tell us about your creative process? How do ideas come to life for you, from the first spark to the finished piece?",
+        "blog_title_tag": "h2",
+        "blog_content": "When designing new pieces, I still prefer to spend time in factories and workshops. I believe too many ideas get stuck on paper or computers, whereas I like to create by watching and doing. Conceptually, I always have a few ideas floating around in my mind, many of which are heavily influenced by history. Nostalgia and romance are recurring themes in Lemon’s aesthetic—we embrace the past, but our pieces are designed to live in a contemporary setting."
+      }
+    },
+    "interview_simple_picture_nmUEzP": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/Lemon_-_Lifestyle_Photography_-_Various_Positions_Nightstand_Pair_02.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_cQzRbC": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Materials often tell their own stories. How do you choose your materials, and what kind of dialogue do they create within your work?",
+        "blog_title_tag": "h2",
+        "blog_content": "We work exclusively with natural materials because they age beautifully, developing patinas and evolving over time. Synthetic materials, in my view, lose this tactile quality. Our pieces are designed for everyday life, making material selection one of the most critical decisions in the design process."
+      }
+    },
+    "interview_simple_picture_XLEriQ": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/Captured_ecran2024-04-09a15.38.11.webp",
+        "second_legend": "",
+        "second_simple_picture": "shopify:\/\/shop_images\/Lemon_-_Lifestyle_Photography_-_Rambling_Chair_03.jpg"
+      }
+    },
+    "artist_interview_blog_jKBDgK": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "How has your style or approach evolved over the years? Were there pivotal moments that shaped your evolution as an artist\/designer?",
+        "blog_title_tag": "h2",
+        "blog_content": "There was a time when we focused too much on designing based on client briefs and needs. At some point, we made a conscious decision to create pieces we truly wanted to live with in our own homes. That shift in mindset was monumental and changed our business. I love a quote by Rick Rubin: “In terms of priority, inspiration comes first. You come next. The audience comes last.”"
+      }
+    },
+    "artist_interview_blog_dNLFHM": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Your work often balances personal expression and external expectations. How do you navigate that?",
+        "blog_title_tag": "h2",
+        "blog_content": "Another Rick Rubin quote feels fitting here: \"Look for what you notice but no one else sees.\" While we’re not arrogant—we do listen to what our customers want—we constantly question whether a design remains true to our vision or if we’re simply responding to external demands. That being said, this isn’t a passion project. We’re not creating pieces that are meant to sit in museums—we love seeing our work integrated into clients’ interiors."
+      }
+    },
+    "artist_interview_blog_EKpxzF": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        ".interview-blog-title {font-style: italic; font-weight: normal; font-size: 36px; line-height: 41px;}"
+      ],
+      "settings": {
+        "blog_title": "“There’s a tendency to believe things were always better \"before\", which, I think, explains the deep sense of nostalgia people feel today.”",
+        "blog_title_tag": "span",
+        "blog_content": "— Kevin Frankental"
+      }
+    },
+    "artist_interview_blog_pK4xdi": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What role does art and design play in today’s rapidly changing world? Do you feel it has a responsibility or specific function in addressing contemporary issues?",
+        "blog_title_tag": "h2",
+        "blog_content": "We strongly believe in creating products built to last. We use the highest quality materials, which can make our pieces more expensive, but the goal is to encourage thoughtful consumption—buy something you truly love, and buy it once. I like the idea of making conscious decisions about the objects we choose to live with—after all, everything in our surroundings commands our attention at some point."
+      }
+    },
+    "interview_simple_picture_WMQ9M3": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/Lemon_-_Lifestyle_Photography_-_Constant_Nightstand_-_Iroko_05.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_NRcNEz": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Where do you turn for inspiration? Are there rituals, places, or people that continually spark your creativity?",
+        "blog_title_tag": "h2",
+        "blog_content": "Discipline in creative work is key. Sparks of inspiration are rare—you have to work at it every day for a few hours. Most of what you create won’t be up to standard, but the point is to keep going until you find the gems. I’ve also learned to be selective about whose opinions I seek. It’s not about surrounding yourself with “yes people” but rather finding creative contemporaries who challenge you. Then, it’s about deciding what feedback to embrace and what to ignore—it’s an intuitive process."
+      }
+    },
+    "artist_interview_blog_RmBTa4": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What excites you most about the future? Are there new ideas, collaborations, or mediums you’re eager to explore?",
+        "blog_title_tag": "h2",
+        "blog_content": "I love discovering talent—designers with a unique perspective that align with the Lemon world. I’m particularly excited about collaborating with creatives outside of the furniture industry. Right now, I’m exploring the work of a few incredible jewelry designers, imagining what a piece of furniture would look like if designed through their lens. Their approach would be entirely different from that of a traditional furniture designer, and that excites me."
+      }
+    },
+    "interview_artist_product_slider_EiH7bc": {
+      "type": "interview-artist-product-slider",
+      "custom_css": [],
+      "settings": {
+        "artist_slug": "lemon",
+        "products_count": 10,
+        "full_width": true,
+        "stack_products": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "content": "",
+        "heading_color": "",
+        "text_color": "",
+        "background": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "interview_profile_follow_Vnd6if": {
+      "type": "interview-profile-follow",
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/Artboard_0aa248b3-cbab-41f0-a400-0ba6fe9e7244.jpg",
+        "title": "Never Miss a Masterpiece",
+        "artist_name": "Lemon Furniture",
+        "display_artist_name": "Lemon",
+        "artist_slug": "lemon"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "interview_artist_profile_3xAt3E",
+    "artist_interview_blog_MhqyGW",
+    "artist_interview_blog_yRgC6N",
+    "interview_simple_picture_nmUEzP",
+    "artist_interview_blog_cQzRbC",
+    "interview_simple_picture_XLEriQ",
+    "artist_interview_blog_jKBDgK",
+    "artist_interview_blog_dNLFHM",
+    "artist_interview_blog_EKpxzF",
+    "artist_interview_blog_pK4xdi",
+    "interview_simple_picture_WMQ9M3",
+    "artist_interview_blog_NRcNEz",
+    "artist_interview_blog_RmBTa4",
+    "interview_artist_product_slider_EiH7bc",
+    "interview_profile_follow_Vnd6if"
+  ]
+}
