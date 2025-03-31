@@ -361,6 +361,7 @@
   // });
   
   const mapHitsViewedEventProducts = (indexname, objectIDs, searchQueryID) => {
+    console.log("userToken from bridge page: ", localStorage.getItem("ais_user_id"))
     aa('viewedObjectIDs', {
       userToken: localStorage.getItem("ais_user_id"),
       eventType: 'view',

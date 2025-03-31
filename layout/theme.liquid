@@ -308,6 +308,7 @@
     <link rel="preload" as="script" href="{{ 'libs.min.js' | asset_url }}">
     <link rel="modulepreload" href="{{ 'vendor.min.js' | asset_url }}" as="script">
     <link rel="modulepreload" href="{{ 'theme.js' | asset_url }}" as="script">
+    <link rel="modulepreload" href="{{ 'custom_algolia_insights_loader.js' | asset_url }}" as="script">
     <link rel="modulepreload" href="{{ 'sections.js' | asset_url }}" as="script">
     <link rel="preload" as="script" href="https://unpkg.com/aos@2.3.1/dist/aos.js">
 
@@ -467,8 +468,9 @@
  
    <script>
     document.addEventListener('DOMContentLoaded', function () {
-        var followButton = document.getElementById('follow-button');
-        var loginFollowButton = document.getElementById('login-follow-button');
+      var followButton = document.getElementById('login-follow-button');
+      if("{{customer.email}}")
+        followButton = document.getElementById('follow-button');
         var followerNumber = document.getElementById('follower-number');
         var followerCountDiv = document.getElementById('follower-count');
         var followContainer = document.querySelector('.follow-container:not([data-id="with-vendor"])');
@@ -498,11 +500,6 @@
             element.style.display = 'none';
           })
         }
-        if (loginFollowButton) {
-            loginFollowButton.addEventListener('click', function() {
-                window.location.href = '/account/login';
-            });
-        }
 
         function updateButtonText(isFollowing) {
           if(!!followButton && followButton?.textContent != undefined)
@@ -529,23 +526,31 @@
         }
 
 
+        let customerEmail = "{% if customer %}{{customer.email}}{% endif %}"
+        if(!customerEmail)
+          customerEmail = localStorage.getItem('followerEmail');
+
         function fetchInitialStatus() {
-            fetch(`https://follow-collections.vercel.app/vendors/get-status?vendor=${vendorName}{% if customer %}&customer_email={{customer.email}}{% endif %}`)
-                .then((response) => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-                    return response.json();
-                })
-                .then((data) => {
-                    if (followButton) {
-                        updateButtonText(data.followed);
-                    }
-                    updateFollowerCount(data.followers);
-                })
-                .catch((error) => {
-                    handleApiError(error);
-                });
+          if(!customerEmail){
+            // alert("input your email address correctly!")
+            return;
+          }
+          fetch(`https://follow-collections.vercel.app/vendors/get-status?vendor=${vendorName}&customer_email=${customerEmail}`)
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error('Network response was not ok');
+              }
+              return response.json();
+            })
+            .then((data) => {
+              if (followButton) {
+                updateButtonText(data.followed);
+              }
+              updateFollowerCount(data.followers);
+            })
+            .catch((error) => {
+              handleApiError(error);
+            });
         }
 
         function updateFollowerCount(count) {
@@ -562,56 +567,56 @@
 
         fetchInitialStatus();
 
-        if (followButton) {
-            followButton.addEventListener('click', function () {
-                if (!followButton.classList.contains('loading')) {
-                    followButton.classList.add('loading');
-                    let spinner = document.createElement('div');
-                    spinner.classList.add('loading-spinner');
-                    followButton.appendChild(spinner);
+        if (followButton && customerEmail) {
+          followButton.addEventListener('click', function () {
+            if (!followButton.classList.contains('loading')) {
+              followButton.classList.add('loading');
+              let spinner = document.createElement('div');
+              spinner.classList.add('loading-spinner');
+              followButton.appendChild(spinner);
 
-                    setTimeout(() => {
-                        followButton.classList.remove('loading');
-                        spinner.remove();
-                    }, 2000);
+              setTimeout(() => {
+                followButton.classList.remove('loading');
+                spinner.remove();
+              }, 2000);
 
-                    var isFollowing = false;
-                    if( "{{ localization.language.iso_code }}" == 'en')
-                      isFollowing = followButton?.textContent === '✔ Following';
-                    else
-                      isFollowing = followButton?.textContent === '✔ Suivre';
-                    var apiUrl = isFollowing
-                        ? 'https://follow-collections.vercel.app/vendors/unfollow'
-                        : 'https://follow-collections.vercel.app/vendors/follow';
+              var isFollowing = false;
+              if( "{{ localization.language.iso_code }}" == 'en')
+                isFollowing = followButton?.textContent === '✔ Following';
+              else
+                isFollowing = followButton?.textContent === '✔ Suivre';
+              var apiUrl = isFollowing
+                ? 'https://follow-collections.vercel.app/vendors/unfollow'
+                : 'https://follow-collections.vercel.app/vendors/follow';
 
-                    fetch(apiUrl, {
-                        method: isFollowing ? 'DELETE' : 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            customer_email: '{{ customer.email }}',
-                            vendor: vendorName,
-                        }),
-                    })
-                    .then((response) => {
-                        if (!response.ok) {
-                            throw new Error('Network response was not ok');
-                        }
-                        return response.json();
-                    })
-                    .then((data) => {
-                        updateButtonText(!isFollowing);
-                        var currentCount = parseInt(followerNumber?.textContent);
-                        var newCount = isFollowing ? currentCount - 1 : currentCount + 1;
-                        updateFollowerCount(newCount);
-                    })
-                    .catch((error) => {
-                        handleApiError(error);
-                        alert('Operation failed. Please try again.');
-                    });
+              fetch(apiUrl, {
+                method: isFollowing ? 'DELETE' : 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  customer_email: customerEmail,
+                  vendor: vendorName,
+                }),
+              })
+              .then((response) => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
                 }
-            });
+                return response.json();
+              })
+              .then((data) => {
+                updateButtonText(!isFollowing);
+                var currentCount = parseInt(followerNumber?.textContent);
+                var newCount = isFollowing ? currentCount - 1 : currentCount + 1;
+                updateFollowerCount(newCount);
+              })
+              .catch((error) => {
+                handleApiError(error);
+                alert('Operation failed. Please try again.');
+              });
+            }
+          });
         }
     });
 
@@ -1127,7 +1132,6 @@
     {% render 'gsf-conversion-pixels' %}
    
   </head>
-
   <body class="template-{{ template.name }} {% if settings.show_page_transition %}page-transition{% endif %} {% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
     <!-- <script defer src="{{ 'custom_algolia_translations.js' | asset_url }}"></script>
     <script defer src="{{ 'custom_algolia_externals.js' | asset_url }}"></script>
@@ -1584,7 +1588,7 @@
         document.getElementById("learn-more-product-info").href="https://oblist.com/fr/pages/protection-des-acheteurs";
     </script>
     
-    <script>
+    {% comment %} <script>
       const locale = localStorage.getItem('current_locale');
       console.log('--------------------', locale);
       
@@ -1606,7 +1610,7 @@
           window.location.href = newUrl;
         }
       }
-    </script>
+    </script> {% endcomment %}
     <script>
       function setCookie(name,value,days) {
           var expires = "";

@@ -121,7 +121,7 @@
     RequiredCookies.forEach(function(k){
       reqdCookies[k] = _swat.storage.getRaw(k);
     });
-    var cart_token = window.swymCart.token;
+    var cart_token = window?.swymCart?.token;
     var data = {
         action:'cart',
         token:cart_token,

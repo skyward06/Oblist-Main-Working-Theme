@@ -1,0 +1,233 @@
+<style>
+  /* Style the modal (background) */
+  .modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+  }
+
+  /* Modal Content */
+  .modal-content {
+    box-shadow: 0px 2px 10px 0px #f8f8fd;
+    position: relative;
+    background-color: #fefefe;
+    margin: 200px auto;
+    padding: 40px;
+    width: 80%;
+    max-width: 400px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .modal-content h2 {
+    font-size: 22px;
+    font-weight: 500;
+    font-family: 'Chronicle';
+  }
+  .modal-content div {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .modal-content input {
+    width: 240px;
+    font-size: 14px;
+    font-family: 'proxima-nova';
+    box-sizing: border-box;
+    height: 44px;
+    border: 2px solid #08080d;
+    border-radius: 1px;
+    padding: 10px 20px;
+    box-shadow: inset 1px 1px #08080d56;
+  }
+
+  /* The Close Button */
+  .modal .close { 
+    position: absolute;
+    right: 10px;
+    top: 0;
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  .modal .close:hover,
+  .modal .close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* Button styling */
+  .modal button {
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #38383d;
+    color: white;
+    height: 44px;
+    width: 80px;
+  }
+</style>
+{% comment %} <button id="login-follow-button">Enter Email</button> {% endcomment %}
+
+<!-- The Modal -->
+
+<script>
+  // Get modal element
+  document.addEventListener('DOMContentLoaded', () => {
+    const modalContainer = `
+    <div class="modal-container">
+      <div id="emailModal" class="modal">
+      
+        <!-- Modal content -->
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Please Enter Your Email Address</h2>
+          <div>
+            <input type="email" id="follow-email-input" placeholder="Enter your email" required>
+            <button id="submit-follow-email-button">Submit</button>
+          </div>
+        </div>
+      
+      </div>
+    </div>`
+    // Create a temporary div to hold the string HTML
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = modalContainer;
+
+    // Append the modal container directly under the <html> element
+    document.documentElement.appendChild(tempDiv.firstElementChild);
+
+    var modal = document.getElementById("emailModal");
+    // Get button to open the modal
+    var btn = document.getElementById("login-follow-button");
+    // Get the <span> element to close the modal
+    var span = document.getElementsByClassName("close")[0];
+    // Get submit button
+    var submitBtn = document.getElementById("submit-follow-email-button");
+  
+    // Open the modal when the user clicks the button
+    btn.onclick = function() {
+      if(localStorage.getItem('followerEmail'))
+        return;
+      modal.style.display = "block";
+    }
+  
+    // Close the modal when the user clicks the "x" button
+    span.onclick = function() {
+      modal.style.display = "none";
+    }
+  
+    // Close the modal if the user clicks anywhere outside of it
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  
+    // Handle email submission
+    submitBtn.onclick = function() {
+      const customerEmail = document.getElementById("follow-email-input").value;
+      var followerNumber = document.getElementById('follower-number');
+      var followerCountDiv = document.getElementById('follower-count');
+      localStorage.setItem('followerEmail', customerEmail);
+  
+      var followButton = document.getElementById('login-follow-button');
+      if(!followButton)
+        return;
+      
+      let vendorName = "{{collection.title}}";
+        vendorName = vendorName ? vendorName : localStorage.getItem('vendor_name');
+        if(vendorName.includes('?') || vendorName.includes('&')){
+          vendorName = "{{collection.handle}}";
+          vendorName = vendorName ? vendorName : localStorage.getItem('vendor_handle');
+          // If vendorName contains special character that affects the search query, it uses handle instead.
+        }
+      const updateButtonText = (isFollowing) => {
+        if(!!followButton && followButton?.textContent != undefined)
+        {
+          if( "{{ localization.language.iso_code }}" == 'en')
+            followButton.textContent = isFollowing ? '✔ Following' : 'Follow';
+          else
+            followButton.textContent = isFollowing ? '✔ Suivre' : 'Suivre';
+        }
+      }
+      
+      const handleApiError = (error) => {
+        console.error('API Error:', error);
+        if(followButton?.textContent != undefined)
+          followButton.textContent = 'Error';
+      }
+      const updateFollowerCount = (count) => {
+        if(!!followerNumber && !!followerCountDiv && followerNumber?.textContent != undefined){
+          followerNumber.textContent = count;
+            if (count > 10) {
+              followerCountDiv.style.display = 'block';
+          } else {
+              followerCountDiv.style.display = 'none';
+          }
+        }
+      }
+      if (!followButton.classList.contains('loading')) {
+        followButton.classList.add('loading');
+        let spinner = document.createElement('div');
+        spinner.classList.add('loading-spinner');
+        followButton.appendChild(spinner);
+  
+        setTimeout(() => {
+          followButton.classList.remove('loading');
+          spinner.remove();
+        }, 2000);
+  
+        var isFollowing = false;
+        if( "{{ localization.language.iso_code }}" == 'en')
+          isFollowing = followButton?.textContent === '✔ Following';
+        else
+          isFollowing = followButton?.textContent === '✔ Suivre';
+        var apiUrl = isFollowing
+          ? 'https://follow-collections.vercel.app/vendors/unfollow'
+          : 'https://follow-collections.vercel.app/vendors/follow';
+  
+        fetch(apiUrl, {
+          method: isFollowing ? 'DELETE' : 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            customer_email: customerEmail,
+            vendor: vendorName,
+          }),
+        })
+        .then((response) => {
+          if (!response.ok) {
+              throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then((data) => {
+          updateButtonText(!isFollowing);
+          var currentCount = parseInt(followerNumber?.textContent);
+          var newCount = isFollowing ? currentCount - 1 : currentCount + 1;
+          updateFollowerCount(newCount);
+        })
+        .catch((error) => {
+          handleApiError(error);
+          alert('Operation failed. Please try again.');
+        });
+      }
+      modal.style.display = "none";
+    }
+  });
+</script>

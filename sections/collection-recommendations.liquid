@@ -1,0 +1,70 @@
+<style>
+
+#shopify-section-{{ section.id }} {
+  .section {
+      padding-block-start: 25px !important;
+
+  }
+  .section-stack {
+      gap: 25px;
+  }
+}
+</style>
+
+<div {% render 'section-properties' %}>
+  <div class="section-stack">
+    {% assign current_vendor = product.vendor %}
+    {% assign has_matching_vendor = false %}
+{% comment %} 
+    <product-recommendations product="{{ product.id }}" limit="{{ section.settings.recommendations_count }}" intent="related" class="contents">
+      {% if recommendations.performed and recommendations.products_count > 0 %}
+        {% for recommended_product in recommendations.products %}
+          {% if recommended_product.vendor == current_vendor %}
+            {% assign has_matching_vendor = true %}
+          {% endif %}
+        {% endfor %} {% endcomment %}
+
+    {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content -%}
+    <div class="collection-recommend-container">
+    </div>
+  </div>
+</div>
+
+<script>
+</script>
+
+
+{% schema %}
+{
+  "name": "Collection Recommends",
+  "class": "shopify-section--collection-recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Explore related searches"
+    },
+    {
+      "type": "range",
+      "id": "recommendations_count",
+      "min": 2,
+      "max": 10,
+      "label": "Number of Recommendations",
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width Layout",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Recommends",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

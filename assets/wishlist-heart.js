@@ -48,7 +48,7 @@ class WishlistHeart extends window.BAO.CustomElement({
   async onHeartClicked (event) {
     event.preventDefault()
 
-    if (this.token === '') {
+    if (this?.token === '') {
       window.BAO.wishlist.redirectToLogin()
       return
     }
@@ -67,7 +67,7 @@ class WishlistHeart extends window.BAO.CustomElement({
   }
 
   async removeFromWishlist () {
-    await window.BAO.wishlist.removeItem(this.listId, this.itemId, this.token)
+    await window.BAO.wishlist.removeItem(this.listId, this.itemId, this?.token)
 
     this.listId = null
     this.itemId = null
@@ -108,7 +108,7 @@ class WishlistHeart extends window.BAO.CustomElement({
   }
 
   get token () {
-    return window.BAO.wishlist.token
+    return window.BAO.wishlist?.token
   }
 
   get data () {

@@ -18,9 +18,11 @@
   // Retrieve the container from Shopify's config
   const containers = Array.from(document.querySelectorAll(algolia.config.input_selector));
   containers.forEach(container => {
-    container.innerHTML = ''
-    const containerClasses = container.classList;
-    containerClasses.add('aa-MainContainer');
+    if(container){
+      container.innerHTML = ''
+      const containerClasses = container.classList;
+      containerClasses.add('aa-MainContainer');
+    }
   });
 
   // Set plugins

@@ -365,7 +365,9 @@
                   <custom-text
                     class="wishlist_count"
                     style="font-family: proxima-nova, sans-serif!important;font-weight: 500;font-size: 12px;color: #08080d!important;display: flex;align-items: center;margin-top: 20px; margin-bottom: -20px;"
-                  ></custom-text>
+                  >
+                    <div class="wishlist-text"></div>
+                  </custom-text>
                   <input type="hidden" class="jtpl_count_wishlist" value="{{ settings.wishlist_text }}">
                 </div>
              
@@ -1060,6 +1062,88 @@
   {%- endunless -%}
 </safe-sticky>
 <script>
+  const handleCollectionRecommends = async () => {
+    const algolia = window.algoliasearch;
+    
+    const current_locale = algoliaShopify.shopify.market.language.shop_locale.locale;
+    const current_market = algoliaShopify.shopify.market.id;
+    const market_key = `${current_market}_${current_locale}`;
+    const market_suffix = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.suffix || '';
+    const market_region = algoliaShopify.config.markets_mapping.find(value => value.key === market_key)?.regions[0] || 'FR';
+    let currency = '€';
+    if (market_region == 'US') currency = '$';
+    const hypen = market_suffix === '' ? '' : '_';
+    const AL_PRODUCTS_IDX_NAME = 'shopify_theoblistproducts' + hypen + market_suffix;
+
+    let container;
+
+    container = document.querySelector('.collection-recommend-container');
+
+    let algoliaRecommend = window['@algolia/recommend'];
+
+    let recsQueryId = '';
+
+    const objectID = localStorage.getItem('ais_product_id');
+    const aisThreshold = 10;
+    
+    const recommendclient = algoliaRecommend.recommendClient('4YZ76ZGKZ7', '48a1a21a977a2502eb60ea4fbb6ea40c');
+    await recommendclient.getRecommendations({
+      requests: [
+        {
+          indexName: AL_PRODUCTS_IDX_NAME,
+          objectID: objectID,
+          model: 'related-products',
+          threshold: aisThreshold,
+        },
+      ],
+    })
+    .then(async (response) => {
+      const results = response.results[0].hits || [];
+      recsQueryId = response.results[0].queryID || '';
+      let collections = [];
+
+      for(let i = 0; i < results?.length; i++){
+        const item_collections = results[i]?.collections
+        for(let j = 0; j < item_collections?.length; j++)
+          collections.push(item_collections[j]);
+      }
+
+      const getSortedUniqueStrings = (arr) => {
+        const count = arr.reduce((acc, str) => {
+          acc[str] = (acc[str] || 0) + 1;
+          return acc;
+        }, {});
+
+        return Object.keys(count)
+          .sort((a, b) => count[b] - count[a])
+          .map(str => str);
+      };
+
+      // Example usage
+      // const array = ['apple', 'banana', 'apple', 'orange', 'banana', 'apple'];
+      const sortedCollections = getSortedUniqueStrings(collections);
+      const removalWords = ["market", "order", "auto", "curators", "test", "newest"];
+      const collectionLinks = sortedCollections
+      .filter(collection => 
+        !removalWords.some(word => collection?.includes(word)))
+      .slice(0, 10)
+      .map(handle => {
+        return `
+        <a href="/collections/${handle}">
+          <span class="collection-recommend-link">
+            ${handle.replaceAll('-', ' ')}
+          </span>
+        </a>`
+      }).join('');
+
+      if(container)
+        container.innerHTML = collectionLinks;
+      
+    })
+    .catch((err) => {
+      console.error('Please configure the "Trending items" recommend model on Algolia Dashboard:', err);
+    });
+  }
   document.getElementById("chat-with-us").addEventListener("click", function() {
     Intercom('show');
   });
@@ -1071,6 +1155,14 @@
       const b2b_customer = "{{ customer.tags }}"
       if(b2b_customer.includes("B2B")) {
 
+        document.querySelectorAll('compare-at-price').forEach(tagItem => {
+          tagItem?.classList.remove('line-through');
+          tagItem?.querySelector('span')?.classList.remove('sr-only');
+        });
+        document.querySelectorAll('sale-price').forEach(tagItem => {
+          tagItem?.querySelector('span')?.classList.remove('sr-only');
+        });
+        
         const product_id = "{{ product.id }}";
         let product_price = variantPrice / 100;
         const product_currency = "{{ cart.currency.iso_code }}"
@@ -1104,7 +1196,7 @@
       
           const trade_price = product_price * (100 - discount) / 100;
       
-          console.log(`Discount: ${discount.toFixed(0)}%, ${(100 - discount) / 100} ${trade_price}, ${product_price}`); // Display discount percentage
+          // console.log(`Discount: ${discount.toFixed(0)}%, ${(100 - discount) / 100} ${trade_price}, ${product_price}`); // Display discount percentage
           document.querySelectorAll('sale-price').forEach(element => {
             // Check if the node is a direct text node and not inside a <span> or other tag
             element.innerHTML = `<span class="">Trade price:</span>${algolia.helpers.getPriceDisplay(product_currency, trade_price  )}`; // Replace text with formatted price
@@ -1169,7 +1261,7 @@
       .then(response => {
         // Process results for the first query (products)
         let arr = [];
-        console.log(typeof response);
+        // console.log(typeof response);
         const results = response.results;
         const productResults = results[0];
         if (productResults && productResults.hits.length > 0) {
@@ -1195,6 +1287,7 @@
     localStorage.setItem("ais_product_handle", product_handle);  
     await handleRecommendsSlider();
     await handleVendorRecommendsSlider();
+    await handleCollectionRecommends();
   });
 </script>
 <script>

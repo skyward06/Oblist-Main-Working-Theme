@@ -21,6 +21,7 @@
       </button>
     {% else %}
       <button id="login-follow-button" class="secondary-button small">            Follow<span class="dots"></span>        </button>
+      {%- render 'follower-email-modal' -%}
     {% endif %}
     {% comment %} <div id="follower-count" style="font-weight: bold;">
       👤Followers: <div id="follower-number">0</div>

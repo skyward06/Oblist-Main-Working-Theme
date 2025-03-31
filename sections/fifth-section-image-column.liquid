@@ -34,10 +34,10 @@
                   <h2 class="image_column_heading five_section_image_column_heading five_section_image_column_heading_one margin_top_fix">
                     <span class="five_section_image_column_heading_one">{{ block.settings.heading }}</span>
                   </h2>
-                  <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_two margin_top_fix">
-                    <span class="five_section_image_column_heading_two">{{ block.settings.sub_heading }}</span>
-                  </p>
                 </a>
+                <p class="image_column_heading five_section_image_column_heading five_section_image_column_heading_two margin_top_fix">
+                  <span class="five_section_image_column_heading_two">{{ block.settings.sub_heading }}</span>
+                </p>
               </div>
             </div>
           {% endfor %}
@@ -98,7 +98,7 @@
           "label": "Heading"
         },
         {
-          "type": "text",
+          "type": "textarea",
           "id": "sub_heading",
           "label": "Sub Heading"
         },

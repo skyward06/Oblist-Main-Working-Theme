@@ -1290,6 +1290,10 @@ font-weight: 400;
   padding-right: 10px;
 }
 
+.five_section_image_column_heading_two a{
+  color: #08d;
+  text-decoration: underline;
+}
 .five_section_image_column_heading_two{
   font-family: Proxima Nova, sans-serif;
   

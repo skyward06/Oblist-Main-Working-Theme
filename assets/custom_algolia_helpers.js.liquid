@@ -48,6 +48,7 @@
     },
     getPriceDisplay: (currency, price) => {
       let unit = '€';
+      let priceF = parseFloat(price);
       switch(currency.toLowerCase()){
         case 'eur':
           unit = '€';
@@ -68,7 +69,7 @@
           unit = '€';
           break;
       }
-      return unit == '€' ? `${price.toFixed(0)}${unit}` : `${unit}${price.toFixed(0)}`;
+      return unit == '€' ? `${priceF?.toFixed(0)}${unit}` : `${unit}${priceF?.toFixed(0)}`;
     },
    isMobile: function isMobile() {
     

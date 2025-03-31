@@ -408,6 +408,8 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
   const userToken = getGoogleAnalyticsUserIdFromBrowserCookie("_ga");
   window.aa("setUserToken", userToken);
 
+  localStorage.setItem('ais_user_id', userToken);
+
   //Link CSS and set up CSS variables
   const cssFile = document.getElementById(
     "template_algolia_instant_search.css"
@@ -555,6 +557,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
     const pricePanel = panel({
       templates: {
         header() {
+          console.log("pricePanel called")
           return `<div class="ais-Panel-header-span">Price ${chevronHTML}</div>`;
         },
       },
@@ -576,134 +579,142 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
     const productTypePanel = panel({
       templates: {
         header(options) {
+          console.log('productTypePanel called')
           // Listen to the render event to add custom functionality for the price slider
           // Adding logic on a different panel to avoid conflicts if the price slider is still rendering
           try {
             // console.log("Algolia facet - render status:", options.status);
 
             var facetAlgolia = document.querySelector(".ais-RangeSlider");
-            // Fetch min and max values
-            var min = facetAlgolia
-              .querySelector(".rheostat-handle-lower")
-              .getAttribute("aria-valuemin");
-            var max = facetAlgolia
-              .querySelector(".rheostat-handle-lower")
-              .getAttribute("aria-valuemax");
-            var valueNowMin = facetAlgolia
-              .querySelector(".rheostat-handle-lower")
-              .getAttribute("aria-valuenow");
-            var valueNowMax = facetAlgolia
-              .querySelector(".rheostat-handle-upper")
-              .getAttribute("aria-valuenow");
+            console.log(facetAlgolia);
+            if(facetAlgolia){
 
-            // Add custom price boxes
-            if (
-              document.querySelectorAll(".input-group").length !== 1 &&
-              valueNowMax > 1
-            ) {
+              // Fetch min and max values
+              var min = facetAlgolia?.querySelector(".rheostat-handle-lower")
+                .getAttribute("aria-valuemin");
+              var max = facetAlgolia?.querySelector(".rheostat-handle-lower")
+                .getAttribute("aria-valuemax");
+              var valueNowMin = facetAlgolia?.querySelector(".rheostat-handle-lower")
+                .getAttribute("aria-valuenow");
+              var valueNowMax = facetAlgolia?.querySelector(".rheostat-handle-upper")
+                .getAttribute("aria-valuenow");
+  
+              min = parseInt(min);
+              max = parseInt(max);
+              valueNowMin = parseInt(valueNowMin);
+              valueNowMax = parseInt(valueNowMax);
 
-              var newNode = document.createElement("div");
-              var labelNode = document.createElement("div");
-              labelNode.innerHTML = `
-              <div class="input-label">Between 
-                <span class="prefix text-subdued">
-                  <span class="min-price-label" id='aisMinPriceLabel'>${algolia.helpers.getPriceDisplay(currency, min)}</span>
-                </span>
-                -
-                <span class="prefix text-subdued">
-                  <span class="max-price-label" id='aisMaxPriceLabel'>${algolia.helpers.getPriceDisplay(currency, max)}</span>
-                </span>
-              </div>
-              `;
-              
-              newNode.innerHTML = `
-                      <div class="input-group hide">
-                          <label class="input-prefix text-sm">
-                              <span class="prefix text-subdued">${currency}</span>
-                              <input aria-label="From price" class="field" type="number" inputmode="numeric" name="filter.v.price.gte" id="filter.v.price.gte" min="${min}" max="${max}" step="152" value="${valueNowMin}"placeholder="${min}" autocomplete="off">
-                          </label>
-                          <span class="text-subdued text-sm">to</span>
-                          <label class="input-prefix text-sm">
-                              <span class="prefix text-subdued">${currency}</span>
-                              <input aria-label="To price" class="field" type="number" inputmode="numeric" name="filter.v.price.lte" id="filter.v.price.lte" min="${min}" max="${max}" step="152" value="${valueNowMax}" placeholder="${max}" autocomplete="off">
-                          </label>
-                      </div>`;
-              facetAlgolia.append(newNode);
-              facetAlgolia.prepend(labelNode);
-              
-              /* Toggle Facet panel display */
-
-              var panelHeaders = document.querySelectorAll(".ais-Panel-header");
-
-              panelHeaders.forEach(function (panelHeader) {
-                const panelBody = panelHeader.nextElementSibling;
-
-                panelHeader?.addEventListener("click", function () {
-                  // console.log("panel header clicked");
-                  panelBody.classList.toggle("ais-Panel-body--expanded");
+              console.log("valuenow min: ", min)
+              console.log("valuenow max: ", max)
+              console.log("valuenow valueNowMin: ", valueNowMin)
+                
+                // Add custom price boxes
+                if (
+                  document.querySelectorAll(".input-group").length !== 1 &&
+                  valueNowMax > 1
+                ) {
+                  
+                var newNode = document.createElement("div");
+                var labelNode = document.createElement("div");
+                labelNode.innerHTML = `
+                  <div class="input-label">Between 
+                    <span class="prefix text-subdued">
+                      <span class="min-price-label" id='aisMinPriceLabel'>${algolia.helpers.getPriceDisplay(currency, valueNowMin)}</span>
+                    </span>
+                    -
+                    <span class="prefix text-subdued">
+                      <span class="max-price-label" id='aisMaxPriceLabel'>${algolia.helpers.getPriceDisplay(currency, valueNowMax)}</span>
+                    </span>
+                  </div>`;
+                
+                newNode.innerHTML = `
+                  <div class="input-group hide">
+                      <label class="input-prefix text-sm">
+                          <span class="prefix text-subdued">${currency}</span>
+                          <input aria-label="From price" class="field" type="number" inputmode="numeric" name="filter.v.price.gte" id="filter.v.price.gte" min="${min}" max="${max}" step="152" value="${valueNowMin}"placeholder="${min}" autocomplete="off">
+                      </label>
+                      <span class="text-subdued text-sm">to</span>
+                      <label class="input-prefix text-sm">
+                          <span class="prefix text-subdued">${currency}</span>
+                          <input aria-label="To price" class="field" type="number" inputmode="numeric" name="filter.v.price.lte" id="filter.v.price.lte" min="${min}" max="${max}" step="152" value="${valueNowMax}" placeholder="${max}" autocomplete="off">
+                      </label>
+                  </div>`;
+                facetAlgolia.append(newNode);
+                facetAlgolia.prepend(labelNode);
+                
+                /* Toggle Facet panel display */
+  
+                var panelHeaders = document.querySelectorAll(".ais-Panel-header");
+  
+                panelHeaders.forEach(function (panelHeader) {
+                  const panelBody = panelHeader.nextElementSibling;
+  
+                  panelHeader?.addEventListener("click", function () {
+                    // console.log("panel header clicked");
+                    panelBody.classList.toggle("ais-Panel-body--expanded");
+                  });
                 });
-              });
-            }
-
-            // Update price boxes when slider is moved
-            const observerTarget = document.querySelector(
-              ".rheostat-horizontal"
-            );
-            const config = {
-              subtree: true,
-              attributeOldValue: true,
-            };
-
-            // Update price boxes when slider is moved
-            const callback = (mutationList) => {
-              for (const mutation of mutationList) {
-                if (mutation.attributeName === "aria-valuenow") {
-                  if (mutation.target.dataset.handleKey === "0") {
-                    let minPriceNow = facetAlgolia.querySelector(
-                      "[id='filter.v.price.gte'"
-                    ); 
-                    minPriceNow.value = mutation.target.getAttribute("aria-valuenow");
-                    let aisMin = document.getElementById('aisMinPriceLabel');
-                    if(aisMin) {
-                      //console.log('minPriceNow: '+ mutation.target.getAttribute("aria-valuenow"));
-                      // aisMin.innerHTML = minPriceNow.value + '€';
-                      aisMin.innerHTML = algolia.helpers.getPriceDisplay(currency, minPriceNow.value);
+              }
+  
+              // Update price boxes when slider is moved
+              const observerTarget = document.querySelector(
+                ".rheostat-horizontal"
+              );
+              const config = {
+                subtree: true,
+                attributeOldValue: true,
+              };
+  
+              // Update price boxes when slider is moved
+              const callback = (mutationList) => {
+                for (const mutation of mutationList) {
+                  if (mutation.attributeName === "aria-valuenow") {
+                    if (mutation.target.dataset.handleKey === "0") {
+                      let minPriceNow = facetAlgolia.querySelector(
+                        "[id='filter.v.price.gte'"
+                      ); 
+                      if(minPriceNow)
+                        minPriceNow.value = mutation.target.getAttribute("aria-valuenow");
+                      let aisMin = document.getElementById('aisMinPriceLabel');
+                      if(aisMin) {
+                        //console.log('minPriceNow: '+ mutation.target.getAttribute("aria-valuenow"));
+                        // aisMin.innerHTML = minPriceNow.value + '€';
+                        aisMin.innerHTML = algolia.helpers.getPriceDisplay(currency, minPriceNow?.value);
+                      }
+                    } else if (mutation.target.dataset.handleKey === "1") {
+                      let maxPriceBox = facetAlgolia.querySelector(
+                        "[id='filter.v.price.lte'"
+                      );
+  
+                      if(maxPriceBox)
+                        maxPriceBox.value = mutation.target.getAttribute("aria-valuenow");
+  
+  
+                      if (valueNowMax !== maxPriceBox?.value) {
+                        // console.log(" max is out of sync ");
+                      }
+  
+                      let aisMaxPriceLabel = document.getElementById('aisMaxPriceLabel');
+                      if(aisMaxPriceLabel) {
+                        // aisMaxPriceLabel.innerHTML = maxPriceBox.value + '€';
+                        aisMaxPriceLabel.innerHTML = algolia.helpers.getPriceDisplay(currency, parseFloat(maxPriceBox?.value));
+                      }
+                      
                     }
-                  } else if (mutation.target.dataset.handleKey === "1") {
-                    let maxPriceBox = facetAlgolia.querySelector(
-                      "[id='filter.v.price.lte'"
-                    );
-
-                    maxPriceBox.value = mutation.target.getAttribute("aria-valuenow");
-
-                     console.log("max aria-valuenow", valueNowMax);
-                     console.log("max aria-valuemax", max);
-                     console.log("max price box", maxPriceBox.value);
-
-                    if (valueNowMax !== maxPriceBox.value) {
-                      // console.log(" max is out of sync ");
-                    }
-
-                    let aisMaxPriceLabel = document.getElementById('aisMaxPriceLabel');
-                    if(aisMaxPriceLabel) {
-                      // aisMaxPriceLabel.innerHTML = maxPriceBox.value + '€';
-                      aisMaxPriceLabel.innerHTML = algolia.helpers.getPriceDisplay(currency, maxPriceBox.value);
-                    }
-                    
                   }
                 }
-              }
-            };
-
-            const observer = new MutationObserver(callback);
-            observer.observe(observerTarget, config);
+              };
+  
+              const observer = new MutationObserver(callback);
+              observer?.observe(observerTarget, config);
+            }
           } catch (error) {
             if (
               error
                 .toString()
                 .includes("TypeError: Cannot read properties of null")
             ) {
-              // console.log("div not loaded yet");
+              console.log("div not loaded yet");
             } else {
               // console.log("error while loading custom facets:", error);
             }
@@ -808,13 +819,15 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
         container: "#ais-facets",
         widgets: [
           // Price - Range Slider
-          (container) =>
-            pricePanel({
+          (container) => {
+            console.log("pricePanel before called")
+            return pricePanel({
               container,
               attribute: "price",
               tooltips: false,
               pips: false,
-            }),
+            })
+          },
 
           // Product Type - Refinement List
           (container) =>

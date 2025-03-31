@@ -192,7 +192,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/Trend_Home_Design.webp",
             "heading": "Most Wanted Pieces",
-            "sub_heading": "Explore the Most Wanted Pieces collection, where the most coveted designs meet timeless elegance. Curated for collectors and trendsetters alike, these highly sought-after items are the epitome of style and sophistication.",
+            "sub_heading": "Explore the Most Wanted Pieces collection, where the most coveted designs meet timeless elegance. \n<a href=\"\/pages\/recommend-bridge\"> Curated for collectors <\/a>\nand trendsetters alike, these highly sought-after items are the epitome of style and sophistication.",
             "link": "shopify:\/\/collections\/most-wanted-pieces"
           }
         },

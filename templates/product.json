@@ -136,9 +136,9 @@
         ".bg-custom {background: rgb(var(--background)); display: flex; justify-content: center;}",
         ".button--xl {box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;}",
         ".product-info__description span {font-family: Proxima Nova Light, sans-serif !important; font-weight: 100 !important;}",
-        ".button--xl:hover {border: 1px solid #A8A29E !important; background: #A8A29E;color: #ffffff; box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;}",
+        ".button--xl:hover {border: 1px solid #a8a29e !important; background: #a8a29e; color: #ffffff; box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;}",
         ".price-list {font-size: 1.25rem;}",
-        "sale-price, compare-at-price {font-size: 20px !important;}"
+        "sale-price,compare-at-price {font-size: 20px !important;}"
       ],
       "settings": {
         "full_width": true,
@@ -211,6 +211,16 @@
         "heading_gradient": "",
         "product_card_background": "",
         "product_card_text_color": ""
+      }
+    },
+    "collection_recommendations_TfjUMK": {
+      "type": "collection-recommendations",
+      "custom_css": [
+        ".h2 {font-size: 1.8rem;}"
+      ],
+      "settings": {
+        "recommendations_count": 6,
+        "full_width": true
       }
     },
     "cb66fba8-36d2-4629-9ae4-333fe9614220": {
@@ -287,6 +297,7 @@
     "product_complementory_PG9XfR",
     "product_recommendations_vendors_fn6paw",
     "product-recommendations",
+    "collection_recommendations_TfjUMK",
     "cb66fba8-36d2-4629-9ae4-333fe9614220",
     "rich_text_VRKUhA"
   ]

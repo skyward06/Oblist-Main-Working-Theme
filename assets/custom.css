@@ -1282,6 +1282,10 @@ select {
 .chat-us .phone-number a {
   color: #3d8ef1;
 }
+#login-follow-button {
+  white-space: nowrap;
+  width: 96px !important;
+}
 button.small {
   font-size: 12px;
   height: 24px;
@@ -1517,7 +1521,24 @@ button.small {
   width: 119px;
   height: 119px;
 }
-
+.collection-recommend-container {
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  width: 100%;
+}
+.collection-recommend-link {
+  background: #f6f6f9;
+  border-radius: 16px;
+  text-transform: capitalize;
+  padding: 5px 40px;
+  font-family: proxima-nova;
+  font-size: 14px;
+  font-weight: 500;
+  text-wrap: nowrap;
+  text-align: center;
+}
 /* Main Product Page Realted Products Slider */
 .product-recommend-container{
   position: relative;
