@@ -1368,7 +1368,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {%- if template.name == 'index' -%}
     {%- else -%}
       {% include 'swymSnippet' %}
-      {% include 'swym-custom' %}
+      {% comment %} {% include 'swym-custom' %} {% endcomment %}
     {%- endif -%}
 
     <script>
