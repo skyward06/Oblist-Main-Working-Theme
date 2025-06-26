@@ -65,18 +65,6 @@
             "payment_button_text_color": ""
           }
         },
-        "klarna_on_site_messaging_app_block_Ktijzt": {
-          "type": "shopify:\/\/apps\/klarna-on-site-messaging\/blocks\/app-block\/b95936a9-74b6-4a95-8103-6a1b6459c25e",
-          "settings": {
-            "data_key": "credit-promotion-auto-size",
-            "locale_option": "geolocation",
-            "locale_fallback": "",
-            "theme": "custom",
-            "topPadding": "0",
-            "bottomPadding": "0",
-            "messagePrefix": "Or"
-          }
-        },
         "cba3e7f6-d086-4ffa-b12b-7e30a708c85d": {
           "type": "liquid",
           "disabled": true,
@@ -135,7 +123,6 @@
         "variant_picker",
         "metafield_BMcfRr",
         "buy_buttons",
-        "klarna_on_site_messaging_app_block_Ktijzt",
         "cba3e7f6-d086-4ffa-b12b-7e30a708c85d",
         "liquid_km9G64",
         "b00ca3e4-3ab1-4dc4-a3ce-133d0233b6f3",

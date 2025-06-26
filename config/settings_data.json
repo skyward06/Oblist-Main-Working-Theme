@@ -958,19 +958,14 @@
         "disabled": false,
         "settings": {}
       },
-      "9406684631269829877": {
-        "type": "shopify:\/\/apps\/storelock-copyright-protection\/blocks\/app-embed\/d3079a50-105f-485a-a218-38c1830e735c",
-        "disabled": false,
-        "settings": {}
-      },
       "6146500278089136509": {
         "type": "shopify:\/\/apps\/bm-country-blocker-ip-blocker\/blocks\/boostmark-blocker\/bf9db4b9-be4b-45e1-8127-bbcc07d93e7e",
         "disabled": false,
         "settings": {}
       },
-      "13987313001505098986": {
-        "type": "shopify:\/\/apps\/cozy-antitheft\/blocks\/Cozy_Antitheft_Script_1.0.0\/a34a1874-f183-4394-8a9a-1e3f3275f1a7",
-        "disabled": true,
+      "7415279170309610466": {
+        "type": "shopify:\/\/apps\/redirect-ninja-404\/blocks\/redirectNinja\/15f69a74-676e-4b8f-b1c2-9bc09beacd98",
+        "disabled": false,
         "settings": {}
       }
     }

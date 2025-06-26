@@ -46,6 +46,22 @@
         "background_gradient": ""
       }
     },
+    "fccf60f4-4cb0-4342-8ffc-717edd53efc8": {
+      "type": "collection-slider",
+      "custom_css": [
+        ".product-card__title {font-size: 16px; margin-top: 0px;}",
+        ".jtpl_bestseller_curator_mobile,.jtpl_bestseller_wrapper {display: none;}",
+        "@media only screen and (max-width: 767px) {.collection_slider_heading {font-size: 26px !important; } .collection_slider_flex {margin-top: -30px; } .jtpl_curators_wrapper {display: none; }}"
+      ],
+      "settings": {
+        "heading": "The latest to refresh your space",
+        "sub_heading": "",
+        "details": "",
+        "collection": "home-page-newest",
+        "button": "EXPLORE NEW ARRIVALS",
+        "button_link": "shopify:\/\/collections\/new-arrivals"
+      }
+    },
     "86cd5039-61fc-4fcd-aa6b-f8f734b99885": {
       "type": "image-column",
       "blocks": {
@@ -70,7 +86,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/000336710011_ef052a99-19f6-4294-bd32-f7a4647aa91c.webp",
             "heading": "Vases",
-            "link": "shopify:\/\/collections\/shop-decorative-vase"
+            "link": "shopify:\/\/collections\/modern-vase"
           }
         },
         "6a84fd25-b39e-4e41-81f9-506833bc6f23": {
@@ -97,14 +113,6 @@
             "link": "shopify:\/\/collections\/home-decoration"
           }
         },
-        "4831410c-4d12-4fce-91d1-1f531a9601af": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Library_Vintage_Book.webp",
-            "heading": "Library",
-            "link": "shopify:\/\/collections\/art-book-design"
-          }
-        },
         "5483807e-ed6b-4b0b-8877-4bf6f1256d3e": {
           "type": "image",
           "settings": {
@@ -113,8 +121,18 @@
             "link": "shopify:\/\/collections\/vintage-home-accessories"
           }
         },
+        "4831410c-4d12-4fce-91d1-1f531a9601af": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Library_Vintage_Book.webp",
+            "heading": "Library",
+            "link": "shopify:\/\/collections\/art-book-design"
+          }
+        },
         "image_PaKdPt": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify:\/\/shop_images\/Vide_Poches.png",
             "heading": "Vide Poches",
@@ -129,8 +147,8 @@
         "6a84fd25-b39e-4e41-81f9-506833bc6f23",
         "f8bb2f5e-3bc5-4157-b4b6-70ba945a99a2",
         "image_zBNi7A",
-        "4831410c-4d12-4fce-91d1-1f531a9601af",
         "5483807e-ed6b-4b0b-8877-4bf6f1256d3e",
+        "4831410c-4d12-4fce-91d1-1f531a9601af",
         "image_PaKdPt"
       ],
       "custom_css": [],
@@ -138,26 +156,10 @@
         "slide": true
       }
     },
-    "fccf60f4-4cb0-4342-8ffc-717edd53efc8": {
-      "type": "collection-slider",
-      "custom_css": [
-        ".product-card__title {font-size: 16px; margin-top: 0px;}",
-        ".jtpl_bestseller_curator_mobile,.jtpl_bestseller_wrapper {display: none;}",
-        "@media only screen and (max-width: 767px) {.collection_slider_heading {font-size: 26px !important; } .collection_slider_flex {margin-top: -30px; } .jtpl_curators_wrapper {display: none; }}"
-      ],
-      "settings": {
-        "heading": "The latest to refresh your space",
-        "sub_heading": "",
-        "details": "",
-        "collection": "home-page-newest",
-        "button": "EXPLORE NEW ARRIVALS",
-        "button_link": "shopify:\/\/collections\/new-arrivals"
-      }
-    },
     "curator_collection_4HMmRM": {
       "type": "curator-collection",
       "custom_css": [
-        ".collection_slider_container {margin-top: -20px !important;}",
+        ".collection_slider_container {margin-top: 0px !important;}",
         ".jtpl_curators_wrapper {display: none;}"
       ],
       "settings": {
@@ -192,7 +194,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/Trend_Home_Design.webp",
             "heading": "Most Wanted Pieces",
-            "sub_heading": "Explore the Most Wanted Pieces collection, where the most coveted designs meet timeless elegance. \n<a href=\"\/pages\/recommend-bridge\"> Curated for collectors <\/a>\nand trendsetters alike, these highly sought-after items are the epitome of style and sophistication.",
+            "sub_heading": "Explore the Most Wanted Pieces collection, where the most coveted designs meet timeless elegance. Curated for collectors and trendsetters alike, these highly sought-after items are the epitome of style and sophistication.",
             "link": "shopify:\/\/collections\/most-wanted-pieces"
           }
         },
@@ -210,7 +212,7 @@
           "settings": {
             "image": "shopify:\/\/shop_images\/Interior_Design_1d3a3bbc-8215-401d-96b4-7a96c189a31d.webp",
             "heading": "Interior Design Service",
-            "sub_heading": "You have ideas, you want a space that inspires—but where do you start? That’s where we come in. We take the stress out of creating a home that feels effortlessly curated.",
+            "sub_heading": "Unique <a href=\"https:\/\/oblist.com\/collections\/chairs\" target=\"_blank\">chairs<\/a>, <a href=\"https:\/\/oblist.com\/collections\/vintage-ashtrays\" target=\"_blank\">vintage ashtrays<\/a> with history, and statement <a href=\"https:\/\/oblist.com\/collections\/coffee-table\" target=\"_blank\">coffee tables<\/a>—a refined selection to elevate any space.",
             "link": "shopify:\/\/pages\/curation-service"
           }
         }
@@ -354,8 +356,8 @@
   },
   "order": [
     "565ed77d-7e5a-4ade-b109-2dbb43cd1228",
-    "86cd5039-61fc-4fcd-aa6b-f8f734b99885",
     "fccf60f4-4cb0-4342-8ffc-717edd53efc8",
+    "86cd5039-61fc-4fcd-aa6b-f8f734b99885",
     "curator_collection_4HMmRM",
     "custom_liquid_y3qKTk",
     "fifth_section_image_column_CPkFdz",

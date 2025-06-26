@@ -9,7 +9,24 @@
     },
     "previously_viewed_4CfGNg": {
       "type": "previously-viewed",
-      "settings": {}
+      "settings": {
+        "full_width": true,
+        "products_count": 15,
+        "stack_products": true,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 10,
+        "subheading": "",
+        "title": "Previously Viewed",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
     },
     "personalized_collection_W7tRQR": {
       "type": "personalized-collection",

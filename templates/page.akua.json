@@ -1,0 +1,219 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "interview_artist_profile_3xAt3E": {
+      "type": "interview-artist-profile",
+      "custom_css": [
+        ".interview-artist-conversation-content {line-height: 25px; margin-bottom: 10px; font-size: 16px;}",
+        ".interview-artist-conversation-date-author-mobile {font-size: 12px;}",
+        ".interview-artist-conversation-tag {font-size: 20px; letter-spacing: -1.6px;}"
+      ],
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/Artboard_29ee3974-7000-4af4-90db-3c0fd160704c.jpg",
+        "legend": "Designer Annika Zobel Agerled & CEO Josefine Arthur",
+        "tag": "Artist Conversations",
+        "conversation_title": "Akua Objects:  Glass with Poetic Precision",
+        "conversation_content": "Founded in Copenhagen by Annika Zobel Agerled and Josefine Arthur, Akua Objects is a design studio known for its sculptural glassware and poetic approach to tableware. Blending refined craftsmanship with a deep appreciation for history and form, the duo has quickly established Akua Objects as a rising name in collectible design.",
+        "author": "THE OBLIST",
+        "date_year": 2025,
+        "date_month": "MAY",
+        "date_day": 13
+      }
+    },
+    "artist_interview_blog_UmHwYr": {
+      "type": "artist-interview-blog",
+      "settings": {
+        "blog_title": "What first drew you to the world of art and design? Was there a defining moment or experience that set you on this path?",
+        "blog_title_tag": "h2",
+        "blog_content": "Growing up surrounded by art and antiques, I hold a deep respect for art and design and the stories behind each artwork. Inspired by my childhood with an antique dealer for a father, we dedicate significant time to refining our designs before they go into production. It’s all about thoughtful design. My father, an antique dealer, would always bring me gifts from his business trips. This sparked my fascination with glassware, which I perceived as being as precious as diamonds or gemstones. Over the years, this interest deepened, leading me to approach my business partner Josefine in 2021, marking the official inception of Akua Objects."
+      }
+    },
+    "interview_simple_picture_nmUEzP": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/01_Akua_Obejcts_Karl_Vase_Crystal_Clear.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_cQzRbC": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Can you tell us about your creative process? How do ideas come to life for you, from the first spark to the finished piece?",
+        "blog_title_tag": "h2",
+        "blog_content": "I love the idea of glasses as objects or small sculptures. Growing up surrounded by art and antiques, I have a deep respect for craftsmanship and the stories behind each piece. I go to the library to research using actual books. I then sketch ideas, work with local glassblowers to create prototypes, and refine the designs until I'm satisfied with the final result. Josefine did a phenomenal job in sourcing the right glass studios, and we have an amazing team of artisans that we work with to develop our pieces."
+      }
+    },
+    "interview_simple_picture_XLEriQ": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/09_Oliver_Vase_Akua_Obejcts_10.jpg",
+        "second_legend": "",
+        "second_simple_picture": "shopify:\/\/shop_images\/08_Barbro_Collection_drawings_Akua_Obejcts.jpg"
+      }
+    },
+    "artist_interview_blog_jKBDgK": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Materials often tell their own stories. How do you choose your materials, and what kind of dialogue do they create within your work?",
+        "blog_title_tag": "h2",
+        "blog_content": "First of all, I would have liked to have been a glassblower myself. I started collecting glass at a very early age, and that's when the fascination started. There's something absolutely incredible about watching glassblowers transform a liquid, lava-like mass into a vase, a mirror, or a chandelier. For centuries, glass has been thought of as an artistic luxury material on par with gemstones and porcelain, and I have to say I agree. Even today, making a glass from a grain of sand seems like a form of magic. There's something magical about transforming nature into something more than itself.That being said, we are also working with new materials. Soon we will unveil new categories within our universe, and right now I'm working on drawings of objects that will launch this year. Josefine has been in dialogue with production since we launched Akua—so we are both very excited about this coming collection."
+      }
+    },
+    "artist_interview_blog_dNLFHM": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "How has your style or approach evolved over the years? Were there pivotal moments that shaped your evolution as artists\/designers?",
+        "blog_title_tag": "h2",
+        "blog_content": "Over the past year, I have refined existing collections, and this has developed my understanding of form, texture, and the feeling when you either hold or drink from the object. The feeling is very important when designing objects with a purpose."
+      }
+    },
+    "artist_interview_blog_EKpxzF": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        ".interview-blog-title {font-style: italic; font-weight: normal; font-size: 36px; line-height: 41px;}"
+      ],
+      "settings": {
+        "blog_title": "“Even today, making a glass from a grain of sand seems like a form of magic.”",
+        "blog_title_tag": "span",
+        "blog_content": "– Annika Zobel Agerled, Co-Founder of Akua Objects"
+      }
+    },
+    "artist_interview_blog_pK4xdi": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Your work often balances personal expression with external expectations. How do you navigate that line?",
+        "blog_title_tag": "h2",
+        "blog_content": "I go with my gut feeling, and our designs are made out of passion. I really think it’s fun, and I love to design things that make me happy. Sometimes it seems like an obsession. I try to create objects that I like myself, and I hope others do too. Also, I’m lucky to have my business partner Josefine to spar with."
+      }
+    },
+    "interview_simple_picture_WMQ9M3": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/05_Moodboard_and_Annika_Co-founder_and_Creative_Director_Akua_Obejcts.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_NRcNEz": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Is there a particular piece, collection, or project that holds a special place in your heart? What makes it so significant to you?",
+        "blog_title_tag": "h2",
+        "blog_content": "Most of our collections come out of passion, and they all have a special place in my heart. I really like our latest two projects, as the drawings unfold while making them. One of the latest projects is vases and glasses shaped like a growing flower. The cup is an unfolding flower with a dramatic thorn on the stem and a base shaped like roots that go into the ground. I like working around our phrase ‘Poetic Tableware,’ and it’s fun developing objects that tell a story."
+      }
+    },
+    "artist_interview_blog_RmBTa4": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Where do you turn for inspiration? Are there rituals, places, or people that continually spark your creativity?",
+        "blog_title_tag": "h2",
+        "blog_content": "I get inspired when I'm in nature. Our color references and shapes are often found there. Alongside this, the Art Deco period captivates me, particularly in its exploration of bold silhouettes and the interplay of geometric shapes. In many ways, I feel like an old soul in a young body. I've always been passionate about going to auctions with my dad, looking through catalogs, and diving into the history of art. I want to combine old design techniques and craftsmanship with a more modern touch."
+      }
+    },
+    "artist_interview_blog_Nrtecq": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "",
+        "blog_title_tag": "span",
+        "blog_content": "I often look through books and dive into a specific period or art form, and that's where I find my inspiration. It could be, for example, the Renaissance, Baroque, Cubism, or the Art Deco period. I like to give old traditions new life and, in that way, create new stories and honor specific design periods or art movements. I think there's something beautiful about honoring these old techniques."
+      }
+    },
+    "artist_interview_blog_e7U6GA": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What excites you most about the future? Are there new ideas, collaborations, or mediums you’re eager to explore?",
+        "blog_title_tag": "h2",
+        "blog_content": "Soon we will unveil a very exciting collaboration with one of my favorite artists, who painted his hand-drawn motifs on our designs. The collaboration shows the great synergy of fine art and design, as we not only share our love for glass but also a growing curiosity about colors, history, and emotions. Furthermore, Josefine and I have a plan to add new categories to our universe, as we intend to decorate the entire table."
+      }
+    },
+    "interview_artist_product_slider_EiH7bc": {
+      "type": "interview-artist-product-slider",
+      "custom_css": [],
+      "settings": {
+        "artist_slug": "akua-objects",
+        "products_count": 10,
+        "full_width": true,
+        "stack_products": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "content": "",
+        "heading_color": "",
+        "text_color": "",
+        "background": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "interview_profile_follow_Vnd6if": {
+      "type": "interview-profile-follow",
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/Artboard_9dd1d6b4-1d34-4a66-8cf7-a96240f6f81d.jpg",
+        "title": "Never Miss a Masterpiece",
+        "artist_name": "Akua Objects",
+        "display_artist_name": "Akua Objects",
+        "artist_slug": "akua-objects"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "interview_artist_profile_3xAt3E",
+    "artist_interview_blog_UmHwYr",
+    "interview_simple_picture_nmUEzP",
+    "artist_interview_blog_cQzRbC",
+    "interview_simple_picture_XLEriQ",
+    "artist_interview_blog_jKBDgK",
+    "artist_interview_blog_dNLFHM",
+    "artist_interview_blog_EKpxzF",
+    "artist_interview_blog_pK4xdi",
+    "interview_simple_picture_WMQ9M3",
+    "artist_interview_blog_NRcNEz",
+    "artist_interview_blog_RmBTa4",
+    "artist_interview_blog_Nrtecq",
+    "artist_interview_blog_e7U6GA",
+    "interview_artist_product_slider_EiH7bc",
+    "interview_profile_follow_Vnd6if"
+  ]
+}

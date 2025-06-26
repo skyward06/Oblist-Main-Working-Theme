@@ -1,0 +1,262 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "interview_artist_profile_3xAt3E": {
+      "type": "interview-artist-profile",
+      "custom_css": [
+        ".interview-artist-conversation-content {line-height: 25px; margin-bottom: 10px; font-size: 16px;}",
+        ".interview-artist-conversation-date-author-mobile {font-size: 12px;}",
+        ".interview-artist-conversation-tag {font-size: 20px; letter-spacing: -1.6px;}"
+      ],
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/Artboard_Copy_2.jpg",
+        "legend": "Danu Kennedy & Jeremy Levitt",
+        "tag": "Artist Conversations",
+        "conversation_title": "Known Work: Crafting Timeless Narratives in Design",
+        "conversation_content": "Known Work, founded by Danu Kennedy and Jeremy Levitt, creates furniture and lighting that blend timelessness with modernity. Their debut collection, Perceptions, explores the nuanced relationship between form, function, and perception—redefining how we engage with everyday objects through craftsmanship and materiality.",
+        "author": "THE OBLIST",
+        "date_year": 2025,
+        "date_month": "MAY",
+        "date_day": 19
+      }
+    },
+    "artist_interview_blog_MhqyGW": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 16px; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What first drew you to the world of art and design? Was there a defining moment or experience that set you on this path?",
+        "blog_title_tag": "h2",
+        "blog_content": "We all arrive at design through different paths, and that diversity is something I deeply value. For me, it’s difficult to pinpoint a single defining moment—I’ve always been drawn to beauty, art, and the act of creating. My environment, both interior and exterior, has always had a profound effect on me. That instinct sharpened when I studied interior architecture at university, giving my passion a clear direction. I feel incredibly grateful to have found something I love so deeply—it's shaped so much of my purpose.— Danu Kennedy, Co-Founder of Known Work"
+      }
+    },
+    "interview_simple_picture_nmUEzP": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/Known_Work_KW_01_Perception_Collection4_CreditTo_SeanDavidson.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_yRgC6N": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "",
+        "blog_title_tag": "span",
+        "blog_content": "I kind of stumbled into design by accident—a happy accident. I think most of us are drawn to it in pursuit of beauty (maybe we all have a bit of a magpie instinct). For me, there’s a symbiotic relationship between design and the human experience. I was a theater kid, so I see design as a form of set design in its own way. We create spaces and objects that shape, influence, and foster human connections. That human aspect is what gives our work meaning—without interaction, a piece is just an object. It’s the conversations, gatherings, and rituals around design that bring it to life.— Alex Dilena, Creative Director, Known Work"
+      }
+    },
+    "artist_interview_blog_4dEbgU": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "",
+        "blog_title_tag": "span",
+        "blog_content": "Funny story: when my mom was pregnant with me, she saw a psychic who told her I’d be a handful (she was right) but that, no matter what, I should stay on an artistic path. As a kid, I naturally gravitated toward painting, drawing, and building things, and those interests only deepened as I got older. When I discovered the possibility of turning sketches into functional objects, the rest was history. There’s something endlessly fascinating about transforming an idea into something dimensional, tangible—something that can shape an entire environment.— Jeremy Levitt, Co-Founder of Known Work"
+      }
+    },
+    "artist_interview_blog_cQzRbC": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Can you tell us about your creative process? How do ideas come to life for you, from the first spark to the finished piece?",
+        "blog_title_tag": "h2",
+        "blog_content": "Our design approach is fluid, as iterative as we can make it. The three of us share a natural alignment in how we work, and verbal communication plays a huge role in our process. Spoken ideas are the foundation of everything. Designing, for us, is about giving form to something intangible—something that was once just a thought.When creating furniture or lighting, function is just as important as form. The Perceptions Collection is a perfect example—we wanted to strike a balance between linear geometry and ergonomic comfort. Each piece is designed in relation to the others, serving both an aesthetic and practical purpose.Ideas come from everywhere—a napkin sketch, a conversation, a piece of jewelry, an experience, a color. With this collection, we wanted to explore how perception shapes our interaction with objects. No two people experience the same object in exactly the same way, and that notion of subjective reality became central to the design. It’s an exploration of how we process our environment and the relationships that emerge from it."
+      }
+    },
+    "interview_simple_picture_XLEriQ": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/Known_Work_KW_01_Perception_Collection18_CreditTo_SeanDavidson.jpg",
+        "second_legend": "",
+        "second_simple_picture": "shopify:\/\/shop_images\/KnownWork_KW_01_Perception_Collection_10_CreditTo_SeanDavidson.jpg"
+      }
+    },
+    "artist_interview_blog_jKBDgK": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Materials often tell their own stories. How do you choose your materials, and what kind of dialogue do they create within your work?",
+        "blog_title_tag": "h2",
+        "blog_content": "They absolutely do. Materials are in conversation with one another—some textures or finishes only reveal their full character when paired with something unexpected. That idea of perception plays a role again.Take The Perceptions Cube, for example. It's a rectilinear form, made from metal, yet there's an unexpected softness in its aluminum finish—almost a creamy, tactile quality that offsets its sharp edges. In raw steel, it feels entirely different—harsher, more industrial.We love pushing materials to their limits, discovering how they behave under different conditions. With this first collection, the material choices felt intuitive. Before we had even finalized the design of the table lamp, we knew it had to be polished stainless steel. That decision then dictated the shade—it needed to contrast, to bring warmth and depth. The glass shades are all hand-blown, each unique, with organic imperfections like chill marks and occasional bubbles that soften the precision of the metal frame.This collection explores contrast—rigid geometries meet soft curves, industrial materials meet organic forms. Even small elements, like the dimmer switch or the candlestick detail, were carefully considered to enhance that balance."
+      }
+    },
+    "artist_interview_blog_dNLFHM": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "How has your style or approach evolved over the years? Were there pivotal moments that shaped your evolution as artists\/designers?",
+        "blog_title_tag": "h2",
+        "blog_content": "It’s difficult to pinpoint exact moments of evolution, but our style and approach have definitely matured. One of the most fascinating aspects of design is its fluidity—one idea inevitably leads to another. David Lynch once said that we don’t create ideas, they come to us. That realization has been pivotal for us—learning to carve out space for stillness, to allow ideas to arrive naturally.Our aesthetic has become more refined, more focused. We have a clearer sense of who we are now, and with that comes a more confident visual language. One major shift in our thinking has been our commitment to creating heritage pieces—objects designed to last, to be cherished and passed down. We draw inspiration from art, which has the power to become an instant heirloom without conforming to fleeting trends. That sense of permanence feels like an important evolution in our work."
+      }
+    },
+    "artist_interview_blog_EKpxzF": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        ".interview-blog-title {font-style: italic; font-weight: normal; font-size: 36px; line-height: 41px;}"
+      ],
+      "settings": {
+        "blog_title": "“Design isn’t just about objects—it’s about the conversations, gatherings, and rituals that bring them to life.”",
+        "blog_title_tag": "span",
+        "blog_content": "– Alex Dilena, Creative Director, Known Work"
+      }
+    },
+    "artist_interview_blog_pK4xdi": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Your work often balances personal expression with external expectations. How do you navigate that line?",
+        "blog_title_tag": "h2",
+        "blog_content": "Launching Known Work has been incredibly liberating in that regard. Unlike our interior design practice, which comes with more external constraints, Known Work allows us to create with total artistic freedom. This first collection, Perceptions, is a pure expression of our aesthetic, uninhibited by outside expectations.That said, working with materials means embracing a certain level of unpredictability. Prototypes, material studies—our initial ideas often shift when we see a piece take physical form. Materials have a will of their own. Learning to be comfortable with that discomfort, to see it as an opportunity rather than a limitation, has been a defining lesson for us."
+      }
+    },
+    "interview_simple_picture_WMQ9M3": {
+      "type": "interview-simple-picture",
+      "settings": {
+        "legend": "",
+        "simple_picture": "shopify:\/\/shop_images\/KnownWork_KW_01_Perception_Collection_7_CreditTo_SeanDavidson.jpg",
+        "second_legend": ""
+      }
+    },
+    "artist_interview_blog_NRcNEz": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What role does art and design play in today’s rapidly changing world? Do you feel it has a responsibility or specific function in addressing contemporary issues?",
+        "blog_title_tag": "h2",
+        "blog_content": "We believe your environment should be an extension of your values. The spaces we inhabit have a direct impact on our mental and physical well-being. That’s why thoughtful, well-crafted design is so important.Collectible furniture, in particular, encourages a shift in mindset—it’s about investing in pieces that will endure. We want people to see furniture not as something disposable, but as an artifact, an heirloom. This perspective guided our decision to launch Perceptions as a cohesive vignette, offering a fully realized moment rather than just standalone objects."
+      }
+    },
+    "artist_interview_blog_RmBTa4": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "Where do you turn for inspiration? Are there rituals, places, or people that continually spark your creativity?",
+        "blog_title_tag": "h2",
+        "blog_content": "For me, meditation is a huge source of creative clarity, along with movement and the wider design community.— Danu Kennedy"
+      }
+    },
+    "artist_interview_blog_Nrtecq": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "",
+        "blog_title_tag": "span",
+        "blog_content": "Books are a constant inspiration—though not necessarily design books. Lately, I’ve been obsessed with an old book on napkin folding and another on 1970s obscene cake decorating. I love looking in unexpected places—it keeps you from getting stuck in the design echo chamber.— Alex Dilena"
+      }
+    },
+    "artist_interview_blog_bJAKbb": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "",
+        "blog_title_tag": "span",
+        "blog_content": "Museum visits always reignite my creativity. And I have this habit of finding geometry in nature—sometimes it sparks unexpected design ideas.— Jeremy Levitt"
+      }
+    },
+    "artist_interview_blog_e7U6GA": {
+      "type": "artist-interview-blog",
+      "custom_css": [
+        "h2 {line-height: 24px; -webkit-font-smoothing: antialiased;}",
+        ".interview-blog-content {font-size: 1.0625rem; line-height: 1.75rem; letter-spacing: 0.2px;}"
+      ],
+      "settings": {
+        "blog_title": "What excites you most about the future?",
+        "blog_title_tag": "h2",
+        "blog_content": "We’re excited to be launching with such iconic retail partners, and we’ve already had incredible collaborations—including a show with Jorge Yazpik and a hardware collection with Petra Hardware. We’re constantly exploring new mediums, from textiles to jewelry. The goal is to grow Known Work with intention, keeping exploration at the heart of everything we do."
+      }
+    },
+    "interview_artist_product_slider_EiH7bc": {
+      "type": "interview-artist-product-slider",
+      "custom_css": [],
+      "settings": {
+        "artist_slug": "known-work",
+        "products_count": 10,
+        "full_width": true,
+        "stack_products": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "content": "",
+        "heading_color": "",
+        "text_color": "",
+        "background": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "interview_profile_follow_Vnd6if": {
+      "type": "interview-profile-follow",
+      "settings": {
+        "prfofile_picture": "shopify:\/\/shop_images\/Artboard_6492baa4-3f02-4cf0-bef2-28a043670669.jpg",
+        "title": "Never Miss a Masterpiece",
+        "artist_name": "Known Work",
+        "display_artist_name": "Known Work",
+        "artist_slug": "known-work"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "interview_artist_profile_3xAt3E",
+    "artist_interview_blog_MhqyGW",
+    "interview_simple_picture_nmUEzP",
+    "artist_interview_blog_yRgC6N",
+    "artist_interview_blog_4dEbgU",
+    "artist_interview_blog_cQzRbC",
+    "interview_simple_picture_XLEriQ",
+    "artist_interview_blog_jKBDgK",
+    "artist_interview_blog_dNLFHM",
+    "artist_interview_blog_EKpxzF",
+    "artist_interview_blog_pK4xdi",
+    "interview_simple_picture_WMQ9M3",
+    "artist_interview_blog_NRcNEz",
+    "artist_interview_blog_RmBTa4",
+    "artist_interview_blog_Nrtecq",
+    "artist_interview_blog_bJAKbb",
+    "artist_interview_blog_e7U6GA",
+    "interview_artist_product_slider_EiH7bc",
+    "interview_profile_follow_Vnd6if"
+  ]
+}

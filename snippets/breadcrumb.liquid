@@ -1,13 +1,7 @@
 {%- comment -%}
-This file has been modified by the Yoast SEO for Shopify app.
-You can learn more about this (and learn how to cleanly revert these changes) at https://yoa.st/removing-theme-changes.
+Fichier breadcrumbs, nettoyé : suppression des microdata schema.org pour éviter les doublons. Le balisage JSON-LD est géré uniquement dans microdata-schema.liquid.
 {%- endcomment -%}
-{%- liquid
-	assign disabled_by_yoast_seo = true
-	if content_for_header contains 'yoast-active-script'
-		assign disabled_by_yoast_seo = false
-	endif
--%}
+
 {%- assign t = template | split: '.' | first -%}
 
 {% assign show_crumbs = true %}
@@ -17,866 +11,173 @@ You can learn more about this (and learn how to cleanly revert these changes) at
 {% capture crumb_html %}
 {% if template contains 'collection' %}
   <style>
-       .breadcrumbs-background {background-color:transparent!important;}
-    </style>
+       .breadcrumbs-background { background-color: transparent!important; }
+  </style>
 {% endif %}
-  <div class="{%if page != 'p_info' %}breadcrumbs-background{% endif %} hide_mobile{% if template contains 'product'%}breadcrumbs_products hide_mobile{% endif %}">
-    <div class="{%if page != 'p_info' %}container{% else %}product-page-breadcrumb-container{% endif %}">
-      <ul class="breadcrumbs" {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/BreadcrumbList"{% endif %}>
-        <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-          <a href="{{ routes.root_url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}><span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>Home</span></a>
-          {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="1" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-        </li>
-        {% if template contains 'article' %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a href="{{ blog.url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ blog.title }}</span></a>
-            {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-          </li>
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a class="breadcrumb-active" href="{{ article.url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ article.title }}</span></a>
-            {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="3" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-          </li>
-        {% elsif template contains 'blog' %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a {% unless current_tags%} class="breadcrumb-active"{% endunless %} href="{{ blog.url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ blog.title }}</span></a>
-            {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-          </li>
-          <li><a class="breadcrumbs__rss feather-icon" aria-label="RSS feed" href="{{ blog.url }}.atom" title="{{ blog.title | escape }} RSS">{% render'feather-rss' %}</a></li>
-          {% if current_tags %}
-            <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-              <a class="breadcrumb-active" href="{{ blog.url }}/tagged/{% for tag in current_tags %}{{ tag | handle }}{% unless forloop.last %}+{% endunless %}{% endfor %}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>
-                {{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{% for tag in current_tags %}{{ tag }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
-              </a>
-              {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="3" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-            </li>
-          {% endif %}
-        {% elsif template contains 'list-collections' %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a class="breadcrumb-active" href="{{ routes.collections_url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ 'layout.header.breadcrumbs_collections' | t }}</span></a>
-            {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-          </li>
-        {% elsif template contains 'collection' %}
-          {% if show_collection_listing_link %}
-            <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-              <a href="{{ routes.collections_url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ 'layout.header.breadcrumbs_collections' | t }}</span></a>
-              {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-            </li>
-          {% endif %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a class="breadcrumb-active" href="{{ routes.collections_url }}/{{ collection.handle }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ collection.title }}</span></a>
-            {% if show_collection_listing_link %}
-              {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="3" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-            {% else %}
-              {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-            {% endif %}
-          </li>
-          {% if current_tags %}
-              {% capture tag_url %}{{ collection.url }}/{{ current_tags | join: "+"}}{% endcapture %}
-            <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-              <a class="breadcrumb-active" href="{{ tag_url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ current_tags | join: " + "}}</span></a>
-              {% if show_collection_listing_link %}
-                {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="4" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-              {% else %}
-                {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="3" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-              {% endif %}
-            </li>
-          {% endif %}
-        {% elsif template contains 'product' %}
-          {% if collection and show_collection_listing_link %}
-            <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-              <a href="{{ routes.collections_url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ 'layout.header.breadcrumbs_collections' | t }}</span></a>
-              {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-            </li>
-          {% endif %}
-          {% if collection %}
-            <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-              <a href="{{ collection.url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ collection.title }}</span></a>
-              {% if show_collection_listing_link %}
-                {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="3" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-              {% else %}
-                {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-              {% endif %}
-            </li>
-          {% endif %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-          {% for collection in product.collections %}
-             {{ divider }} {{- collection.title | link_to: collection.url }}
-          {% endfor %}     
-            <a class="breadcrumb-active" href="{{ product.url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ product.title }}</span></a>
-            {% if collection and show_collection_listing_link %}
-              {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="4" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-            {% elsif collecton %}
-              {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="3" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-            {% else %}
-              {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-            {% endif %}
-          </li>
-        {% elsif template contains 'page' %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a class="breadcrumb-active" href="{{ page.url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ page.title }}</span></a>
-            {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-          </li>
-        {% elsif template contains 'cart' %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a class="breadcrumb-active" href="{{ routes.cart_url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ 'cart.general.title' | t }}</span></a>
-            {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-          </li>
-        {% elsif template contains 'search' %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a class="breadcrumb-active" href="{{ routes.search_url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ 'general.search.title' | t }}</span></a>
-            {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-          </li>
-        {% elsif template contains 'customers' %}
-          <li {% if disabled_by_yoast_seo %}itemprop="itemListElement"{% endif %} {% if disabled_by_yoast_seo %}itemscope{% endif %} {% if disabled_by_yoast_seo %}itemtype="http://schema.org/ListItem"{% endif %}>
-            <a class="breadcrumb-active" href="{{ routes.account_url }}" {% if disabled_by_yoast_seo %}itemprop="item"{% endif %}>{{ divider }}<span {% if disabled_by_yoast_seo %}itemprop="name"{% endif %}>{{ 'customer.account.title' | t }}</a>
-            {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-{%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
-{%- if disabled_by_yoast_seo -%}
-<meta {% if disabled_by_yoast_seo %}itemprop="position"{% endif %} content="2" />
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-{%- comment -%} End Yoast auto-disable. {%- endcomment -%}
-{%- endif -%}
-          </li>
-        {% else %}
-          {% assign show_crumbs = false %}
-        {% endif %}
-      </ul>
-    </div>
-            </div>
-{% endcapture %}
-  {% if show_crumbs %}{{ crumb_html }}{% endif %}
 
+<div class="{% if page != 'p_info' %}breadcrumbs-background{% endif %} hide_mobile{% if template contains 'product'%}breadcrumbs_products hide_mobile{% endif %}">
+  <div class="{% if page != 'p_info' %}container{% else %}product-page-breadcrumb-container{% endif %}">
+    <ul class="breadcrumbs">
+      <!-- 1) HOME -->
+      <li>
+        <a href="{{ routes.root_url }}">
+          <span>Home</span>
+        </a>
+      </li>
+
+      {% if template contains 'article' %}
+        <!-- ARTICLE -->
+        <li>
+          {{ divider }}
+          <a href="{{ blog.url }}">
+            <span>{{ blog.title }}</span>
+          </a>
+        </li>
+        <li>
+          {{ divider }}
+          <span class="breadcrumb-active">{{ article.title }}</span>
+        </li>
+
+      {% elsif template contains 'blog' %}
+        <!-- BLOG -->
+        <li>
+          {{ divider }}
+          <a {% unless current_tags %}class="breadcrumb-active"{% endunless %} href="{{ blog.url }}">
+            <span>{{ blog.title }}</span>
+          </a>
+        </li>
+        <li>
+          <a class="breadcrumbs__rss feather-icon" aria-label="RSS feed" href="{{ blog.url }}.atom" title="{{ blog.title | escape }} RSS">
+            {% render 'feather-rss' %}
+          </a>
+        </li>
+        {% if current_tags %}
+          <li>
+            {{ divider }}
+            <a class="breadcrumb-active" href="{{ blog.url }}/tagged/{% for tag in current_tags %}{{ tag | handle }}{% unless forloop.last %}+{% endunless %}{% endfor %}">
+              <span>
+                {% for tag in current_tags %}{{ tag }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+              </span>
+            </a>
+          </li>
+        {% endif %}
+
+      {% elsif template contains 'list-collections' %}
+        <!-- LIST COLLECTIONS -->
+        <li>
+          {{ divider }}
+          <span class="breadcrumb-active">{{ 'layout.header.breadcrumbs_collections' | t }}</span>
+        </li>
+
+      {% elsif template contains 'collection' %}
+        <!-- COLLECTION -->
+        {% if show_collection_listing_link %}
+          <li>
+            {{ divider }}
+            <a href="{{ routes.collections_url }}">
+              <span>{{ 'layout.header.breadcrumbs_collections' | t }}</span>
+            </a>
+          </li>
+        {% endif %}
+        <li>
+          {{ divider }}
+          <span class="breadcrumb-active">{{ collection.title }}</span>
+        </li>
+        {% if current_tags %}
+          {% capture tag_url %}{{ collection.url }}/{{ current_tags | join: '+' }}{% endcapture %}
+          <li>
+            {{ divider }}
+            <a class="breadcrumb-active" href="{{ tag_url }}">
+              <span>{{ current_tags | join: ' + '}}</span>
+            </a>
+          </li>
+        {% endif %}
+
+      {% elsif template contains 'product' %}
+        <!-- PRODUCT -->
+        {% assign parent_collection = '' %}
+        {% assign max_priority = -1 %}
+        {% for c in product.collections %}
+          {% if c.metafields.custom.show_in_breadcrumb_parent == true %}
+            {% if c.metafields.custom.breadcrumb_parent_priority != blank %}
+              {% assign priority = c.metafields.custom.breadcrumb_parent_priority | times: 1 %}
+              {% if priority > max_priority %}
+                {% assign max_priority = priority %}
+                {% assign parent_collection = c %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+        {% if parent_collection == blank %}
+          {% for c in product.collections %}
+            {% if c.metafields.custom.show_in_breadcrumb_parent == true %}
+              {% assign parent_collection = c %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        {% assign i = 2 %}
+        {% if parent_collection != blank %}
+          <li>
+            {{ divider }}
+            <a href="{{ parent_collection.url }}">
+              <span>{{ parent_collection.title }}</span>
+            </a>
+          </li>
+          {% assign i = i | plus: 1 %}
+        {% endif %}
+        {% for c in product.collections %}
+          {% if c.metafields.custom.show_in_breadcrumb_child == true %}
+            <li>
+              {{ divider }}
+              <a href="{{ c.url }}">
+                <span>{{ c.title }}</span>
+              </a>
+            </li>
+            {% assign i = i | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+        <li>
+          {{ divider }}
+          <span class="breadcrumb-active">{{ product.title }}</span>
+        </li>
+
+      {% elsif template contains 'page' %}
+        <!-- PAGE -->
+        <li>
+          {{ divider }}
+          <span class="breadcrumb-active">{{ page.title }}</span>
+        </li>
+
+      {% elsif template contains 'cart' %}
+        <!-- CART -->
+        <li>
+          {{ divider }}
+          <span class="breadcrumb-active">{{ 'cart.general.title' | t }}</span>
+        </li>
+
+      {% elsif template contains 'search' %}
+        <!-- SEARCH -->
+        <li>
+          {{ divider }}
+          <span class="breadcrumb-active">{{ 'general.search.title' | t }}</span>
+        </li>
+
+      {% elsif template contains 'customers' %}
+        <!-- CUSTOMERS -->
+        <li>
+          {{ divider }}
+          <span class="breadcrumb-active">{{ 'customer.account.title' | t }}</span>
+        </li>
+
+      {% else %}
+        {% assign show_crumbs = false %}
+      {% endif %}
+    </ul>
+  </div>
+</div>
+{% endcapture %}
+
+{% if show_crumbs %}
+  {{ crumb_html }}
+{% endif %}

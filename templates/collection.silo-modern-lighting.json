@@ -1,0 +1,217 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "9043a1e4-7e88-442c-8947-ddf382eda337": {
+          "type": "collection",
+          "settings": {
+            "collection": "designer-lamps",
+            "subheading": "",
+            "title": "Designer Lamps",
+            "url": "shopify:\/\/collections\/designer-lamps",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "eb597639-54cd-4c92-88f4-003ae8c2f211": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage-wood-table-lamp",
+            "subheading": "",
+            "title": "Vintage Wood Table Lamp",
+            "url": "shopify:\/\/collections\/vintage-wood-table-lamp",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "0152040b-95f4-4f82-a657-2e0cee37ab0c": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-table-lamps",
+            "subheading": "",
+            "title": "Best Table Lamps",
+            "url": "shopify:\/\/collections\/best-table-lamps",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_RXpAjk": {
+          "type": "collection",
+          "settings": {
+            "collection": "metal-lamps",
+            "subheading": "",
+            "title": "Metal Lamps",
+            "url": "shopify:\/\/collections\/metal-lamps",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_QajBNb": {
+          "type": "collection",
+          "settings": {
+            "collection": "mid-century-modern-lighting",
+            "subheading": "",
+            "title": "Mid-Century Modern Lighting",
+            "url": "shopify:\/\/collections\/mid-century-modern-lighting",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "9043a1e4-7e88-442c-8947-ddf382eda337",
+        "eb597639-54cd-4c92-88f4-003ae8c2f211",
+        "0152040b-95f4-4f82-a657-2e0cee37ab0c",
+        "collection_RXpAjk",
+        "collection_QajBNb"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "2812300c-3658-45b0-aefe-79873ac17b6a": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_9iUTfB": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "tableware",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    },
+    "accordion_content_ETje63": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_3wxiMW": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
+          }
+        },
+        "item_aQNVC7": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
+          }
+        },
+        "item_wFYULT": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_3wxiMW",
+        "item_aQNVC7",
+        "item_wFYULT"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "2812300c-3658-45b0-aefe-79873ac17b6a",
+    "custom_algolia_collection_9iUTfB",
+    "main",
+    "accordion_content_ETje63"
+  ]
+}

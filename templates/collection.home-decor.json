@@ -6,7 +6,7 @@
         "61925988-bd5b-44e6-bf86-4ee3b8a86af2": {
           "type": "collection",
           "settings": {
-            "collection": "shop-decorative-vase",
+            "collection": "modern-vase",
             "image": "shopify:\/\/shop_images\/Artboard_Copy_66_a7989551-85b8-4376-97af-3344d059fa13.jpg",
             "subheading": "",
             "title": "Vases",
@@ -273,6 +273,31 @@
         "accordion_background": "#ffffff",
         "accordion_text_color": ""
       }
+    },
+    "recently_viewed_products_zN7weU": {
+      "type": "recently-viewed-products",
+      "custom_css": [
+        ".h2 {font-size: 32px; margin-bottom: 2px; line-height: 41px; letter-spacing: -1.2px; font-weight: var(--heading-font-weight); font-family: Chronicle display, sans-serif; -webkit-font-smoothing: antialiased; margin-top: 5px;}",
+        "@media screen and (max-width: 700px) {.product-list {--product-list-items-per-row: 1; --product-list-carousel-item-width: calc( var(--container-inner-width) \/ 2 - (var(--product-list-column-gap) \/ 5 * 4) ); }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "products_count": 24,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 5,
+        "subheading": "",
+        "title": "Recently viewed",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
     }
   },
   "order": [
@@ -281,6 +306,7 @@
     "102892f1-c933-43aa-84c7-5f3e65c735ec",
     "custom_algolia_collection_GbpaUa",
     "main",
+    "recently_viewed_products_zN7weU",
     "accordion_content_N6i4V8"
   ]
 }

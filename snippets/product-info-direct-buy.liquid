@@ -1110,11 +1110,13 @@
     .then(async (response) => {
       const results = response.results[0].hits;
       recsQueryId = response.results[0].queryID || '';
-
       let collections = [];
-      results.forEach(item => {
-        collections = [...collections, ...item?.collections]
-      });
+
+      for(let i = 0; i < results?.length; i++){
+        const item_collections = results[i]?.collections
+        for(let j = 0; j < item_collections?.length; j++)
+          collections.push(item_collections[j]);
+      }
       const getSortedUniqueStrings = (arr) => {
         const count = arr.reduce((acc, str) => {
           acc[str] = (acc[str] || 0) + 1;
@@ -1132,7 +1134,7 @@
       const removalWords = ["market", "order", "auto", "curators", "test", "newest"];
       const collectionLinks = sortedCollections
       .filter(collection => 
-        !removalWords.some(word => collection.includes(word)))
+        !removalWords.some(word => collection?.includes(word)))
       .slice(0, 10)
       .map(handle => {
         return `
@@ -1160,7 +1162,14 @@
     
     const calTradingPrice = async (variantId, variantPrice) => {
       const b2b_customer = "{{ customer.tags }}"
-      if(b2b_customer.includes("B2B")) {
+      let companylocations = false;
+      if(b2b_customer)
+      {
+        companylocations = "{{ customer.company_available_locations }}";
+        companylocations = (companylocations == '[]' || companylocations == '' || companylocations == 'null') ? false : true;
+      }
+      
+      if(b2b_customer.includes("B2B") && companylocations) { // Both the customer has 'B2B' tag and the locations is approved
         
         document.querySelectorAll('compare-at-price').forEach(tagItem => {
           tagItem?.classList.remove('line-through');
@@ -1203,7 +1212,7 @@
       
           const trade_price = product_price * (100 - discount) / 100;
       
-          console.log(`Discount: ${discount.toFixed(0)}%, ${(100 - discount) / 100} ${trade_price}, ${product_price}`); // Display discount percentage
+          // console.log(`Discount: ${discount.toFixed(0)}%, ${(100 - discount) / 100} ${trade_price}, ${product_price}`); // Display discount percentage
           document.querySelectorAll('sale-price').forEach(element => {
             // Check if the node is a direct text node and not inside a <span> or other tag
             element.innerHTML = `<span class="">Trade price:</span>${algolia.helpers.getPriceDisplay(product_currency, trade_price  )}`; // Replace text with formatted price
@@ -1231,7 +1240,7 @@
       }
     }
     document.addEventListener('variant:change', async function(event) {
-      console.log("Event Listener Executed");
+      // console.log("Event Listener Executed");
       await calTradingPrice(event.detail.variant.id, event.detail.variant.price);
     });
     await calTradingPrice("{{ product.selected_or_first_available_variant.id }}", "{{ product.selected_or_first_available_variant.price }}");
@@ -1268,7 +1277,7 @@
       .then(response => {
         // Process results for the first query (products)
         let arr = [];
-        console.log(typeof response);
+        // console.log(typeof response);
         const results = response.results;
         const productResults = results[0];
         if (productResults && productResults.hits.length > 0) {

@@ -10,7 +10,7 @@
     "checkoutRootDomain": "",
     "storefrontAccessToken": ""
   },
-  "tsPublished": 1741791214,
+  "tsPublished": 1742385631,
   "declaration": {
     "showPurpose": false,
     "showProvider": false,
@@ -458,7 +458,7 @@
     "revokableTrigger": false,
     "hybridStrict": false,
     "cookiesBlockedByDefault": "0",
-    "isActive": true,
+    "isActive": false,
     "implicitSavePreferences": false,
     "cookieIcon": false,
     "blockBots": false,

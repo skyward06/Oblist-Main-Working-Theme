@@ -1,0 +1,251 @@
+{
+  "sections": {
+    "9995bd1d-b5c9-4504-9472-3739cd910103": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "61925988-bd5b-44e6-bf86-4ee3b8a86af2": {
+          "type": "collection",
+          "settings": {
+            "collection": "art-deco-vase",
+            "subheading": "",
+            "title": "Art deco vase",
+            "url": "shopify:\/\/collections\/art-deco-vase",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_fkmB9t": {
+          "type": "collection",
+          "settings": {
+            "collection": "mid-century-modern-glass-vases",
+            "subheading": "",
+            "title": "Mid Century Modern Glass Vases",
+            "url": "shopify:\/\/collections\/mid-century-modern-glass-vases",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "cfca52a1-c2e6-4aa5-ba33-2bdafa74df13": {
+          "type": "collection",
+          "settings": {
+            "collection": "ceramic-vase",
+            "subheading": "",
+            "title": "Ceramic Vase",
+            "url": "shopify:\/\/collections\/ceramic-vase",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_xrB3W3": {
+          "type": "collection",
+          "settings": {
+            "collection": "vintage-vases",
+            "subheading": "",
+            "title": "Vintage Vases",
+            "url": "shopify:\/\/collections\/vintage-vases",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "c1d7538b-d407-4131-a164-a16a760e5016": {
+          "type": "collection",
+          "settings": {
+            "collection": "aesthetic-vase",
+            "subheading": "",
+            "title": "Aesthetic Vase",
+            "url": "shopify:\/\/collections\/aesthetic-vase",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "e3612108-8f5f-48a4-b32d-da0f4aa12609": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "nightstand",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_65.jpg",
+            "subheading": "",
+            "title": "Nightstands",
+            "url": "shopify:\/\/collections\/nightstand",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "78ffbc5c-75fd-421e-86ba-488bc14ebc0f": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "cabinet-design",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_66.jpg",
+            "subheading": "",
+            "title": "Sideboard\/Cabinet",
+            "url": "shopify:\/\/collections\/cabinet-design",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "61925988-bd5b-44e6-bf86-4ee3b8a86af2",
+        "collection_fkmB9t",
+        "cfca52a1-c2e6-4aa5-ba33-2bdafa74df13",
+        "collection_xrB3W3",
+        "c1d7538b-d407-4131-a164-a16a760e5016",
+        "e3612108-8f5f-48a4-b32d-da0f4aa12609",
+        "78ffbc5c-75fd-421e-86ba-488bc14ebc0f"
+      ],
+      "custom_css": [
+        ".collection_slider_details {font-weight: 200;}",
+        ".collSliderDiv {margin-top: -33px;}",
+        ".h2 {font-size: 15px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "title": "{{ collection.title }}",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-family: ’chronicle’; -webkit-font-smoothing: antialiased;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-end-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "102892f1-c933-43aa-84c7-5f3e65c735ec": {
+      "type": "filter-hide-show",
+      "settings": {}
+    },
+    "custom_algolia_collection_JEEADd": {
+      "type": "custom-algolia-collection",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "products_per_page": 40,
+        "products_per_row_mobile": "2",
+        "filter_heading": false,
+        "filter_option": "Objects",
+        "products_per_row_desktop": 4,
+        "filter_layout": "sidebar",
+        "show_sort_by": false,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": false,
+        "show_empty_filter_values": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": true
+      }
+    },
+    "accordion_content_QEgGVt": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_LtUWnU": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_a.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.contentseo | metafield_tag }}<\/p>"
+          }
+        },
+        "item_RtYCC3": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_b.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_b | metafield_tag }}<\/p>"
+          }
+        },
+        "item_8nd48K": {
+          "type": "item",
+          "settings": {
+            "title": "{{ collection.metafields.custom.seocontent.value.title_c.value }}",
+            "content": "<p>{{ collection.metafields.custom.seocontent.value.text_c | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_LtUWnU",
+        "item_RtYCC3",
+        "item_8nd48K"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "<p>{{ collection.metafields.custom.seocontent.value.text_0 | metafield_tag }}<\/p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "9995bd1d-b5c9-4504-9472-3739cd910103",
+    "banner",
+    "102892f1-c933-43aa-84c7-5f3e65c735ec",
+    "custom_algolia_collection_JEEADd",
+    "main",
+    "accordion_content_QEgGVt"
+  ]
+}

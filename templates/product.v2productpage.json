@@ -96,18 +96,6 @@
             "show_delivered_to_home": true,
             "show_secured_payments": true
           }
-        },
-        "klarna_on_site_messaging_app_block_Ktijzt": {
-          "type": "shopify:\/\/apps\/klarna-on-site-messaging\/blocks\/app-block\/b95936a9-74b6-4a95-8103-6a1b6459c25e",
-          "settings": {
-            "data_key": "credit-promotion-badge",
-            "locale_option": "geolocation",
-            "locale_fallback": "",
-            "theme": "custom",
-            "topPadding": "0",
-            "bottomPadding": "0",
-            "messagePrefix": ""
-          }
         }
       },
       "block_order": [
@@ -124,8 +112,7 @@
         "b00ca3e4-3ab1-4dc4-a3ce-133d0233b6f3",
         "f68d4a7d-adc1-4371-ae4c-e09b88fb7b9e",
         "verified_professional_G9Ed4n",
-        "short_product_info_3pwC4a",
-        "klarna_on_site_messaging_app_block_Ktijzt"
+        "short_product_info_3pwC4a"
       ],
       "custom_css": [
         ".bg-custom {background: rgb(var(--background)); display: flex; justify-content: center;}",

@@ -1282,6 +1282,9 @@ select {
 .chat-us .phone-number a {
   color: #3d8ef1;
 }
+.panel.gap-8 {
+  display: block !important;
+}
 #login-follow-button {
   white-space: nowrap;
   width: 96px !important;

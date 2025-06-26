@@ -140,8 +140,8 @@
     // Handle email submission
     submitBtn.onclick = function() {
       const customerEmail = document.getElementById("follow-email-input").value;
-      var followerNumber = document.getElementById('follower-number');
       var followerCountDiv = document.getElementById('follower-count');
+      var followerNumber = document.getElementById('follower-number');
       localStorage.setItem('followerEmail', customerEmail);
   
       var followButton = document.getElementById('login-follow-button');
@@ -197,8 +197,8 @@
         else
           isFollowing = followButton?.textContent === '✔ Suivre';
         var apiUrl = isFollowing
-          ? 'https://follow-collections.vercel.app/vendors/unfollow'
-          : 'https://follow-collections.vercel.app/vendors/follow';
+          ? 'https://oblist-follow-collections.vercel.app/vendors/unfollow'
+          : 'https://oblist-follow-collections.vercel.app/vendors/follow';
   
         fetch(apiUrl, {
           method: isFollowing ? 'DELETE' : 'POST',

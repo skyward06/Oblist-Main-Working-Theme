@@ -1,0 +1,92 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "custom_css": [
+        ".h1 {margin-top: 20px;}"
+      ],
+      "settings": {}
+    },
+    "custom_html_TcDTtc": {
+      "type": "custom-html",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "html": "<!-- TrustBox widget - Grid -->\n<div class=\"trustpilot-widget\" data-locale=\"en-US\" data-template-id=\"539adbd6dec7e10e686debee\" data-businessunit-id=\"6572e9266f42569ef1a9b649\" data-style-height=\"1200px\" data-style-width=\"100%\" data-stars=\"2,3,4,5\" data-review-languages=\"en\">\n  <a href=\"https:\/\/www.trustpilot.com\/review\/oblist.com\" target=\"_blank\" rel=\"noopener\">Trustpilot<\/a>\n<\/div>\n<!-- End TrustBox widget -->",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "faq_MMiz9d": {
+      "type": "faq",
+      "blocks": {
+        "item_D9ctjx": {
+          "type": "item",
+          "settings": {
+            "title": "Is The Oblist a trusted platform for home decor?",
+            "content": "<p>Yes, The Oblist brings together carefully selected design pieces from independent creators. Customer reviews confirm the authenticity, quality, and reliability of our service.<\/p>"
+          }
+        },
+        "item_D8ttfA": {
+          "type": "item",
+          "settings": {
+            "title": "How are The Oblist products selected?",
+            "content": "<p>Each item is chosen for its originality, craftsmanship, and design value. Our curators work closely with artists to ensure a collection that stands out.<\/p>"
+          }
+        },
+        "item_DEdEqQ": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I read The Oblist reviews?",
+            "content": "<p>Reviews are available on Trustpilot and directly on this page. They reflect real experiences from customers who value design and quality.<\/p>"
+          }
+        },
+        "item_XYgpjY": {
+          "type": "item",
+          "settings": {
+            "title": "Can I leave a review for The Oblist?",
+            "content": "<p>Yes. If you’ve made a purchase, your feedback is welcome. Visit Trustpilot and share your thoughts to help others discover unique design pieces.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_D9ctjx",
+        "item_D8ttfA",
+        "item_DEdEqQ",
+        "item_XYgpjY"
+      ],
+      "custom_css": [
+        ".accordion {border-block-end-width: 0px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "Why Reviews Matter",
+        "content": "",
+        "team_avatar_width": 50,
+        "support_hours": "",
+        "answer_time": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_html_TcDTtc",
+    "faq_MMiz9d"
+  ]
+}

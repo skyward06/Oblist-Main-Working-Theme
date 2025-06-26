@@ -27,6 +27,8 @@ Validate your Pinterest rich pins
   {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
 {%- if disabled_by_yoast_seo -%}
 <meta property="og:type" content="product">
+  <meta property="og:locale" content="{{ shop.locale }}" />
+
 {%- comment -%} End Yoast auto-disable. {%- endcomment -%}
 {%- endif -%}
   {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
@@ -47,6 +49,7 @@ Validate your Pinterest rich pins
   {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
 {%- if disabled_by_yoast_seo -%}
 <meta property="og:type" content="article">
+<meta property="og:locale" content="{{ shop.locale }}" />
 {%- comment -%} End Yoast auto-disable. {%- endcomment -%}
 {%- endif -%}
   {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
@@ -60,6 +63,7 @@ Validate your Pinterest rich pins
 {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
 {%- if disabled_by_yoast_seo -%}
 <meta property="og:type" content="website">
+<meta property="og:locale" content="{{ shop.locale }}" />
 {%- comment -%} End Yoast auto-disable. {%- endcomment -%}
 {%- endif -%}
 {%- comment -%} End Yoast auto-disable. {%- endcomment -%}
@@ -82,8 +86,11 @@ Validate your Pinterest rich pins
   {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
 {%- if disabled_by_yoast_seo -%}
 <meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:locale" content="{{ shop.locale }}" />
 {%- comment -%} End Yoast auto-disable. {%- endcomment -%}
 {%- endif -%}
+  
+
 {%- endif -%}
 
 {%- if page_image -%}

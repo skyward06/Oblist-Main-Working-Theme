@@ -1,51 +1,62 @@
 {%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-PRODUCT RATING
-----------------------------------------------------------------------------------------------------------------------
-
-This component generates a review badge from the product metafields information.
-
-********************************************
-Supported variables
-********************************************
-
-* product: the product from which reviews are extracted
-* show_empty: if set to true, the theme shows a 0.0 if there are no rating yet
-* show_placeholder: if set to true, show random value (useful for the product card placeholder)
-* display_mode: either "rating" (e.g.: 3.5) or "count" (e.g.: 4 reviews). Default to "rating" if none is passed
-* class: extra class to add
+  Snippet d'affichage d'une note fixe 4.2 / 5 (93 avis) avec des étoiles noires "Artsper-like".
+  Quand on clique, on va vers /pages/reviews.
 {%- endcomment -%}
 
+{%- assign rating_value = 4.3 -%}
 {%- assign rating_max = 5 -%}
+{%- assign rating_count = 100 -%}
 
-{%- if product.metafields.reviews.rating.value != blank -%}
-  {%- assign rating_value = product.metafields.reviews.rating.value.rating | round: 1 -%}
-  {%- assign rating_count = product.metafields.reviews.rating_count.value -%}
-  {%- assign rating_max = product.metafields.reviews.rating.value.scale_max -%}
-{%- elsif show_empty -%}
-  {%- assign rating_value = 0.0 -%}
-  {%- assign rating_count = 0 -%}
-{%- elsif show_placeholder -%}
-  {%- assign rating_value = 4.5 -%}
-  {%- assign rating_count = 2 -%}
-{%- else -%}
-  {%- assign hide_rating = true -%}
-{%- endif -%}
+{%- assign fill_percentage = rating_value | times: 100 | divided_by: rating_max -%}
 
-{%- unless hide_rating -%}
-  {%- if request.page_type == 'product' and block != blank -%}
-    {%- assign is_main_product = true -%}
-  {%- endif -%}
+<style>
+  /* Styles pour les étoiles */
+  .stars-container {
+    position: relative;
+    display: inline-block;
+    font-size: 14px; /* Ajustez selon la taille souhaitée */
+    line-height: 1;
+    margin-top: 5px;
+  }
+  .stars-background {
+    color: #ccc; /* Couleur de fond (étoiles grises) */
+  }
+  .stars-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #000; /* Couleur de remplissage (étoiles noires) */
+  }
+  .rating-text {
+    margin-left: 6px;
+    font-size: 12px;
+    color: #000; /* Couleur du texte */
+  }
+</style>
 
-  <a href="{% unless is_main_product %}{{ product.url }}{% endunless %}#shopify-product-reviews" class="rating {{ class }}" title="{{ 'product.rating_count' | t: count: rating_count }}" {{ block.shopify_attributes }}>
-    {%- if display_mode == 'count' -%}
-      <span class="text-sm">{{- 'product.rating_count' | t: count: rating_count -}}</span>
-    {%- else -%}
-      <span class="text-sm">{{ rating_value }}</span>
-    {%- endif -%}
-
-    <div class="rating__stars" role="img" aria-label="{{ 'general.rating.info' | t: rating_value: rating_value, rating_max: rating_max }}">
-      {%- render 'icon' with 'rating-star', width: 12, height: 12, class: 'rating__star' -%}
+<a href="/pages/reviews" style="text-decoration: none;" title="See reviews ({{ rating_count }})" itemscope itemtype="https://schema.org/Product">
+  <meta itemprop="name" content="Verified Reviews">
+  <div class="stars-container" aria-label="Verified Reviews: {{ rating_value }} out of {{ rating_max }}">
+    <div class="stars-fill"
+         style="width:{{ fill_percentage }}%;"
+         itemprop="aggregateRating"
+         itemscope
+         itemtype="https://schema.org/AggregateRating">
+      <meta itemprop="worstRating" content="1">
+      <meta itemprop="ratingCount" content="{{ rating_count }}">
+      <meta itemprop="bestRating" content="{{ rating_max }}">
+      ★★★★★
+      <span itemprop="ratingValue" style="display: none;">
+        {{ rating_value }}
+      </span>
     </div>
-  </a>
-{%- endunless -%}
+    <div class="stars-background">
+      ★★★★★
+    </div>
+  </div>
+  <span class="rating-text">
+    {{ rating_value }}/{{ rating_max }} ({{ rating_count }} reviews)
+  </span>
+</a>

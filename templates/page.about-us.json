@@ -2,7 +2,6 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "disabled": true,
       "settings": {}
     },
     "8607abbf-6f6d-417c-859b-41c5f3f2a9a3": {
@@ -11,13 +10,13 @@
         "4b025dae-a2be-40cb-99fd-16882e24febb": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/EC1F4718-23D1-4EE6-AE3B-1C1E2F225C39.jpg"
+            "image": "shopify:\/\/shop_images\/leiasfez_1731171751_3497644613546654079_246305448_1.jpg"
           }
         },
         "2807fadc-2ac0-4009-a22d-648b01b0a142": {
           "type": "text",
           "settings": {
-            "heading": "About The Oblist",
+            "heading": "",
             "sub_heading": "",
             "content": "<p>The Oblist’s vision is to create a space that celebrates exceptional artistry and encourages discovery for individuals to find singular objects that reflect their own distinct taste. The curation of these objects has been a result of years of research into a diverse range of pieces. The Oblist focuses on objects that stand out from the ordinary, drawing on different eras, cultures and techniques, selecting singular, timeless contemporary and vintage objects.<br\/><br\/>Co-Founded by <a href=\"https:\/\/www.instagram.com\/leiasfez\" target=\"_blank\" title=\"https:\/\/www.instagram.com\/leiasfez\">Leia Sfez<\/a>, Paris-based creative and entrepreneur, in collaboration with her marketing-expert husband, they are driven by a profound admiration for the talents and by the objects that have been curated from all over the world. With the intention to encourage acquiring objects that will last a lifetime, embracing such pieces not only expresses individuality but also contributes to a more conscious and sustainable approach to consumption. A majority of pieces being sold as made-to-order, emphasizing The Oblist’s commitment to waste-reducing production values.<\/p>"
           }

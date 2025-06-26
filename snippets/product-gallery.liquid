@@ -40,6 +40,282 @@ only way to do it on Shopify right now.
         </button>
       {%- endfor -%}
     </page-dots>
+    <!-- Bouton d'ouverture -->
+    {% if product.selected_or_first_available_variant.available %}
+
+<button id="requestMoreBtn" class="hide_mobile">
+  <span style="font-size: 16px; margin-right: 6px;">＋</span> Request more info
+</button>
+{% endif %}
+<!-- Iframe cachée pour empêcher l'ouverture d'une nouvelle page -->
+<iframe name="hidden_iframe" style="display:none;"></iframe>
+
+<div id="requestMorePopup" class="request-popup-overlay" style="display: none;">
+  <div class="request-popup">
+    <button class="popup-close">&times;</button>
+    <h2>Would you like to see more details about this piece?</h2>
+    <p>Let us know and we’ll get back to you as quickly as possible.</p>
+
+    <form id="detailsForm" action="https://hooks.zapier.com/hooks/catch/16812005/2coj17b/" method="POST" target="hidden_iframe">
+      <label><input type="checkbox" name="details_requested" value="Dimensions"> Dimensions</label>
+      <label><input type="checkbox" name="details_requested" value="Colors"> Colors</label>
+      <label><input type="checkbox" name="details_requested" value="More photos"> More photos</label>
+      <label><input type="checkbox" name="details_requested" value="Customization"> Customization</label>
+
+     <div class="input-wrapper with-icon">
+  {% render 'icon', icon: 'email', width: 18, height: 14, class: 'input-icon' %}
+  <input type="email" name="email" placeholder="Your Email Address" required
+    value="{% if customer %}{{ customer.email }}{% endif %}">
+</div>
+
+      <label for="phone-dropdown">Phone number</label>
+      <div style="display: flex; gap: 10px; align-items: baseline;">
+        <div id="phone-dropdown" class="phone-dropdown">
+          <div class="dropdown-display" id="dropdownDisplay">
+            <span id="selected-code">+33</span>
+            <span id="dropdown-arrow">&#9662;</span>
+          </div>
+          <div class="dropdown-menu" id="dropdown-menu" style="display: none; opacity: 1; visibility: visible;padding:0;">
+            <input type="text" id="dropdown-search" placeholder="Start typing to search..." style="width: 100%; padding: 8px; font-size: 14px; border: 1px solid #ccc; box-sizing: border-box;">
+            <div id="country-list" style="max-height: 200px; overflow-y: auto;"></div>
+          </div>
+        </div>
+
+        <div style="flex: auto;">
+
+<input type="tel" id="phoneNumberInput" name="phone_number" placeholder="612345678" required pattern="^[0-9]{7,12}$" maxlength="12" inputmode="tel" style="margin: 0; width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px;">
+
+        </div>
+      </div>
+      <div style="margin-bottom:10px;"class="g-recaptcha" data-sitekey="6LddAwUrAAAAAFkrxSzNEriF8uFw6DYNLqkxCDj1"></div>
+
+      <input type="hidden" name="phone" id="fullPhoneNumber">
+      <input type="hidden" name="product_title" value="{{ product.title }}">
+      <input type="hidden" name="product_url" value="{{ shop.url }}/products/{{ product.handle }}">
+      <input type="hidden" name="vendor" value="{{ product.vendor }}">
+
+      <button type="submit" class="submit-request">Send my request</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const dropdown = document.getElementById('phone-dropdown');
+  const dropdownMenu = document.getElementById('dropdown-menu');
+  const dropdownSearch = document.getElementById('dropdown-search');
+  const countryList = document.getElementById('country-list');
+  const selectedCode = document.getElementById('selected-code');
+  const dropdownArrow = document.getElementById('dropdown-arrow');
+  const phoneInput = document.getElementById('phoneNumberInput');
+  const fullPhoneInput = document.getElementById('fullPhoneNumber');
+  const form = document.getElementById('detailsForm');
+
+  let countries = [];
+
+  async function fetchCountries() {
+    const res = await fetch('https://restcountries.com/v3.1/all');
+    const data = await res.json();
+    countries = data
+      .filter(c => c.idd && c.idd.root)
+      .map(c => ({
+        name: c.name.common,
+        dial_code: c.idd.root + (c.idd.suffixes ? c.idd.suffixes[0] : "")
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    renderCountries();
+  }
+
+  function toggleDropdown() {
+    const isVisible = dropdownMenu.style.display === 'block';
+    dropdownMenu.style.display = isVisible ? 'none' : 'block';
+    dropdownSearch.value = '';
+    renderCountries();
+    dropdownSearch.focus();
+    dropdownArrow.innerHTML = dropdownMenu.style.display === 'block' ? '&#9652;' : '&#9662;';
+  }
+
+  function renderCountries(filter = '') {
+    countryList.innerHTML = '';
+    countries
+      .filter(c => c.name.toLowerCase().includes(filter.toLowerCase()))
+      .forEach(c => {
+        const div = document.createElement('div');
+        div.textContent = `${c.name} (${c.dial_code})`;
+        div.style.padding = '8px 12px';
+        div.style.cursor = 'pointer';
+        div.style.display = 'flex';
+        div.addEventListener('click', () => {
+          selectedCode.textContent = c.dial_code;
+          dropdownMenu.style.display = 'none';
+          dropdownArrow.innerHTML = '&#9662;';
+        });
+        countryList.appendChild(div);
+      });
+  }
+
+  document.getElementById('dropdownDisplay').addEventListener('click', toggleDropdown);
+
+  dropdownSearch.addEventListener('input', () => {
+    renderCountries(dropdownSearch.value);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) {
+      dropdownMenu.style.display = 'none';
+      dropdownArrow.innerHTML = '&#9662;';
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const prefix = selectedCode.textContent.trim();
+    const number = phoneInput.value.trim();
+    fullPhoneInput.value = `${prefix}${number}`;
+
+    // force short delay to ensure value is updated
+    setTimeout(() => {
+      form.submit();
+
+      const popup = document.getElementById("requestMorePopup");
+      popup.innerHTML = `
+        <div class="request-popup">
+          <button class="popup-close" onclick="document.getElementById('requestMorePopup').style.display='none'">&times;</button>
+          <h2>Thank you very much for your interest.</h2>
+          <p>Your message has been sent. We’ll get back to you very soon.</p>
+        </div>`;
+    }, 100);
+  });
+
+  fetchCountries();
+</script>
+
+<!-- CSS -->
+<style>
+  .input-wrapper.with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper.with-icon .input-icon {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+  color: #08080d;
+}
+
+.input-wrapper.with-icon input {
+  padding-left: 36px; /* ajuste selon la taille de l'icône */
+}
+  .request-popup-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+  }
+
+  .request-popup {
+    background: white; padding: 32px; border-radius: 12px;
+    max-width: 400px; width: 100%;
+    font-family: 'Proxima Nova', sans-serif;
+    text-align: center;
+    position: relative;
+    z-index: 1001;
+  }
+
+  .request-popup h2 {
+    font-size: 25px; margin-bottom: 12px; font-family: 'Chronicle'; line-height: 1.8rem;
+  }
+  .request-popup p { font-size: 14px; margin-bottom: 20px; }
+  .request-popup label {
+    display: block; text-align: left; font-size: 16px; margin-bottom: 10px;
+  }
+
+  .request-popup input[type="email"],
+  .request-popup input[type="tel"] {
+    width: 100%; margin: 12px 0; padding: 10px;
+    border: 1px solid #ccc; border-radius: 8px; padding-left: 40px;
+  }
+
+  .submit-request {
+    width: 100%; padding: 12px; border-radius: 100px;
+    border: 1px solid #1c1c1c; background: white; font-size: 14px;
+    font-weight: 600; cursor: pointer;
+  }
+  .submit-request:hover { background: #000; color: #fff; }
+
+  .popup-close {
+    position: absolute; right: 20px; top: 20px;
+    background: none; border: none; font-size: 22px; cursor: pointer;
+  }
+
+  .phone-dropdown {
+    position: relative; width: 30%; margin-bottom: 16px;
+  }
+  .dropdown-display {
+    border: 1px solid #ccc; border-radius: 8px; padding: 10px;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 14px;
+  }
+  .dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: white; border: 1px solid #ccc; border-radius: 8px;
+    max-height: 200px; overflow-y: auto; z-index: 9999; margin-top: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  #dropdown-search {
+    width: 100%; padding: 10px; border: none; border-bottom: 1px solid #eee;
+    font-size: 14px; outline: none; box-sizing: border-box;
+  }
+</style>
+
+<!-- Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const popup = document.getElementById("requestMorePopup");
+    const closeBtn = document.querySelector(".popup-close");
+
+    // Attache l'event à tous les boutons (même s'ils sont plusieurs)
+    document.querySelectorAll("#requestMoreBtn").forEach(button => {
+      button.addEventListener("click", () => {
+        popup.style.display = "flex";
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        popup.style.display = "none";
+      });
+    }
+
+    window.addEventListener("click", (e) => {
+      if (e.target === popup) {
+        popup.style.display = "none";
+      }
+    });
+
+    window.handleFormSubmit = function (form) {
+      setTimeout(() => {
+        popup.innerHTML = `
+          <div class="request-popup">
+            <button class="popup-close" onclick="document.getElementById('requestMorePopup').style.display='none'">&times;</button>
+            <h2>Thank you very much for your interest.</h2>
+            <p>Your message has been sent. We’ll get back to you very soon.</p>
+          </div>`;
+      }, 300);
+      return true;
+    };
+  });
+</script>
+
+
+
+
+  
+
+
+
+
   {%- endcapture -%}
 
   <div class="product-gallery__ar-wrapper">
@@ -214,7 +490,9 @@ only way to do it on Shopify right now.
               </button>
             {% endif %}
           {%- endfor -%}
+          
         </page-dots>
+        
         <span id="slide-arrow-down" class="scale-1_5">
           <div class="slide-vertical">
             {% render 'icon', icon: 'arrow-down' %}
@@ -224,9 +502,15 @@ only way to do it on Shopify right now.
           </div>
           </span>
       </scroll-shadow>
+      
     {%- endif -%}
   {%- endif -%}
+
 </product-gallery>
+
+
+
+
 <script>
   document.querySelectorAll(".ask-an-expert").forEach(el => {
     el.addEventListener("click", function() {

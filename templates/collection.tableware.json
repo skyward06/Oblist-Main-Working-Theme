@@ -21,11 +21,11 @@
         "template--17788669198601__9995bd1d-b5c9-4504-9472-3739cd910103-16770430512313f75a-2": {
           "type": "collection",
           "settings": {
-            "collection": "drinking-glass-set",
+            "collection": "drinking-glass",
             "image": "shopify:\/\/shop_images\/Drinking_glasses.jpg",
             "subheading": "",
             "title": "Drinking Glasses",
-            "url": "shopify:\/\/collections\/drinking-glass-set",
+            "url": "shopify:\/\/collections\/drinking-glass",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",

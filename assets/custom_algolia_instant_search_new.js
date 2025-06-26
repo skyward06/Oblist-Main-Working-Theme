@@ -115,6 +115,10 @@
     )[2];
 
       collection_handle = document.querySelector(".collection_handle").innerHTML;
+      const collection_vendor = document.querySelector(".collection_vendor").innerHTML;
+      if(collection_vendor == 'true' || collection_vendor == 'True') {
+        algoliaIndexName = `${algoliaIndexName}_price_asc`;
+      }
       // console.log("collection_handle", collection_handle);
     
     if (collection_handle == "Mobiliers") {
@@ -557,7 +561,6 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
     const pricePanel = panel({
       templates: {
         header() {
-          console.log("pricePanel called")
           return `<div class="ais-Panel-header-span">Price ${chevronHTML}</div>`;
         },
       },
@@ -579,14 +582,12 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
     const productTypePanel = panel({
       templates: {
         header(options) {
-          console.log('productTypePanel called')
           // Listen to the render event to add custom functionality for the price slider
           // Adding logic on a different panel to avoid conflicts if the price slider is still rendering
           try {
             // console.log("Algolia facet - render status:", options.status);
 
             var facetAlgolia = document.querySelector(".ais-RangeSlider");
-            console.log(facetAlgolia);
             if(facetAlgolia){
 
               // Fetch min and max values
@@ -603,10 +604,6 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
               max = parseInt(max);
               valueNowMin = parseInt(valueNowMin);
               valueNowMax = parseInt(valueNowMax);
-
-              console.log("valuenow min: ", min)
-              console.log("valuenow max: ", max)
-              console.log("valuenow valueNowMin: ", valueNowMin)
                 
                 // Add custom price boxes
                 if (
@@ -689,6 +686,9 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
                       if(maxPriceBox)
                         maxPriceBox.value = mutation.target.getAttribute("aria-valuenow");
   
+                       // console.log("max aria-valuenow", valueNowMax);
+                       // console.log("max aria-valuemax", max);
+                       // console.log("max price box", maxPriceBox?.value);
   
                       if (valueNowMax !== maxPriceBox?.value) {
                         // console.log(" max is out of sync ");
@@ -714,7 +714,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
                 .toString()
                 .includes("TypeError: Cannot read properties of null")
             ) {
-              console.log("div not loaded yet");
+              // console.log("div not loaded yet");
             } else {
               // console.log("error while loading custom facets:", error);
             }
@@ -763,17 +763,19 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
     
     if(collection_handle != 'search')
     {
+      console.log(`collection_handle : ${collection_handle}`)
       await index.search(collection_handle, {filters: `handle:${collection_handle}`, analytics: false}).then(({hits}) => {
         let collection = hits.filter(hit => hit.handle == collection_handle)[0];
         collection = !collection ? hits[0] : collection;
         collection_id = collection?.objectID;
+        console.log(`collection_id: ${collection_id}`);
         try{
-          const collection_keyword = collection.meta.custom.collection_keyword;
+          const collection_keyword = document.querySelector(".collection_keyword").innerHTML;
           if(collection_keyword) {
             collection_meta_keyword = collection_keyword;
             collection_meta_enabled = true;
           }
-          const collection_keyword_fr = collection.meta?.custom?.collection_keyword_fr;
+          const collection_keyword_fr = document.querySelector('collection_keyword_fr');
           
           if(current_locale == 'fr' && !!collection_keyword_fr)
           {
@@ -790,12 +792,12 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
           collection = !collection ? hits[0] : collection;
           collection_id = collection?.objectID;
           try{
-            const collection_keyword = collection.meta.custom.collection_keyword;
+            const collection_keyword = document.querySelector(".collection_keyword").innerHTML;
             if(collection_keyword) {
               collection_meta_keyword = collection_keyword;
               collection_meta_enabled = true;
             }
-            const collection_keyword_fr = collection.meta?.custom?.collection_keyword_fr;
+            const collection_keyword_fr = document.querySelector('collection_keyword_fr');
             
             if(current_locale == 'fr' && !!collection_keyword_fr)
             {
@@ -808,7 +810,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
         });
       }
     }
-    
+
     instant.search.addWidgets([
       // instantsearch.widgets.searchBox({
       //   container: '#shopify-section-search-drawer', // update this selector to match your search page
@@ -819,15 +821,13 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
         container: "#ais-facets",
         widgets: [
           // Price - Range Slider
-          (container) => {
-            console.log("pricePanel before called")
-            return pricePanel({
+          (container) =>
+            pricePanel({
               container,
               attribute: "price",
               tooltips: false,
               pips: false,
-            })
-          },
+            }),
 
           // Product Type - Refinement List
           (container) =>
@@ -968,7 +968,7 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
               templates: {
                 text(data, { html }) {
                   let text = '';
-                  console.log(window.translations);
+                  // console.log(window.translations);
             
                   if (data.hasManyResults) {
                     text += window.translations.search.results_count?.other?.replace('{{ count }}', data.nbHits)

@@ -27,7 +27,7 @@
             "title": "Topics",
             "heading_tag": "h2",
             "content": "<p>Choose a topic:<br\/><a href=\"#shipping_and_delivery\" title=\"Shipping & Delivery\">Shipping & Delivery<br\/><\/a><a href=\"#whats-next\" title=\"#whats-next\">What's Next?<br\/><\/a><a href=\"#text_notifications\" title=\"#text_notifications\">Text Notifications<br\/><\/a><a href=\"#carrier_delivery_options\" title=\"#carrier_delivery_options\">Carrier Delivery Options<br\/><\/a><a href=\"#order_issues\" title=\"#order_issues\">Order Issues<\/a><\/p>",
-            "link_url": "\/account",
+            "link_url": "https:\/\/account.oblist.com",
             "link_text": "Go to your Order",
             "link_style": "button"
           }

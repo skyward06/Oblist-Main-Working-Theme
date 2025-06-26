@@ -11,10 +11,20 @@
 
 <html class="js remove_padding" id="theoblist" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-	{% render 'pandectes-rules' %}
-	
-	<script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-      
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+	<script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" defer></script>
+      <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const shouldReset = urlParams.get('reset_views');
+
+    if (shouldReset === 'true') {
+      localStorage.removeItem('vendor_views');
+      console.log("[🧼 vendor_views] Score réinitialisé après clic email.");
+    }
+  });
+</script>
 {% if template contains 'product' or template contains 'cart' or template contains 'checkout' or template contains 'order' %}
  
   <script type="application/ld+json">
@@ -37,58 +47,38 @@
       "contactType": "customer service",
       "areaServed": "Worldwide",
       "availableLanguage": ["English", "French"]
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.2",
-      "reviewCount": "93",
-      "bestRating": "5",
-      "worstRating": "1",
-      "ratingCount": "93"
     }
   }
   </script>
+  {% assign shipping_country_raw = product.metafields.custom.shipping_country | strip %}
 
-{% if product.metafields.custom.curators_product == true %}
-
+{% assign shipping_country_stripped = shipping_country_raw 
+  | remove: "[" 
+  | remove: "]" 
+  | remove: '"' 
+%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ClaimReview",
-  "url": "{{ shop.url }}{{ product.url }}",
-  "claimReviewed": "{{ product.title }} by {{ product.vendor }} is an exceptional, curated piece recommended by The Oblist curators for its unique design, craftsmanship, and collectibility.",
-  "itemReviewed": {
-    "@type": "CreativeWork",
-    "author": {
-      "@type": "Person",
-      "name": "{{ product.vendor }}"
-    },
-    "name": "{{ product.title }}",
-    "datePublished": "{{ product.published_at | date: '%Y-%m-%d' }}"
+  "@type": "CreativeWork",
+  "name": {% if product.has_only_default_variant %}{{ product.title | json }}{% else %}{{ variant.title | json }}{% endif %},
+  "creator": {{ product.vendor | json }},
+  "accountablePerson":  {{ product.vendor | json }},
+  "locationCreated": {
+    "@type": "AdministrativeArea",
+    "name": "{% if shipping_country_stripped != blank %}{{ shipping_country_stripped }}{% else %}France{% endif %}"
   },
-  "reviewRating": {
-    "@type": "Rating",
-    "ratingValue": "5",
-    "bestRating": "5",
-    "worstRating": "1",
-    "alternateName": "Curator's Choice"
+  "image": {
+    "@type": "ImageObject",
+    "url": "https:{{ page_image | image_url: width: 1024 }}"
   },
-  "author": {
-    "@type": "Organization",
-    "name": "The Oblist Curators Team",
-    "sameAs": "https://oblist.com"
-  },
-   "datePublished": "{{ product.published_at | date: "%Y-%m-%d" }}"
+  "url": "{{ shop.url }}{{ product.url }}"
 }
 </script>
-
-{% endif %}
-
-
-
   
 {% elsif template != 'page.about-us' and template != 'collection.vendorstemplate' %}
- 
+
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -112,11 +102,11 @@
     },
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "4.2",
-      "reviewCount": "93",
+      "ratingValue": "4.3",
+      "reviewCount": "100",
       "bestRating": "5",
       "worstRating": "1",
-      "ratingCount": "93"
+      "ratingCount": "100"
     },
     "brand": {
       "@type": "Brand",
@@ -127,6 +117,138 @@
 {% endif %}
 
 {% if template == 'collection.vendorstemplate' %}
+ 
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    console.log("[DEBUG] Script collection.vendorstemplate chargé");
+
+    const path = window.location.pathname;
+    const match = path.match(/^\/(?:[a-z]{2}\/)?collections\/([^\/\?#]+)/);
+
+    if (!match) {
+      console.warn("[DEBUG] Aucun slug de collection trouvé.");
+      return;
+    }
+
+    const slug = match[1];
+    console.log("[DEBUG] Slug de la collection détecté :", slug);
+
+    // +10 vues dans le score
+    const viewsRaw = localStorage.getItem('vendor_views');
+    const views = viewsRaw ? JSON.parse(viewsRaw) : {};
+    views[slug] = (views[slug] || 0) + 10;
+    localStorage.setItem('vendor_views', JSON.stringify(views));
+    console.log(`[+10] Vue collection pour : ${slug} → score : ${views[slug]}`);
+
+    // Enregistrer le nom + slug dans le localStorage
+    localStorage.setItem('vendor_name', slug);
+    localStorage.setItem('vendor_handle', slug);
+
+    // Chercher les données du vendeur (logo, nom)
+    const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${slug}`;
+    fetch(apiUrl)
+      .then(res => res.json())
+      .then(obj => {
+        if (
+          obj?.data?.vendor?.brandLogo &&
+          obj.data.vendor.brandLogo !== 'https://ik.imagekit.io/marketcube/mc/prod/user/63c10eb2b93d39001af0ff6c/mc_n2cT4cPSK.png'
+        ) {
+          const vendorData = {
+            name: slug,
+            logo: obj.data.vendor.brandLogo
+          };
+          localStorage.setItem('vendor_data_' + slug, JSON.stringify(vendorData));
+          console.log('[Vendor Data] Sauvegardé pour', slug, vendorData);
+        }
+      })
+      .catch(err => console.error('[Vendor API Error]', err));
+
+    // Envoi de l'event vers Klaviyo avec les produits
+    const vendorViews = JSON.parse(localStorage.getItem('vendor_views') || '{}');
+    const entries = Object.entries(vendorViews);
+    if (!entries.length) return;
+
+    entries.sort((a, b) => b[1] - a[1]);
+    const [topSlug, topScore] = entries[0];
+
+    const vendorDataRaw = localStorage.getItem('vendor_data_' + topSlug);
+    const vendorData = vendorDataRaw ? JSON.parse(vendorDataRaw) : {};
+    const nameToFormat = vendorData.name || topSlug;
+    const logo = vendorData.logo || '';
+    const vendorUrlFinal = '/collections/' + topSlug;
+
+    const formatName = str => str
+      .split('-')
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+    const formattedVendorName = formatName(nameToFormat);
+
+    // 🧠 FETCH PRODUITS & envoi avec regroupement
+    fetch(`/collections/${topSlug}/products.json?limit=4`)
+      .then(res => res.json())
+      .then(data => {
+        const products = data.products.slice(0, 4).map(p => ({
+          title: p.title,
+          image: p.images[0]?.src || '',
+          url: '/products/' + p.handle
+        }));
+
+        const grouped = [];
+        for (let i = 0; i < products.length; i += 2) {
+          grouped.push(products.slice(i, i + 2));
+        }
+
+        console.log("[Klaviyo] Envoi suggest follow vendor avec produits :", {
+          vendor_name: nameToFormat,
+          vendor_name_formatted: formattedVendorName,
+          vendor_slug: topSlug,
+          vendor_url: vendorUrlFinal,
+          vendor_logo: logo,
+          vendor_score: topScore,
+          vendor_products_grouped: grouped
+        });
+
+        window._learnq = window._learnq || [];
+        window._learnq.push(['track', 'suggest follow vendor', {
+          vendor_name: nameToFormat,
+          vendor_name_formatted: formattedVendorName,
+          vendor_slug: topSlug,
+          vendor_url: vendorUrlFinal,
+          vendor_logo: logo,
+          vendor_score: topScore,
+          vendor_products_grouped: grouped
+        }]);
+      })
+      .catch(err => console.error('[Products API Error]', err));
+  });
+</script>
+
+
+
+   <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      'event': "artist_profile_view",
+      'artist_name': "{{ collection.title | escape }}",
+      'artist_url': "{{ collection.url }}",
+      'artist_id': "{{ collection.id }}",
+    });
+    console.log("✅ DataLayer artist_profile_view triggered:", window.dataLayer);
+  });
+</script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("login-follow-button").addEventListener("click", function() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        'event': 'follow_button_vendors',
+        'button_follow': this.innerText.trim()
+      });
+      console.log("✅ DataLayer follow_button_vendors triggered:", window.dataLayer);
+    });
+  });
+</script>
   <script type="application/ld+json" id="profileJsonLd">
   {
     "@context": "https://schema.org",
@@ -202,16 +324,10 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">
     {%- endif -%}
 
-    <!-- Start of Shoplift scripts -->
-    {% render 'shoplift' %}
-    <!-- End of Shoplift scripts -->
 
     <meta name="p:domain_verify" content="d8401d7d614c7f12a555386b74d2e4fb">
     <meta charset="utf-8">
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="{{ settings.header_background }}">
 
     {% if template.name == 'article' %}
@@ -227,6 +343,18 @@
 {% endif %}
 
 {% if product %}
+   <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("login-follow-button").addEventListener("click", function() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        'event': 'follow_button_vendors',
+        'button_follow': this.innerText.trim()
+      });
+      console.log("✅ DataLayer follow_button_vendors triggered:", window.dataLayer);
+    });
+  });
+</script>
   {% assign custom_seo_title = product.metafields.global.title_tag %}
   {% if custom_seo_title != blank and custom_seo_title != product.title %}
     {% assign meta_title = custom_seo_title %}
@@ -259,19 +387,20 @@
     {% assign meta_title = shop.name %}
   {% else %}
     {% assign meta_title = page_title %}
-    {% if current_page != 1 %}
-      {% assign meta_title = meta_title | append: " &ndash; " | append: ('general.page' | t: page: current_page) %}
-    {% endif %}
+   
   {% endif %}
 {% endif %}
 
-<title>{{ meta_title | strip_newlines | strip | escape }}</title>
-<meta property="og:title" content="{{ meta_title | strip_newlines | strip | escape }}">
+<title>{{ meta_title | strip_newlines | strip | replace: "&amp;amp;", "&" | replace: "&amp;", "&" }}</title>
+<meta property="og:title" content="{{ meta_title | strip_newlines | strip | replace: "&amp;amp;", "&" | replace: "&amp;", "&" }}">
+
 
     <meta name="description" content="{{ page_description | escape }}">
-    <!-- <link rel="canonical" href="{{ canonical_url }}"> -->
-    <link rel="canonical" href="{{ request.origin |  append: request.path }}">
+  
+{%- assign canonical_url = shop.url | append: request.path -%}
 
+<link rel="canonical" href="{{ canonical_url }}" />
+    
     {%- if settings.favicon -%}
       <link rel="shortcut icon" href="/cdn/shop/files/Artboard_Copy.jpg?v=1674224192&width=96">
       <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
@@ -308,7 +437,6 @@
     <link rel="preload" as="script" href="{{ 'libs.min.js' | asset_url }}">
     <link rel="modulepreload" href="{{ 'vendor.min.js' | asset_url }}" as="script">
     <link rel="modulepreload" href="{{ 'theme.js' | asset_url }}" as="script">
-    <link rel="modulepreload" href="{{ 'custom_algolia_insights_loader.js' | asset_url }}" as="script">
     <link rel="modulepreload" href="{{ 'sections.js' | asset_url }}" as="script">
     <link rel="preload" as="script" href="https://unpkg.com/aos@2.3.1/dist/aos.js">
 
@@ -535,7 +663,7 @@
             // alert("input your email address correctly!")
             return;
           }
-          fetch(`https://follow-collections.vercel.app/vendors/get-status?vendor=${vendorName}&customer_email=${customerEmail}`)
+          fetch(`https://oblist-follow-collections.vercel.app/vendors/get-status?vendor=${vendorName}&customer_email=${customerEmail}`)
             .then((response) => {
               if (!response.ok) {
                 throw new Error('Network response was not ok');
@@ -586,8 +714,8 @@
               else
                 isFollowing = followButton?.textContent === '✔ Suivre';
               var apiUrl = isFollowing
-                ? 'https://follow-collections.vercel.app/vendors/unfollow'
-                : 'https://follow-collections.vercel.app/vendors/follow';
+                ? 'https://oblist-follow-collections.vercel.app/vendors/unfollow'
+                : 'https://oblist-follow-collections.vercel.app/vendors/follow';
 
               fetch(apiUrl, {
                 method: isFollowing ? 'DELETE' : 'POST',
@@ -799,7 +927,10 @@
     {% if template.name == 'product' %}
       <script rel="dns-prefetch" src="{{ 'product-script.js' | asset_url }}" defer="defer"></script>
       <!-- <script rel="dns-prefetch" src="{{ 'algolia-pdp.js' | asset_url }}" defer="defer"></script> -->
-    {% endif %}
+
+      
+      {% endif %}
+
 
     {%- if template.name != 'index1' -%}
       {% capture MyJsFunc %}load', function(){}{% endcapture %}
@@ -1130,8 +1261,15 @@
     {% comment %} PRODUCT PAGE SLIDER APP CODE END {% endcomment %}
 
     {% render 'gsf-conversion-pixels' %}
-   
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M5P4C7SZ');</script>
+<!-- End Google Tag Manager -->
   </head>
+
   <body class="template-{{ template.name }} {% if settings.show_page_transition %}page-transition{% endif %} {% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
     <!-- <script defer src="{{ 'custom_algolia_translations.js' | asset_url }}"></script>
     <script defer src="{{ 'custom_algolia_externals.js' | asset_url }}"></script>
@@ -1286,7 +1424,7 @@
 
     <script src="{{ 'stock-out.js' | asset_url }}"></script>
     <script src="{{ 'stock-out-custom.js' | asset_url }}" defer></script>
-    <!-- <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script> -->
+    <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
     <script>
       var klaviyo = klaviyo || [];
 
@@ -1368,38 +1506,194 @@
         alignment: 'right',
       };
     </script>
-
+    
     <script async data-src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=RybJwn"></script>
-    {% if template contains 'product' %}
-      <script id="viewed_product">
-        var _learnq = _learnq || [];
+<!-- <script type="text/javascript">
+  var _learnq = _learnq || [];
+  _learnq.push(['account', 'RybJwn']); // Ton public API key
 
-        var item = {
-          Name: {{ product.title|json }},
-          ProductID: {{ product.id|json }},
-          Categories: {{ product.collections|map:'title'|json }},
-          ImageURL: "https:{{ product.featured_image.src|img_url:'grande' }}",
-          URL: "{{ shop.secure_url }}{{ product.url }}",
-          Brand: {{ product.vendor|json }},
-          Price: {{ product.price|money|json }},
-          CompareAtPrice: {{ product.compare_at_price_max|money|json }}
-        };
+  (function() {
+    var b = document.createElement('script'); b.type = 'text/javascript'; b.async = true;
+    b.src = 'https://a.klaviyo.com/media/js/analytics/klaviyo_analytics.js';
+    var a = document.getElementsByTagName('script')[0]; a.parentNode.insertBefore(b, a);
+  })();
+</script> -->
 
-        _learnq.push(['track', 'Viewed Product', item]);
-        _learnq.push(['trackViewedItem', {
-          Title: item.Name,
-          ItemId: item.ProductID,
-          Categories: item.Categories,
-          ImageUrl: item.ImageURL,
-          Url: item.URL,
-          Metadata: {
-            Brand: item.Brand,
-            Price: item.Price,
-            CompareAtPrice: item.CompareAtPrice
+{% if template contains 'product' %}
+<script>
+  (async () => {
+    const supabaseUrl = "https://jylosoogxfkryksdvxdq.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5bG9zb29neGZrcnlrc2R2eGRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDMwNzE1NzEsImV4cCI6MjA1ODY0NzU3MX0.VzCWV8sX-DP39gVJ3mXnbZ7c5RIEiZeBD6gCvxA40VQ";
+
+    const productId = "{{ product.id }}"; // Shopify injecte automatiquement l'ID du produit ici
+
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm");
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    try {
+      const { data, error } = await supabase
+        .from("product_views")
+        .select("*")
+        .eq("product_id", productId)
+        .single();
+
+      if (error && error.code !== "PGRST116") {
+        console.error("[Supabase] Select error:", error);
+        return;
+      }
+
+      if (data) {
+        // Si une ligne existe déjà, on incrémente
+        await supabase
+          .from("product_views")
+          .update({ total_views: data.total_views + 1 })
+          .eq("id", data.id);
+      } else {
+        // Sinon on insère une nouvelle ligne
+        await supabase.from("product_views").insert([
+          { product_id: productId, total_views: 1 }
+        ]);
+      }
+
+      console.log(`[Supabase] View recorded for product ID ${productId}`);
+    } catch (err) {
+      console.error("[Supabase] Unexpected error:", err);
+    }
+  })();
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    console.log('[Klaviyo Debug] DOMContentLoaded');
+
+    if (!window._learnq) {
+      console.warn('[Klaviyo Debug] Klaviyo _learnq is not defined.');
+      return;
+    }
+
+    const _learnq = window._learnq;
+    const email = localStorage.getItem('klaviyo_email');
+
+    if (!email) {
+      console.warn('[Klaviyo Debug] Aucun email détecté → Aucune donnée envoyée à Klaviyo.');
+      return;
+    }
+
+    // On identifie d’abord
+    console.log('[Klaviyo Debug] identify avec email :', email);
+    _learnq.push(['identify', { email }]);
+
+    // Ensuite seulement on track
+    const item = {
+      Name: {{ product.title | json }},
+      ProductID: {{ product.id | json }},
+      Categories: {{ product.collections | map: 'title' | json }},
+      ImageURL: "https:{{ product.featured_image.src | img_url: 'grande' }}",
+      URL: "{{ shop.secure_url }}{{ product.url }}",
+      Brand: {{ product.vendor | json }},
+      Price: {{ product.price | money | json }},
+      CompareAtPrice: {{ product.compare_at_price_max | money | json }}
+    };
+
+    console.log('[Klaviyo Debug] Tracking Viewed Product:', item);
+    _learnq.push(['track', 'Viewed Product', item]);
+    _learnq.push(['trackViewedItem', {
+      Title: item.Name,
+      ItemId: item.ProductID,
+      Categories: item.Categories,
+      ImageUrl: item.ImageURL,
+      Url: item.URL,
+      Metadata: {
+        Brand: item.Brand,
+        Price: item.Price,
+        CompareAtPrice: item.CompareAtPrice
+      }
+    }]);
+
+    // Marquer +1 pour ce vendeur
+    const vendorSlug = localStorage.getItem('vendor_handle');
+    const vendorName = localStorage.getItem('vendor_name');
+    if (vendorSlug) {
+      const viewsRaw = localStorage.getItem('vendor_views');
+      const views = viewsRaw ? JSON.parse(viewsRaw) : {};
+      views[vendorSlug] = (views[vendorSlug] || 0) + 1;
+      localStorage.setItem('vendor_views', JSON.stringify(views));
+    }
+
+    // Récupération logo si nécessaire
+    if (vendorSlug && vendorName) {
+      const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
+      fetch(apiUrl)
+        .then(res => res.json())
+        .then(obj => {
+          if (obj?.data?.vendor?.brandLogo && obj.data.vendor.brandLogo !== 'https://ik.imagekit.io/marketcube/mc/prod/user/63c10eb2b93d39001af0ff6c/mc_n2cT4cPSK.png') {
+            const vendorData = {
+              name: vendorName,
+              logo: obj.data.vendor.brandLogo
+            };
+            localStorage.setItem('vendor_data_' + vendorSlug, JSON.stringify(vendorData));
           }
-        }]);
-      </script>
-    {% endif %}
+        })
+        .catch(err => console.error('[Vendor API Error]', err));
+    }
+
+    // Envoi de suggest follow vendor
+    function sendTopVendorEvent() {
+      const vendorViews = JSON.parse(localStorage.getItem('vendor_views') || '{}');
+      const entries = Object.entries(vendorViews);
+      if (!entries.length) return;
+
+      entries.sort((a, b) => b[1] - a[1]);
+      const [topSlug, topScore] = entries[0];
+
+      const vendorDataRaw = localStorage.getItem('vendor_data_' + topSlug);
+      const vendorData = vendorDataRaw ? JSON.parse(vendorDataRaw) : {};
+      const name = vendorData.name || topSlug;
+      const logo = vendorData.logo || '';
+      const vendorUrl = '/collections/' + topSlug;
+
+      const formattedName = topSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+      fetch(`/collections/${topSlug}/products.json?limit=4`)
+        .then(res => res.json())
+        .then(data => {
+          const products = data.products.slice(0, 4).map(p => ({
+            title: p.title,
+            image: p.images[0]?.src || '',
+            url: '/products/' + p.handle
+          }));
+
+          const grouped = [];
+          for (let i = 0; i < products.length; i += 2) {
+            grouped.push(products.slice(i, i + 2));
+          }
+
+          console.log('[Klaviyo Debug] Sending suggest follow vendor:', {
+            vendor_name: name,
+            vendor_name_formatted: formattedName,
+            vendor_slug: topSlug,
+            vendor_url: vendorUrl,
+            vendor_logo: logo,
+            vendor_score: topScore,
+            vendor_products_grouped: grouped
+          });
+
+          _learnq.push(['track', 'suggest follow vendor', {
+            vendor_name: name,
+            vendor_name_formatted: formattedName,
+            vendor_slug: topSlug,
+            vendor_url: vendorUrl,
+            vendor_logo: logo,
+            vendor_score: topScore,
+            vendor_products_grouped: grouped
+          }]);
+        });
+    }
+
+    sendTopVendorEvent();
+  });
+</script>
+{% endif %}
 
     <link
       rel="stylesheet"
@@ -1407,7 +1701,7 @@
     >
 
     <!-- {{- 'algolia-custom-recs.css' | asset_url | stylesheet_tag: preload: true -}} -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@algolia/recommend"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@algolia/recommend@5.29"></script>
     <script defer src="{{ 'algolia-custom-autocomplete.js' | asset_url }}"></script>
 
     <script src="{{ 'custom.min.js' | asset_url }}"></script>
@@ -1479,6 +1773,63 @@
           PageName: "{{ collection.title }}",
         });
       </script>
+
+{% assign min_price_in_collection = 9999999999 %}
+{% assign max_price_in_collection = 0 %}
+
+{% for product in collection.products %}
+  {% if product.price_min < min_price_in_collection %}
+    {% assign min_price_in_collection = product.price_min %}
+  {% endif %}
+  {% if product.price_max > max_price_in_collection %}
+    {% assign max_price_in_collection = product.price_max %}
+  {% endif %}
+{% endfor %}
+{% assign low_price = min_price_in_collection | divided_by: 100.0 %}
+{% assign high_price = max_price_in_collection | divided_by: 100.0 %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "{{ collection.title | escape }}",
+  "description": "{{ collection.meta_description | strip_html | escape }}",
+  "url": "{{ collection.url }}",
+  "offers": {
+    "@type": "AggregateOffer",
+      "lowPrice": "{{ low_price }}",
+      "highPrice": "{{ high_price }}",
+      "priceCurrency": "{{ cart.currency.iso_code | default: shop.currency }}",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 1,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 2,
+            "maxValue": 5,
+            "unitCode": "DAY"
+          }
+        }
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "merchantReturnDays": 14,
+      "name": "14-day return policy",
+      "url": "https://help.oblist.com/en/articles/9527859-can-i-return-my-order"
+    }
+  }
+</script>
+
+
+      
     {% endif %}
 
     <script
@@ -1588,7 +1939,7 @@
         document.getElementById("learn-more-product-info").href="https://oblist.com/fr/pages/protection-des-acheteurs";
     </script>
     
-    {% comment %} <script>
+    <!-- <script>
       const locale = localStorage.getItem('current_locale');
       console.log('--------------------', locale);
       
@@ -1610,7 +1961,7 @@
           window.location.href = newUrl;
         }
       }
-    </script> {% endcomment %}
+    </script> -->
     <script>
       function setCookie(name,value,days) {
           var expires = "";
@@ -1708,5 +2059,85 @@
         });
       });
     </script>
+    <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var email = {{ customer.email | json }};
+      if (email) {
+        localStorage.setItem('klaviyo_email', email);
+        console.log('[Klaviyo Debug] Email enregistré dans localStorage :', email);
+      } else {
+        console.warn('[Klaviyo Debug] Aucun email Shopify détecté pour l’utilisateur.');
+      }
+    } catch (err) {
+      console.error('[Klaviyo Debug] Erreur lors de la tentative de stockage de l’email :', err);
+    }
+  });
+</script>
+
+    
+ {% if template contains 'product' %}
+<script type="module">
+  console.log("✅ Script Supabase lancé");
+
+  const productId = Number({{ product.id | json }}); // 🔁 converti proprement en number
+  console.log("🧪 productId injecté :", productId, "Type:", typeof productId);
+
+  const SUPABASE_URL = "https://jylosoogxfkryksdvxdq.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5bG9zb29neGZrcnlrc2R2eGRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDMwNzE1NzEsImV4cCI6MjA1ODY0NzU3MX0.VzCWV8sX-DP39gVJ3mXnbZ7c5RIEiZeBD6gCvxA40VQ";
+
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  async function showBadgeIfTopProduct() {
+    try {
+      const { data, error } = await supabase
+        .from("product_views")
+        .select("product_id")
+        .order("total_views", { ascending: false })
+        .limit(50);
+
+      if (error) {
+        console.error("❌ Supabase fetch error:", error);
+        return;
+      }
+
+      const topProductIds = data.map(p => Number(p.product_id));
+      console.log("🏆 TOP 50 IDs:", topProductIds);
+
+      if (topProductIds.includes(productId)) {
+        console.log("✅ Ce produit est dans le top 50");
+        const badge = document.querySelector(".badge--social-proof");
+        if (badge) badge.style.display = "inline-block";
+      } else {
+        console.log("🚫 Ce produit n'est pas dans le top 50");
+      }
+
+    } catch (err) {
+      console.error("❌ Erreur dans showBadgeIfTopProduct :", err);
+    }
+  }
+
+  showBadgeIfTopProduct();
+</script>
+{% endif %}
+<script>
+  function openIntercomWhenReady() {
+    if (typeof window.Intercom === 'function') {
+      window.Intercom('show');
+    } else {
+      setTimeout(openIntercomWhenReady, 300); // re-essaye jusqu’à ce qu’il soit chargé
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('open-chat') === 'true') {
+      openIntercomWhenReady();
+    }
+  });
+</script>
+
+    
   </body>
 </html>

@@ -14,7 +14,7 @@
         "subheading_FrBYtq": {
           "type": "subheading",
           "settings": {
-            "text": "Artist interviews"
+            "text": "Artist Interviews"
           }
         },
         "heading_Ye3RNC": {
@@ -56,7 +56,7 @@
             "collection": "",
             "image": "shopify:\/\/shop_images\/philippephilippe_theoblist_banner-4_full_4-5_copy.jpg",
             "subheading": "PAINTER",
-            "title": "Mattias Storm: Merging Nature’s Serenity and Motion",
+            "title": "Mattias Storm",
             "url": "shopify:\/\/pages\/mattias-storm",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -71,7 +71,7 @@
             "collection": "",
             "image": "shopify:\/\/shop_images\/Nata_and_Keti_photo_by_Ana_kras.jpg",
             "subheading": "DESIGN",
-            "title": "Rooms Studio: Emotional Design in Every Detail",
+            "title": "Rooms Studio",
             "url": "shopify:\/\/pages\/rooms-studio-emotional-design-in-every-detail",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -86,7 +86,7 @@
             "collection": "",
             "image": "shopify:\/\/shop_images\/Artboard_a98ed261-8bf8-421f-9dc8-93461dc855a4.webp",
             "subheading": "DESIGN",
-            "title": "Lemon: Crafting Timeless Simplicity",
+            "title": "Lemon Furniture",
             "url": "shopify:\/\/pages\/lemon-furniture-timeless-design-craftsmanship",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
@@ -101,8 +101,38 @@
             "collection": "",
             "image": "shopify:\/\/shop_images\/FEATURE_IMG_000381870036_7d9dd94b-f4c6-46d6-8d7d-7240e7ce49c9.jpg",
             "subheading": "DESIGN",
-            "title": "Studio HAOS: The Raw Elegance of Contemporary Design",
+            "title": "Studio HAOS",
             "url": "shopify:\/\/pages\/studio-haos-contemporary-design-raw-elegance",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_i8wgY9": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_cd43d169-072c-4b35-b736-57e2271c893e.jpg",
+            "subheading": "DESIGN",
+            "title": "Known Work",
+            "url": "shopify:\/\/pages\/known-work-studio-timeless-narratives-in-design",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_rbB9Nb": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify:\/\/shop_images\/Artboard_Copy_597b44ac-aabf-4400-92a8-32b9e391b52c.jpg",
+            "subheading": "DESIGN",
+            "title": "Akua Objects",
+            "url": "shopify:\/\/pages\/inside-akua-objects-with-annika-zobel-agerled",
             "heading_tag": "h2",
             "text_position": "place-self-center text-center",
             "text_color": "#ffffff",
@@ -115,7 +145,9 @@
         "collection_fbULkC",
         "collection_bG6CfP",
         "collection_8T8ybU",
-        "collection_mqPHgN"
+        "collection_mqPHgN",
+        "collection_i8wgY9",
+        "collection_rbB9Nb"
       ],
       "settings": {
         "full_width": true,

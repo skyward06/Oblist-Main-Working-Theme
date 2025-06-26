@@ -1,3 +1,53 @@
+@media screen and (max-width: 768px) {
+  #requestMoreBtn {
+    align-items: center;
+    justify-self: center;
+    text-align: -webkit-center;
+    height: 50px;
+    width: 100%!important;
+   
+  }
+}
+
+#requestMoreBtn {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-self: right;
+  border: 1px solid #ccc;
+  padding: 0px 8px;
+  border-radius: 8px;
+  width: auto;
+  background: white;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: 'Proxima Nova', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease-in-out;
+}
+
+#requestMoreBtn:hover {
+  background-color: #f5f5f5;
+}
+
+
+.badge--social-proof.is-aligned {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge--social-proof .badge-icon {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    display: inline-block;
+    position: relative;
+    top: -1px;
+    margin-right: 3px;
+}
+
 /*
   Interview Profilw Follow
 */
@@ -1294,6 +1344,7 @@ font-weight: 400;
   color: #08d;
   text-decoration: underline;
 }
+
 .five_section_image_column_heading_two{
   font-family: Proxima Nova, sans-serif;
   
@@ -3216,8 +3267,8 @@ a.inline-block.link-faded.break-all {
 }
 
 .breadcrumbs-divider {
-    padding-left: 2px;
-    margin-right: 2px
+  padding-left: 2px;
+  margin-right: 2px;
 }
 
 .header_nav_below_logo .header__icon-list {
@@ -3575,6 +3626,7 @@ a.inline-block.link-faded.break-all {
 .wishlist-text {
   display: none;
   align-items: center;
+  text-transform: uppercase;
 }
 
 .product_wishlist {

@@ -7,6 +7,12 @@
           "type": "vendor",
           "settings": {}
         },
+        "liquid_FVF4Dz": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"product-info__badge-list\">\n <span class=\"badge badge--social-proof is-aligned\" style=\"background:#efebdf; display: none;\">\n    {% render 'icon', icon: 'picto-timer' class: 'badge-icon' %} Attracting a lot of attention\n  <\/span>\n<\/div>"
+          }
+        },
         "badges": {
           "type": "badges",
           "settings": {}
@@ -115,6 +121,7 @@
       },
       "block_order": [
         "vendor",
+        "liquid_FVF4Dz",
         "badges",
         "price",
         "specification_GBNq8g",
@@ -213,12 +220,13 @@
         "product_card_text_color": ""
       }
     },
-    "collection_recommendations_TfjUMK": {
+    "collection_recommendations_XyzXEE": {
       "type": "collection-recommendations",
       "custom_css": [
         ".h2 {font-size: 1.8rem;}"
       ],
       "settings": {
+        "title": "Explore related searches",
         "recommendations_count": 6,
         "full_width": true
       }
@@ -297,7 +305,7 @@
     "product_complementory_PG9XfR",
     "product_recommendations_vendors_fn6paw",
     "product-recommendations",
-    "collection_recommendations_TfjUMK",
+    "collection_recommendations_XyzXEE",
     "cb66fba8-36d2-4629-9ae4-333fe9614220",
     "rich_text_VRKUhA"
   ]

@@ -27,7 +27,7 @@
             "title": "Access to account",
             "heading_tag": "h2",
             "content": "<p>Check order status, track or change your order, return items and more.<\/p>",
-            "link_url": "\/account\/login",
+            "link_url": "https:\/\/account.oblist.com",
             "link_text": "Go to your order",
             "link_style": "button"
           }
