@@ -2,26 +2,7 @@
   {% if section.settings.fallback_image != blank %}
     <img src="{{ section.settings.fallback_image | img_url: '300x300' }}" alt="Logo de secours">
   {% else %}
-    <img src="" alt="Logo du Vendeur" id="brandLogo" width="300px" height="300px">
+    <img src="{{ collection.image | img_url: 'original' }}" alt="{{ collection.title }}" />
   {% endif %}
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const vendorSlug = "{{ section.settings.vendor_slug }}";
-  const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
-  fetch(apiUrl)
-    .then(response => response.json())
-    .then(data => {
-      const brandLogoUrl = data.data.vendor.brandLogo;
-      const brandLogoImage = document.getElementById('brandLogo');
-      if (brandLogoImage) {
-        brandLogoImage.src = brandLogoUrl;
-        brandLogoImage.alt = `Logo de ${data.data.vendor.brandName}`;
-      }
-    })
-    .catch(error => {
-      console.error('Erreur lors de la récupération des données: ', error);
-    });
-});
-</script>

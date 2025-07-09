@@ -12,7 +12,7 @@
     {% capture vendor_image %}
       {% assign handle_collection = collection.handle %}
       <div class="the-vendor-logo">
-
+        <img src="{{ collection.image | img_url: 'original' }}" alt="{{ collection.title }}" />
       </div>
     {% endcapture %}
 
@@ -99,37 +99,6 @@
     </div>
   </div>
 {%- endif -%}
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-
-    console.log({{ collection |  json }});
-    console.log('-------------vendr here!----------------');
-    
-    const vendorSlug = "{{ handle_collection }}";
-    const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
-    let logoDiv = "";
-  
-    fetch(apiUrl)
-      .then(response => response.json())
-      .then(obj => {
-        if (obj.data) {
-          const brandLogoUrl = `${obj.data.vendor.brandLogo}`;
-          if(brandLogoUrl === 'https://ik.imagekit.io/marketcube/mc/prod/user/63c10eb2b93d39001af0ff6c/mc_n2cT4cPSK.png')
-            return;
-          logoDiv = `<img src="${brandLogoUrl}" alt="Logo de ${obj.data.vendor.brandName}" />`;
-        } 
-      })
-      .catch(error => {
-        console.error('Erreur lors de la récupération des données: ', error);
-      })
-      .finally(() => {
-        const logos = document.querySelectorAll(".the-vendor-logo");
-        for(let i = 0; i < logos.length; i++)
-          logos[i].innerHTML = `${logoDiv}`;
-      })
-  })
-
-</script>
 {% schema %}
 {
   "name": "Vendor Collection Head",

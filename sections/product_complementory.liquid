@@ -5,6 +5,10 @@
     }
   }
 </style>
+{%- assign shipping_country = product.metafields.custom.shipping_country -%}
+{%- assign vendor = product.vendor -%}
+{%- assign vendor_handle = vendor | handle -%}
+{%- assign collection_for_vendor = collections[vendor_handle] -%}
 
 <div class="section_{{ section.id }}">
   <div class="section section--tight section--full">
@@ -85,9 +89,13 @@
         </div>
         <div id="tab-content-second" class="tab-content" style="display: none;">
           <div class="tab-artist-information-container w-full">
-            <div id="the-artist-logo" class="tab-logo"></div>
+            <div id="the-artist-logo" class="tab-logo">
+              <img src="{{ collection_for_vendor.image | img_url: 'original' }}" alt="{{ collection.title }}" />
+            </div>
             <div class="description-container">
-              <h3 id="artist-title" class="h4 mobile_h3 tab-sub-content-header">{{product.vendor}}</h3>
+              <h3 id="artist-title" class="h4 mobile_h3 tab-sub-content-header">
+                <a href="{{ collection_for_vendor.url }}">{{ vendor }}</a>
+              </h3>
               <div id="vendor-description" class="p-description">
                 {{ product.metafields.custom.product_artist_details }}
               </div>

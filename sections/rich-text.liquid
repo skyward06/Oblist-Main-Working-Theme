@@ -64,30 +64,8 @@
           <img src="{{ block.settings.fallback_image | img_url: '300x300' }}" alt="Logo de secours">
         {% else %}
 <div class="w-48 h-48 rounded-full overflow-hidden">
-          <img src="" alt="img"  class="w-full h-full object-cover" id="brandLogo" height="300"  width="300">
+  <img src="{{ collection.image | img_url: 'original' }}" alt="{{ collection.title }}" id="brandLogo" height="300"  width="300">>
 </div>
-        <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    var vendorSlug = "{{ collection.handle }}"; // Utilisez cette ligne si le bloc est directement sur une page de collection
-    // Ou, si le handle doit être défini manuellement dans la configuration du bloc, utilisez :
-    // var vendorSlug = "{{ block.settings.vendor_slug }}";
-
-    const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
-    fetch(apiUrl)
-      .then(response => response.json())
-      .then(data => {
-        const brandLogoUrl = data.data.vendor.brandLogo;
-        const brandLogoImage = document.getElementById('brandLogo');
-        if (brandLogoImage) {
-          brandLogoImage.src = brandLogoUrl;
-          brandLogoImage.alt = `Logo de ${data.data.vendor.brandName}`;
-        }
-      })
-      .catch(error => {
-        console.error('Erreur lors de la récupération des données: ', error);
-      });
-  });
-</script>
 
         {% endif %}
 

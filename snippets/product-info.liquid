@@ -191,17 +191,6 @@
           <span class="product-info__title h1 paddingH1" {{ block.shopify_attributes }}>{{ product.title }}</span><br>
         </h1>
 
-        <!--
-          {% if product.metafields.marketcube.brandSlug %}
-                   <a href="/pages/brand/{{ product.metafields.marketcube.brandSlug }}"
-                      title="{{ product.vendor }}" data-slug="{{ product.metafields.marketcube.brandSlug }}">{{ product.vendor }}</a>
-                 {%- else -%}
-                   <a href="/pages/brand/{{ product.vendor }}"
-                      title="{{ product.vendor }}">{{ product.vendor }}</a>
-                      {{ product.metafields.marketcube.brandSlug }}
-          {%- endif -%}
-        -->
-
       {%- when 'title' -%}
         {%- if request.page_type == 'product' -%}
           <h1 class="product-info__title {{ block.settings.heading_tag }}" {{ block.shopify_attributes }}>

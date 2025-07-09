@@ -9,7 +9,17 @@
 
 <div class="product-vendor">
   <div id="product_vendor">
-    
+    <div class="d_flex">
+      <img src="{{ collection_for_vendor.image | img_url: 'original' }}" alt="{{ collection.title }}" />
+      <div class="brand-country-info">
+        <div class="brand-info">
+          <span></span>
+          <a href={{ collection_for_vendor.url }}>{{ vendor }}</a>
+        </div>
+        <div class="country-info">{{ shipping_country }}</div>
+        {% render 'product-rating' %}
+      </div>
+    </div>
   </div>
   <div class="follow-container" data-id="with-vendor">
     {% if customer %}
@@ -29,46 +39,3 @@
     </div> {% endcomment %}
   </div>
 </div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const vendorName = "{{ vendor }}";
-    const vendorSlug = "{{ vendor_handle }}";
-    const shippingCountry = "{{ shipping_country }}";
-    const collectionUrl = "{{ collection_for_vendor.url }}"
-    const apiUrl = `https://brand.marketcube.io/api/brand/the-oblist/${vendorSlug}`;
-    localStorage.setItem('vendor_name', vendorName);
-    localStorage.setItem('vendor_handle', vendorSlug);
-    const brandHtml = `
-      <div class="brand-country-info">
-        <div class="brand-info">
-          <span></span>
-          <a href="${collectionUrl}">${vendorName}</a>
-        </div>
-        <div class="country-info">${shippingCountry}</div>
-        {% render 'product-rating' %}
-      </div>
-    `;
-    let logoHtml = "";
-
-    fetch(apiUrl)
-      .then(response => response.json())
-      .then(obj => {
-        if (obj.data) {
-          const brandLogoUrl = `${obj.data.vendor.brandLogo}`;
-          if(brandLogoUrl === 'https://ik.imagekit.io/marketcube/mc/prod/user/63c10eb2b93d39001af0ff6c/mc_n2cT4cPSK.png')
-            return;
-          logoHtml = `<a href="${collectionUrl}"><img src="${brandLogoUrl}" alt="Logo de ${obj.data.vendor.brandName}" /></a>`;
-        }        
-      })
-      .catch(error => {
-        console.error('Erreur lors de la récupération des données: ', error);
-      })
-      .finally(() => {
-        document.getElementById("product_vendor").innerHTML = `<div class="d_flex">${logoHtml}${brandHtml}</div>`;
-        document.getElementById("the-artist-logo").innerHTML = `${logoHtml}`;
-        const title = document.getElementById("artist-title").innerHTML;
-        document.getElementById("artist-title").innerHTML = `<a href="${collectionUrl}">${title}</a>`;
-      })
-});
-</script>
