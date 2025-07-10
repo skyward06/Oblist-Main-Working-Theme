@@ -90,7 +90,10 @@
         <div id="tab-content-second" class="tab-content" style="display: none;">
           <div class="tab-artist-information-container w-full">
             <div id="the-artist-logo" class="tab-logo">
-              <img src="{{ collection_for_vendor.image | img_url: 'original' }}" alt="{{ collection.title }}" />
+              {% assign logo_url =  collection_for_vendor.image | img_url: 'original' %}
+              {% unless logo_url contains 'no-image' %}
+                <img src="{{ logo_url }}" alt="{{ collection_for_vendor.title }}" />
+              {% endunless' %}
             </div>
             <div class="description-container">
               <h3 id="artist-title" class="h4 mobile_h3 tab-sub-content-header">

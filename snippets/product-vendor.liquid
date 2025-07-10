@@ -10,7 +10,10 @@
 <div class="product-vendor">
   <div id="product_vendor">
     <div class="d_flex">
-      <img src="{{ collection_for_vendor.image | img_url: 'original' }}" alt="{{ collection.title }}" />
+      {% assign logo_url =  collection_for_vendor.image | img_url %}
+      {% unless logo_url contains 'no-image' %}
+        <img src="{{ logo_url }}" alt="{{ collection_for_vendor.title }}" />
+      {% endunless' %}
       <div class="brand-country-info">
         <div class="brand-info">
           <span></span>
