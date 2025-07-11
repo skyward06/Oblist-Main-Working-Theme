@@ -99,16 +99,16 @@
       </style>
     {%- endif -%}
   </buy-buttons>
-  {%- if product.selected_or_first_available_variant.available -%}
-    <button
-      class="product_wishlist secondary-button"
-      data-with-epi="true"
-      data-swaction="addToWishlist"
-      data-product-id="{{ product.id }}"
-      data-variant-id="{{ product.variants[0].id }}"
-      data-product-url="{{ shop.url }}{{ product.url }}"
-    >
-      {{ 'product.general.add_to_wishlist' | t }}
-    </button>
-  {%- endif -%}
 {%- endform -%}
+{%- if product.selected_or_first_available_variant.available -%}
+  <button
+    class="product_wishlist secondary-button"
+    data-with-epi="true"
+    data-swaction="addToWishlist"
+    data-product-id="{{ product.id }}"
+    data-variant-id="{{ product.variants[0].id }}"
+    data-product-url="{{ shop.url }}{{ product.url }}"
+  >
+    {{ 'product.general.add_to_wishlist' | t }}
+  </button>
+{%- endif -%}
