@@ -1,2 +1,21 @@
-{{ page.content }}
+<!-- Include html in the body -->
+<div id="swym-wishlist-render-container">
+  {% render 'loading_spinner' %}
+</div>
 
+<script type="text/javascript">
+window.SwymCallbacks = window.SwymCallbacks || [];
+window.SwymCallbacks.push(function(swat) {
+  var wishlistContainerElement = document.querySelector("#swym-wishlist-render-container");
+  
+  // Hide loading spinner when Swym renders
+  var loadingSpinner = wishlistContainerElement.querySelector('.loading-spinner, [class*="loading"]');
+  if (loadingSpinner) {
+    loadingSpinner.style.display = 'none';
+  }
+  
+  var queryParams = swat.utils.getEncodedAsObject(window.location.search);
+  // Contains queryParams["lid"];
+  swat.ui.renderWishlistInContainer(wishlistContainerElement, queryParams);
+});
+</script>
