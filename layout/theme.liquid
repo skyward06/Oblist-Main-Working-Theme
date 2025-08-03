@@ -909,7 +909,31 @@
     <script src="{{ 'libs.min.js' | asset_url }}"></script>
     <script module defer src="{{ 'jquery.min.js' | asset_url }}"></script>
     <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
-    <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+    
+    <link rel="preconnect" href="https://cdn.swymrelay.com">
+    <link rel="dns-prefetch" href="//cdn.swymrelay.com">
+    <script src="https://cdn.swymrelay.com/swym-shopify.js" async></script>
+    
+    {% if template contains 'page.swym' %}
+      <!-- Prioritize Swym for wishlist page -->
+      
+      <!-- Defer all other scripts -->
+      <script>
+        // Defer theme initialization
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            // Load other theme scripts after Swym
+            if (window.theme && window.theme.init) {
+              window.theme.init();
+            }
+          }, 500);
+        });
+      </script>
+    {% else %}
+      <!-- Normal script loading for other pages -->
+      <script src="{{ 'theme.js' | asset_url }}"></script>
+    {% endif %}
+    
     <script type="module" src="{{ 'sections.js' | asset_url }}"></script>
     <script src="{{ 'script.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'header.js' | asset_url }}" defer="defer"></script>

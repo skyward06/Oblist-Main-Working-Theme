@@ -385,6 +385,12 @@ if(algoliaShopify.config.index_prefix === algoliaIndexName) {
             };
           },
           routeToState(routeState) {
+            const newPage = routeState.page ? parseInt(routeState.page) - 1 : 0;
+            if ( statedPage != newPage ) {
+              statedPage = newPage;
+              location.reload();
+            }
+            
             return {
               [algoliaIndexName]: {
                 query: routeState.q || '',

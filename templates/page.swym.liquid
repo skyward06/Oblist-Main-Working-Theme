@@ -1,21 +1,32 @@
-<!-- Include html in the body -->
+<!-- filepath: templates/page.swym.liquid -->
+<!-- Remove script preloading since it's now in layout -->
+
 <div id="swym-wishlist-render-container">
   {% render 'loading_spinner' %}
 </div>
 
 <script type="text/javascript">
-window.SwymCallbacks = window.SwymCallbacks || [];
-window.SwymCallbacks.push(function(swat) {
-  var wishlistContainerElement = document.querySelector("#swym-wishlist-render-container");
-  
-  // Hide loading spinner when Swym renders
-  var loadingSpinner = wishlistContainerElement.querySelector('.loading-spinner, [class*="loading"]');
-  if (loadingSpinner) {
-    loadingSpinner.style.display = 'none';
+  // Wait for Swym to be available
+  function initSwymWishlist() {
+    if (typeof window.SwymCallbacks === 'undefined' || !window.SwymCallbacks) {
+      setTimeout(initSwymWishlist, 50);
+      return;
+    }
+    
+    window.SwymCallbacks.push(function(swat) {
+      var wishlistContainerElement = document.querySelector("#swym-wishlist-render-container");
+      
+      // Hide loading spinner immediately
+      var loadingSpinner = wishlistContainerElement.querySelector('.loading-spinner, [class*="loading"]');
+      if (loadingSpinner) {
+        loadingSpinner.style.display = 'none';
+      }
+      
+      var queryParams = swat.utils.getEncodedAsObject(window.location.search);
+      swat.ui.renderWishlistInContainer(wishlistContainerElement, queryParams);
+    });
   }
   
-  var queryParams = swat.utils.getEncodedAsObject(window.location.search);
-  // Contains queryParams["lid"];
-  swat.ui.renderWishlistInContainer(wishlistContainerElement, queryParams);
-});
+  // Start initialization immediately
+  initSwymWishlist();
 </script>
